@@ -1,10 +1,45 @@
 # HITL Dataset Translation
 
-A human-in-the-loop pipeline for translating Text-to-SQL benchmarks into low-resource languages, with Vietnamese as the primary target.
+A Human-in-the-Loop (HITL) pipeline for translating English Text-to-SQL benchmarks
+into Vietnamese, using a small human-annotated seed as few-shot context to guide
+LLM-based translation, then fine-tuning an open-source model to reduce API dependency.
+
+Target datasets: **Spider** (EMNLP 2018) and **BIRD** (NeurIPS 2023).
 
 ## Motivation
 
-Large-scale Text-to-SQL datasets such as Spider and BIRD are available only in English, limiting research in low-resource language settings. Fully manual translation is prohibitively expensive, while fully automated translation via LLMs sacrifices semantic quality. This project proposes a human-in-the-loop approach: a small human-translated seed is used as few-shot context to guide LLM-based translation of the remaining data, followed by fine-tuning an open-source model to reduce API dependency.
+Large-scale Text-to-SQL datasets exist only in English, blocking research in low-resource
+language settings. Two naïve approaches both fail:
+
+| Approach | Problem |
+|---|---|
+| Fully manual | Prohibitively expensive (Spider: 8,659 samples) |
+| Fully automated (LLM zero-shot) | No quality control; errors propagate into training |
+
+Our approach: use a small human-translated seed as few-shot context to guide LLM
+translation, then fine-tune an open-source model to cover the remaining data.
+
+## Research Questions
+
+| # | Question |
+|---|---|
+| RQ1 | Does HITL seed translation outperform zero-shot LLM? |
+| RQ2 | What is the minimum seed ratio to bootstrap quality? |
+| RQ3 | Can a fine-tuned open-source model replace commercial APIs for the remaining 55%? |
+
+See [`plan/overview.md`](plan/overview.md) for full design rationale and locked decisions.
+
+## Pipeline
+
+| Phase | Status | Description |
+|---|---|---|
+| Phase 1 | ✅ Complete | Data extraction, SQL taxonomy, seed sampling |
+| Phase 2 | ⏳ | Manual annotation — gold seed construction (Label Studio) |
+| Phase 3 | ⏳ | GPT-5.4-nano few-shot translation of pool |
+| Phase 4 | ⏳ | QLoRA fine-tune on pool, translate remaining 55% |
+| Phase 5 | ⏳ | Downstream Text-to-SQL evaluation (EN vs VI) |
+
+See [`plan/pipeline.md`](plan/pipeline.md) for full phase-by-phase plan and [`plan/todo.md`](plan/todo.md) for implementation checklist.
 
 ## Datasets
 
@@ -15,22 +50,6 @@ Large-scale Text-to-SQL datasets such as Spider and BIRD are available only in E
 
 See [`docs/spider.md`](docs/spider.md) and [`docs/bird.md`](docs/bird.md) for full dataset documentation.
 
-## Pipeline (planned)
-
-| Phase | Description |
-|---|---|
-| Phase 1 | Data extraction and preparation |
-| Phase 2 | Manual translation — gold seed construction |
-| Phase 3 | LLM-based translation with few-shot prompting |
-| Phase 4 | Dataset assembly and translation model fine-tuning |
-| Phase 5 | Downstream Text-to-SQL evaluation (EN vs VI) |
-
-## Research Questions
-
-1. Does human-in-the-loop seed translation improve quality over zero-shot LLM translation?
-2. What is the minimum seed ratio (% of data) needed to bootstrap high-quality translation?
-3. Can fine-tuning an open-source model on the translated data reduce dependence on commercial APIs?
-
 ## Models
 
 | Role | Model |
@@ -39,10 +58,47 @@ See [`docs/spider.md`](docs/spider.md) and [`docs/bird.md`](docs/bird.md) for fu
 | Open-source translator (Phase 4) | Qwen2.5-7B-Instruct + QLoRA |
 | Downstream Text-to-SQL eval (Phase 5) | Qwen2.5-Coder-7B-Instruct |
 
+## Project Structure
+
+```
+data/                   raw and processed datasets (Spider, BIRD)
+  spider/extracted/     unified format + sql_class + partitioned seeds
+  bird/extracted/       unified format + sql_class + partitioned seeds
+docs/                   dataset documentation
+experiments/
+  configs/ablation.yaml central config for all Phase 5 experiments
+  run_ablation.py       ablation orchestration script (skeleton)
+plan/
+  overview.md           research motivation, RQs, locked design decisions
+  pipeline.md           phase-by-phase plan with Mermaid dependency graph
+  todo.md               full implementation checklist
+scripts/
+  utils/                shared utilities (sampler, sql_validator, gpt_client,
+                          labse, schema_loader, filter_level)
+  spider/               Spider-specific phase scripts (phase1–5)
+  bird/                 BIRD-specific phase scripts (phase1–5)
+```
+
+## Setup
+
+```bash
+# 1. Create and activate virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Configure API key
+cp .env.example .env
+# Edit .env and set OPENAI_API_KEY
+```
+
 ## Requirements
 
 - Python 3.10+
 - GPU with CUDA (Phases 4 and 5)
+- OpenAI API key (Phase 3)
 
 ## License
 
