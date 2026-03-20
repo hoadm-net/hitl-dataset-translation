@@ -42,7 +42,7 @@ def chat_completion(
 
     Args:
         messages: List of {"role": ..., "content": ...} dicts.
-        model: Model name override; falls back to OPENAI_MODEL env var or gpt-4o-mini.
+        model: Model name override; falls back to OPENAI_MODEL env var or gpt-5.4-nano.
         temperature: Sampling temperature.
         max_retries: Maximum number of retry attempts on transient errors.
         retry_delay: Initial delay between retries (seconds); doubles on each retry.
@@ -53,7 +53,7 @@ def chat_completion(
     Raises:
         RuntimeError: If all retries are exhausted.
     """
-    model = model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+    model = model or os.getenv("OPENAI_MODEL", "gpt-5.4-nano")
     client = get_client()
 
     delay = retry_delay

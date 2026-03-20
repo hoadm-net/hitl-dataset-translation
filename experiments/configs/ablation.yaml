@@ -49,7 +49,7 @@ n_runs_greedy: 1   # deterministic
 labse_threshold: 0.85   # minimum LaBSE score to accept a GPT translation
 
 # GPT settings
-gpt_model: gpt-4o-mini
+gpt_model: gpt-5.4-nano
 gpt_temperature: 0.3
 few_shot_k: 5           # number of few-shot examples per GPT call
 

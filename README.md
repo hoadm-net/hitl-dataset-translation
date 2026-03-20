@@ -31,6 +31,14 @@ See [`docs/spider.md`](docs/spider.md) and [`docs/bird.md`](docs/bird.md) for fu
 2. What is the minimum seed ratio (% of data) needed to bootstrap high-quality translation?
 3. Can fine-tuning an open-source model on the translated data reduce dependence on commercial APIs?
 
+## Models
+
+| Role | Model |
+|---|---|
+| LLM translation (Phase 3) | GPT-5.4-nano (OpenAI, latest at time of research) |
+| Open-source translator (Phase 4) | Qwen2.5-7B-Instruct + QLoRA |
+| Downstream Text-to-SQL eval (Phase 5) | Qwen2.5-Coder-7B-Instruct |
+
 ## Requirements
 
 - Python 3.10+

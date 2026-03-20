@@ -6,7 +6,7 @@
 Train set (100%)
 ├── Pool (45%)
 │   ├── L_k  = manual seed (5k%, nested L1 ⊂ … ⊂ L5)  ─┐  Fine-tune data
-│   └── GPT_k = Pool \ L_k  (GPT-4o-mini translates)    ─┘  = 45% (constant)
+│   └── GPT_k = Pool \ L_k  (GPT-5.4-nano translates)    ─┘  = 45% (constant)
 └── Remaining (55%)  ←  fine-tuned OSS model translates
                                 │
                                 ▼
@@ -114,7 +114,7 @@ Acceptance threshold: LaBSE ≥ 0.85.
 
 ## Phase 3 — GPT Translation  ⏳ TODO
 
-**Goal:** GPT-4o-mini translates `Pool \ L_k` for each round k = 0 … 5,
+**Goal:** GPT-5.4-nano translates `Pool \ L_k` for each round k = 0 … 5,
 using `L_k_vi.json` as few-shot context.
 
 ### Round breakdown
@@ -131,7 +131,7 @@ using `L_k_vi.json` as few-shot context.
 ### GPT config
 
 ```yaml
-model: gpt-4o-mini
+model: gpt-5.4-nano
 temperature: 0.3
 few_shot_k: 5
 labse_threshold: 0.75   # flag for manual review if below — no auto-retry
@@ -209,7 +209,7 @@ for researcher inspection. No sample is dropped automatically.
 
 ### Dev set translation — zero-shot GPT
 
-At Round 0, GPT-4o-mini also translates the **entire dev set in zero-shot mode**
+At Round 0, GPT-5.4-nano also translates the **entire dev set in zero-shot mode**
 (no translation examples). This produces a stable Vietnamese dev reference used
 consistently across all downstream evaluation rounds:
 
@@ -264,7 +264,7 @@ This provides a second Vietnamese dev reference reflecting OSS translation quali
 
 | Dev translation | Produced by | When |
 |---|---|---|
-| `dev_vi_gpt.json` | GPT-4o-mini, zero-shot | Phase 3, Round 0 (once) |
+| `dev_vi_gpt.json` | GPT-5.4-nano, zero-shot | Phase 3, Round 0 (once) |
 | `dev_vi_oss_round{k}.json` | Fine-tuned OSS model | Phase 4, each round k |
 
 Both versions are carried into Phase 5, allowing comparison of how dev translation

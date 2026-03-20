@@ -30,7 +30,7 @@ LLM translation, then fine-tune an open-source model to reduce API dependency.
 |---|---|---|
 | RQ1 | Does HITL seed translation outperform zero-shot LLM? | Round 0 vs Rounds 1–5 |
 | RQ2 | What is the **minimum seed ratio** to bootstrap quality? | Ablation L1(5%) → L5(25%) |
-| RQ3 | Can a fine-tuned open-source model replace commercial APIs for the remaining 55%? | Phase 4 OSS model vs GPT-4o-mini |
+| RQ3 | Can a fine-tuned open-source model replace commercial APIs for the remaining 55%? | Phase 4 OSS model vs GPT-5.4-nano |
 
 ---
 
