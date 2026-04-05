@@ -1,0 +1,99 @@
+{
+  "total": 2165,
+  "threshold": 0.85,
+  "overall": {
+    "mean": 0.8581,
+    "min": 0.5653,
+    "max": 0.9723,
+    "flagged_count": 772,
+    "flagged_pct": 35.7,
+    "distribution": {
+      ">=0.90": 570,
+      "0.85-0.90": 823,
+      "0.75-0.85": 630,
+      "<0.75": 142
+    }
+  },
+  "by_sql_class": {
+    "AGG_ONLY": {
+      "count": 473,
+      "mean": 0.8805,
+      "min": 0.5791,
+      "max": 0.9606,
+      "flagged_count": 105,
+      "flagged_pct": 22.2
+    },
+    "GROUP_BY": {
+      "count": 239,
+      "mean": 0.8481,
+      "min": 0.5956,
+      "max": 0.943,
+      "flagged_count": 96,
+      "flagged_pct": 40.2
+    },
+    "GROUP_HAVING": {
+      "count": 73,
+      "mean": 0.8533,
+      "min": 0.5829,
+      "max": 0.9343,
+      "flagged_count": 27,
+      "flagged_pct": 37.0
+    },
+    "JOIN": {
+      "count": 256,
+      "mean": 0.8578,
+      "min": 0.6126,
+      "max": 0.9517,
+      "flagged_count": 91,
+      "flagged_pct": 35.5
+    },
+    "JOIN_ORDER": {
+      "count": 45,
+      "mean": 0.8188,
+      "min": 0.6506,
+      "max": 0.9214,
+      "flagged_count": 28,
+      "flagged_pct": 62.2
+    },
+    "NESTED": {
+      "count": 96,
+      "mean": 0.8289,
+      "min": 0.6651,
+      "max": 0.9414,
+      "flagged_count": 54,
+      "flagged_pct": 56.2
+    },
+    "ORDER_LIMIT": {
+      "count": 302,
+      "mean": 0.8313,
+      "min": 0.6187,
+      "max": 0.9417,
+      "flagged_count": 160,
+      "flagged_pct": 53.0
+    },
+    "SELECT_WHERE": {
+      "count": 410,
+      "mean": 0.8724,
+      "min": 0.5653,
+      "max": 0.9723,
+      "flagged_count": 107,
+      "flagged_pct": 26.1
+    },
+    "SET_OP": {
+      "count": 60,
+      "mean": 0.8575,
+      "min": 0.6362,
+      "max": 0.9172,
+      "flagged_count": 23,
+      "flagged_pct": 38.3
+    },
+    "SIMPLE": {
+      "count": 211,
+      "mean": 0.8538,
+      "min": 0.5977,
+      "max": 0.947,
+      "flagged_count": 81,
+      "flagged_pct": 38.4
+    }
+  }
+}
