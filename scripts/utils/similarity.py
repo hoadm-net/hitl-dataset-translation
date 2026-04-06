@@ -1,12 +1,12 @@
 """
-LaBSE-based semantic similarity for translation quality assessment.
+Cross-lingual semantic similarity for translation quality assessment.
 
-LaBSE (Language-agnostic BERT Sentence Embedding) encodes sentences from
-100+ languages into a shared embedding space, making it suitable for
-cross-lingual similarity scoring between English source questions and
-Vietnamese translations.
+multilingual-e5-large encodes sentences from 100+ languages into a shared
+embedding space, making it suitable for cross-lingual similarity scoring
+between English source questions and Vietnamese translations.
 
-Model: sentence-transformers/LaBSE
+Model: intfloat/multilingual-e5-large
+Note: all texts must be prefixed with "query: " for symmetric similarity tasks.
 """
 
 from __future__ import annotations
@@ -15,14 +15,15 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 _model: SentenceTransformer | None = None
-MODEL_NAME = "sentence-transformers/LaBSE"
+MODEL_NAME = "intfloat/multilingual-e5-large"
+_PREFIX = "query: "
 
 
 def get_model() -> SentenceTransformer:
-    """Load and cache the LaBSE model (lazy initialization)."""
+    """Load and cache the multilingual-e5-large model (lazy initialization)."""
     global _model
     if _model is None:
-        print(f"Loading LaBSE model: {MODEL_NAME}")
+        print(f"Loading similarity model: {MODEL_NAME}")
         _model = SentenceTransformer(MODEL_NAME)
     return _model
 
@@ -39,7 +40,10 @@ def compute_similarity(en_text: str, vi_text: str) -> float:
         Cosine similarity score in [0, 1].
     """
     model = get_model()
-    embeddings = model.encode([en_text, vi_text], normalize_embeddings=True)
+    embeddings = model.encode(
+        [_PREFIX + en_text, _PREFIX + vi_text],
+        normalize_embeddings=True,
+    )
     score: float = float(np.dot(embeddings[0], embeddings[1]))
     return score
 
@@ -63,8 +67,8 @@ def compute_similarities_batch(
     assert len(en_texts) == len(vi_texts), "Lists must have equal length."
     model = get_model()
 
-    all_texts = en_texts + vi_texts
-    embeddings = model.encode(all_texts, batch_size=batch_size, normalize_embeddings=True, show_progress_bar=True)
+    all_texts = [_PREFIX + t for t in en_texts + vi_texts]
+    embeddings = model.encode(all_texts, batch_size=batch_size, normalize_embeddings=True, show_progress_bar=False)
 
     en_embs = embeddings[: len(en_texts)]
     vi_embs = embeddings[len(en_texts) :]

@@ -2,7 +2,7 @@
 Phase 4 — Spider: Evaluate Translation Model
 
 Evaluates the fine-tuned translation model on held-out dev/test sets using
-LaBSE similarity as the primary metric.
+multilingual-e5-large similarity as the primary metric.
 
 Input:  data/spider/merged/dev.json | test.json
         models/qwen25_spider/

@@ -1,15 +1,14 @@
 """
 OpenAI API wrapper for LLM-based translation (Phase 3).
 
-Provides a retry-enabled client for calling GPT models with few-shot prompting.
-Uses the official openai Python SDK v1.x.
+Provides a retry-enabled client calling the OpenAI Responses API (2026)
+with reasoning={"effort": "none"} for cost-efficient, deterministic output.
 """
 
 from __future__ import annotations
 
 import os
 import time
-from typing import Any
 
 from dotenv import load_dotenv
 from openai import OpenAI, RateLimitError, APIError
@@ -25,30 +24,36 @@ def get_client() -> OpenAI:
     if _client is None:
         api_key = os.getenv("OPENAI_API_KEY")
         if not api_key:
-            raise EnvironmentError("OPENAI_API_KEY is not set. Copy .env.example to .env and fill it in.")
+            raise EnvironmentError(
+                "OPENAI_API_KEY is not set. Copy .env.example to .env and fill it in."
+            )
         _client = OpenAI(api_key=api_key)
     return _client
 
 
-def chat_completion(
-    messages: list[dict[str, str]],
+def responses_completion(
+    system_prompt: str,
+    user_prompt: str,
     model: str | None = None,
-    temperature: float = 0.3,
     max_retries: int = 5,
     retry_delay: float = 10.0,
 ) -> str:
     """
-    Call the OpenAI chat completion endpoint with automatic retry on rate limits.
+    Call the OpenAI Responses API with reasoning disabled.
+
+    Uses client.responses.create() — the primary API as of 2026.
+    reasoning={"effort": "none"} skips extended thinking tokens for
+    cost-efficient translation tasks.
 
     Args:
-        messages: List of {"role": ..., "content": ...} dicts.
-        model: Model name override; falls back to OPENAI_MODEL env var or gpt-5.4-nano.
-        temperature: Sampling temperature.
-        max_retries: Maximum number of retry attempts on transient errors.
-        retry_delay: Initial delay between retries (seconds); doubles on each retry.
+        system_prompt: Instructions / system context.
+        user_prompt:   User message with the actual task.
+        model:         Model override; falls back to OPENAI_MODEL env var or gpt-5.4-nano.
+        max_retries:   Maximum retry attempts on transient errors.
+        retry_delay:   Initial back-off delay in seconds (doubles each retry).
 
     Returns:
-        The assistant's reply string.
+        The model's reply as a plain string.
 
     Raises:
         RuntimeError: If all retries are exhausted.
@@ -59,21 +64,27 @@ def chat_completion(
     delay = retry_delay
     for attempt in range(1, max_retries + 1):
         try:
-            response = client.chat.completions.create(
+            response = client.responses.create(
                 model=model,
-                messages=messages,
-                temperature=temperature,
+                instructions=system_prompt,
+                input=user_prompt,
+                reasoning={"effort": "none"},
             )
-            return response.choices[0].message.content.strip()
+            return response.output_text.strip()
         except RateLimitError:
             if attempt == max_retries:
                 raise
-            print(f"[GPT] Rate limit hit. Retrying in {delay:.0f}s (attempt {attempt}/{max_retries})...")
+            print(
+                f"[GPT] Rate limit. Retrying in {delay:.0f}s "
+                f"(attempt {attempt}/{max_retries})..."
+            )
             time.sleep(delay)
             delay = min(delay * 2, 120.0)
         except APIError as e:
             if attempt == max_retries:
-                raise RuntimeError(f"OpenAI API error after {max_retries} attempts: {e}") from e
+                raise RuntimeError(
+                    f"OpenAI API error after {max_retries} attempts: {e}"
+                ) from e
             print(f"[GPT] API error: {e}. Retrying in {delay:.0f}s...")
             time.sleep(delay)
             delay = min(delay * 2, 120.0)

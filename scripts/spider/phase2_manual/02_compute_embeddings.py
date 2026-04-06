@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from utils.labse import compute_similarities_batch  # noqa: E402
+from utils.similarity import compute_similarities_batch  # noqa: E402
 
 INPUT_PATH = ROOT / "data/spider/manual/raw_annotations.json"
 OUTPUT_PATH = ROOT / "data/spider/manual/annotations_with_scores.json"

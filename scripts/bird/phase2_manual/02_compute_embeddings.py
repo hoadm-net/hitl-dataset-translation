@@ -7,4 +7,4 @@ Computes LaBSE similarity for both (question → vi_question) and
 Input:  data/bird/manual/raw_annotations.json
 Output: data/bird/manual/annotations_with_scores.json
 """
-# TODO: Implement using scripts/utils/labse.py
+# TODO: Implement using scripts/utils/similarity.py
