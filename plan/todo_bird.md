@@ -33,7 +33,7 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 - ⏳ `scripts/bird/phase2_manual/01_parse_label_studio.py`
   — extract `question_vi_edit` and `evidence_vi_edit` from Label Studio export
 - ⏳ `scripts/bird/phase2_manual/02_compute_embeddings.py`
-  — LaBSE scores for both `question` and `evidence` (EN, VI) pairs
+  — multilingual-e5-large similarity scores for both `question` and `evidence` (EN, VI) pairs
 - ⏳ `scripts/bird/phase2_manual/03_analyze_quality.py`
   — distribution report per `sql_class`, flags samples below threshold
 - ⏳ `scripts/bird/phase2_manual/04_filter.py`
@@ -50,7 +50,7 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 ### Implementation
 - ⏳ `scripts/bird/phase3_gpt/01_select_samples.py`
 - ⏳ `scripts/bird/phase3_gpt/02_translate.py`
-  — translate both `question` and `evidence`; LaBSE validation + checkpoint/resume
+  — translate both `question` and `evidence`; multilingual-e5-large validation + checkpoint/resume
 
 ### Execution
 - ⏳ Round 0 (zero-shot)
@@ -68,7 +68,7 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
   — model trained on `(EN question, EN evidence, SQL, schema) → (VI question, VI evidence)`
   — after each round translate dev → `data/bird/oss/dev_vi_oss_round{k}.json`
 - ⏳ `scripts/bird/phase4_finetune/03_evaluate.py`
-  — LaBSE on remaining `(EN, VI)` pairs; output mean score + flagged list
+  — multilingual-e5-large on remaining `(EN, VI)` pairs; output mean score + flagged list
 
 ### Execution
 - ⏳ Round 0 → Round 5 (greedy first, then random)
