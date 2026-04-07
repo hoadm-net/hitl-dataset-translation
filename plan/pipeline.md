@@ -5,14 +5,20 @@
 ```
 Train set (100%)
 ├── Pool (45%)
-│   ├── L_k  = manual seed (5k%, nested L1 ⊂ … ⊂ L5)  ─┐  Fine-tune data
-│   └── GPT_k = Pool \ L_k  (GPT-5.4-nano translates)    ─┘  = 45% (constant)
-└── Remaining (55%)  ←  fine-tuned OSS model translates
-                                │
-                                ▼
-                     Downstream eval (dev set)
-                     EN model  vs  VI model @ each round k
-                     EM + EX (Spider)  /  EX + VES (BIRD)
+│   ├── L_k  = manual seed (L1–L5: 5%→25%)   Phase 2  ─┐  Phase 4 fine-tune data
+│   └── GPT_k = Pool \ L_k  (GPT translates) Phase 3  ─┘  = 45% (constant)
+└── Remaining (55%)  ←  fine-tuned OSS model translates          Phase 4
+
+Dev set (held-out, 1,034 items — Spider / 1,534 — BIRD)
+└── GPT translates at each round k=0…5                           Phase 3
+                        │
+                        ▼
+          Back-translation similarity (bt_sim)       ← RQ1/RQ2 proxy
+          R1–R5 > R0 (Wilcoxon)  /  saturation at k*
+                        │
+                        ▼
+          Downstream eval: EN model vs VI model @ k              Phase 5
+          EM + EX (Spider)  /  EX + VES (BIRD)
 ```
 
 ---
@@ -112,10 +118,11 @@ Acceptance threshold: similarity ≥ 0.85 (multilingual-e5-large).
 
 ---
 
-## Phase 3 — GPT Translation  ⏳ TODO
+## Phase 3 — GPT Translation  ✅ COMPLETE (Spider) / ⏳ BIRD
 
-**Goal:** GPT-5.4-nano translates `Pool \ L_k` for each round k = 0 … 5,
-using `L_k_vi.json` as few-shot context.
+**Goal:** Two parallel GPT translation tracks per round k = 0…5:
+1. **Train pool track** — GPT-5.4-nano translates `Pool \ L_k` using `L_k_vi.json` as few-shot context → Phase 4 fine-tune data
+2. **Dev set track** — GPT-5.4-nano translates the full dev set → back-translation evaluation for RQ1/RQ2
 
 ### Round breakdown
 
@@ -165,16 +172,16 @@ similarity_threshold: 0.75   # multilingual-e5-large; flag for manual review if 
 > Note: scores above reflect LaBSE (historical; Phase 3 Spider already executed).
 > Subsequent phases use multilingual-e5-large.
 >
-> multilingual-e5-large alone shows near-plateau; execution-based evaluation (see Phase 3
-> Translation Quality Evaluation below) is needed to capture meaningful quality
-> differences between rounds.
+> multilingual-e5-large alone shows near-plateau on the pool; the dev-set
+> back-translation track (see Translation Quality Evaluation below) is the
+> primary metric for RQ1/RQ2.
 
 ### Outputs
 
 ```
-data/{dataset}/gpt/round_{k}/translations.json   # all translated samples
-data/{dataset}/gpt/round_{k}/flagged.json        # samples with similarity_score < 0.75
-data/{dataset}/gpt/dev_vi_gpt.json               # dev set (Round 0 only, zero-shot)
+data/{dataset}/gpt/round_{k}/translations.json             # pool translations (Phase 4 training data)
+data/{dataset}/gpt/round_{k}/flagged.json                  # samples with similarity_score < 0.75
+data/{dataset}/gpt/dev_rounds/round_{k}/translations.json  # dev set translations (Phase 3 eval)
 ```
 
 ### Prompt template (locked)
