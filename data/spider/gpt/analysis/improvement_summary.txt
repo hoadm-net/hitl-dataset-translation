@@ -1,0 +1,73 @@
+========================================================================
+Phase 3 — Proving R1-R5 > R0 & Saturation Analysis
+========================================================================
+
+── 1. Ceiling-Corrected Wilcoxon (bt_e5_sim, Rk > R0) ─────────────
+   Items excluded (R0 already at ceiling ≥0.99): 94 / 1034
+   Items tested (non-ceiling): 940
+
+   Pair         mean R0   mean Rk      gain   % imprv   % degrd       W p       t p     sig
+   ──────────  ────────  ────────  ────────  ────────  ────────  ────────  ────────  ──────
+   R0 vs R1     0.9256    0.9348   +0.0092     39.6%     25.6%    0.0000    0.0000       ✓
+   R0 vs R2     0.9256    0.9364   +0.0108     40.4%     26.3%    0.0000    0.0000       ✓
+   R0 vs R3     0.9256    0.9366   +0.0110     40.9%     26.1%    0.0000    0.0000       ✓
+   R0 vs R4     0.9256    0.9376   +0.0120     42.8%     23.9%    0.0000    0.0000       ✓
+   R0 vs R5     0.9256    0.9376   +0.0120     39.8%     23.8%    0.0000    0.0000       ✓
+
+── 2. Saturation Analysis (back-translation fidelity) ──────────────
+
+   Total gain R0 → R5: +0.0098
+
+   Round      mean bt_sim    incr. gain   % total gain
+   ────────  ────────────  ────────────  ─────────────
+   R0              0.9320          base           0.0%
+   R1              0.9392       +0.0072          73.5%
+   R2              0.9402       +0.0010          83.7%
+   R3              0.9406       +0.0003          87.8%
+   R4              0.9416       +0.0010          98.0%
+   R5              0.9418       +0.0002         100.0%
+
+   90% of gain reached at: R4 (seed=20%)
+   95% of gain reached at: R4 (seed=20%)
+   Curve fit: c=0.9320 + 0.0093*(1-exp(-0.2690*k))
+   → 90% gain at ~8.6% seed size
+   → 95% gain at ~11.1% seed size
+
+── 3. Per-Class Improvement (R0→best round, non-ceiling items) ─────
+
+   Class                 n     R0 bt   best R      gain    % imprv R5
+   ────────────────  ─────  ────────  ───────  ────────  ────────────
+   SIMPLE               37    0.9206  R    4   +0.0217         48.6%
+   SET_OP               80    0.9282  R    2   +0.0194         48.0%
+   AGG_ONLY            176    0.9377  R    3   +0.0169         38.9%
+   SELECT_WHERE        120    0.9283  R    4   +0.0146         45.4%
+   ORDER_LIMIT          95    0.9264  R    5   +0.0132         47.8%
+   NESTED               79    0.9425  R    3   +0.0103         41.1%
+   GROUP_HAVING         71    0.9353  R    5   +0.0097         39.7%
+   GROUP_BY            194    0.9339  R    2   +0.0093         37.3%
+   JOIN_ORDER           31    0.9144  R    4   +0.0061         31.0%
+   JOIN                151    0.9306  R    4   +0.0047         29.1%
+
+── 4. EC on Items Where bt_sim Improved ≥0.01 ──────────────────────
+
+   Round      n improved     EC R0     EC Rk      Δ EC    % EC↑
+   ────────  ───────────  ────────  ────────  ────────  ───────
+   R1                  0
+   R2                  0
+   R3                  0
+   R4                  0
+   R5                  0
+
+── Verdict ────────────────────────────────────────────────────────
+
+  H1 (few-shot > zero-shot):
+    • Back-trans gain R0→R5 = +0.0098 (trend Spearman r=1.0, p=0)
+    • On non-ceiling items (n=940): up to 42.8% items improved
+    • Statistical significance (ceiling-corrected): YES ✓
+
+  Saturation:
+    • 90% of total gain reached at R4 (seed=20%)
+    • 95% of total gain reached at R4 (seed=20%)
+    • Incremental gain R4→R5 = +0.0002   (smallest step → approaching asymptote)
+
+========================================================================

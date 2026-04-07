@@ -28,8 +28,8 @@ LLM translation, then fine-tune an open-source model to reduce API dependency.
 
 | # | Question | Answered by |
 |---|---|---|
-| RQ1 | Does HITL seed translation outperform zero-shot LLM? | Phase 3: EC proxy (R0 vs R1–5); Phase 5: EX on fine-tuned model |
-| RQ2 | What is the **minimum seed ratio** to bootstrap quality? | Phase 3: saturation curve EC(k); Phase 5: EX(k) ablation |
+| RQ1 | Does HITL seed translation outperform zero-shot LLM? | Phase 3: back-translation similarity + ceiling-corrected Wilcoxon (R0 vs R1–R5); Phase 5: EX on fine-tuned model |
+| RQ2 | What is the **minimum seed ratio** to bootstrap quality? | Phase 3: back-translation saturation curve (k*=R4, 20% seed); Phase 5: EX(k) ablation |
 | RQ3 | Can a fine-tuned open-source model replace commercial APIs for the remaining 55%? | Phase 4 OSS model vs GPT-5.4-nano |
 
 ---

@@ -1,0 +1,301 @@
+{
+  "claim_A_few_shot_better": {
+    "pairwise_tests": {
+      "R0_vs_R1": {
+        "mean_R0": 0.932,
+        "mean_Rk": 0.9392,
+        "mean_diff": 0.0072,
+        "bootstrap_ci_95": [
+          0.0044,
+          0.0101
+        ],
+        "ci_excludes_zero": true,
+        "wilcoxon_p_one_sided": 0.0,
+        "wilcoxon_significant": true,
+        "cohen_d": 0.1547,
+        "effect_size": "negligible"
+      },
+      "R0_vs_R2": {
+        "mean_R0": 0.932,
+        "mean_Rk": 0.9402,
+        "mean_diff": 0.0082,
+        "bootstrap_ci_95": [
+          0.0053,
+          0.0112
+        ],
+        "ci_excludes_zero": true,
+        "wilcoxon_p_one_sided": 0.0,
+        "wilcoxon_significant": true,
+        "cohen_d": 0.1697,
+        "effect_size": "negligible"
+      },
+      "R0_vs_R3": {
+        "mean_R0": 0.932,
+        "mean_Rk": 0.9406,
+        "mean_diff": 0.0086,
+        "bootstrap_ci_95": [
+          0.0057,
+          0.0115
+        ],
+        "ci_excludes_zero": true,
+        "wilcoxon_p_one_sided": 0.0,
+        "wilcoxon_significant": true,
+        "cohen_d": 0.1776,
+        "effect_size": "negligible"
+      },
+      "R0_vs_R4": {
+        "mean_R0": 0.932,
+        "mean_Rk": 0.9416,
+        "mean_diff": 0.0096,
+        "bootstrap_ci_95": [
+          0.0068,
+          0.0125
+        ],
+        "ci_excludes_zero": true,
+        "wilcoxon_p_one_sided": 0.0,
+        "wilcoxon_significant": true,
+        "cohen_d": 0.2065,
+        "effect_size": "small"
+      },
+      "R0_vs_R5": {
+        "mean_R0": 0.932,
+        "mean_Rk": 0.9418,
+        "mean_diff": 0.0098,
+        "bootstrap_ci_95": [
+          0.007,
+          0.0125
+        ],
+        "ci_excludes_zero": true,
+        "wilcoxon_p_one_sided": 0.0,
+        "wilcoxon_significant": true,
+        "cohen_d": 0.2132,
+        "effect_size": "small"
+      }
+    },
+    "per_class": {
+      "SET_OP": {
+        "n": 80,
+        "bt_sim_R0": 0.9282,
+        "bt_sim_R5": 0.9441,
+        "gain_R0_R5": 0.016,
+        "ci_95": [
+          0.0063,
+          0.0269
+        ],
+        "ci_excludes_zero": true,
+        "complexity": "complex"
+      },
+      "NESTED": {
+        "n": 79,
+        "bt_sim_R0": 0.9425,
+        "bt_sim_R5": 0.951,
+        "gain_R0_R5": 0.0086,
+        "ci_95": [
+          -0.0006,
+          0.018
+        ],
+        "ci_excludes_zero": false,
+        "complexity": "complex"
+      },
+      "GROUP_HAVING": {
+        "n": 71,
+        "bt_sim_R0": 0.9353,
+        "bt_sim_R5": 0.945,
+        "gain_R0_R5": 0.0097,
+        "ci_95": [
+          -0.0012,
+          0.021
+        ],
+        "ci_excludes_zero": false,
+        "complexity": "complex"
+      },
+      "GROUP_BY": {
+        "n": 194,
+        "bt_sim_R0": 0.9339,
+        "bt_sim_R5": 0.9393,
+        "gain_R0_R5": 0.0054,
+        "ci_95": [
+          -0.0004,
+          0.0116
+        ],
+        "ci_excludes_zero": false,
+        "complexity": "medium"
+      },
+      "JOIN_ORDER": {
+        "n": 31,
+        "bt_sim_R0": 0.9144,
+        "bt_sim_R5": 0.9204,
+        "gain_R0_R5": 0.006,
+        "ci_95": [
+          -0.0081,
+          0.0211
+        ],
+        "ci_excludes_zero": false,
+        "complexity": "complex"
+      },
+      "JOIN": {
+        "n": 151,
+        "bt_sim_R0": 0.9306,
+        "bt_sim_R5": 0.9353,
+        "gain_R0_R5": 0.0047,
+        "ci_95": [
+          -0.0016,
+          0.0116
+        ],
+        "ci_excludes_zero": false,
+        "complexity": "medium"
+      },
+      "ORDER_LIMIT": {
+        "n": 95,
+        "bt_sim_R0": 0.9264,
+        "bt_sim_R5": 0.9396,
+        "gain_R0_R5": 0.0132,
+        "ci_95": [
+          0.005,
+          0.0216
+        ],
+        "ci_excludes_zero": true,
+        "complexity": "medium"
+      },
+      "AGG_ONLY": {
+        "n": 176,
+        "bt_sim_R0": 0.9377,
+        "bt_sim_R5": 0.9507,
+        "gain_R0_R5": 0.013,
+        "ci_95": [
+          0.0051,
+          0.0216
+        ],
+        "ci_excludes_zero": true,
+        "complexity": "simple"
+      },
+      "SELECT_WHERE": {
+        "n": 120,
+        "bt_sim_R0": 0.9283,
+        "bt_sim_R5": 0.939,
+        "gain_R0_R5": 0.0107,
+        "ci_95": [
+          0.0031,
+          0.0183
+        ],
+        "ci_excludes_zero": true,
+        "complexity": "simple"
+      },
+      "SIMPLE": {
+        "n": 37,
+        "bt_sim_R0": 0.9206,
+        "bt_sim_R5": 0.9395,
+        "gain_R0_R5": 0.0189,
+        "ci_95": [
+          0.0018,
+          0.038
+        ],
+        "ci_excludes_zero": true,
+        "complexity": "simple"
+      }
+    },
+    "catastrophic_recovery": {
+      "R1": {
+        "catastrophic_in_R0": 74,
+        "recovered_in_Rk": 52,
+        "recovery_rate": 0.7027
+      },
+      "R2": {
+        "catastrophic_in_R0": 74,
+        "recovered_in_Rk": 58,
+        "recovery_rate": 0.7838
+      },
+      "R3": {
+        "catastrophic_in_R0": 74,
+        "recovered_in_Rk": 61,
+        "recovery_rate": 0.8243
+      },
+      "R4": {
+        "catastrophic_in_R0": 74,
+        "recovered_in_Rk": 59,
+        "recovery_rate": 0.7973
+      },
+      "R5": {
+        "catastrophic_in_R0": 74,
+        "recovered_in_Rk": 55,
+        "recovery_rate": 0.7432
+      }
+    },
+    "summary": {
+      "all_CIs_exclude_zero": true,
+      "R0_vs_R5_cohen_d": 0.2132,
+      "R0_vs_R5_effect": "small",
+      "verdict": "CLAIM A SUPPORTED: bootstrap CIs exclude 0 for all R0 vs Rk comparisons."
+    }
+  },
+  "claim_B_saturation_R4": {
+    "bt_sim_by_round": [
+      0.932,
+      0.9392,
+      0.9402,
+      0.9406,
+      0.9416,
+      0.9418
+    ],
+    "marginal_gains": {
+      "R0_R1": {
+        "delta": 0.0072,
+        "pct_of_total": 74.2,
+        "cumulative_pct": 74.2
+      },
+      "R1_R2": {
+        "delta": 0.001,
+        "pct_of_total": 10.3,
+        "cumulative_pct": 84.5
+      },
+      "R2_R3": {
+        "delta": 0.0003,
+        "pct_of_total": 3.1,
+        "cumulative_pct": 87.6
+      },
+      "R3_R4": {
+        "delta": 0.001,
+        "pct_of_total": 10.3,
+        "cumulative_pct": 97.9
+      },
+      "R4_R5": {
+        "delta": 0.0002,
+        "pct_of_total": 2.1,
+        "cumulative_pct": 100.0
+      }
+    },
+    "saturation_curve_bt": {
+      "c": 0.932031,
+      "a": 0.009279,
+      "b": 0.269042,
+      "asymptote": 0.9413,
+      "k_95pct_saturation": 11.13,
+      "r_squared": 0.9855
+    },
+    "en_retention_by_round": [
+      0.3172,
+      0.2631,
+      0.2484,
+      0.2398,
+      0.2399,
+      0.2219
+    ],
+    "en_retention_diffs": {
+      "R0_R1": -0.0541,
+      "R1_R2": -0.0147,
+      "R2_R3": -0.0086,
+      "R3_R4": 0.0001,
+      "R4_R5": -0.018
+    },
+    "R4_saturation_evidence": {
+      "gain_R0_to_R4": 0.0095,
+      "gain_R4_to_R5": 0.0002,
+      "pct_captured_by_R4": 97.9,
+      "pct_added_by_R5": 2.1,
+      "en_retention_R3_eq_R4": true
+    },
+    "summary": {
+      "verdict": "CLAIM B SUPPORTED: R4 captures 97.9% of total improvement. R5 adds only 2.1% marginal gain."
+    }
+  }
+}

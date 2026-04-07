@@ -21,7 +21,10 @@ build/
 
 # Large database files
 data/spider/database/
+data/spider/databases/
 data/spider/test_database/
+data/spider/spider_data/
+data/spider/__MACOSX/
 data/bird/train/train_databases.zip
 data/bird/dev/dev_databases.zip
 data/bird/train/train_databases/
@@ -32,6 +35,7 @@ models/
 
 # Results and outputs
 results/
+logs/
 
 # OS
 .DS_Store

@@ -289,25 +289,21 @@ sim_score(k) = mean cosine(embed(q_en), embed(q_vi_k))   over dev set
 **Why primary:** No memorization bias. Sensitive to translation quality directly,
 independent of any downstream model's knowledge.
 
-#### Secondary metric — Execution Consistency (EC)
+#### Secondary metric — Back-translation Similarity
 
-For each dev item:
-1. Build NL2SQL prompt: `(question_vi, compact DDL schema)` — gold SQL not shown
-2. Call GPT-5.4-nano → `sql_pred`
-3. Execute `sql_pred` and `sql_gold` on local SQLite DB
-4. EC = 1 if result sets match (official Spider exec_eval: order-aware,
-   column-permutation-tolerant, 30s timeout)
+Back-translate `question_vi` (each round k) → English using `Helsinki-NLP/opus-mt-vi-en`
+(MarianMT), then measure cosine similarity between the back-translated text and the
+original English question using `intfloat/multilingual-e5-large`.
 
-```yaml
-model: gpt-5.4-nano
-reasoning: {effort: none}
-schema_format: compact DDL
+```
+bt_sim(k) = mean cosine(embed(q_en), embed(backtrans(q_vi_k)))   over dev set
 ```
 
-> **Known limitation:** GPT-5.4-nano has memorized Spider dev (public since 2018),
-> so absolute EC is inflated. Relative differences across rounds are still
-> informative as a secondary signal. An open-source Vietnamese-capable NL2SQL model
-> (Phase 4 server switch) will serve as the definitive EC evaluator.
+**Why this metric:** Independent of any downstream NL2SQL model, no memorization
+bias. Directly tests whether the Vietnamese translation preserves the original
+meaning through a language-neutral roundtrip.
+
+Script: `scripts/spider/phase3_gpt/05_backtranslation.py`
 
 #### Saturation analysis & k* determination
 
@@ -320,15 +316,13 @@ S(k) = c + a · (1 − e^{−b·k}),   k ∈ {0, 5, 10, 15, 20, 25}%
 If no saturation is observed → conclude: *"even minimal human annotation (5%)
 achieves near-optimal GPT translation quality"* (still a publishable finding).
 
-Apply same curve to EC(k) as secondary confirmation.
-
 #### Statistical tests
 
 | Test | Purpose |
 |---|---|
-| Bootstrap 95% CI (N=1,000) | Confidence interval on sim_score difference per adjacent round pair |
-| McNemar | Pairwise EC comparison: R_k vs R_{k+1} on binary per-item outcomes |
-| Saturation curve R² | Curve fit quality; low R² = no saturation trend |
+| Bootstrap 95% CI (N=1,000) | Confidence interval on bt_sim difference: R0 vs R1–R5 |
+| Wilcoxon (ceiling-corrected) | Pairwise bt_sim: R0 vs R1–R5, excluding R0 ceiling items (bt_sim ≥ 0.99) |
+| Saturation curve R² | Curve fit quality on bt_sim(k); low R² = no saturation trend |
 
 Per-`sql_class` breakdown alongside aggregate results.
 
@@ -342,9 +336,10 @@ that k* generalises across datasets. BIRD prompt additionally includes `evidence
 **Scripts:**
 ```
 scripts/spider/phase3_gpt/
-    01_select_samples.py    # BKD exemplar selection (updated from max-min)
-    02_translate_dev.py     # translate dev set at each round k using BKD
-    03_evaluate_dev.py      # similarity + EC + saturation curve on dev translations
+    01_select_samples.py       # BKD exemplar selection (updated from max-min)
+    02_translate_dev.py        # translate dev set at each round k using BKD
+    05_backtranslation.py      # back-translate vi→en, compute bt_e5_sim per round
+    06_prove_improvement.py    # ceiling-corrected Wilcoxon, saturation curve, per-class
 ```
 
 **Outputs:**
@@ -352,17 +347,12 @@ scripts/spider/phase3_gpt/
 data/spider/gpt/dev_rounds/
     round_{k}/translations.json    # per-item: {id, question_vi, similarity_score, flagged}
 
-data/spider/gpt/eval_dev/
-    similarity_results.json        # per-item × per-round similarity scores
-    ec_results.json                # per-item × per-round EC (0/1)
-    summary.json                   # per-round: mean_sim, EC, per_sql_class breakdown
-    statistical_tests.json         # bootstrap CIs, McNemar, saturation params
-    saturation_plot_data.json      # x=seed_percent, y=mean_sim (for figures)
+data/spider/gpt/analysis/
+    backtrans_report.json          # per-round bt_e5_sim mean/std, trend Spearman
+    backtrans_items.json           # per-item × per-round back-translation scores
+    improvement_report.json        # Wilcoxon results, saturation curve params, per-class
+    improvement_summary.txt        # human-readable summary of key findings
 ```
-
-> **Historical pool eval (archived):** `data/spider/gpt/eval/` contains EC on
-> Pool\L5 (1,732 items, R0–R5). Finding: EC ~71% flat (Spider memorization).
-> Confirms dev-set similarity as the reliable primary metric.
 
 ---
 

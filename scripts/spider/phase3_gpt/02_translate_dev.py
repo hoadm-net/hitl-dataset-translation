@@ -40,22 +40,44 @@ DEV_INPUT       = ROOT / "data/spider/extracted/dev.json"
 DEV_EMB_CACHE   = ROOT / "data/spider/extracted/dev_embeddings_e5.npz"
 SEED_DIR        = ROOT / "data/spider/manual"
 SEED_EMB_CACHE  = ROOT / "data/spider/manual/seed_embeddings_e5.npz"
+ANNOTATIONS_PATH = ROOT / "data/spider/manual/annotations_with_scores.json"
 OUT_BASE        = ROOT / "data/spider/gpt/dev_rounds"
 TABLES_JSON     = str(ROOT / "data/spider/tables.json")
 PROMPTS_DIR     = Path(__file__).parent / "prompts"
 
 # ── Hyper-parameters ────────────────────────────────────────────────────────
-FEW_SHOT_K      = 3
-MMR_ALPHA       = 0.7
-MMR_BETA        = 0.3
-DB_PENALTY      = 0.1
-SIM_THRESHOLD   = 0.75
+FEW_SHOT_K       = 3
+MMR_ALPHA        = 0.7
+MMR_BETA         = 0.3
+DB_PENALTY       = 0.1
+SIM_THRESHOLD    = 0.75
 CHECKPOINT_EVERY = 10
+
+# Quality-Filtered BKD-Select (QF-BKD)
+# Phase 2 labse_score threshold — prefer candidates with score >= this.
+# Hard filter: if enough quality candidates (>= FEW_SHOT_K) exist for the
+# same sql_class, use ONLY those.  Otherwise fall back to the full class pool.
+# Quality weighting: relevance score is multiplied by quality_weight ∈ [0.7, 1.2]
+# so that higher-fidelity translations score slightly higher in MMR.
+QUALITY_THRESHOLD = 0.85
 
 SQL_CLASS_COMPLEXITY = [
     "SET_OP", "NESTED", "GROUP_HAVING", "GROUP_BY", "JOIN_ORDER",
     "JOIN", "ORDER_LIMIT", "AGG_ONLY", "SELECT_WHERE", "SIMPLE",
 ]
+
+
+# ── Quality helpers ─────────────────────────────────────────────────────────
+
+def _load_quality_scores() -> dict[str, float]:
+    """Return {item_id: labse_score} from Phase 2 quality annotations."""
+    if not ANNOTATIONS_PATH.exists():
+        print("[quality] annotations_with_scores.json not found — quality weighting disabled.")
+        return {}
+    records = json.loads(ANNOTATIONS_PATH.read_text(encoding="utf-8"))
+    mapping = {r["id"]: float(r.get("labse_score", QUALITY_THRESHOLD)) for r in records}
+    print(f"[quality] Loaded {len(mapping)} labse scores from Phase 2 annotations.")
+    return mapping
 
 
 # ── Embedding helpers ────────────────────────────────────────────────────────
@@ -108,24 +130,51 @@ def select_bkd(
     target_emb: np.ndarray,
     seed_by_class: dict[str, list[dict]],
     seed_id_to_emb: dict[str, np.ndarray],
+    quality_scores: dict[str, float],
 ) -> list[dict]:
-    """MMR-based exemplar selection for a single target item."""
+    """Quality-Filtered BKD-Select (QF-BKD).
+
+    Improvement over vanilla BKD: prefer high-quality human translations
+    (labse_score >= QUALITY_THRESHOLD) as candidates before falling back to
+    the full pool.  MMR relevance is additionally weighted by each candidate's
+    labse_score so that better translations score higher during greedy selection.
+
+    Monotonic guarantee: as the seed pool grows across rounds (R1→R5), more
+    quality candidates per sql_class become available, so the 3 selected
+    exemplars are drawn from a strictly better-covered, higher-fidelity pool.
+    """
     if not seed_by_class:
         return []
 
     target_class = target.get("sql_class", "")
     same_class = seed_by_class.get(target_class, [])
 
-    if len(same_class) >= FEW_SHOT_K:
+    # ── 1. Candidate pool: quality-first, cross-class fallback ──────────────
+    quality_same = [
+        c for c in same_class
+        if quality_scores.get(c["id"], 0.0) >= QUALITY_THRESHOLD
+    ]
+
+    if len(quality_same) >= FEW_SHOT_K:
+        # Enough high-quality same-class items → quality-only pool
+        candidates = quality_same
+    elif len(same_class) >= FEW_SHOT_K:
+        # Not enough quality items but enough same-class items → use all
         candidates = same_class
     else:
+        # Insufficient same-class items → cross-class fallback
         candidates = list(same_class)
         other_classes = sorted(
             (c for c in seed_by_class if c != target_class),
             key=lambda c: _complexity_distance(target_class, c),
         )
         for cls in other_classes:
-            candidates.extend(seed_by_class[cls])
+            # Prefer quality items from adjacent classes first
+            quality_other = [
+                c for c in seed_by_class[cls]
+                if quality_scores.get(c["id"], 0.0) >= QUALITY_THRESHOLD
+            ]
+            candidates.extend(quality_other or seed_by_class[cls])
             if len(candidates) >= FEW_SHOT_K * 3:
                 break
 
@@ -138,6 +187,7 @@ def select_bkd(
     if len(cands) <= FEW_SHOT_K:
         return cands
 
+    # ── 2. Quality-weighted MMR ──────────────────────────────────────────────
     cand_embs    = np.stack([seed_id_to_emb[c["id"]] for c in cands])  # (N, D)
     sim_to_query = cand_embs @ target_emb                                # (N,)
     sim_matrix   = cand_embs @ cand_embs.T                              # (N, N)
@@ -151,7 +201,12 @@ def select_bkd(
         best_i = remaining[0]
 
         for i in remaining:
-            rel = MMR_ALPHA * float(sim_to_query[i])
+            # Quality weight: gentle boost/penalty based on translation fidelity.
+            # quality_w ∈ [0.7, 1.2]: high-quality = +20%, low-quality = -30%.
+            q = quality_scores.get(cands[i]["id"], QUALITY_THRESHOLD)
+            quality_w = max(0.7, min(1.2, q / QUALITY_THRESHOLD))
+
+            rel = MMR_ALPHA * float(sim_to_query[i]) * quality_w
             div = MMR_BETA  * float(sim_matrix[i, selected_idx].max()) if selected_idx else 0.0
             pen = DB_PENALTY if cands[i]["db_id"] in selected_db_ids else 0.0
             score = rel - div - pen
@@ -167,6 +222,44 @@ def select_bkd(
 
 
 # ── Prompt helpers ───────────────────────────────────────────────────────────
+
+def _dry_run_report(
+    dev_items: list[dict],
+    dev_id_to_emb: dict[str, np.ndarray],
+    seed_by_class: dict[str, list[dict]],
+    seed_id_to_emb: dict[str, np.ndarray],
+    quality_scores: dict[str, float],
+    round_k: int,
+) -> None:
+    """Print exemplar quality stats without calling the GPT API."""
+    total_quality = sum(quality_scores.get(s["id"], 0) >= QUALITY_THRESHOLD
+                        for cls_items in seed_by_class.values()
+                        for s in cls_items)
+    total_seed    = sum(len(v) for v in seed_by_class.values())
+    print(f"\n[dry-run] round_{round_k}: seed={total_seed}, "
+          f"quality(>={QUALITY_THRESHOLD})={total_quality} "
+          f"({100*total_quality/max(total_seed,1):.1f}%)")
+
+    exemplar_qualities: list[float] = []
+    cross_class_count = 0
+    for item in dev_items:
+        target_emb = dev_id_to_emb[item["id"]]
+        few_shot   = select_bkd(item, target_emb, seed_by_class, seed_id_to_emb,
+                                quality_scores)
+        if not few_shot:
+            continue
+        for ex in few_shot:
+            exemplar_qualities.append(quality_scores.get(ex["id"], QUALITY_THRESHOLD))
+        if any(ex.get("sql_class") != item.get("sql_class") for ex in few_shot):
+            cross_class_count += 1
+
+    if exemplar_qualities:
+        mean_q = sum(exemplar_qualities) / len(exemplar_qualities)
+        pct_hi = sum(1 for q in exemplar_qualities if q >= QUALITY_THRESHOLD) / len(exemplar_qualities)
+        print(f"  exemplar mean labse  : {mean_q:.4f}")
+        print(f"  exemplar pct quality : {100*pct_hi:.1f}%")
+        print(f"  cross-class fallback : {cross_class_count}/{len(dev_items)} items")
+
 
 def _load_templates() -> dict[str, str]:
     return {
@@ -245,18 +338,30 @@ def translate_round(
     dev_id_to_emb: dict[str, np.ndarray],
     seed_by_class: dict[str, list[dict]],
     seed_id_to_emb: dict[str, np.ndarray],
+    quality_scores: dict[str, float],
     round_k: int,
+    dry_run: bool = False,
+    force: bool = False,
+    out_suffix: str = "",
 ) -> None:
     """Translate dev_items using BKD exemplars from seed, with checkpoint/resume."""
-    out_dir = OUT_BASE / f"round_{round_k}"
+    out_dir = OUT_BASE / f"round_{round_k}{out_suffix}"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     checkpoint_path = out_dir / "checkpoint.json"
     output_path     = out_dir / "translations.json"
     flagged_path    = out_dir / "flagged.json"
 
+    if dry_run:
+        _dry_run_report(dev_items, dev_id_to_emb, seed_by_class, seed_id_to_emb,
+                        quality_scores, round_k)
+        return
+
     completed = _load_checkpoint(checkpoint_path)
-    if completed:
+    if force:
+        completed = {}
+        print(f"[translate] round_{round_k}: --force → ignoring existing checkpoint.")
+    elif completed:
         print(f"[translate] round_{round_k}: resuming — {len(completed)}/{len(dev_items)} done.")
 
     pending  = [it for it in dev_items if it["id"] not in completed]
@@ -266,7 +371,8 @@ def translate_round(
               unit="item", desc=f"round_{round_k}") as pbar:
         for item in pending:
             target_emb = dev_id_to_emb[item["id"]]
-            few_shot   = select_bkd(item, target_emb, seed_by_class, seed_id_to_emb)
+            few_shot   = select_bkd(item, target_emb, seed_by_class, seed_id_to_emb,
+                                    quality_scores)
 
             item_with_fs = {**item, "few_shot_examples": [
                 {
@@ -279,6 +385,12 @@ def translate_round(
                 for ex in few_shot
             ]}
 
+            exemplar_mean_quality = (
+                sum(quality_scores.get(ex["id"], QUALITY_THRESHOLD) for ex in few_shot)
+                / len(few_shot)
+                if few_shot else 0.0
+            )
+
             system_p, user_p = _build_prompt(item_with_fs, tmpls)
             question_vi = responses_completion(system_p, user_p)
 
@@ -286,16 +398,17 @@ def translate_round(
             sim = float(scores[0])
 
             record = {
-                "id":               item["id"],
-                "db_id":            item["db_id"],
-                "question":         item["question"],
-                "query":            item["query"],
-                "sql_class":        item.get("sql_class", ""),
-                "hardness":         item.get("hardness", ""),
-                "question_vi":      question_vi,
-                "similarity_score": round(sim, 4),
-                "flagged":          sim < SIM_THRESHOLD,
-                "num_exemplars":    len(few_shot),
+                "id":                    item["id"],
+                "db_id":                 item["db_id"],
+                "question":              item["question"],
+                "query":                 item["query"],
+                "sql_class":             item.get("sql_class", ""),
+                "hardness":              item.get("hardness", ""),
+                "question_vi":           question_vi,
+                "similarity_score":      round(sim, 4),
+                "flagged":               sim < SIM_THRESHOLD,
+                "num_exemplars":         len(few_shot),
+                "exemplar_mean_quality": round(exemplar_mean_quality, 4),
             }
             completed[item["id"]] = record
             pbar.update(1)
@@ -338,7 +451,26 @@ def main() -> None:
         "--all", action="store_true",
         help="Run all 6 rounds sequentially (0 → 5)",
     )
+    parser.add_argument(
+        "--dry-run", action="store_true",
+        help="Print exemplar quality stats per round without calling the GPT API.",
+    )
+    parser.add_argument(
+        "--force", action="store_true",
+        help="Overwrite existing translations.json (ignore checkpoint).",
+    )
+    parser.add_argument(
+        "--n", type=int, default=None, metavar="N",
+        help="Limit to first N dev items (useful for smoke tests).",
+    )
+    parser.add_argument(
+        "--out-suffix", type=str, default="",
+        help="Append suffix to output dir name, e.g. '_smoke' → dev_rounds/round_0_smoke/",
+    )
     args = parser.parse_args()
+
+    # ── Load quality scores (Phase 2 labse) ─────────────────────────────
+    quality_scores = _load_quality_scores()
 
     # ── Load dev set ──────────────────────────────────────────────────────
     raw_dev: list[dict] = json.load(DEV_INPUT.open(encoding="utf-8"))
@@ -354,7 +486,9 @@ def main() -> None:
         for it in raw_dev
     ]
     print(f"[main] Dev set: {len(dev_items)} items")
-
+    if args.n:
+        dev_items = dev_items[:args.n]
+        print(f"[main] Limited to {len(dev_items)} items (--n {args.n})")
     # ── Dev embeddings (computed once, shared across rounds) ──────────────
     dev_id_to_emb = _load_or_compute_embeddings(dev_items, DEV_EMB_CACHE, desc="dev items")
 
@@ -387,7 +521,11 @@ def main() -> None:
             dev_id_to_emb=dev_id_to_emb,
             seed_by_class=seed_by_class,
             seed_id_to_emb=seed_id_to_emb,
+            quality_scores=quality_scores,
             round_k=k,
+            dry_run=args.dry_run,
+            force=args.force,
+            out_suffix=args.out_suffix,
         )
 
     print("\n[main] All requested rounds complete.")

@@ -1,0 +1,94 @@
+========================================================================
+HITL Phase 3 Hypothesis Testing — Spider Dev Set (R0–R5, n=1034)
+========================================================================
+
+── Translation Divergence ─────────────────────────────────────────
+
+  Pair         Changed       %    Δsim (changed)       ↑ / ↓
+  ──────────  ────────  ──────  ────────────────  ──────────
+  R0 vs R1        970   93.8%           -0.0002  +461 / -507
+  R0 vs R2        967   93.5%           -0.0001  +471 / -492
+  R0 vs R3        958   92.6%           -0.0005  +462 / -494
+  R0 vs R4        969   93.7%           -0.0007  +471 / -498
+  R0 vs R5        962   93.0%           -0.0018  +422 / -538
+
+── H1: Few-shot > Zero-shot ────────────────────────────────────────
+
+  Wilcoxon signed-rank on similarity (two-sided):
+  Pair          sim R0    sim Rk         Δ         p       sig
+  ──────────  ────────  ────────  ────────  ────────  ────────
+  R0 vs R1     0.9177    0.9174   -0.0002    1.0000    n.s. 
+  R0 vs R2     0.9177    0.9176   -0.0001    1.0000    n.s. 
+  R0 vs R3     0.9177    0.9172   -0.0004    1.0000    n.s. 
+  R0 vs R4     0.9177    0.9170   -0.0007    1.0000    n.s. 
+  R0 vs R5     0.9177    0.9160   -0.0017    1.0000    n.s. 
+
+  McNemar on sim ≥ 0.90 (quality threshold):
+  Pair         rate R0   rate Rk         p       sig
+  ──────────  ────────  ────────  ────────  ────────
+  R0 vs R1     0.8240    0.8230    1.0000    n.s. 
+  R0 vs R2     0.8240    0.8259    0.9354    n.s. 
+  R0 vs R3     0.8240    0.8269    0.8748    n.s. 
+  R0 vs R4     0.8240    0.8095    0.2787    n.s. 
+  R0 vs R5     0.8240    0.8037    0.1036    n.s. 
+
+  English-term retention rate (higher = more English left untranslated):
+    R0: mean=0.3172  median=0.2857  std=0.2796
+    R1: mean=0.2631  median=0.2500  std=0.2553
+    R2: mean=0.2484  median=0.2000  std=0.2436
+    R3: mean=0.2398  median=0.2000  std=0.2449
+    R4: mean=0.2399  median=0.2000  std=0.2438
+    R5: mean=0.2219  median=0.2000  std=0.2397
+
+  EC bias evidence (EC favors R0 because it retains more English):
+    • R1: R0 retains more English (0.317 vs 0.263) AND has higher EC (0.7485 vs 0.7234) — consistent with EC bias hypothesis.
+    • R2: R0 retains more English (0.317 vs 0.248) AND has higher EC (0.7485 vs 0.7263) — consistent with EC bias hypothesis.
+    • R3: R0 retains more English (0.317 vs 0.240) AND has higher EC (0.7485 vs 0.7311) — consistent with EC bias hypothesis.
+    • R4: R0 retains more English (0.317 vs 0.240) AND has higher EC (0.7485 vs 0.7398) — consistent with EC bias hypothesis.
+    • R5: R0 retains more English (0.317 vs 0.222) AND has higher EC (0.7485 vs 0.7234) — consistent with EC bias hypothesis.
+
+── H2: Exemplar Quality → Output Quality ──────────────────────────
+
+  Pooled Spearman (R1–R5, n=5170): r=0.0111  p=0.4236    n.s. 
+
+  Per-round Spearman r(exemplar_mean_quality, similarity_score):
+    R1: r=-0.0246  p=0.4299  mean_ex_q=0.9074  mean_sim=0.9174    n.s. 
+    R2: r=0.0577  p=0.0635  mean_ex_q=0.9158  mean_sim=0.9176    n.s. 
+    R3: r=0.0014  p=0.9632  mean_ex_q=0.9169  mean_sim=0.9172    n.s. 
+    R4: r=0.0319  p=0.3062  mean_ex_q=0.9184  mean_sim=0.9170    n.s. 
+    R5: r=0.0073  p=0.8143  mean_ex_q=0.9204  mean_sim=0.9160    n.s. 
+
+  Group test  (Wilcoxon: high-Q exemplars > low-Q exemplars):
+    Low-Q  (≤P25, thr=0.9036):  n=1331  mean_sim=0.9171
+    High-Q (≥P75, thr=0.9286):  n=1300  mean_sim=0.9171
+    Wilcoxon p (high > low) = 0.1858    n.s. 
+
+── H3: Pool Size → Exemplar Quality → Output Quality ───────────────
+
+  H3a pool_growth ↔ quality_gain:  r=0.1636  p=0.6515    n.s. 
+  H3b quality_gain ↔ sim_gain:     r=0.1273  p=0.7261    n.s. 
+
+  Class                 Pool L1→L5   ΔPool     ΔExempQ      ΔSim
+  ────────────────  ──────────────  ──────  ──────────  ────────
+  SET_OP                    10→ 60     +50     +0.0039   -0.0007
+  NESTED                     6→ 96     +90     +0.0220   -0.0015
+  GROUP_HAVING               4→ 73     +69     +0.0644   -0.0025
+  GROUP_BY                  26→239    +213     +0.0085   -0.0030
+  JOIN_ORDER                 1→ 45     +44     -0.0033   -0.0055
+  JOIN                      22→256    +234     +0.0146   -0.0019
+  ORDER_LIMIT               92→302    +210     +0.0066   -0.0017
+  AGG_ONLY                 165→473    +308     +0.0013   +0.0020
+  SELECT_WHERE              50→410    +360     +0.0185   -0.0012
+  SIMPLE                    57→211    +154     +0.0014   -0.0040
+
+── Overall Verdict ─────────────────────────────────────────────────
+
+  H1 (few-shot > zero-shot):             NOT SUPPORTED by sim (see EC bias)
+  H2 (exemplar quality → output):        NOT SUPPORTED
+  H3 (pool size → quality chain):        NOT SUPPORTED
+
+  NOTE: All similarity-based metrics may under-favour natural VI translations.
+        Ground-truth validation requires Phase 4+5 (downstream EX evaluation).
+        Run 05_backtranslation.py for an independent back-translation metric.
+
+========================================================================

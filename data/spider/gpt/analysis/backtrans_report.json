@@ -1,0 +1,91 @@
+{
+  "model": "Helsinki-NLP/opus-mt-vi-en",
+  "metric": "back_translation_e5_similarity (bt_e5_sim)",
+  "aggregate_by_round": {
+    "round_0": {
+      "round": 0,
+      "n": 1034,
+      "bt_e5_sim_mean": 0.932,
+      "bt_e5_sim_std": 0.0514
+    },
+    "round_1": {
+      "round": 1,
+      "n": 1034,
+      "bt_e5_sim_mean": 0.9392,
+      "bt_e5_sim_std": 0.046
+    },
+    "round_2": {
+      "round": 2,
+      "n": 1034,
+      "bt_e5_sim_mean": 0.9402,
+      "bt_e5_sim_std": 0.0455
+    },
+    "round_3": {
+      "round": 3,
+      "n": 1034,
+      "bt_e5_sim_mean": 0.9406,
+      "bt_e5_sim_std": 0.044
+    },
+    "round_4": {
+      "round": 4,
+      "n": 1034,
+      "bt_e5_sim_mean": 0.9416,
+      "bt_e5_sim_std": 0.0445
+    },
+    "round_5": {
+      "round": 5,
+      "n": 1034,
+      "bt_e5_sim_mean": 0.9418,
+      "bt_e5_sim_std": 0.0443
+    }
+  },
+  "pairwise_R0_vs_Rk": {
+    "R0_vs_R1": {
+      "bt_e5_sim_R0": 0.932,
+      "bt_e5_sim_Rk": 0.9392,
+      "mean_diff": 0.0072,
+      "wilcoxon_p": 1.0,
+      "significant": false,
+      "direction": "Rk>R0"
+    },
+    "R0_vs_R2": {
+      "bt_e5_sim_R0": 0.932,
+      "bt_e5_sim_Rk": 0.9402,
+      "mean_diff": 0.0082,
+      "wilcoxon_p": 1.0,
+      "significant": false,
+      "direction": "Rk>R0"
+    },
+    "R0_vs_R3": {
+      "bt_e5_sim_R0": 0.932,
+      "bt_e5_sim_Rk": 0.9406,
+      "mean_diff": 0.0086,
+      "wilcoxon_p": 1.0,
+      "significant": false,
+      "direction": "Rk>R0"
+    },
+    "R0_vs_R4": {
+      "bt_e5_sim_R0": 0.932,
+      "bt_e5_sim_Rk": 0.9416,
+      "mean_diff": 0.0096,
+      "wilcoxon_p": 1.0,
+      "significant": false,
+      "direction": "Rk>R0"
+    },
+    "R0_vs_R5": {
+      "bt_e5_sim_R0": 0.932,
+      "bt_e5_sim_Rk": 0.9418,
+      "mean_diff": 0.0098,
+      "wilcoxon_p": 1.0,
+      "significant": false,
+      "direction": "Rk>R0"
+    }
+  },
+  "trend_spearman": {
+    "r": 1.0,
+    "p": 0.0,
+    "significant": true,
+    "interpretation": "Positive r = back-translation fidelity increases with more rounds. This supports H1 (few-shot produces semantically more faithful translations). Negative r = zero-shot is more literal (not necessarily better)."
+  },
+  "_note": "Back-translation e5 similarity is less biased than downstream EC. However, it still mildly favors literal translations. The primary ground truth is Phase 5 downstream EX evaluation."
+}

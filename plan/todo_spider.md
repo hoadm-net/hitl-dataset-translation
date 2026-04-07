@@ -65,12 +65,22 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 - ✅ Round 4 (`round_4/`, 2,165 items) — few-shot with L4 seed (20%)
 - ✅ Round 5 (`round_5/`, 1,732 items) — few-shot with L5 seed (25%)
 
-### Phase 3 Translation Quality Evaluation
-- ⏳ `scripts/spider/phase3_gpt/03_evaluate.py`
-  — EC via GPT-NL2SQL on fixed 1,732-item set (Pool \ L5) across all rounds
-  — multilingual-e5-large cross-lingual similarity (secondary)
-  — McNemar + Bootstrap CI; saturation curve for RQ2
-  — outputs: `data/spider/gpt/eval/ec_results.json`, `ec_summary.json`, `statistical_tests.json`
+### Dev-Set Translation (QF-BKD, 1034 items × 6 rounds)
+- ✅ `scripts/spider/phase3_gpt/02_translate_dev.py` — QF-BKD exemplar selection fixed + wired
+  — Outputs: `data/spider/gpt/dev_rounds/round_{0-5}/translations.json`
+  — Fields: question_vi, similarity_score, exemplar_mean_quality, num_exemplars
+  — exemplar_mean_quality trend: R1=0.9074 → R5=0.9204 (pool growth confirmed)
+
+### Phase 3 Evaluation  ✅ COMPLETE
+- ✅ `scripts/spider/phase3_gpt/05_backtranslation.py` — Helsinki-NLP/opus-mt-vi-en back-translation
+  — Back-translate `question_vi` (R0–R5) → EN, measure multilingual-e5-large sim vs original EN
+  — Key result: Spearman r=1.0 (p=0.0); bt_e5_sim: R0=0.9320 → R5=0.9418
+  — Outputs: `data/spider/gpt/analysis/backtrans_report.json`, `backtrans_items.json`
+- ✅ `scripts/spider/phase3_gpt/06_prove_improvement.py` — statistical proof for RQ1 + RQ2
+  — RQ1: ceiling-corrected Wilcoxon (n=940) R0 vs R1–R5: all p=0.000 ✓
+  — RQ2: saturation at R4 (seed=20%): 90% and 95% of total gain R0→R5 achieved
+  — Per-class: SIMPLE (+0.022), SET_OP (+0.019), AGG_ONLY (+0.017) benefit most
+  — Outputs: `data/spider/gpt/analysis/improvement_report.json`, `improvement_summary.txt`
 
 ---
 

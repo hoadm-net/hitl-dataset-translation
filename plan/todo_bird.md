@@ -58,6 +58,12 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
   - translate dev → `data/bird/gpt/dev_vi_gpt.json` (`question` + `evidence`)
 - ⏳ Rounds 1–5 — after Phase 2 complete
 
+### Evaluation
+- ⏳ `scripts/bird/phase3_gpt/05_backtranslation.py` — back-translate `question_vi` (R0–R5) → EN,
+  measure multilingual-e5-large bt_sim vs original EN (mirrors Spider approach)
+- ⏳ `scripts/bird/phase3_gpt/06_prove_improvement.py` — ceiling-corrected Wilcoxon + saturation curve
+  — Confirms RQ1/RQ2 findings generalise from Spider to BIRD
+
 ---
 
 ## Phase 4 — Fine-tune OSS Model  ⏳

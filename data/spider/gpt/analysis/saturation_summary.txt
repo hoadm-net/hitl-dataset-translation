@@ -1,0 +1,67 @@
+========================================================================
+Phase 3 Saturation Analysis — Spider Dev (n=1034)
+========================================================================
+
+── CLAIM A: Few-shot (R1-R5) > Zero-shot (R0) ─────────────────────
+
+  Pair         mean_R0   mean_Rk         Δ              95% CI   CI excl 0        d       effect
+  ──────────  ────────  ────────  ────────  ──────────────────  ──────────  ───────  ───────────
+  R0 vs R1     0.9320    0.9392   +0.0072  [+0.0044, +0.0101]       YES ✓  +0.1547   negligible
+  R0 vs R2     0.9320    0.9402   +0.0082  [+0.0053, +0.0112]       YES ✓  +0.1697   negligible
+  R0 vs R3     0.9320    0.9406   +0.0086  [+0.0057, +0.0115]       YES ✓  +0.1776   negligible
+  R0 vs R4     0.9320    0.9416   +0.0096  [+0.0068, +0.0125]       YES ✓  +0.2065        small
+  R0 vs R5     0.9320    0.9418   +0.0098  [+0.0070, +0.0125]       YES ✓  +0.2132        small
+
+  Per-class improvement (R0→R5 gain, bootstrap 95% CI):
+  Class                 n        R0        R5         Δ              95% CI   CI excl 0  complexity
+  ────────────────  ─────  ────────  ────────  ────────  ──────────────────  ──────────  ──────────
+  SET_OP               80    0.9282    0.9441   +0.0160  [+0.0063, +0.0269]       YES ✓     complex
+  NESTED               79    0.9425    0.9510   +0.0086  [-0.0006, +0.0180]          no     complex
+  GROUP_HAVING         71    0.9353    0.9450   +0.0097  [-0.0012, +0.0210]          no     complex
+  GROUP_BY            194    0.9339    0.9393   +0.0054  [-0.0004, +0.0116]          no      medium
+  JOIN_ORDER           31    0.9144    0.9204   +0.0060  [-0.0081, +0.0211]          no     complex
+  JOIN                151    0.9306    0.9353   +0.0047  [-0.0016, +0.0116]          no      medium
+  ORDER_LIMIT          95    0.9264    0.9396   +0.0132  [+0.0050, +0.0216]       YES ✓      medium
+  AGG_ONLY            176    0.9377    0.9507   +0.0130  [+0.0051, +0.0216]       YES ✓      simple
+  SELECT_WHERE        120    0.9283    0.9390   +0.0107  [+0.0031, +0.0183]       YES ✓      simple
+  SIMPLE               37    0.9206    0.9395   +0.0189  [+0.0018, +0.0380]       YES ✓      simple
+
+  Catastrophic translations in R0 (bt_e5_sim < 0.85): 74
+  Round      Recovered   Recovery rate
+  ────────  ──────────  ──────────────
+  R1                52           70.3%
+  R2                58           78.4%
+  R3                61           82.4%
+  R4                59           79.7%
+  R5                55           74.3%
+
+  >>> CLAIM A SUPPORTED: bootstrap CIs exclude 0 for all R0 vs Rk comparisons.
+
+── CLAIM B: Saturation at R4 ──────────────────────────────────────
+
+  Round         bt_sim    Δ (marginal)    % of total     cumul %
+  ────────  ──────────  ──────────────  ────────────  ──────────
+  R0            0.9320               —             —           —
+  R1            0.9392         +0.0072         74.2%       74.2%
+  R2            0.9402         +0.0010         10.3%       84.5%
+  R3            0.9406         +0.0003          3.1%       87.6%
+  R4            0.9416         +0.0010         10.3%       97.9%
+  R5            0.9418         +0.0002          2.1%      100.0%
+
+  Saturation curve fit:  y = c + a*(1-exp(-b*k)) on seed %
+    c=0.932031  a=0.009279  b=0.269042
+    asymptote=0.9413
+    95%-saturation at k=11.13 seed%
+    R²=0.9855
+
+  EN-term retention plateau (naturalness):
+      R0      R1      R2      R3      R4      R5
+  0.3172  0.2631  0.2484  0.2398  0.2399  0.2219
+  R3 = R4: True
+
+  R0→R4 captures 97.9% of total improvement (Δ=0.0095)
+  R4→R5 adds only 2.1% marginal gain (Δ=0.0002)
+
+  >>> CLAIM B SUPPORTED: R4 captures 97.9% of total improvement. R5 adds only 2.1% marginal gain.
+
+========================================================================

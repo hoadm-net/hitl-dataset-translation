@@ -1,0 +1,524 @@
+{
+  "divergence": {
+    "R0_vs_R1": {
+      "n_total": 1034,
+      "n_changed": 970,
+      "pct_changed": 93.8,
+      "sim_diff_mean": -0.0002,
+      "sim_improved": 461,
+      "sim_degraded": 507,
+      "sim_unchanged": 2
+    },
+    "R0_vs_R2": {
+      "n_total": 1034,
+      "n_changed": 967,
+      "pct_changed": 93.5,
+      "sim_diff_mean": -0.0001,
+      "sim_improved": 471,
+      "sim_degraded": 492,
+      "sim_unchanged": 4
+    },
+    "R0_vs_R3": {
+      "n_total": 1034,
+      "n_changed": 958,
+      "pct_changed": 92.6,
+      "sim_diff_mean": -0.0005,
+      "sim_improved": 462,
+      "sim_degraded": 494,
+      "sim_unchanged": 2
+    },
+    "R0_vs_R4": {
+      "n_total": 1034,
+      "n_changed": 969,
+      "pct_changed": 93.7,
+      "sim_diff_mean": -0.0007,
+      "sim_improved": 471,
+      "sim_degraded": 498,
+      "sim_unchanged": 0
+    },
+    "R0_vs_R5": {
+      "n_total": 1034,
+      "n_changed": 962,
+      "pct_changed": 93.0,
+      "sim_diff_mean": -0.0018,
+      "sim_improved": 422,
+      "sim_degraded": 538,
+      "sim_unchanged": 2
+    }
+  },
+  "H1_few_shot_vs_zero_shot": {
+    "similarity_wilcoxon": {
+      "R0_vs_R1": {
+        "mean_R0": 0.9177,
+        "mean_Rk": 0.9174,
+        "mean_diff": -0.0002,
+        "p_value": 1.0,
+        "significant": false,
+        "direction": "R0>Rk"
+      },
+      "R0_vs_R2": {
+        "mean_R0": 0.9177,
+        "mean_Rk": 0.9176,
+        "mean_diff": -0.0001,
+        "p_value": 1.0,
+        "significant": false,
+        "direction": "R0>Rk"
+      },
+      "R0_vs_R3": {
+        "mean_R0": 0.9177,
+        "mean_Rk": 0.9172,
+        "mean_diff": -0.0004,
+        "p_value": 1.0,
+        "significant": false,
+        "direction": "R0>Rk"
+      },
+      "R0_vs_R4": {
+        "mean_R0": 0.9177,
+        "mean_Rk": 0.917,
+        "mean_diff": -0.0007,
+        "p_value": 1.0,
+        "significant": false,
+        "direction": "R0>Rk"
+      },
+      "R0_vs_R5": {
+        "mean_R0": 0.9177,
+        "mean_Rk": 0.916,
+        "mean_diff": -0.0017,
+        "p_value": 1.0,
+        "significant": false,
+        "direction": "R0>Rk"
+      }
+    },
+    "similarity_mcnemar_threshold": {
+      "R0_vs_R1": {
+        "rate_R0": 0.824,
+        "rate_Rk": 0.823,
+        "p_value": 1.0,
+        "significant": false
+      },
+      "R0_vs_R2": {
+        "rate_R0": 0.824,
+        "rate_Rk": 0.8259,
+        "p_value": 0.9354,
+        "significant": false
+      },
+      "R0_vs_R3": {
+        "rate_R0": 0.824,
+        "rate_Rk": 0.8269,
+        "p_value": 0.8748,
+        "significant": false
+      },
+      "R0_vs_R4": {
+        "rate_R0": 0.824,
+        "rate_Rk": 0.8095,
+        "p_value": 0.2787,
+        "significant": false
+      },
+      "R0_vs_R5": {
+        "rate_R0": 0.824,
+        "rate_Rk": 0.8037,
+        "p_value": 0.1036,
+        "significant": false
+      }
+    },
+    "english_retention_rate": {
+      "R0": {
+        "mean": 0.3172,
+        "median": 0.2857,
+        "std": 0.2796
+      },
+      "R1": {
+        "mean": 0.2631,
+        "median": 0.25,
+        "std": 0.2553
+      },
+      "R2": {
+        "mean": 0.2484,
+        "median": 0.2,
+        "std": 0.2436
+      },
+      "R3": {
+        "mean": 0.2398,
+        "median": 0.2,
+        "std": 0.2449
+      },
+      "R4": {
+        "mean": 0.2399,
+        "median": 0.2,
+        "std": 0.2438
+      },
+      "R5": {
+        "mean": 0.2219,
+        "median": 0.2,
+        "std": 0.2397
+      }
+    },
+    "ec_reference": {
+      "R0": {
+        "ec": 0.7485,
+        "n": 1034
+      },
+      "R1": {
+        "ec": 0.7234,
+        "n": 1034
+      },
+      "R2": {
+        "ec": 0.7263,
+        "n": 1034
+      },
+      "R3": {
+        "ec": 0.7311,
+        "n": 1034
+      },
+      "R4": {
+        "ec": 0.7398,
+        "n": 1034
+      },
+      "R5": {
+        "ec": 0.7234,
+        "n": 1034
+      }
+    },
+    "ec_bias_notes": [
+      "R1: R0 retains more English (0.317 vs 0.263) AND has higher EC (0.7485 vs 0.7234) — consistent with EC bias hypothesis.",
+      "R2: R0 retains more English (0.317 vs 0.248) AND has higher EC (0.7485 vs 0.7263) — consistent with EC bias hypothesis.",
+      "R3: R0 retains more English (0.317 vs 0.240) AND has higher EC (0.7485 vs 0.7311) — consistent with EC bias hypothesis.",
+      "R4: R0 retains more English (0.317 vs 0.240) AND has higher EC (0.7485 vs 0.7398) — consistent with EC bias hypothesis.",
+      "R5: R0 retains more English (0.317 vs 0.222) AND has higher EC (0.7485 vs 0.7234) — consistent with EC bias hypothesis."
+    ],
+    "_note": "EC metric may be biased: R0 keeps more English terms, which Qwen (trained on English data) parses more easily. Similarity Wilcoxon and McNemar are less susceptible to this bias."
+  },
+  "H2_exemplar_quality": {
+    "pooled_spearman": {
+      "r": 0.0111,
+      "p": 0.4236,
+      "n": 5170,
+      "significant": false
+    },
+    "per_round_spearman": {
+      "R1": {
+        "spearman_r": -0.0246,
+        "spearman_p": 0.4299,
+        "significant": false,
+        "mean_ex_q": 0.9074,
+        "mean_sim": 0.9174
+      },
+      "R2": {
+        "spearman_r": 0.0577,
+        "spearman_p": 0.0635,
+        "significant": false,
+        "mean_ex_q": 0.9158,
+        "mean_sim": 0.9176
+      },
+      "R3": {
+        "spearman_r": 0.0014,
+        "spearman_p": 0.9632,
+        "significant": false,
+        "mean_ex_q": 0.9169,
+        "mean_sim": 0.9172
+      },
+      "R4": {
+        "spearman_r": 0.0319,
+        "spearman_p": 0.3062,
+        "significant": false,
+        "mean_ex_q": 0.9184,
+        "mean_sim": 0.917
+      },
+      "R5": {
+        "spearman_r": 0.0073,
+        "spearman_p": 0.8143,
+        "significant": false,
+        "mean_ex_q": 0.9204,
+        "mean_sim": 0.916
+      }
+    },
+    "group_test": {
+      "low_q_threshold": 0.9036,
+      "high_q_threshold": 0.9286,
+      "n_low_q": 1331,
+      "n_high_q": 1300,
+      "mean_sim_low_q": 0.9171,
+      "mean_sim_high_q": 0.9171,
+      "wilcoxon_p_high_gt_low": 0.1858,
+      "significant": false
+    },
+    "_verdict_criteria": "H2 supported if: pooled_spearman.r > 0 AND significant, AND group_test.mean_sim_high_q > mean_sim_low_q AND significant."
+  },
+  "H3_pool_size": {
+    "per_class": {
+      "SET_OP": {
+        "pool_sizes_R1_to_R5": [
+          10,
+          14,
+          27,
+          41,
+          60
+        ],
+        "pool_growth_R1_to_R5": 50,
+        "ex_q_R1_to_R5": [
+          0.9003,
+          0.8987,
+          0.9035,
+          0.9029,
+          0.9043
+        ],
+        "quality_gain_R1_to_R5": 0.0039,
+        "sim_R1_to_R5": [
+          0.9208,
+          0.9211,
+          0.9211,
+          0.9213,
+          0.9201
+        ],
+        "sim_gain_R1_to_R5": -0.0007
+      },
+      "NESTED": {
+        "pool_sizes_R1_to_R5": [
+          6,
+          20,
+          30,
+          57,
+          96
+        ],
+        "pool_growth_R1_to_R5": 90,
+        "ex_q_R1_to_R5": [
+          0.8925,
+          0.8979,
+          0.8999,
+          0.9039,
+          0.9145
+        ],
+        "quality_gain_R1_to_R5": 0.022,
+        "sim_R1_to_R5": [
+          0.914,
+          0.9128,
+          0.916,
+          0.9139,
+          0.9125
+        ],
+        "sim_gain_R1_to_R5": -0.0015
+      },
+      "GROUP_HAVING": {
+        "pool_sizes_R1_to_R5": [
+          4,
+          13,
+          37,
+          45,
+          73
+        ],
+        "pool_growth_R1_to_R5": 69,
+        "ex_q_R1_to_R5": [
+          0.8491,
+          0.9151,
+          0.9147,
+          0.9128,
+          0.9135
+        ],
+        "quality_gain_R1_to_R5": 0.0644,
+        "sim_R1_to_R5": [
+          0.9246,
+          0.9254,
+          0.9229,
+          0.9251,
+          0.9221
+        ],
+        "sim_gain_R1_to_R5": -0.0025
+      },
+      "GROUP_BY": {
+        "pool_sizes_R1_to_R5": [
+          26,
+          65,
+          113,
+          165,
+          239
+        ],
+        "pool_growth_R1_to_R5": 213,
+        "ex_q_R1_to_R5": [
+          0.9065,
+          0.9108,
+          0.9179,
+          0.916,
+          0.9149
+        ],
+        "quality_gain_R1_to_R5": 0.0085,
+        "sim_R1_to_R5": [
+          0.9157,
+          0.9176,
+          0.9148,
+          0.9142,
+          0.9128
+        ],
+        "sim_gain_R1_to_R5": -0.003
+      },
+      "JOIN_ORDER": {
+        "pool_sizes_R1_to_R5": [
+          1,
+          2,
+          6,
+          23,
+          45
+        ],
+        "pool_growth_R1_to_R5": 44,
+        "ex_q_R1_to_R5": [
+          0.9034,
+          0.91,
+          0.8428,
+          0.9013,
+          0.9001
+        ],
+        "quality_gain_R1_to_R5": -0.0033,
+        "sim_R1_to_R5": [
+          0.9224,
+          0.923,
+          0.9187,
+          0.9206,
+          0.9169
+        ],
+        "sim_gain_R1_to_R5": -0.0055
+      },
+      "JOIN": {
+        "pool_sizes_R1_to_R5": [
+          22,
+          47,
+          107,
+          192,
+          256
+        ],
+        "pool_growth_R1_to_R5": 234,
+        "ex_q_R1_to_R5": [
+          0.9162,
+          0.9234,
+          0.9242,
+          0.9234,
+          0.9307
+        ],
+        "quality_gain_R1_to_R5": 0.0146,
+        "sim_R1_to_R5": [
+          0.9236,
+          0.9218,
+          0.9234,
+          0.9226,
+          0.9218
+        ],
+        "sim_gain_R1_to_R5": -0.0019
+      },
+      "ORDER_LIMIT": {
+        "pool_sizes_R1_to_R5": [
+          92,
+          173,
+          219,
+          269,
+          302
+        ],
+        "pool_growth_R1_to_R5": 210,
+        "ex_q_R1_to_R5": [
+          0.8939,
+          0.8928,
+          0.9015,
+          0.9016,
+          0.9005
+        ],
+        "quality_gain_R1_to_R5": 0.0066,
+        "sim_R1_to_R5": [
+          0.9078,
+          0.9074,
+          0.9051,
+          0.9042,
+          0.9061
+        ],
+        "sim_gain_R1_to_R5": -0.0017
+      },
+      "AGG_ONLY": {
+        "pool_sizes_R1_to_R5": [
+          165,
+          262,
+          336,
+          405,
+          473
+        ],
+        "pool_growth_R1_to_R5": 308,
+        "ex_q_R1_to_R5": [
+          0.9289,
+          0.9283,
+          0.9293,
+          0.9302,
+          0.9302
+        ],
+        "quality_gain_R1_to_R5": 0.0013,
+        "sim_R1_to_R5": [
+          0.9132,
+          0.9135,
+          0.9146,
+          0.9153,
+          0.9152
+        ],
+        "sim_gain_R1_to_R5": 0.002
+      },
+      "SELECT_WHERE": {
+        "pool_sizes_R1_to_R5": [
+          50,
+          154,
+          257,
+          338,
+          410
+        ],
+        "pool_growth_R1_to_R5": 360,
+        "ex_q_R1_to_R5": [
+          0.9218,
+          0.936,
+          0.9394,
+          0.9382,
+          0.9403
+        ],
+        "quality_gain_R1_to_R5": 0.0185,
+        "sim_R1_to_R5": [
+          0.9226,
+          0.9228,
+          0.923,
+          0.9216,
+          0.9213
+        ],
+        "sim_gain_R1_to_R5": -0.0012
+      },
+      "SIMPLE": {
+        "pool_sizes_R1_to_R5": [
+          57,
+          116,
+          167,
+          197,
+          211
+        ],
+        "pool_growth_R1_to_R5": 154,
+        "ex_q_R1_to_R5": [
+          0.9242,
+          0.9258,
+          0.9224,
+          0.9228,
+          0.9257
+        ],
+        "quality_gain_R1_to_R5": 0.0014,
+        "sim_R1_to_R5": [
+          0.9118,
+          0.9127,
+          0.9118,
+          0.9137,
+          0.9077
+        ],
+        "sim_gain_R1_to_R5": -0.004
+      }
+    },
+    "H3a_pool_growth_vs_quality_gain": {
+      "spearman_r": 0.1636,
+      "p_value": 0.6515,
+      "significant": false,
+      "interpretation": "Larger pool → better exemplar quality (exemplar level)"
+    },
+    "H3b_quality_gain_vs_sim_gain": {
+      "spearman_r": 0.1273,
+      "p_value": 0.7261,
+      "significant": false,
+      "interpretation": "Better exemplar quality → better output similarity (output level)"
+    },
+    "_verdict_criteria": "H3 fully supported: both correlations positive & significant. H3 partially supported (H3a only): pool grows quality of exemplars but improvement doesn't propagate to output. H3 refuted: neither significant."
+  }
+}
