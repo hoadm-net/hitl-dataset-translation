@@ -1,0 +1,79 @@
+{
+  "mcnemar": [
+    {
+      "comparison": "round_0_vs_round_1",
+      "p_value": 0.356981
+    },
+    {
+      "comparison": "round_1_vs_round_2",
+      "p_value": 0.552885
+    },
+    {
+      "comparison": "round_2_vs_round_3",
+      "p_value": 0.633868
+    },
+    {
+      "comparison": "round_3_vs_round_4",
+      "p_value": 0.9455
+    },
+    {
+      "comparison": "round_4_vs_round_5",
+      "p_value": 0.948745
+    }
+  ],
+  "bootstrap_ci": [
+    {
+      "comparison": "round_0_vs_round_1",
+      "mean_diff": 0.008660508083140894,
+      "ci_lower": -0.009815242494226273,
+      "ci_upper": 0.027136258660508065
+    },
+    {
+      "comparison": "round_1_vs_round_2",
+      "mean_diff": -0.005773672055427226,
+      "ci_lower": -0.021939953810623525,
+      "ci_upper": 0.012124711316397252
+    },
+    {
+      "comparison": "round_2_vs_round_3",
+      "mean_diff": -0.004618937644341847,
+      "ci_lower": -0.020207852193995346,
+      "ci_upper": 0.010969976905311762
+    },
+    {
+      "comparison": "round_3_vs_round_4",
+      "mean_diff": -0.0011547344110853786,
+      "ci_lower": -0.0167436489607391,
+      "ci_upper": 0.01501154734411092
+    },
+    {
+      "comparison": "round_4_vs_round_5",
+      "mean_diff": 0.0,
+      "ci_lower": -0.019053117782909967,
+      "ci_upper": 0.017898383371824478
+    }
+  ],
+  "saturation_curve": {
+    "formula": "EC(k) = c + a*(1 - exp(-b*k))",
+    "x_values": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "y_values": [
+      0.713,
+      0.7217,
+      0.7159,
+      0.7113,
+      0.7102,
+      0.7102
+    ],
+    "a": 8.635801008230584e-12,
+    "b": 1.6461347598283345e-11,
+    "c": 0.7137220939201792,
+    "r_squared": 0.0
+  }
+}

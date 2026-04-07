@@ -5,11 +5,13 @@ For each round k (0-5):
   - to_translate = Pool \\ L_k  (pool items NOT yet in the human-annotated seed)
   - few_shot source = L_k_vi   (human-vetted translations; empty for Round 0)
 
-Few-shot strategy — Intra-Class Diversity Selection:
+Few-shot strategy — BKD-Select (Balanced KNN + Diversity, MMR-based):
   1. Keep only seed items with the same sql_class as the target
-  2. Among those, greedily pick FEW_SHOT_K = 5 examples that maximise
-     pairwise cosine distance in multilingual-e5-large embedding space (greedy max-min)
-  3. If fewer than FEW_SHOT_K same-class items exist, fall back to items from
+  2. Greedily pick FEW_SHOT_K = 3 examples that maximise:
+       score(x) = α·sim(x, query) − β·max_{s∈S} sim(x, s)   (α=0.7, β=0.3)
+     This balances relevance to the target with diversity within the selected set.
+  3. Apply DB penalty (λ=0.1) when a candidate shares db_id with already-selected items.
+  4. If fewer than FEW_SHOT_K same-class items exist, fall back to items from
      adjacent classes ordered by complexity distance
 
 Embeddings for the full L5 seed are computed once and cached at:
@@ -45,7 +47,12 @@ SEED_DIR = ROOT / "data/spider/manual"
 EMB_CACHE = ROOT / "data/spider/manual/seed_embeddings_e5.npz"
 OUT_DIR = ROOT / "data/spider/gpt"
 
-FEW_SHOT_K = 5
+FEW_SHOT_K = 3
+
+# BKD-Select hyperparameters
+MMR_ALPHA = 0.7   # weight for relevance to target
+MMR_BETA  = 0.3   # weight for diversity from already-selected
+DB_PENALTY = 0.1  # subtracted when candidate shares db_id with a selected item
 
 # Complexity ranking (lower index = higher complexity) used for cross-class fallback
 SQL_CLASS_COMPLEXITY = [
@@ -108,15 +115,20 @@ def load_or_compute_embeddings(seed_items: list[dict]) -> dict[str, np.ndarray]:
 
 # ── Diversity selection ──────────────────────────────────────────────────────
 
-def select_diverse_few_shot(
+def select_bkd(
     target: dict,
     seed_by_class: dict[str, list[dict]],
     id_to_emb: dict[str, np.ndarray],
     k: int = FEW_SHOT_K,
+    alpha: float = MMR_ALPHA,
+    beta: float = MMR_BETA,
+    db_penalty: float = DB_PENALTY,
 ) -> list[dict]:
     """
-    Select up to k diverse few-shot examples for *target* using Intra-Class
-    Diversity Selection (greedy max-min cosine distance).
+    BKD-Select: Balanced KNN + Diversity via MMR.
+
+    Selects up to k exemplars for *target* maximising:
+        score(x) = α·sim(x, q) − β·max_{s∈S} sim(x, s) − db_penalty·[db_id clash]
 
     Returns an empty list when no seed items exist (Round 0 / zero-shot).
     """
@@ -125,13 +137,12 @@ def select_diverse_few_shot(
 
     target_class = target["sql_class"]
 
-    # 1. Same-class candidates (primary source)
+    # ── 1. Candidate pool (same-class first, cross-class fallback) ─────────
     same_class = seed_by_class.get(target_class, [])
 
     if len(same_class) >= k:
         candidates = same_class
     else:
-        # Cross-class fallback ordered by complexity distance
         candidates = list(same_class)
         other_classes = sorted(
             (c for c in seed_by_class if c != target_class),
@@ -140,49 +151,64 @@ def select_diverse_few_shot(
         for cls in other_classes:
             candidates.extend(seed_by_class[cls])
             if len(candidates) >= k * 3:
-                break  # enough pool to sample from
+                break
 
     if not candidates:
         return []
     if len(candidates) <= k:
         return candidates
 
-    # 2. Greedy max-min diversity on multilingual-e5-large embeddings
-    cand_ids = [c["id"] for c in candidates]
-    # Only keep candidates whose embeddings are available
-    cand_ids = [cid for cid in cand_ids if cid in id_to_emb]
-    if not cand_ids:
+    # ── 2. Filter to candidates with available embeddings ─────────────────
+    cands = [c for c in candidates if c["id"] in id_to_emb]
+    if not cands:
         return candidates[:k]
+    if len(cands) <= k:
+        return cands
 
-    cand_embs = np.stack([id_to_emb[cid] for cid in cand_ids])  # (N, D)
+    # ── 3. Pre-compute target embedding and pairwise candidate similarities ─
+    if target["id"] in id_to_emb:
+        q_emb = id_to_emb[target["id"]]
+    else:
+        # Target not in seed — compute on the fly
+        from sentence_transformers import SentenceTransformer
+        _model = SentenceTransformer("intfloat/multilingual-e5-large")
+        q_emb = _model.encode(
+            ["query: " + target["question"]], normalize_embeddings=True
+        )[0]
 
-    # Pre-compute pairwise cosine distance matrix (embs already normalised)
-    sim = cand_embs @ cand_embs.T
-    dist = 1.0 - sim  # cosine distance ∈ [0, 2]
+    cand_embs = np.stack([id_to_emb[c["id"]] for c in cands])  # (N, D)
+    sim_to_query = cand_embs @ q_emb                             # (N,)
+    sim_matrix   = cand_embs @ cand_embs.T                       # (N, N)
 
-    # Start with the item that is most "central" (min avg distance)
-    # to give a stable starting point regardless of list ordering
-    avg_dist = dist.mean(axis=1)
-    start = int(np.argmax(avg_dist))
+    # ── 4. Greedy MMR selection ────────────────────────────────────────────
+    selected_idx: list[int] = []
+    selected_db_ids: list[str] = []
+    remaining = list(range(len(cands)))
 
-    selected = [start]
-    id_set = {start}
-    remaining = list(range(len(cand_ids)))
-    remaining.remove(start)
+    while len(selected_idx) < k and remaining:
+        best_score = -float("inf")
+        best_i = remaining[0]
 
-    while len(selected) < k and remaining:
-        sel_arr = np.array(selected)
-        # For each remaining candidate: min dist to the already-selected set
-        min_dists = dist[remaining][:, sel_arr].min(axis=1)
-        best_local = int(np.argmax(min_dists))
-        chosen = remaining[best_local]
-        selected.append(chosen)
-        id_set.add(chosen)
-        remaining.remove(chosen)
+        for i in remaining:
+            rel = alpha * float(sim_to_query[i])
 
-    # Rebuild item list preserving original order of candidates
-    id_lookup = {c["id"]: c for c in candidates}
-    return [id_lookup[cand_ids[i]] for i in selected]
+            if selected_idx:
+                div = beta * float(sim_matrix[i, selected_idx].max())
+            else:
+                div = 0.0
+
+            penalty = db_penalty if cands[i]["db_id"] in selected_db_ids else 0.0
+
+            score = rel - div - penalty
+            if score > best_score:
+                best_score = score
+                best_i = i
+
+        selected_idx.append(best_i)
+        selected_db_ids.append(cands[best_i]["db_id"])
+        remaining.remove(best_i)
+
+    return [cands[i] for i in selected_idx]
 
 
 # ── Main ─────────────────────────────────────────────────────────────────────
@@ -229,7 +255,7 @@ def main() -> None:
     # ── Assemble few-shot for each target item ─────────────────────────────
     results: list[dict] = []
     for item in to_translate:
-        few_shot = select_diverse_few_shot(item, seed_by_class, id_to_emb)
+        few_shot = select_bkd(item, seed_by_class, id_to_emb)
         results.append({
             **item,
             "few_shot_examples": [

@@ -133,7 +133,7 @@ using `L_k_vi.json` as few-shot context.
 ```yaml
 model: gpt-5.4-nano
 reasoning: {effort: none}   # Responses API; deterministic, no chain-of-thought tokens
-few_shot_k: 5
+few_shot_k: 3               # k=3 balances prompt length and exemplar diversity
 similarity_threshold: 0.75   # multilingual-e5-large; flag for manual review if below — no auto-retry
 ```
 
@@ -205,21 +205,38 @@ Vietnamese translation (only the translation, no explanation):
 
 For BIRD, each example and the target block also include an `Evidence` line between `SQL` and the translation.
 
-### Few-shot selection strategy (locked)
+### Few-shot selection strategy — BKD-Select
 
-**Intra-Class Diversity Selection** — for each target sample:
-1. Filter L_k candidates to those sharing the **same `sql_class`** as the target
-2. Among those candidates, greedily select `few_shot_k=5` examples that **maximize
-   pairwise cosine distance** in multilingual-e5-large embedding space (i.e., pick the most
-   semantically diverse questions, not the most similar ones)
-3. Fallback: if fewer than 5 same-class candidates exist, fill remaining slots
-   with cross-class candidates, stepping through the complexity ranking in order:
-   `SET_OP > NESTED > GROUP_HAVING > GROUP_BY > JOIN_ORDER > JOIN > ORDER_LIMIT
-   > AGG_ONLY > SELECT_WHERE > SIMPLE` — prefer classes closest in complexity
-   to the target class
+**BKD-Select (Balanced KNN + Diversity)** — for each target sample, selects k=3
+exemplars that are both *relevant* to the target question and *diverse* among
+themselves via MMR (Maximal Marginal Relevance):
 
-Rationale: same `sql_class` ensures structural consistency; diversity within that
-class exposes GPT to varied phrasings and reduces prompt bias.
+#### Step 1 — Class-aware candidate filter
+Keep only seed items with the same `sql_class` as the target. Fallback: if fewer
+than k candidates share the class, expand to adjacent classes ordered by complexity
+distance: `SET_OP > NESTED > GROUP_HAVING > GROUP_BY > JOIN_ORDER > JOIN >
+ORDER_LIMIT > AGG_ONLY > SELECT_WHERE > SIMPLE`.
+
+#### Step 2 — MMR selection
+
+```
+score(x) = α · sim(x, q)  −  β · max_{s ∈ S} sim(x, s)
+           ↑ relevance        ↑ diversity from already-selected
+```
+
+Defaults: α=0.7, β=0.3. `sim` = cosine similarity on multilingual-e5-large
+embeddings (prefix `query:`, L2-normalised). Greedy selection, k=3 iterations.
+
+#### Step 3 — DB penalty
+If a candidate shares `db_id` with any already-selected exemplar, subtract
+λ=0.1 from its score. Prevents all exemplars clustering around one schema.
+
+**Why BKD over pure max-min:** max-min maximises diversity but ignores relevance
+to the target — can select structurally diverse but semantically distant questions.
+MMR explicitly balances both objectives with a single tunable α.
+
+Target embeddings (dev items) and seed embeddings (L_k_vi) are pre-computed and
+cached in `seed_embeddings_e5.npz` / `dev_embeddings_e5.npz`.
 
 ### On similarity failure (locked)
 
@@ -234,85 +251,118 @@ question. Human inspection is the only reliable remedy.
 Flagged samples are collected in `data/{dataset}/gpt/round_{k}/flagged.json`
 for researcher inspection. No sample is dropped automatically.
 
-### Dev set translation — zero-shot GPT
+### Dev set translation — all rounds (primary evaluation target)
 
-At Round 0, GPT-5.4-nano also translates the **entire dev set in zero-shot mode**
-(no translation examples). This produces a stable Vietnamese dev reference used
-consistently across all downstream evaluation rounds:
+GPT-5.4-nano translates the **dev set at every round k = 0…5**, using `L_k_vi` as
+the exemplar pool (BKD-Select, k=3 exemplars). Per-round translations are directly
+compared to measure the effect of increasing seed size on translation quality.
 
-| Dataset | Input | Output |
+| Dataset | Dev size | Output per round |
 |---|---|---|
-| Spider | `data/spider/extracted/dev.json` (1,034) | `data/spider/gpt/dev_vi_gpt.json` |
-| BIRD | `data/bird/extracted/dev.json` (1,534) | `data/bird/gpt/dev_vi_gpt.json` |
+| Spider | 1,034 items | `data/spider/gpt/dev_rounds/round_{k}/translations.json` |
+| BIRD | 1,534 items | `data/bird/gpt/dev_rounds/round_{k}/translations.json` |
 
 For BIRD, both `question` and `evidence` fields are translated.
-Produced **once** at Round 0 — not re-translated in later rounds.
+
+> **Separation of concerns:** Pool translations from the original R0–R5 runs
+> (`data/spider/gpt/round_{k}/`) are kept as-is and used as Phase 4 training data.
+> Dev translations are a separate, clean evaluation track.
+
+**Script:** `scripts/spider/phase3_gpt/02_translate_dev.py`
 
 ### Translation Quality Evaluation
 
-**Goal:** Provide preliminary evidence for RQ1 (zero-shot vs. few-shot HITL) and
-RQ2 (minimum seed ratio) using Phase 3 translations, without requiring Phase 4
-fine-tuning.
+**Primary research question:** Does increasing human seed size (0→5→…→25%) improve
+GPT translation quality on the dev set, and at what k does it saturate (k*)?
 
-> **Two-stage evaluation strategy:**
-> - Phase 3 evaluation (this section) — **proxy metrics** on GPT translations
-> - Phase 5 evaluation — **gold standard** via fine-tuned Qwen2.5-Coder on the
->   downstream Text-to-SQL task
+**Evaluation target:** Dev set — held-out, independent of all pool/training splits.
 
-**Evaluation set (locked):** `Pool \ L5` — 1,732 items, identical across all
-rounds. These items never appear as few-shot exemplars in any round.
+#### Primary metric — Cross-lingual Semantic Similarity
 
-#### Primary metric — Execution Consistency (EC)
+Embed `question_en` and `question_vi` with `intfloat/multilingual-e5-large`
+(prefix `query:` on both sides). Cosine similarity per item, mean per round.
 
-For each item in the evaluation set:
-1. Build prompt: `(question_vi, compact DDL schema)` — gold SQL **not** shown
+```
+sim_score(k) = mean cosine(embed(q_en), embed(q_vi_k))   over dev set
+```
+
+**Why primary:** No memorization bias. Sensitive to translation quality directly,
+independent of any downstream model's knowledge.
+
+#### Secondary metric — Execution Consistency (EC)
+
+For each dev item:
+1. Build NL2SQL prompt: `(question_vi, compact DDL schema)` — gold SQL not shown
 2. Call GPT-5.4-nano → `sql_pred`
 3. Execute `sql_pred` and `sql_gold` on local SQLite DB
-4. EC = 1 if result sets match (set comparison, float tolerance 1e-3), else 0
-
-EC per round = fraction of 1,732 items with matching results.
+4. EC = 1 if result sets match (official Spider exec_eval: order-aware,
+   column-permutation-tolerant, 30s timeout)
 
 ```yaml
 model: gpt-5.4-nano
-reasoning: {effort: none}   # deterministic; consistent with translation config
-schema_format: compact DDL  # CREATE TABLE with column names and types only
+reasoning: {effort: none}
+schema_format: compact DDL
 ```
 
-> **Limitation:** GPT has likely memorized Spider (public benchmark), so absolute
-> EC values may overestimate real-world performance. Relative differences between
-> rounds remain informative. Phase 5 (fine-tuned Qwen2.5-Coder, transfer learning
-> setting) provides the definitive answer.
+> **Known limitation:** GPT-5.4-nano has memorized Spider dev (public since 2018),
+> so absolute EC is inflated. Relative differences across rounds are still
+> informative as a secondary signal. An open-source Vietnamese-capable NL2SQL model
+> (Phase 4 server switch) will serve as the definitive EC evaluator.
 
-#### Secondary metric — Cross-lingual semantic similarity
+#### Saturation analysis & k* determination
 
-Embed `question_en` and `question_vi` with `intfloat/multilingual-e5-large`
-(prefix `query:` on both). Cosine similarity = meaning preservation score.
-Same model as Phase 3 translation flagging — provides direct comparability.
+Fit saturation curve on sim_score:
+```
+S(k) = c + a · (1 − e^{−b·k}),   k ∈ {0, 5, 10, 15, 20, 25}%
+```
 
-Server benchmark: loads in 17s, encodes 1,732 sentences in ~4 min (CPU-only).
+**k* criterion:** smallest k where marginal gain `S(k+5) − S(k) < ε = 0.001`.
+If no saturation is observed → conclude: *"even minimal human annotation (5%)
+achieves near-optimal GPT translation quality"* (still a publishable finding).
+
+Apply same curve to EC(k) as secondary confirmation.
 
 #### Statistical tests
 
 | Test | Purpose |
 |---|---|
-| McNemar | Pairwise EC comparison: each R0–R4 vs. Rk+1 on binary per-item outcomes |
-| Bootstrap 95% CI (N=1,000) | Confidence interval on EC difference between rounds |
-| Saturation curve | Fit `EC(k) = a·(1−e^{−b·k})` over k∈{0,5,10,15,20,25}% for RQ2 |
+| Bootstrap 95% CI (N=1,000) | Confidence interval on sim_score difference per adjacent round pair |
+| McNemar | Pairwise EC comparison: R_k vs R_{k+1} on binary per-item outcomes |
+| Saturation curve R² | Curve fit quality; low R² = no saturation trend |
 
-All tests run on the fixed 1,732-item set. Per-`sql_class` breakdown reported
-alongside aggregate results.
+Per-`sql_class` breakdown alongside aggregate results.
+
+#### BIRD confirmation
+
+After Spider analysis, run identical pipeline on BIRD dev (1,534 items) to confirm
+that k* generalises across datasets. BIRD prompt additionally includes `evidence` field.
 
 #### Implementation
 
-**Script:** `scripts/spider/phase3_gpt/03_evaluate.py`
+**Scripts:**
+```
+scripts/spider/phase3_gpt/
+    01_select_samples.py    # BKD exemplar selection (updated from max-min)
+    02_translate_dev.py     # translate dev set at each round k using BKD
+    03_evaluate_dev.py      # similarity + EC + saturation curve on dev translations
+```
 
 **Outputs:**
 ```
-data/spider/gpt/eval/
-    ec_results.json          # per-item, per-round: {id, round, ec, sql_pred, similarity_e5}
-    ec_summary.json          # per-round aggregate EC + per-sql_class breakdown
-    statistical_tests.json   # McNemar p-values, bootstrap CIs, saturation curve params
+data/spider/gpt/dev_rounds/
+    round_{k}/translations.json    # per-item: {id, question_vi, similarity_score, flagged}
+
+data/spider/gpt/eval_dev/
+    similarity_results.json        # per-item × per-round similarity scores
+    ec_results.json                # per-item × per-round EC (0/1)
+    summary.json                   # per-round: mean_sim, EC, per_sql_class breakdown
+    statistical_tests.json         # bootstrap CIs, McNemar, saturation params
+    saturation_plot_data.json      # x=seed_percent, y=mean_sim (for figures)
 ```
+
+> **Historical pool eval (archived):** `data/spider/gpt/eval/` contains EC on
+> Pool\L5 (1,732 items, R0–R5). Finding: EC ~71% flat (Spider memorization).
+> Confirms dev-set similarity as the reliable primary metric.
 
 ---
 

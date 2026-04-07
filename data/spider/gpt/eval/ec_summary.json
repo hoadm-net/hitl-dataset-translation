@@ -1,0 +1,302 @@
+[
+  {
+    "round": 0,
+    "seed_percent": 0,
+    "items_evaluated": 1732,
+    "ec": 0.713,
+    "exec_errors": 17,
+    "mean_similarity": 0.9203,
+    "per_sql_class": {
+      "AGG_ONLY": {
+        "count": 210,
+        "ec": 0.8524
+      },
+      "GROUP_BY": {
+        "count": 352,
+        "ec": 0.5938
+      },
+      "GROUP_HAVING": {
+        "count": 81,
+        "ec": 0.8395
+      },
+      "JOIN": {
+        "count": 390,
+        "ec": 0.6667
+      },
+      "JOIN_ORDER": {
+        "count": 66,
+        "ec": 0.5606
+      },
+      "NESTED": {
+        "count": 114,
+        "ec": 0.8421
+      },
+      "ORDER_LIMIT": {
+        "count": 141,
+        "ec": 0.8014
+      },
+      "SELECT_WHERE": {
+        "count": 216,
+        "ec": 0.7593
+      },
+      "SET_OP": {
+        "count": 101,
+        "ec": 0.5842
+      },
+      "SIMPLE": {
+        "count": 61,
+        "ec": 0.8197
+      }
+    }
+  },
+  {
+    "round": 1,
+    "seed_percent": 5,
+    "items_evaluated": 1732,
+    "ec": 0.7217,
+    "exec_errors": 24,
+    "mean_similarity": 0.9198,
+    "per_sql_class": {
+      "AGG_ONLY": {
+        "count": 210,
+        "ec": 0.8381
+      },
+      "GROUP_BY": {
+        "count": 352,
+        "ec": 0.5966
+      },
+      "GROUP_HAVING": {
+        "count": 81,
+        "ec": 0.8272
+      },
+      "JOIN": {
+        "count": 390,
+        "ec": 0.6872
+      },
+      "JOIN_ORDER": {
+        "count": 66,
+        "ec": 0.5909
+      },
+      "NESTED": {
+        "count": 114,
+        "ec": 0.8947
+      },
+      "ORDER_LIMIT": {
+        "count": 141,
+        "ec": 0.8014
+      },
+      "SELECT_WHERE": {
+        "count": 216,
+        "ec": 0.7546
+      },
+      "SET_OP": {
+        "count": 101,
+        "ec": 0.5842
+      },
+      "SIMPLE": {
+        "count": 61,
+        "ec": 0.8689
+      }
+    }
+  },
+  {
+    "round": 2,
+    "seed_percent": 10,
+    "items_evaluated": 1732,
+    "ec": 0.7159,
+    "exec_errors": 17,
+    "mean_similarity": 0.92,
+    "per_sql_class": {
+      "AGG_ONLY": {
+        "count": 210,
+        "ec": 0.8381
+      },
+      "GROUP_BY": {
+        "count": 352,
+        "ec": 0.5909
+      },
+      "GROUP_HAVING": {
+        "count": 81,
+        "ec": 0.8395
+      },
+      "JOIN": {
+        "count": 390,
+        "ec": 0.7103
+      },
+      "JOIN_ORDER": {
+        "count": 66,
+        "ec": 0.5758
+      },
+      "NESTED": {
+        "count": 114,
+        "ec": 0.8772
+      },
+      "ORDER_LIMIT": {
+        "count": 141,
+        "ec": 0.7872
+      },
+      "SELECT_WHERE": {
+        "count": 216,
+        "ec": 0.7454
+      },
+      "SET_OP": {
+        "count": 101,
+        "ec": 0.5347
+      },
+      "SIMPLE": {
+        "count": 61,
+        "ec": 0.7705
+      }
+    }
+  },
+  {
+    "round": 3,
+    "seed_percent": 15,
+    "items_evaluated": 1732,
+    "ec": 0.7113,
+    "exec_errors": 14,
+    "mean_similarity": 0.9193,
+    "per_sql_class": {
+      "AGG_ONLY": {
+        "count": 210,
+        "ec": 0.8333
+      },
+      "GROUP_BY": {
+        "count": 352,
+        "ec": 0.5966
+      },
+      "GROUP_HAVING": {
+        "count": 81,
+        "ec": 0.8765
+      },
+      "JOIN": {
+        "count": 390,
+        "ec": 0.6821
+      },
+      "JOIN_ORDER": {
+        "count": 66,
+        "ec": 0.5606
+      },
+      "NESTED": {
+        "count": 114,
+        "ec": 0.8772
+      },
+      "ORDER_LIMIT": {
+        "count": 141,
+        "ec": 0.8085
+      },
+      "SELECT_WHERE": {
+        "count": 216,
+        "ec": 0.7407
+      },
+      "SET_OP": {
+        "count": 101,
+        "ec": 0.505
+      },
+      "SIMPLE": {
+        "count": 61,
+        "ec": 0.7869
+      }
+    }
+  },
+  {
+    "round": 4,
+    "seed_percent": 20,
+    "items_evaluated": 1732,
+    "ec": 0.7102,
+    "exec_errors": 18,
+    "mean_similarity": 0.9188,
+    "per_sql_class": {
+      "AGG_ONLY": {
+        "count": 210,
+        "ec": 0.8286
+      },
+      "GROUP_BY": {
+        "count": 352,
+        "ec": 0.5852
+      },
+      "GROUP_HAVING": {
+        "count": 81,
+        "ec": 0.8272
+      },
+      "JOIN": {
+        "count": 390,
+        "ec": 0.7128
+      },
+      "JOIN_ORDER": {
+        "count": 66,
+        "ec": 0.6667
+      },
+      "NESTED": {
+        "count": 114,
+        "ec": 0.8772
+      },
+      "ORDER_LIMIT": {
+        "count": 141,
+        "ec": 0.773
+      },
+      "SELECT_WHERE": {
+        "count": 216,
+        "ec": 0.7176
+      },
+      "SET_OP": {
+        "count": 101,
+        "ec": 0.4752
+      },
+      "SIMPLE": {
+        "count": 61,
+        "ec": 0.8033
+      }
+    }
+  },
+  {
+    "round": 5,
+    "seed_percent": 25,
+    "items_evaluated": 1732,
+    "ec": 0.7102,
+    "exec_errors": 17,
+    "mean_similarity": 0.9187,
+    "per_sql_class": {
+      "AGG_ONLY": {
+        "count": 210,
+        "ec": 0.8381
+      },
+      "GROUP_BY": {
+        "count": 352,
+        "ec": 0.5625
+      },
+      "GROUP_HAVING": {
+        "count": 81,
+        "ec": 0.8025
+      },
+      "JOIN": {
+        "count": 390,
+        "ec": 0.6974
+      },
+      "JOIN_ORDER": {
+        "count": 66,
+        "ec": 0.6061
+      },
+      "NESTED": {
+        "count": 114,
+        "ec": 0.8684
+      },
+      "ORDER_LIMIT": {
+        "count": 141,
+        "ec": 0.8014
+      },
+      "SELECT_WHERE": {
+        "count": 216,
+        "ec": 0.7315
+      },
+      "SET_OP": {
+        "count": 101,
+        "ec": 0.5842
+      },
+      "SIMPLE": {
+        "count": 61,
+        "ec": 0.8197
+      }
+    }
+  }
+]
