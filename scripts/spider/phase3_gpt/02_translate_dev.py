@@ -344,14 +344,14 @@ def main() -> None:
     raw_dev: list[dict] = json.load(DEV_INPUT.open(encoding="utf-8"))
     dev_items = [
         {
-            "id":        f"spider-dev-{i:05d}",
+            "id":        it["id"],
             "db_id":     it["db_id"],
             "question":  it["question"],
             "query":     it["query"],
             "sql_class": it.get("sql_class", ""),
             "hardness":  it.get("hardness", ""),
         }
-        for i, it in enumerate(raw_dev)
+        for it in raw_dev
     ]
     print(f"[main] Dev set: {len(dev_items)} items")
 
