@@ -120,9 +120,7 @@ Acceptance threshold: similarity ≥ 0.85 (multilingual-e5-large).
 
 ## Phase 3 — GPT Translation  ✅ COMPLETE (Spider) / ⏳ BIRD
 
-**Goal:** Two parallel GPT translation tracks per round k = 0…5:
-1. **Train pool track** — GPT-5.4-nano translates `Pool \ L_k` using `L_k_vi.json` as few-shot context → Phase 4 fine-tune data
-2. **Dev set track** — GPT-5.4-nano translates the full dev set → back-translation evaluation for RQ1/RQ2
+**Goal:** GPT-5.4-nano translates the **dev set** at each round k = 0…5, using `L_k_vi.json` as few-shot context (BKD-Select, k=3 exemplars). Per-round dev translations serve as the primary evidence for RQ1 and RQ2 via back-translation similarity evaluation.
 
 ### Round breakdown
 
