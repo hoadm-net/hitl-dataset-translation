@@ -34,13 +34,13 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 
 ### Quality pipeline
 - ⏳ `scripts/bird/phase2_manual/01_parse_label_studio.py`
-  — extract `question_vi_edit` and `evidence_vi_edit` from Label Studio export
-- ⏳ `scripts/bird/phase2_manual/02_compute_embeddings.py`
-  — multilingual-e5-large similarity scores for both `question` and `evidence` (EN, VI) pairs
+  — extract `question_vi_edit` and `evidence_vi_edit` from Label Studio export → `L5_vi.json`
+- ⏳ `scripts/bird/phase2_manual/02_compute_embeddings.py --with-backtrans`
+  — `e5_sim` + `bt_e5_sim` for both `question` and `evidence` (EN, VI) pairs
 - ⏳ `scripts/bird/phase2_manual/03_analyze_quality.py`
-  — distribution report per `sql_class`, flags samples below threshold
-- ⏳ `scripts/bird/phase2_manual/04_filter.py`
-  — export `L5_vi.json` with both `question_vi` and `evidence_vi` fields
+  — distribution report per `sql_class` + hardness, length ratio, quality verdict
+
+> No filtering. All annotations included. Mirror Spider Phase 2 design.
 
 ### Seed derivation
 - ⏳ Run `filter_level.py --all-levels` → `data/bird/manual/L{1..5}_greedy_vi.json`

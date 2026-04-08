@@ -14,11 +14,15 @@ Translator's 'question_vi_edit' textarea is always the authoritative source.
 data.question_vi (pre-filled suggestion) is used only as fallback when the
 annotation result is missing.
 
+Phase 2 does NOT filter annotations. All parsed items are kept.
+L5_vi.json (used by Phase 3) is written directly from this parse step.
+
 Input:
     --input    Label Studio export JSON  (default: data/spider/manual/project-10-at-2026-04-05-14-26-789abeb0.json)
 
 Output:
-    data/spider/manual/raw_annotations.json
+    data/spider/manual/raw_annotations.json  — full records with all fields + question_vi
+    data/spider/manual/L5_vi.json            — same content, canonical seed for Phase 3
 """
 
 from __future__ import annotations
@@ -30,7 +34,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_INPUT = ROOT / "data/spider/manual/project-10-at-2026-04-05-14-26-789abeb0.json"
-OUTPUT_PATH = ROOT / "data/spider/manual/raw_annotations.json"
+OUTPUT_PATH   = ROOT / "data/spider/manual/raw_annotations.json"
+L5_VI_PATH    = ROOT / "data/spider/manual/L5_vi.json"
 
 
 def _extract_vi_text(item: dict) -> str | None:
@@ -85,6 +90,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Parse Label Studio export for Spider Phase 2.")
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT, help="Path to Label Studio JSON export.")
     parser.add_argument("--output", type=Path, default=OUTPUT_PATH, help="Path for raw_annotations.json output.")
+    parser.add_argument("--l5-output", type=Path, default=L5_VI_PATH, help="Path for L5_vi.json seed output.")
     args = parser.parse_args()
 
     if not args.input.exists():
@@ -96,7 +102,13 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, indent=2)
-    print(f"Output  : {args.output}")
+    print(f"raw_annotations → {args.output}")
+
+    # L5_vi.json: canonical seed for Phase 3 (no filtering — Phase 2 keeps all)
+    args.l5_output.parent.mkdir(parents=True, exist_ok=True)
+    with open(args.l5_output, "w", encoding="utf-8") as f:
+        json.dump(records, f, ensure_ascii=False, indent=2)
+    print(f"L5_vi.json      → {args.l5_output}  ({len(records)} items, all annotations included)")
 
 
 if __name__ == "__main__":

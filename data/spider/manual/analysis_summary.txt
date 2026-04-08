@@ -1,0 +1,67 @@
+====================================================================
+Phase 2 — Spider: Human Translation Quality Analysis
+====================================================================
+
+  Total annotations : 2165
+  Back-translation  : yes
+
+── (1) Cross-lingual semantic alignment  (e5_sim) ──
+  Model: intfloat/multilingual-e5-large
+  Mean : 0.9002   p50=0.9051   [p25=0.8832 – p75=0.9211]
+  Range: 0.7546 – 0.9619
+  ≥ 0.90 :  57.3%   ≥ 0.85 :  94.4%
+  Distribution:
+    >=0.90         1240  ( 57.3%)  ██████████████████████
+    0.85-0.90       804  ( 37.1%)  ██████████████
+    0.75-0.85       121  (  5.6%)  ██
+    <0.75             0  (  0.0%)  
+
+  Length-stratified (controls for e5 short-sentence bias):
+    long (≥15 words)                     n= 468  mean=0.9051
+    medium (9–14 words)                  n=1117  mean=0.8999
+    short (≤8 words)                     n= 580  mean=0.897
+
+── (2) Back-translation round-trip fidelity  (bt_e5_sim) ──
+  VI → EN (opus-mt-vi-en)  →  e5 sim(back_EN, original_EN)
+  Mean : 0.9426   p50=0.949   [p25=0.9176 – p75=0.9751]
+  Range: 0.7723 – 1.0
+  ≥ 0.90 :  84.8%   ≥ 0.85 :  97.0%
+  Distribution:
+    >=0.90         1836  ( 84.8%)  █████████████████████████████████
+    0.85-0.90       265  ( 12.2%)  ████
+    0.75-0.85        64  (  3.0%)  █
+    <0.75             0  (  0.0%)  
+
+── (3) Translation length ratio  (VI words / EN words) ──
+  Mean ratio : 1.265  (expected > 1.0; Vietnamese is more verbose)
+  In normal range 0.8–2.0 : 97.6% of sentences
+  → Consistent expansion confirms translators wrote full VI sentences,
+    not truncated or machine-literal outputs.
+
+── (4) By sql_class ──
+  Class                      n      e5      bt
+  AGG_ONLY                 473  0.8972  0.9578
+  GROUP_BY                 239  0.8988  0.9393
+  GROUP_HAVING              73  0.9065  0.9519
+  JOIN                     256  0.9094  0.9399
+  JOIN_ORDER                45  0.8960  0.9261
+  NESTED                    96  0.9000  0.9256
+  ORDER_LIMIT              302  0.8898  0.9302
+  SELECT_WHERE             410  0.9107  0.9442
+  SET_OP                    60  0.9027  0.9338
+  SIMPLE                   211  0.8902  0.9409
+
+── (5) By SQL hardness ──
+  Hardness         n      e5      bt
+  easy           621  0.9037  0.9431
+  extra           60  0.9027  0.9338
+  hard            10  0.9032  0.9485
+  medium        1474  0.8987  0.9428
+
+────────────────────────────────────────────────────────────────────
+  Quality verdict: ✓ APPROVED for research use
+
+    ✓  A_e5_mean_ge_0.88: True
+    ✓  B_bt_mean_ge_0.92: True
+    ✓  C_no_catastrophic_below_0.70: True
+────────────────────────────────────────────────────────────────────

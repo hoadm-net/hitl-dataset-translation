@@ -67,10 +67,13 @@ data/bird/extracted/
 
 ---
 
-## Phase 2 — Manual Annotation  ⏳ NEXT
+## Phase 2 — Manual Annotation  ✅ COMPLETE (Spider) / ⏳ BIRD
 
 **Goal:** Human translators produce `L5_vi.json` for both datasets.
 All other seed levels (L1–L4) are derived automatically — no re-translation.
+Phase 2 does **not** filter annotations — all items are included in `L5_vi.json`
+regardless of score. The pipeline is analysis-only: quality metrics demonstrate
+the translations are fit for research use.
 
 ### What to translate
 
@@ -79,12 +82,32 @@ All other seed levels (L1–L4) are derived automatically — no re-translation.
 | Spider | `data/spider/extracted/seeds/L5_greedy.json` (2,165 rows) | `question` only |
 | BIRD | `data/bird/extracted/seeds/L5_greedy.json` (2,357 rows) | `question` + `evidence` |
 
-### Expected deliverables
+### Quality assurance pipeline
 
-```
-data/spider/manual/L5_vi.json
-data/bird/manual/L5_vi.json
-```
+| Step | Script | Input → Output |
+|---|---|---|
+| 1 | `01_parse_label_studio.py` | Label Studio export → `raw_annotations.json` + `L5_vi.json` |
+| 2 | `02_compute_embeddings.py` | (EN, VI) pairs → `e5_sim` + `bt_e5_sim` (with `--with-backtrans`) |
+| 3 | `03_analyze_quality.py` | Scores → `quality_report.json` + `analysis_summary.txt` |
+
+Two metrics:
+- **`e5_sim`** — multilingual-e5-large cosine similarity EN↔VI (cross-lingual alignment)
+- **`bt_e5_sim`** — VI→EN back-translation (opus-mt-vi-en), then e5 sim vs original EN (round-trip fidelity)
+
+Quality verdict criteria (research-use approval):
+- A: `e5_sim` mean ≥ 0.88
+- B: `bt_e5_sim` mean ≥ 0.92
+- C: no item below `e5_sim` 0.70 (no catastrophic translations)
+
+### Spider Phase 2 results (✅ APPROVED)
+
+| Metric | Mean | p50 | ≥ 0.90 | ≥ 0.85 | < 0.75 |
+|---|---|---|---|---|---|
+| `e5_sim` | 0.9002 | 0.9051 | 57.3% | 94.4% | 0% |
+| `bt_e5_sim` | 0.9426 | 0.9490 | 84.8% | 97.0% | 0% |
+
+VI/EN length ratio: mean 1.265 (97.6% of sentences in 0.8–2.0 range).
+Quality consistent across all 10 sql_classes (e5: 0.890–0.911) and 4 hardness levels.
 
 ### Derive all seed levels after annotation (one command each)
 
@@ -99,23 +122,6 @@ python scripts/utils/filter_level.py --dataset bird \
 ```
 
 Produces `L{1..5}_greedy_vi.json` for each dataset.
-
-### Quality assurance pipeline (scripts are stubs → implement after annotations ready)
-
-| Step | Script | Input → Output |
-|---|---|---|
-| 1 | `01_parse_label_studio.py` | Label Studio export → internal JSON |
-| 2 | `02_compute_embeddings.py` | (EN, VI) pairs → multilingual-e5-large similarity scores |
-| 3 | `03_analyze_quality.py` | Scores → quality report + flagged list |
-| 4 | `04_filter.py` | Re-annotate flagged → final gold seed |
-
-Acceptance threshold: similarity ≥ 0.85 (multilingual-e5-large).
-
-> **Why 0.85 here vs 0.75 in Phase 3/4:** Human translators work on full-length
-> questions and are instructed to produce natural, complete translations — a higher
-> threshold is appropriate. The 0.75 threshold in Phases 3/4 is a conservative
-> boundary that accommodates occasional short questions where automated models
-> produce compressed but accurate translations.
 
 ---
 

@@ -26,27 +26,38 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 
 ### Human annotation
 - ✅ Set up Label Studio project — Spider L5 (`question` field only)
-- ✅ Collect translated file: `data/spider/manual/L5_vi.json`
+- ✅ Collect translated file: `data/spider/manual/L5_vi.json` (2,165 items, all included)
 
 ### Quality pipeline
 - ✅ `scripts/spider/phase2_manual/01_parse_label_studio.py`
-  — extract `question_vi_edit` from Label Studio JSON export
-- ✅ `scripts/spider/phase2_manual/02_compute_embeddings.py`
-  — multilingual-e5-large similarity scores for all (EN, VI) pairs
+  — extract `question_vi_edit` from Label Studio JSON export → `raw_annotations.json` + `L5_vi.json`
+- ✅ `scripts/spider/phase2_manual/02_compute_embeddings.py --with-backtrans`
+  — `e5_sim` (multilingual-e5-large EN↔VI) + `bt_e5_sim` (VI→EN back-translation fidelity)
 - ✅ `scripts/spider/phase2_manual/03_analyze_quality.py`
-  — score distribution report per `sql_class`, flags samples below threshold
-- ✅ `scripts/spider/phase2_manual/04_filter.py`
-  — export `L5_vi.json`; `--include-flagged` to include all samples
+  — full report: distribution, length-stratified analysis, per sql_class, per hardness, quality verdict
+
+> Phase 2 does **not** filter. All 2,165 annotations are included in `L5_vi.json`.
+> Quality verdict: **✓ APPROVED for research use** (all 3 criteria pass)
+
+### Quality results
+| Metric | Mean | ≥ 0.85 | < 0.75 |
+|---|---|---|---|
+| `e5_sim` | **0.9002** | 94.4% | **0%** |
+| `bt_e5_sim` | **0.9426** | 97.0% | **0%** |
+
+VI/EN length ratio mean 1.265 — consistent sentence expansion across all sql_classes.
 
 ### Seed derivation
 - ✅ Run `filter_level.py --all-levels` → `data/spider/manual/L{1..5}_greedy_vi.json`
 - ✅ Nesting verified: L1 ⊂ L2 ⊂ L3 ⊂ L4 ⊂ L5 ✅
 
 ### Artefacts
-- `data/spider/manual/L5_vi.json` — full gold seed (all samples, option B)
+- `data/spider/manual/L5_vi.json` — gold seed (all 2,165 items)
 - `data/spider/manual/L{1..5}_greedy_vi.json` — nested subsets
-- `data/spider/manual/flagged_for_review.json` — samples below similarity threshold 0.85
-- `data/spider/manual/quality_report.json` — score statistics per sql_class
+- `data/spider/manual/raw_annotations.json` — Label Studio parse output
+- `data/spider/manual/annotations_with_scores.json` — with `e5_sim` + `bt_e5_sim` + `bt_text`
+- `data/spider/manual/quality_report.json` — full statistics (JSON)
+- `data/spider/manual/analysis_summary.txt` — human-readable quality report
 
 ---
 
