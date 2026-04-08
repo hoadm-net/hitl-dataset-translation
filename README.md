@@ -34,8 +34,8 @@ See [`plan/overview.md`](plan/overview.md) for full design rationale and locked 
 | Phase | Status | Description |
 |---|---|---|
 | Phase 1 | ✅ Complete | Data extraction, SQL taxonomy, seed sampling |
-| Phase 2 | ✅ Complete | Manual annotation — L5 gold seed (Label Studio), QA pipeline |
-| Phase 3 | ✅ Complete | GPT dev-set translation at each round (R0–R5); back-translation similarity proves RQ1/RQ2 |
+| Phase 2 | ✅ Complete | Manual annotation — L5 gold seed (Label Studio), quality analysis pipeline |
+| Phase 3 | ✅ Complete | GPT dev-set translation at each round (R1–R7); back-translation similarity proves RQ1/RQ2 |
 | Phase 4 | ⏳ | QLoRA fine-tune on pool, translate remaining 55% |
 | Phase 5 | ⏳ | Downstream Text-to-SQL evaluation (EN vs VI) |
 
