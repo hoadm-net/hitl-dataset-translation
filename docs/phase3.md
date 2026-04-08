@@ -149,10 +149,24 @@ Output: `data/spider/gpt/analysis/`
 - `backtrans_items.json` — per-item per-round `bt_e5_sim` + back-translated text
 - `backtrans_report.json` — aggregate statistics, pairwise R1-vs-Rk Wilcoxon, Spearman trend
 
-### `04_prove_improvement.py` — saturation & hypothesis tests
+### `04_lexical_localization.py` — Lexical Localization Rate (LLR)
 
 ```bash
-python scripts/spider/phase3_gpt/04_prove_improvement.py
+python scripts/spider/phase3_gpt/04_lexical_localization.py
+```
+
+Measures how naturally GPT localizes 42 domain terms (e.g. `age` → `tuổi`, `singer` → `ca sĩ`) across rounds. LLR = fraction of localizable source terms that are translated into Vietnamese rather than kept as English — a higher LLR means a more natural, less technical translation.
+
+Also measures **hedging rate** — the frequency of `EnglishWord (Vietnamese)` parenthetical patterns, a zero-shot GPT strategy that declines with human seeds.
+
+Output: `data/spider/gpt/analysis/`
+- `llr_report.json` — per-item LLR, per-term breakdown, Wilcoxon tests, orthogonality with bt_e5_sim
+- `llr_summary.txt` — human-readable summary
+
+### `05_prove_improvement.py` — saturation & hypothesis tests
+
+```bash
+python scripts/spider/phase3_gpt/05_prove_improvement.py
 ```
 
 Analyses run on `backtrans_items.json`:
@@ -163,20 +177,6 @@ Analyses run on `backtrans_items.json`:
 5. **Control group decomposition** — partition total R1→R3 gain into few-shot effect vs human quality effect
 
 Output: `data/spider/gpt/analysis/improvement_report.json`, `improvement_summary.txt`
-
-### `05_lexical_localization.py` — Lexical Localization Rate (LLR)
-
-```bash
-python scripts/spider/phase3_gpt/05_lexical_localization.py
-```
-
-Measures how naturally GPT localizes 42 domain terms (e.g. `age` → `tuổi`, `singer` → `ca sĩ`) across rounds. LLR = fraction of localizable source terms that are translated into Vietnamese rather than kept as English — a higher LLR means a more natural, less technical translation.
-
-Also measures **hedging rate** — the frequency of `EnglishWord (Vietnamese)` parenthetical patterns, a zero-shot GPT strategy that declines with human seeds.
-
-Output: `data/spider/gpt/analysis/`
-- `llr_report.json` — per-item LLR, per-term breakdown, Wilcoxon tests, orthogonality with bt_e5_sim
-- `llr_summary.txt` — human-readable summary
 
 ---
 
@@ -189,7 +189,7 @@ Two complementary dimensions are measured:
 | Dimension | Metric | Tool | What it proves |
 |---|---|---|---|
 | **Fidelity** | `e5_sim`, `bt_e5_sim` | multilingual-e5-large + opus-vi-en | Translation preserves semantic content across rounds |
-| **Naturalness** | LLR, Hedging rate | `05_lexical_localization.py` | Human seeds push GPT toward fully Vietnamese phrasing |
+| **Naturalness** | LLR, Hedging rate | `04_lexical_localization.py` | Human seeds push GPT toward fully Vietnamese phrasing |
 
 EC (`02_evaluate.py`) is collected but not used as a core claim metric — its range across rounds is only Δ=0.011 (71.0%–72.2%), providing a stability check but no directional signal.
 
