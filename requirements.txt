@@ -21,3 +21,7 @@ bitsandbytes>=0.43.0
 
 # Label Studio annotation parsing (Phase 2)
 label-studio-sdk>=0.9.0
+
+# Visualization
+matplotlib>=3.8.0
+seaborn>=0.13.0
