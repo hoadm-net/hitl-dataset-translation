@@ -1,0 +1,1487 @@
+{
+  "_description": "Lexical Localization Rate (LLR) analysis for Spider dev set. LLR = fraction of localizable domain terms in the EN question that are translated into Vietnamese (not kept as English). Higher LLR = more natural, less technical translation.",
+  "metric_definition": {
+    "llr": "1 - retained_en_terms / total_localizable_terms",
+    "hedging_rate": "count of 'EnglishWord (explanation)' patterns per item",
+    "localizable_terms": [
+      "address",
+      "age",
+      "area",
+      "birth",
+      "budget",
+      "cities",
+      "city",
+      "countries",
+      "country",
+      "date",
+      "dates",
+      "department",
+      "description",
+      "email",
+      "first",
+      "gender",
+      "height",
+      "language",
+      "languages",
+      "last",
+      "name",
+      "names",
+      "phone",
+      "population",
+      "position",
+      "price",
+      "rank",
+      "salary",
+      "score",
+      "scores",
+      "sex",
+      "singer",
+      "singers",
+      "state",
+      "student",
+      "students",
+      "teacher",
+      "teachers",
+      "title",
+      "weight",
+      "year",
+      "years"
+    ],
+    "n_terms_in_dict": 42
+  },
+  "aggregate_by_round": {
+    "round_1": {
+      "round": 1,
+      "seed_pct": 0,
+      "n_items": 1034,
+      "n_dirty": 23,
+      "n_items_with_localizable_terms": 665,
+      "n_valid_for_llr": 665,
+      "mean_llr": 0.872,
+      "median_llr": 1.0,
+      "total_en_terms": 1134,
+      "total_retained": 159,
+      "total_localized": 975,
+      "pct_terms_localized": 86.0,
+      "hedge_count": 29,
+      "hedge_rate": 0.0436,
+      "n_items_llr_gt_0": 611,
+      "n_items_llr_eq_1": 541
+    },
+    "round_2": {
+      "round": 2,
+      "seed_pct": null,
+      "n_items": 1034,
+      "n_dirty": 0,
+      "n_items_with_localizable_terms": 678,
+      "n_valid_for_llr": 678,
+      "mean_llr": 0.6944,
+      "median_llr": 1.0,
+      "total_en_terms": 1153,
+      "total_retained": 352,
+      "total_localized": 801,
+      "pct_terms_localized": 69.5,
+      "hedge_count": 15,
+      "hedge_rate": 0.0221,
+      "n_items_llr_gt_0": 531,
+      "n_items_llr_eq_1": 402
+    },
+    "round_3": {
+      "round": 3,
+      "seed_pct": 5,
+      "n_items": 1034,
+      "n_dirty": 0,
+      "n_items_with_localizable_terms": 678,
+      "n_valid_for_llr": 678,
+      "mean_llr": 0.898,
+      "median_llr": 1.0,
+      "total_en_terms": 1153,
+      "total_retained": 125,
+      "total_localized": 1028,
+      "pct_terms_localized": 89.2,
+      "hedge_count": 16,
+      "hedge_rate": 0.0236,
+      "n_items_llr_gt_0": 630,
+      "n_items_llr_eq_1": 583
+    },
+    "round_4": {
+      "round": 4,
+      "seed_pct": 10,
+      "n_items": 1034,
+      "n_dirty": 0,
+      "n_items_with_localizable_terms": 678,
+      "n_valid_for_llr": 678,
+      "mean_llr": 0.9085,
+      "median_llr": 1.0,
+      "total_en_terms": 1153,
+      "total_retained": 111,
+      "total_localized": 1042,
+      "pct_terms_localized": 90.4,
+      "hedge_count": 24,
+      "hedge_rate": 0.0354,
+      "n_items_llr_gt_0": 637,
+      "n_items_llr_eq_1": 593
+    },
+    "round_5": {
+      "round": 5,
+      "seed_pct": 15,
+      "n_items": 1034,
+      "n_dirty": 1,
+      "n_items_with_localizable_terms": 678,
+      "n_valid_for_llr": 678,
+      "mean_llr": 0.9267,
+      "median_llr": 1.0,
+      "total_en_terms": 1153,
+      "total_retained": 90,
+      "total_localized": 1063,
+      "pct_terms_localized": 92.2,
+      "hedge_count": 11,
+      "hedge_rate": 0.0162,
+      "n_items_llr_gt_0": 646,
+      "n_items_llr_eq_1": 608
+    },
+    "round_6": {
+      "round": 6,
+      "seed_pct": 20,
+      "n_items": 1034,
+      "n_dirty": 0,
+      "n_items_with_localizable_terms": 678,
+      "n_valid_for_llr": 678,
+      "mean_llr": 0.9137,
+      "median_llr": 1.0,
+      "total_en_terms": 1153,
+      "total_retained": 108,
+      "total_localized": 1045,
+      "pct_terms_localized": 90.6,
+      "hedge_count": 11,
+      "hedge_rate": 0.0162,
+      "n_items_llr_gt_0": 640,
+      "n_items_llr_eq_1": 598
+    },
+    "round_7": {
+      "round": 7,
+      "seed_pct": 25,
+      "n_items": 1034,
+      "n_dirty": 0,
+      "n_items_with_localizable_terms": 678,
+      "n_valid_for_llr": 678,
+      "mean_llr": 0.9195,
+      "median_llr": 1.0,
+      "total_en_terms": 1153,
+      "total_retained": 84,
+      "total_localized": 1069,
+      "pct_terms_localized": 92.7,
+      "hedge_count": 13,
+      "hedge_rate": 0.0192,
+      "n_items_llr_gt_0": 639,
+      "n_items_llr_eq_1": 604
+    }
+  },
+  "human_ceiling": {
+    "label": "human_L5_train",
+    "n_items": 2165,
+    "n_dirty": 0,
+    "n_items_with_localizable_terms": 1159,
+    "n_valid_for_llr": 1159,
+    "mean_llr": 0.9858,
+    "median_llr": 1.0,
+    "total_en_terms": 1710,
+    "total_retained": 29,
+    "total_localized": 1681,
+    "pct_terms_localized": 98.3,
+    "hedge_count": 9,
+    "hedge_rate": 0.0078,
+    "n_items_llr_gt_0": 1151,
+    "n_items_llr_eq_1": 1130,
+    "gap_vs_R1": 0.1138,
+    "gap_vs_R6": 0.0721,
+    "pct_gap_closed_at_R6": 36.6
+  },
+  "pairwise_wilcoxon_R1_vs_Rk": {
+    "R1_vs_R2": {
+      "mean_R1": 0.872,
+      "mean_Rk": 0.6944,
+      "mean_gain": -0.1776,
+      "n": 665,
+      "p": 1.0,
+      "significant": false
+    },
+    "R1_vs_R3": {
+      "mean_R1": 0.872,
+      "mean_Rk": 0.898,
+      "mean_gain": 0.026,
+      "n": 665,
+      "p": 0.025938,
+      "significant": true
+    },
+    "R1_vs_R4": {
+      "mean_R1": 0.872,
+      "mean_Rk": 0.9085,
+      "mean_gain": 0.0365,
+      "n": 665,
+      "p": 0.002423,
+      "significant": true
+    },
+    "R1_vs_R5": {
+      "mean_R1": 0.872,
+      "mean_Rk": 0.9267,
+      "mean_gain": 0.0547,
+      "n": 665,
+      "p": 2e-06,
+      "significant": true
+    },
+    "R1_vs_R6": {
+      "mean_R1": 0.872,
+      "mean_Rk": 0.9137,
+      "mean_gain": 0.0417,
+      "n": 665,
+      "p": 0.000673,
+      "significant": true
+    },
+    "R1_vs_R7": {
+      "mean_R1": 0.872,
+      "mean_Rk": 0.9195,
+      "mean_gain": 0.0475,
+      "n": 665,
+      "p": 7.7e-05,
+      "significant": true
+    }
+  },
+  "spearman_trend_human_rounds": {
+    "rounds": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "seed_pcts": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "mean_llrs": [
+      0.872,
+      0.898,
+      0.9085,
+      0.9267,
+      0.9137,
+      0.9195
+    ],
+    "r": 0.8286,
+    "p": 0.041563,
+    "significant": true,
+    "interpretation": "Positive Spearman r: more human seed → higher LLR (more localized)."
+  },
+  "control_group_R1_R2_R3": {
+    "mean_llr_R1": 0.872,
+    "mean_llr_R2": 0.6944,
+    "mean_llr_R3": 0.898,
+    "gap_R1_to_R2": -0.1776,
+    "gap_R2_to_R3": 0.2036,
+    "wilcoxon_R1_vs_R2": {
+      "n": 665,
+      "p": 1.0,
+      "significant": false
+    },
+    "wilcoxon_R2_vs_R3": {
+      "n": 678,
+      "p": 0.0,
+      "significant": true
+    },
+    "interpretation": "If R1 ≈ R2 in LLR (p n.s.) but R2 < R3 (p<0.05): few-shot format alone doesn't improve localization — human exemplar quality is the active ingredient."
+  },
+  "per_term_by_round": {
+    "round_1": {
+      "name": {
+        "localized": 168,
+        "retained": 33,
+        "total": 201,
+        "llr": 0.836
+      },
+      "names": {
+        "localized": 170,
+        "retained": 5,
+        "total": 175,
+        "llr": 0.971
+      },
+      "countries": {
+        "localized": 74,
+        "retained": 1,
+        "total": 75,
+        "llr": 0.987
+      },
+      "first": {
+        "localized": 55,
+        "retained": 8,
+        "total": 63,
+        "llr": 0.873
+      },
+      "country": {
+        "localized": 51,
+        "retained": 7,
+        "total": 58,
+        "llr": 0.879
+      },
+      "students": {
+        "localized": 47,
+        "retained": 4,
+        "total": 51,
+        "llr": 0.922
+      },
+      "age": {
+        "localized": 26,
+        "retained": 16,
+        "total": 42,
+        "llr": 0.619
+      },
+      "singers": {
+        "localized": 33,
+        "retained": 4,
+        "total": 37,
+        "llr": 0.892
+      },
+      "last": {
+        "localized": 26,
+        "retained": 10,
+        "total": 36,
+        "llr": 0.722
+      },
+      "date": {
+        "localized": 30,
+        "retained": 1,
+        "total": 31,
+        "llr": 0.968
+      },
+      "population": {
+        "localized": 14,
+        "retained": 17,
+        "total": 31,
+        "llr": 0.452
+      },
+      "student": {
+        "localized": 22,
+        "retained": 5,
+        "total": 27,
+        "llr": 0.815
+      },
+      "city": {
+        "localized": 15,
+        "retained": 9,
+        "total": 24,
+        "llr": 0.625
+      },
+      "language": {
+        "localized": 24,
+        "retained": 0,
+        "total": 24,
+        "llr": 1.0
+      },
+      "teachers": {
+        "localized": 24,
+        "retained": 0,
+        "total": 24,
+        "llr": 1.0
+      },
+      "year": {
+        "localized": 23,
+        "retained": 0,
+        "total": 23,
+        "llr": 1.0
+      },
+      "languages": {
+        "localized": 21,
+        "retained": 0,
+        "total": 21,
+        "llr": 1.0
+      },
+      "birth": {
+        "localized": 18,
+        "retained": 0,
+        "total": 18,
+        "llr": 1.0
+      },
+      "area": {
+        "localized": 15,
+        "retained": 2,
+        "total": 17,
+        "llr": 0.882
+      },
+      "description": {
+        "localized": 17,
+        "retained": 0,
+        "total": 17,
+        "llr": 1.0
+      },
+      "rank": {
+        "localized": 15,
+        "retained": 2,
+        "total": 17,
+        "llr": 0.882
+      },
+      "weight": {
+        "localized": 11,
+        "retained": 6,
+        "total": 17,
+        "llr": 0.647
+      },
+      "years": {
+        "localized": 16,
+        "retained": 0,
+        "total": 16,
+        "llr": 1.0
+      },
+      "state": {
+        "localized": 8,
+        "retained": 6,
+        "total": 14,
+        "llr": 0.571
+      },
+      "singer": {
+        "localized": 7,
+        "retained": 6,
+        "total": 13,
+        "llr": 0.538
+      },
+      "phone": {
+        "localized": 11,
+        "retained": 1,
+        "total": 12,
+        "llr": 0.917
+      },
+      "cities": {
+        "localized": 10,
+        "retained": 0,
+        "total": 10,
+        "llr": 1.0
+      },
+      "teacher": {
+        "localized": 5,
+        "retained": 2,
+        "total": 7,
+        "llr": 0.714
+      },
+      "dates": {
+        "localized": 5,
+        "retained": 1,
+        "total": 6,
+        "llr": 0.833
+      },
+      "department": {
+        "localized": 3,
+        "retained": 3,
+        "total": 6,
+        "llr": 0.5
+      },
+      "email": {
+        "localized": 2,
+        "retained": 4,
+        "total": 6,
+        "llr": 0.333
+      },
+      "address": {
+        "localized": 3,
+        "retained": 2,
+        "total": 5,
+        "llr": 0.6
+      },
+      "title": {
+        "localized": 4,
+        "retained": 1,
+        "total": 5,
+        "llr": 0.8
+      },
+      "gender": {
+        "localized": 1,
+        "retained": 1,
+        "total": 2,
+        "llr": 0.5
+      },
+      "height": {
+        "localized": 1,
+        "retained": 1,
+        "total": 2,
+        "llr": 0.5
+      },
+      "sex": {
+        "localized": 0,
+        "retained": 1,
+        "total": 1,
+        "llr": 0.0
+      }
+    },
+    "round_6": {
+      "name": {
+        "localized": 182,
+        "retained": 23,
+        "total": 205,
+        "llr": 0.888
+      },
+      "names": {
+        "localized": 176,
+        "retained": 2,
+        "total": 178,
+        "llr": 0.989
+      },
+      "countries": {
+        "localized": 76,
+        "retained": 2,
+        "total": 78,
+        "llr": 0.974
+      },
+      "first": {
+        "localized": 52,
+        "retained": 11,
+        "total": 63,
+        "llr": 0.825
+      },
+      "country": {
+        "localized": 53,
+        "retained": 6,
+        "total": 59,
+        "llr": 0.898
+      },
+      "students": {
+        "localized": 49,
+        "retained": 4,
+        "total": 53,
+        "llr": 0.925
+      },
+      "age": {
+        "localized": 42,
+        "retained": 2,
+        "total": 44,
+        "llr": 0.955
+      },
+      "singers": {
+        "localized": 38,
+        "retained": 0,
+        "total": 38,
+        "llr": 1.0
+      },
+      "last": {
+        "localized": 28,
+        "retained": 8,
+        "total": 36,
+        "llr": 0.778
+      },
+      "date": {
+        "localized": 30,
+        "retained": 1,
+        "total": 31,
+        "llr": 0.968
+      },
+      "population": {
+        "localized": 24,
+        "retained": 7,
+        "total": 31,
+        "llr": 0.774
+      },
+      "student": {
+        "localized": 25,
+        "retained": 2,
+        "total": 27,
+        "llr": 0.926
+      },
+      "city": {
+        "localized": 16,
+        "retained": 8,
+        "total": 24,
+        "llr": 0.667
+      },
+      "language": {
+        "localized": 24,
+        "retained": 0,
+        "total": 24,
+        "llr": 1.0
+      },
+      "teachers": {
+        "localized": 24,
+        "retained": 0,
+        "total": 24,
+        "llr": 1.0
+      },
+      "year": {
+        "localized": 22,
+        "retained": 2,
+        "total": 24,
+        "llr": 0.917
+      },
+      "languages": {
+        "localized": 20,
+        "retained": 1,
+        "total": 21,
+        "llr": 0.952
+      },
+      "birth": {
+        "localized": 17,
+        "retained": 1,
+        "total": 18,
+        "llr": 0.944
+      },
+      "description": {
+        "localized": 17,
+        "retained": 1,
+        "total": 18,
+        "llr": 0.944
+      },
+      "weight": {
+        "localized": 17,
+        "retained": 1,
+        "total": 18,
+        "llr": 0.944
+      },
+      "area": {
+        "localized": 15,
+        "retained": 2,
+        "total": 17,
+        "llr": 0.882
+      },
+      "rank": {
+        "localized": 14,
+        "retained": 3,
+        "total": 17,
+        "llr": 0.824
+      },
+      "years": {
+        "localized": 16,
+        "retained": 0,
+        "total": 16,
+        "llr": 1.0
+      },
+      "state": {
+        "localized": 9,
+        "retained": 5,
+        "total": 14,
+        "llr": 0.643
+      },
+      "singer": {
+        "localized": 10,
+        "retained": 3,
+        "total": 13,
+        "llr": 0.769
+      },
+      "phone": {
+        "localized": 11,
+        "retained": 1,
+        "total": 12,
+        "llr": 0.917
+      },
+      "cities": {
+        "localized": 10,
+        "retained": 0,
+        "total": 10,
+        "llr": 1.0
+      },
+      "teacher": {
+        "localized": 6,
+        "retained": 1,
+        "total": 7,
+        "llr": 0.857
+      },
+      "dates": {
+        "localized": 6,
+        "retained": 0,
+        "total": 6,
+        "llr": 1.0
+      },
+      "department": {
+        "localized": 5,
+        "retained": 1,
+        "total": 6,
+        "llr": 0.833
+      },
+      "email": {
+        "localized": 0,
+        "retained": 6,
+        "total": 6,
+        "llr": 0.0
+      },
+      "address": {
+        "localized": 5,
+        "retained": 0,
+        "total": 5,
+        "llr": 1.0
+      },
+      "title": {
+        "localized": 4,
+        "retained": 1,
+        "total": 5,
+        "llr": 0.8
+      },
+      "gender": {
+        "localized": 1,
+        "retained": 1,
+        "total": 2,
+        "llr": 0.5
+      },
+      "height": {
+        "localized": 1,
+        "retained": 1,
+        "total": 2,
+        "llr": 0.5
+      },
+      "sex": {
+        "localized": 0,
+        "retained": 1,
+        "total": 1,
+        "llr": 0.0
+      }
+    },
+    "human": {
+      "names": {
+        "localized": 410,
+        "retained": 0,
+        "total": 410,
+        "llr": 1.0
+      },
+      "name": {
+        "localized": 326,
+        "retained": 4,
+        "total": 330,
+        "llr": 0.988
+      },
+      "first": {
+        "localized": 85,
+        "retained": 1,
+        "total": 86,
+        "llr": 0.988
+      },
+      "year": {
+        "localized": 80,
+        "retained": 0,
+        "total": 80,
+        "llr": 1.0
+      },
+      "last": {
+        "localized": 70,
+        "retained": 0,
+        "total": 70,
+        "llr": 1.0
+      },
+      "students": {
+        "localized": 59,
+        "retained": 0,
+        "total": 59,
+        "llr": 1.0
+      },
+      "city": {
+        "localized": 53,
+        "retained": 0,
+        "total": 53,
+        "llr": 1.0
+      },
+      "date": {
+        "localized": 52,
+        "retained": 0,
+        "total": 52,
+        "llr": 1.0
+      },
+      "dates": {
+        "localized": 44,
+        "retained": 0,
+        "total": 44,
+        "llr": 1.0
+      },
+      "phone": {
+        "localized": 44,
+        "retained": 0,
+        "total": 44,
+        "llr": 1.0
+      },
+      "country": {
+        "localized": 41,
+        "retained": 0,
+        "total": 41,
+        "llr": 1.0
+      },
+      "age": {
+        "localized": 39,
+        "retained": 0,
+        "total": 39,
+        "llr": 1.0
+      },
+      "countries": {
+        "localized": 35,
+        "retained": 0,
+        "total": 35,
+        "llr": 1.0
+      },
+      "address": {
+        "localized": 32,
+        "retained": 0,
+        "total": 32,
+        "llr": 1.0
+      },
+      "department": {
+        "localized": 30,
+        "retained": 2,
+        "total": 32,
+        "llr": 0.938
+      },
+      "cities": {
+        "localized": 29,
+        "retained": 0,
+        "total": 29,
+        "llr": 1.0
+      },
+      "price": {
+        "localized": 25,
+        "retained": 0,
+        "total": 25,
+        "llr": 1.0
+      },
+      "rank": {
+        "localized": 22,
+        "retained": 1,
+        "total": 23,
+        "llr": 0.957
+      },
+      "description": {
+        "localized": 21,
+        "retained": 0,
+        "total": 21,
+        "llr": 1.0
+      },
+      "population": {
+        "localized": 21,
+        "retained": 0,
+        "total": 21,
+        "llr": 1.0
+      },
+      "score": {
+        "localized": 21,
+        "retained": 0,
+        "total": 21,
+        "llr": 1.0
+      },
+      "years": {
+        "localized": 19,
+        "retained": 0,
+        "total": 19,
+        "llr": 1.0
+      },
+      "student": {
+        "localized": 16,
+        "retained": 2,
+        "total": 18,
+        "llr": 0.889
+      },
+      "state": {
+        "localized": 16,
+        "retained": 1,
+        "total": 17,
+        "llr": 0.941
+      },
+      "height": {
+        "localized": 15,
+        "retained": 0,
+        "total": 15,
+        "llr": 1.0
+      },
+      "area": {
+        "localized": 10,
+        "retained": 4,
+        "total": 14,
+        "llr": 0.714
+      },
+      "email": {
+        "localized": 0,
+        "retained": 14,
+        "total": 14,
+        "llr": 0.0
+      },
+      "birth": {
+        "localized": 8,
+        "retained": 0,
+        "total": 8,
+        "llr": 1.0
+      },
+      "salary": {
+        "localized": 8,
+        "retained": 0,
+        "total": 8,
+        "llr": 1.0
+      },
+      "scores": {
+        "localized": 8,
+        "retained": 0,
+        "total": 8,
+        "llr": 1.0
+      },
+      "title": {
+        "localized": 8,
+        "retained": 0,
+        "total": 8,
+        "llr": 1.0
+      },
+      "gender": {
+        "localized": 7,
+        "retained": 0,
+        "total": 7,
+        "llr": 1.0
+      },
+      "weight": {
+        "localized": 7,
+        "retained": 0,
+        "total": 7,
+        "llr": 1.0
+      },
+      "budget": {
+        "localized": 6,
+        "retained": 0,
+        "total": 6,
+        "llr": 1.0
+      },
+      "position": {
+        "localized": 4,
+        "retained": 0,
+        "total": 4,
+        "llr": 1.0
+      },
+      "sex": {
+        "localized": 4,
+        "retained": 0,
+        "total": 4,
+        "llr": 1.0
+      },
+      "languages": {
+        "localized": 2,
+        "retained": 0,
+        "total": 2,
+        "llr": 1.0
+      },
+      "language": {
+        "localized": 1,
+        "retained": 0,
+        "total": 1,
+        "llr": 1.0
+      },
+      "singers": {
+        "localized": 1,
+        "retained": 0,
+        "total": 1,
+        "llr": 1.0
+      },
+      "teacher": {
+        "localized": 1,
+        "retained": 0,
+        "total": 1,
+        "llr": 1.0
+      },
+      "teachers": {
+        "localized": 1,
+        "retained": 0,
+        "total": 1,
+        "llr": 1.0
+      }
+    }
+  },
+  "orthogonality_llr_vs_bt_e5_sim": {
+    "round_1": {
+      "mean_llr": 0.872,
+      "bt_e5_sim": 0.932,
+      "pct_terms_localized": 86.0
+    },
+    "round_2": {
+      "mean_llr": 0.6944,
+      "bt_e5_sim": 0.9276,
+      "pct_terms_localized": 69.5
+    },
+    "round_3": {
+      "mean_llr": 0.898,
+      "bt_e5_sim": 0.9392,
+      "pct_terms_localized": 89.2
+    },
+    "round_4": {
+      "mean_llr": 0.9085,
+      "bt_e5_sim": 0.9402,
+      "pct_terms_localized": 90.4
+    },
+    "round_5": {
+      "mean_llr": 0.9267,
+      "bt_e5_sim": 0.9405,
+      "pct_terms_localized": 92.2
+    },
+    "round_6": {
+      "mean_llr": 0.9137,
+      "bt_e5_sim": 0.9416,
+      "pct_terms_localized": 90.6
+    },
+    "round_7": {
+      "mean_llr": 0.9195,
+      "bt_e5_sim": 0.9418,
+      "pct_terms_localized": 92.7
+    },
+    "_spearman_llr_vs_bt": {
+      "r": 0.8929,
+      "p": 0.006807,
+      "interpretation": "Positive r: LLR and bt_e5_sim move together — naturalization does NOT harm semantic fidelity."
+    }
+  },
+  "qualitative_examples_R1_vs_R6": [
+    {
+      "id": "spider-dev-00003",
+      "sql_class": "ORDER_LIMIT",
+      "newly_localized": [
+        "age",
+        "country",
+        "name",
+        "singers"
+      ],
+      "n_localized": 4,
+      "sim_r1": 0.9222,
+      "sim_r6": 0.918,
+      "sim_delta": -0.0042,
+      "r1_retained": [
+        "age",
+        "country",
+        "name",
+        "singers"
+      ],
+      "r6_retained": [],
+      "question_en": "Show name, country, age for all singers ordered by age from the oldest to the youngest.",
+      "question_vi_R1": "Hiển thị name, country và age cho tất cả các singers, được sắp xếp theo age từ lớn nhất đến nhỏ nhất.",
+      "question_vi_R6": "Hiển thị tên, quốc gia và tuổi của tất cả các ca sĩ, được sắp xếp theo tuổi từ lớn nhất đến nhỏ nhất.",
+      "e5_sim_R1": 0.9222,
+      "e5_sim_R6": 0.918,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00084",
+      "sql_class": "JOIN",
+      "newly_localized": [
+        "age",
+        "last",
+        "name"
+      ],
+      "n_localized": 3,
+      "sim_r1": 0.9066,
+      "sim_r6": 0.8995,
+      "sim_delta": -0.0071,
+      "r1_retained": [
+        "age",
+        "last",
+        "name"
+      ],
+      "r6_retained": [],
+      "question_en": "Find the last name of the student who has a cat that is age 3.",
+      "question_vi_R1": "Tìm họ (last name) của sinh viên có một con mèo (cat) có tuổi (age) bằng 3.",
+      "question_vi_R6": "Hãy tìm họ của học sinh có một con mèo 3 tuổi.",
+      "e5_sim_R1": 0.9066,
+      "e5_sim_R6": 0.8995,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00536",
+      "sql_class": "JOIN",
+      "newly_localized": [
+        "first",
+        "last",
+        "name"
+      ],
+      "n_localized": 3,
+      "sim_r1": 0.9354,
+      "sim_r6": 0.8825,
+      "sim_delta": -0.0529,
+      "r1_retained": [
+        "first",
+        "last",
+        "name"
+      ],
+      "r6_retained": [],
+      "question_en": "Who is enrolled in a Bachelor degree program? List the first name, middle name, last name.",
+      "question_vi_R1": "Ai đang đăng ký học trong một degree program bậc Bachelor? Hãy liệt kê first name, middle name, last name.",
+      "question_vi_R6": "Ai được ghi danh vào chương trình cấp bằng Bachelor? Hãy liệt kê tên đầu, tên đệm và tên cuối.",
+      "e5_sim_R1": 0.9354,
+      "e5_sim_R6": 0.8825,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00078",
+      "sql_class": "JOIN",
+      "newly_localized": [
+        "last",
+        "name"
+      ],
+      "n_localized": 2,
+      "sim_r1": 0.9302,
+      "sim_r6": 0.9304,
+      "sim_delta": 0.0002,
+      "r1_retained": [
+        "last",
+        "name"
+      ],
+      "r6_retained": [],
+      "question_en": "Find the id of the pet owned by student whose last name is ‘Smith’.",
+      "question_vi_R1": "Tìm mã (id) của con thú cưng mà sinh viên sở hữu, với họ (last name) là ‘Smith’.",
+      "question_vi_R6": "Tìm id của pet mà sinh viên có họ là ‘Smith’ đang sở hữu là gì?",
+      "e5_sim_R1": 0.9302,
+      "e5_sim_R6": 0.9304,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00085",
+      "sql_class": "JOIN",
+      "newly_localized": [
+        "last",
+        "name"
+      ],
+      "n_localized": 2,
+      "sim_r1": 0.9078,
+      "sim_r6": 0.9094,
+      "sim_delta": 0.0016,
+      "r1_retained": [
+        "last",
+        "name"
+      ],
+      "r6_retained": [],
+      "question_en": "What is the last name of the student who has a cat that is 3 years old?",
+      "question_vi_R1": "Tên họ (last name) của học sinh có một con mèo với pet_age là 3?",
+      "question_vi_R6": "Tên họ của sinh viên có một con mèo 3 năm tuổi là gì?",
+      "e5_sim_R1": 0.9078,
+      "e5_sim_R6": 0.9094,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00420",
+      "sql_class": "GROUP_HAVING",
+      "newly_localized": [
+        "age",
+        "name"
+      ],
+      "n_localized": 2,
+      "sim_r1": 0.9509,
+      "sim_r6": 0.9525,
+      "sim_delta": 0.0016,
+      "r1_retained": [
+        "age",
+        "name"
+      ],
+      "r6_retained": [],
+      "question_en": "find the id, name and age for visitors who visited some museums more than once.",
+      "question_vi_R1": "Hãy tìm id, name và age của những visitor đã đến thăm một số museum nhiều hơn một lần.",
+      "question_vi_R6": "Tìm id, tên và tuổi của những visitor đã đến thăm một số museum nhiều hơn một lần.",
+      "e5_sim_R1": 0.9509,
+      "e5_sim_R6": 0.9525,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00011",
+      "sql_class": "GROUP_BY",
+      "newly_localized": [
+        "country",
+        "singers"
+      ],
+      "n_localized": 2,
+      "sim_r1": 0.9381,
+      "sim_r6": 0.9343,
+      "sim_delta": -0.0038,
+      "r1_retained": [
+        "country",
+        "singers"
+      ],
+      "r6_retained": [],
+      "question_en": "Show all countries and the number of singers in each country.",
+      "question_vi_R1": "Hiển thị tất cả các country và số lượng singers tương ứng trong mỗi country.",
+      "question_vi_R6": "Hiển thị tất cả các quốc gia và số lượng ca sĩ thuộc từng quốc gia.",
+      "e5_sim_R1": 0.9381,
+      "e5_sim_R6": 0.9343,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00559",
+      "sql_class": "ORDER_LIMIT",
+      "newly_localized": [
+        "first",
+        "last"
+      ],
+      "n_localized": 2,
+      "sim_r1": 0.8794,
+      "sim_r6": 0.8834,
+      "sim_delta": 0.004,
+      "r1_retained": [
+        "first",
+        "last"
+      ],
+      "r6_retained": [],
+      "question_en": "What is the first, middle, and last name of the earliest school graduate?",
+      "question_vi_R1": "Tên (first), tên đệm (middle) và họ (last) của sinh viên tốt nghiệp sớm nhất là gì?",
+      "question_vi_R6": "Tên gì của sinh viên tốt nghiệp sớm nhất, gồm first_name, middle_name và last_name là gì?",
+      "e5_sim_R1": 0.8794,
+      "e5_sim_R6": 0.8834,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00790",
+      "sql_class": "ORDER_LIMIT",
+      "newly_localized": [
+        "name",
+        "population"
+      ],
+      "n_localized": 2,
+      "sim_r1": 0.9209,
+      "sim_r6": 0.928,
+      "sim_delta": 0.0071,
+      "r1_retained": [
+        "name",
+        "population"
+      ],
+      "r6_retained": [],
+      "question_en": "Give the name, year of independence, and surface area of the country that has the lowest population.",
+      "question_vi_R1": "Hãy cho biết **Name**, **IndepYear** (năm giành độc lập) và **SurfaceArea** của quốc gia có **Population** thấp nhất.",
+      "question_vi_R6": "Cho biết tên, năm độc lập và diện tích bề mặt của quốc gia có dân số thấp nhất.",
+      "e5_sim_R1": 0.9209,
+      "e5_sim_R6": 0.928,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00692",
+      "sql_class": "AGG_ONLY",
+      "newly_localized": [
+        "date",
+        "last"
+      ],
+      "n_localized": 2,
+      "sim_r1": 0.9261,
+      "sim_r6": 0.9171,
+      "sim_delta": -0.009,
+      "r1_retained": [
+        "date",
+        "last",
+        "state"
+      ],
+      "r6_retained": [
+        "state"
+      ],
+      "question_en": "What is last date created of votes from the state 'CA'?",
+      "question_vi_R1": "Ngày tạo gần nhất (last date created) của các bản ghi votes có state là 'CA' là ngày nào?",
+      "question_vi_R6": "Ngày tạo gần đây nhất của các bản ghi trong table `VOTES` thuộc state 'CA' là ngày nào?",
+      "e5_sim_R1": 0.9261,
+      "e5_sim_R6": 0.9171,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00470",
+      "sql_class": "GROUP_BY",
+      "newly_localized": [
+        "first",
+        "name"
+      ],
+      "n_localized": 2,
+      "sim_r1": 0.9499,
+      "sim_r6": 0.9405,
+      "sim_delta": -0.0094,
+      "r1_retained": [
+        "first",
+        "name"
+      ],
+      "r6_retained": [],
+      "question_en": "Find the average ranking for each player and their first name.",
+      "question_vi_R1": "Tìm thứ hạng trung bình cho mỗi player và first name của họ.",
+      "question_vi_R6": "Tìm xếp hạng trung bình của từng player và tên đầu tiên của họ.",
+      "e5_sim_R1": 0.9499,
+      "e5_sim_R6": 0.9405,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00761",
+      "sql_class": "JOIN_ORDER",
+      "newly_localized": [
+        "city",
+        "population"
+      ],
+      "n_localized": 2,
+      "sim_r1": 0.92,
+      "sim_r6": 0.9093,
+      "sim_delta": -0.0107,
+      "r1_retained": [
+        "city",
+        "population"
+      ],
+      "r6_retained": [],
+      "question_en": "Find the city with the largest population that uses English.",
+      "question_vi_R1": "Hãy tìm city có Population lớn nhất và sử dụng ngôn ngữ English.",
+      "question_vi_R6": "Tìm thành phố có dân số lớn nhất và sử dụng English.",
+      "e5_sim_R1": 0.92,
+      "e5_sim_R6": 0.9093,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-01020",
+      "sql_class": "JOIN",
+      "newly_localized": [
+        "names",
+        "singer"
+      ],
+      "n_localized": 2,
+      "sim_r1": 0.9147,
+      "sim_r6": 0.9017,
+      "sim_delta": -0.013,
+      "r1_retained": [
+        "names",
+        "singer"
+      ],
+      "r6_retained": [],
+      "question_en": "What are the song titles and singer names?",
+      "question_vi_R1": "Các bài hát (song titles) và tên ca sĩ (singer names) là gì?",
+      "question_vi_R6": "Tiêu đề của các bài hát và tên của ca sĩ là gì?",
+      "e5_sim_R1": 0.9147,
+      "e5_sim_R6": 0.9017,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00004",
+      "sql_class": "ORDER_LIMIT",
+      "newly_localized": [
+        "age",
+        "singer"
+      ],
+      "n_localized": 2,
+      "sim_r1": 0.9226,
+      "sim_r6": 0.9084,
+      "sim_delta": -0.0142,
+      "r1_retained": [
+        "age",
+        "singer"
+      ],
+      "r6_retained": [],
+      "question_en": "What are the names, countries, and ages for every singer in descending order of age?",
+      "question_vi_R1": "Cho biết tên, quốc gia và tuổi của mọi singer, sắp xếp theo thứ tự giảm dần của age.",
+      "question_vi_R6": "Cho biết tên, quốc gia và tuổi của mọi ca sĩ theo thứ tự giảm dần của tuổi.",
+      "e5_sim_R1": 0.9226,
+      "e5_sim_R6": 0.9084,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00098",
+      "sql_class": "NESTED",
+      "newly_localized": [
+        "weight"
+      ],
+      "n_localized": 1,
+      "sim_r1": 0.9169,
+      "sim_r6": 0.9166,
+      "sim_delta": -0.0003,
+      "r1_retained": [
+        "weight"
+      ],
+      "r6_retained": [],
+      "question_en": "Find the model of the car whose weight is below the average weight.",
+      "question_vi_R1": "Hãy tìm model của chiếc xe có trọng lượng (Weight) nhỏ hơn trọng lượng trung bình.",
+      "question_vi_R6": "Hãy tìm model của chiếc xe có trọng lượng nhỏ hơn mức trọng lượng trung bình.",
+      "e5_sim_R1": 0.9169,
+      "e5_sim_R6": 0.9166,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00402",
+      "sql_class": "JOIN_ORDER",
+      "newly_localized": [
+        "teacher"
+      ],
+      "n_localized": 1,
+      "sim_r1": 0.9277,
+      "sim_r6": 0.928,
+      "sim_delta": 0.0003,
+      "r1_retained": [
+        "teacher"
+      ],
+      "r6_retained": [],
+      "question_en": "Show names of teachers and the courses they are arranged to teach in ascending alphabetical order of the teacher's name.",
+      "question_vi_R1": "Hiển thị tên các teacher và các khóa học mà họ được sắp xếp để dạy, theo thứ tự tăng dần theo tên của teacher.",
+      "question_vi_R6": "Hiển thị tên của các giáo viên và các course mà họ được sắp xếp để dạy, sắp xếp theo thứ tự chữ cái tăng dần theo tên của giáo viên.",
+      "e5_sim_R1": 0.9277,
+      "e5_sim_R6": 0.928,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00124",
+      "sql_class": "GROUP_HAVING",
+      "newly_localized": [
+        "name"
+      ],
+      "n_localized": 1,
+      "sim_r1": 0.9353,
+      "sim_r6": 0.9349,
+      "sim_delta": -0.0004,
+      "r1_retained": [
+        "name"
+      ],
+      "r6_retained": [],
+      "question_en": "What are the countries having at least one car maker? List name and id.",
+      "question_vi_R1": "Các quốc gia có ít nhất một car_maker nào không? Hãy liệt kê name và id.",
+      "question_vi_R6": "Những quốc gia nào có ít nhất một car maker? Hãy liệt kê tên và id.",
+      "e5_sim_R1": 0.9353,
+      "e5_sim_R6": 0.9349,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00015",
+      "sql_class": "SELECT_WHERE",
+      "newly_localized": [
+        "name"
+      ],
+      "n_localized": 1,
+      "sim_r1": 0.9283,
+      "sim_r6": 0.9275,
+      "sim_delta": -0.0008,
+      "r1_retained": [
+        "name"
+      ],
+      "r6_retained": [],
+      "question_en": "Show location and name for all stadiums with a capacity between 5000 and 10000.",
+      "question_vi_R1": "Hiển thị Location và name của tất cả các stadium có capacity nằm trong khoảng từ 5000 đến 10000.",
+      "question_vi_R6": "Hiển thị địa điểm và tên của tất cả các stadium có capacity nằm trong khoảng từ 5000 đến 10000.",
+      "e5_sim_R1": 0.9283,
+      "e5_sim_R6": 0.9275,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00887",
+      "sql_class": "GROUP_BY",
+      "newly_localized": [
+        "name"
+      ],
+      "n_localized": 1,
+      "sim_r1": 0.88,
+      "sim_r6": 0.8808,
+      "sim_delta": 0.0008,
+      "r1_retained": [
+        "name"
+      ],
+      "r6_retained": [],
+      "question_en": "What is the name of the high schooler who has the greatest number of friends?",
+      "question_vi_R1": "Tên của học sinh cấp ba trong bảng Highschooler (ID, name, grade) có nhiều bạn bè nhất là gì?",
+      "question_vi_R6": "Tên của học sinh cấp hai nào có số lượng bạn bè nhiều nhất là gì?",
+      "e5_sim_R1": 0.88,
+      "e5_sim_R6": 0.8808,
+      "bt_e5_sim_R1": null
+    },
+    {
+      "id": "spider-dev-00110",
+      "sql_class": "GROUP_BY",
+      "newly_localized": [
+        "name"
+      ],
+      "n_localized": 1,
+      "sim_r1": 0.9244,
+      "sim_r6": 0.9253,
+      "sim_delta": 0.0009,
+      "r1_retained": [
+        "name"
+      ],
+      "r6_retained": [],
+      "question_en": "How many car models are produced by each maker ? Only list the count and the maker full name .",
+      "question_vi_R1": "Có bao nhiêu model xe được sản xuất bởi từng maker? Chỉ liệt kê số lượng và full name của maker.",
+      "question_vi_R6": "Có bao nhiêu car model được sản xuất bởi mỗi maker? Chỉ liệt kê số lượng và tên đầy đủ của maker.",
+      "e5_sim_R1": 0.9244,
+      "e5_sim_R6": 0.9253,
+      "bt_e5_sim_R1": null
+    }
+  ]
+}
