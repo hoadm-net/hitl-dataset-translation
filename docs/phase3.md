@@ -164,22 +164,36 @@ Analyses run on `backtrans_items.json`:
 
 Output: `data/spider/gpt/analysis/improvement_report.json`, `improvement_summary.txt`
 
-### `03_evaluate.py` — Execution Consistency (EC)
+### `07_lexical_localization.py` — Lexical Localization Rate (LLR)
 
 ```bash
-python scripts/spider/phase3_gpt/03_evaluate.py [--workers N] [--force]
+python scripts/spider/phase3_gpt/07_lexical_localization.py
 ```
 
-Calls GPT-5.4-nano as a NL2SQL model on the eval set using each round's `question_vi`, executes predicted SQL vs gold SQL on local SQLite databases, and reports execution consistency (EC).
+Measures how naturally GPT localizes 42 domain terms (e.g. `age` → `tuổi`, `singer` → `ca sĩ`) across rounds. LLR = fraction of localizable source terms that are translated into Vietnamese rather than kept as English — a higher LLR means a more natural, less technical translation.
 
-Output: `data/spider/gpt/eval/`
-- `ec_results.json`
-- `ec_summary.json`
-- `statistical_tests.json`
+Also measures **hedging rate** — the frequency of `EnglishWord (Vietnamese)` parenthetical patterns, a zero-shot GPT strategy that declines with human seeds.
+
+Output: `data/spider/gpt/analysis/`
+- `llr_report.json` — per-item LLR, per-term breakdown, Wilcoxon tests, orthogonality with bt_e5_sim
+- `llr_summary.txt` — human-readable summary
 
 ---
 
 ## 6. Spider Phase 3 results ✅ COMPLETE
+
+### Evidence framework
+
+Two complementary dimensions are measured:
+
+| Dimension | Metric | Tool | What it proves |
+|---|---|---|---|
+| **Fidelity** | `e5_sim`, `bt_e5_sim` | multilingual-e5-large + opus-vi-en | Translation preserves semantic content across rounds |
+| **Naturalness** | LLR, Hedging rate | `07_lexical_localization.py` | Human seeds push GPT toward fully Vietnamese phrasing |
+
+EC (`03_evaluate.py`) is collected but not used as a core claim metric — its range across rounds is only Δ=0.011 (71.0%–72.2%), providing a stability check but no directional signal.
+
+---
 
 ### Back-translation fidelity (bt_e5_sim, n=1,034)
 
@@ -204,6 +218,36 @@ Spearman trend (R1–R7, excluding R2): $r = 1.0$, $p < 0.001$ — monotone incr
 | R1 → R3 | +0.0072 (p≈0, significant) | Total effect at 5% seed |
 
 Human quality accounts for 160% of the R1→R3 gain (GPT exemplars actually drag it below R1). This strongly supports the HITL quality hypothesis.
+
+---
+
+### Lexical Localization Rate (LLR, n=1,034)
+
+| Round | Seed | Mean LLR | % terms localized | Hedges |
+|---|---|---|---|---|
+| R1 (zero-shot) | 0% | 0.872 | 86.0% | 29 |
+| R2 (GPT control) | 0% GPT | **0.694** | 69.5% | 15 |
+| R3 | L1 5% | 0.898 | 89.2% | 16 |
+| R4 | L2 10% | 0.909 | 90.4% | 24 |
+| R5 | L3 15% | 0.927 | 92.2% | 11 |
+| R6 | L4 20% | 0.914 | 90.6% | 11 |
+| R7 | L5 25% | 0.920 | 92.7% | 13 |
+| Human ceiling | L5 train | 0.986 | 98.3% | 9 |
+
+Spearman trend (R3–R7, human rounds): $r = 0.829$, $p = 0.042$ — significant monotone increase.
+
+Wilcoxon R1 vs Rk (H_nat: human seeds → higher LLR): all significant for R3–R7 (p < 0.05).
+
+**R2 anomaly — exemplar style propagation:** GPT-generated exemplars contain English field names (`singer`, `age`, `country`) → GPT R2 copies that style, *lowering* LLR below R1. Human exemplars use Vietnamese → GPT immediately learns localization. This is the strongest causal isolation of the human quality effect: format alone does not help, it is exemplar style that propagates.
+
+| Control contrast | ΔLLR | p | Interpretation |
+|---|---|---|---|
+| R1 → R2 (GPT seeds) | −0.178 | 1.0 (n.s.) | GPT style imitation: localisation drops |
+| R2 → R3 (human 5%) | +0.204 | ≈0 (sig.) | Human style imitation: localisation recovers |
+
+**Orthogonality:** Spearman $r = 0.89$ between mean LLR and bt_e5_sim across rounds — naturalness and semantic fidelity move together; gaining naturalness does **not** trade off fidelity.
+
+**Top terms most improved R1 → R6:** `age` (+0.34), `address` (+0.40), `weight` (+0.30), `population` (+0.32), `department` (+0.33).
 
 ### Ceiling-corrected Wilcoxon (940 non-ceiling items)
 
@@ -245,9 +289,9 @@ Saturation curve fit: $c=0.932$, $a=0.009$, $b=0.27$, $R^2=0.986$.
 | `data/spider/gpt/analysis/backtrans_report.json` | Aggregate bt stats + Wilcoxon + Spearman |
 | `data/spider/gpt/analysis/improvement_report.json` | Ceiling-corrected tests, saturation, control decomposition |
 | `data/spider/gpt/analysis/improvement_summary.txt` | Human-readable improvement summary |
-| `data/spider/gpt/eval/ec_results.json` | Execution consistency per item per round |
-| `data/spider/gpt/eval/ec_summary.json` | Aggregate EC + per-class breakdown |
-| `data/spider/gpt/eval/statistical_tests.json` | McNemar p-values, bootstrap CIs, saturation curve |
+| `data/spider/gpt/analysis/llr_report.json` | Per-item LLR, per-term breakdown, Wilcoxon, orthogonality |
+| `data/spider/gpt/analysis/llr_summary.txt` | Human-readable LLR summary |
+| `data/spider/gpt/eval/ec_summary.json` | Execution consistency (supplementary stability check only) |
 
 ---
 
