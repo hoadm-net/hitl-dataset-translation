@@ -13,7 +13,7 @@ Dev set (held-out, 1,034 items — Spider / 1,534 — BIRD)
                         │
                         ▼
           Back-translation similarity (bt_sim)       ← RQ1/RQ2 proxy
-          R0/R0.5/R1–R5 Wilcoxon  /  saturation k*
+          R1/R2/R3–R7 Wilcoxon  /  saturation k*
                         │
                         ▼
           Downstream eval: EN model vs VI model @ k*            Phase 5
@@ -133,25 +133,25 @@ Produces `L{1..5}_greedy_vi.json` for each dataset.
 
 | Round | Seed (manual) | Few-shot source | Dev items translated |
 |---|---|---|---|
-| 0 (baseline) | 0% | none — zero-shot | 1,034 |
-| **0.5 (control)** | 0% | **GPT-translated L1** (no human input) | 1,034 |
-| 1 | L1 (5%) | L1_vi | 1,034 |
-| 2 | L2 (10%) | L2_vi | 1,034 |
-| 3 | L3 (15%) | L3_vi | 1,034 |
-| 4 | L4 (20%) | L4_vi | 1,034 |
-| 5 | L5 (25%) | L5_vi | 1,034 |
+| 1 (baseline) | 0% | none — zero-shot | 1,034 |
+| **2 (control)** | 0% | **GPT-translated L1** (no human input) | 1,034 |
+| 3 | L1 (5%) | L1_vi | 1,034 |
+| 4 | L2 (10%) | L2_vi | 1,034 |
+| 5 | L3 (15%) | L3_vi | 1,034 |
+| 6 | L4 (20%) | L4_vi | 1,034 |
+| 7 | L5 (25%) | L5_vi | 1,034 |
 
-> **Round 0.5 — GPT Control Group:**
+> **Round 2 — GPT Control Group:**
 > L1 items (433) are zero-shot translated by GPT → used as BKD exemplars for dev set translation.
-> This isolates whether improvement from R0→R1 comes from (a) human quality specifically, or (b) any few-shot examples regardless of source.
+> This isolates whether improvement from R1→R3 comes from (a) human quality specifically, or (b) any few-shot examples regardless of source.
 >
 > Three-condition structure for RQ1:
-> - R0: zero-shot → R0.5: GPT exemplars 5% → R1: Human exemplars 5%
-> - Gap (R0 → R0.5): benefit of any few-shot context
-> - Gap (R0.5 → R1): benefit of human quality specifically
+> - R1: zero-shot → R2: GPT exemplars 5% → R3: Human exemplars 5%
+> - Gap (R1 → R2): benefit of any few-shot context
+> - Gap (R2 → R3): benefit of human quality specifically
 >
-> Output: `data/spider/gpt/dev_rounds/round_0_5/translations.json`
-> GPT seed: `data/spider/gpt/round_0_5/gpt_L1_vi.json` (433 items, zero-shot)
+> Output: `data/spider/gpt/dev_rounds/round_2/translations.json`
+> GPT seed: `data/spider/gpt/round_2/gpt_L1_vi.json` (433 items, zero-shot)
 
 ### GPT config
 
@@ -167,9 +167,9 @@ similarity_threshold: 0.75   # multilingual-e5-large; flag for manual review if 
 > are always present in all rounds including Round 0.
 >
 > **Two prompt templates (locked):**
-> - `system.txt` / `user.txt` — used for Rounds 1–5 (few-shot); includes
+> - `system.txt` / `user.txt` — used for Rounds 3–7 (few-shot); includes
 >   Rule 4 ("follow the style in the examples below") and `EXAMPLES:` block.
-> - `system_zeroshot.txt` / `user_zeroshot.txt` — used for Round 0 (zero-shot);
+> - `system_zeroshot.txt` / `user_zeroshot.txt` — used for Round 1 (zero-shot);
 >   omits Rule 4 and the examples header to avoid contradictory instructions.
 >
 > **Empirical finding (Spider, 1,732 samples):**
@@ -180,12 +180,12 @@ similarity_threshold: 0.75   # multilingual-e5-large; flag for manual review if 
 >
 > | Round | Exemplars | Flagged (1,732 fixed) | Mean similarity |
 > |-------|-----------|----------------------|----------------|
-> | 0 (clean) | 0 | 5.0% | 0.8598 |
-> | 1 | L1 5% | 4.3% | 0.8660 |
-> | 2 | L2 10% | 3.6% | 0.8657 |
-> | 3 | L3 15% | 4.0% | 0.8642 |
-> | 4 | L4 20% | 3.1% | 0.8673 |
-> | 5 | L5 25% | 3.8% | 0.8603 |
+> | 1 (clean) | 0 | 5.0% | 0.8598 |
+> | 3 | L1 5% | 4.3% | 0.8660 |
+> | 4 | L2 10% | 3.6% | 0.8657 |
+> | 5 | L3 15% | 4.0% | 0.8642 |
+> | 6 | L4 20% | 3.1% | 0.8673 |
+> | 7 | L5 25% | 3.8% | 0.8603 |
 >
 > Note: scores above reflect LaBSE (historical; Phase 3 Spider already executed).
 > Subsequent phases use multilingual-e5-large.
@@ -198,8 +198,8 @@ similarity_threshold: 0.75   # multilingual-e5-large; flag for manual review if 
 
 ```
 data/{dataset}/gpt/dev_rounds/round_{k}/translations.json  # dev set translations (Phase 3 eval)
-data/{dataset}/gpt/round_0_5/gpt_L1_vi.json               # control: L1 items translated zero-shot by GPT
-data/{dataset}/gpt/dev_rounds/round_0_5/translations.json  # control group dev translation
+data/{dataset}/gpt/round_2/gpt_L1_vi.json               # control: L1 items translated zero-shot by GPT
+data/{dataset}/gpt/dev_rounds/round_2/translations.json  # control group dev translation
 ```
 
 ### Prompt template (locked)

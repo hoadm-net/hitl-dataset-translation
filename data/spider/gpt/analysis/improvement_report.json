@@ -2,13 +2,13 @@
   "ceiling_corrected_wilcoxon": {
     "ceiling_threshold": 0.99,
     "n_total": 1034,
-    "n_at_ceiling_R0": 94,
+    "n_at_ceiling_R1": 94,
     "improve_delta": 0.01,
     "results": {
-      "R0_vs_R1": {
+      "R1_vs_R3": {
         "n_tested": 940,
         "n_excluded_ceiling": 94,
-        "mean_R0": 0.9256,
+        "mean_R1": 0.9256,
         "mean_Rk": 0.9348,
         "mean_gain": 0.0092,
         "pct_improved": 39.6,
@@ -18,10 +18,10 @@
         "significant_w": true,
         "significant_t": true
       },
-      "R0_vs_R2": {
+      "R1_vs_R4": {
         "n_tested": 940,
         "n_excluded_ceiling": 94,
-        "mean_R0": 0.9256,
+        "mean_R1": 0.9256,
         "mean_Rk": 0.9364,
         "mean_gain": 0.0108,
         "pct_improved": 40.4,
@@ -31,23 +31,23 @@
         "significant_w": true,
         "significant_t": true
       },
-      "R0_vs_R3": {
+      "R1_vs_R5": {
         "n_tested": 940,
         "n_excluded_ceiling": 94,
-        "mean_R0": 0.9256,
+        "mean_R1": 0.9256,
         "mean_Rk": 0.9366,
         "mean_gain": 0.011,
-        "pct_improved": 40.9,
+        "pct_improved": 40.7,
         "pct_degraded": 26.1,
         "wilcoxon_p": 0.0,
         "ttest_p": 0.0,
         "significant_w": true,
         "significant_t": true
       },
-      "R0_vs_R4": {
+      "R1_vs_R6": {
         "n_tested": 940,
         "n_excluded_ceiling": 94,
-        "mean_R0": 0.9256,
+        "mean_R1": 0.9256,
         "mean_Rk": 0.9376,
         "mean_gain": 0.012,
         "pct_improved": 42.8,
@@ -57,10 +57,10 @@
         "significant_w": true,
         "significant_t": true
       },
-      "R0_vs_R5": {
+      "R1_vs_R7": {
         "n_tested": 940,
         "n_excluded_ceiling": 94,
-        "mean_R0": 0.9256,
+        "mean_R1": 0.9256,
         "mean_Rk": 0.9376,
         "mean_gain": 0.012,
         "pct_improved": 39.8,
@@ -74,12 +74,12 @@
   },
   "saturation": {
     "means_per_round": {
-      "R0": 0.932,
-      "R1": 0.9392,
-      "R2": 0.9402,
-      "R3": 0.9406,
-      "R4": 0.9416,
-      "R5": 0.9418
+      "R1": 0.932,
+      "R3": 0.9392,
+      "R4": 0.9402,
+      "R5": 0.9405,
+      "R6": 0.9416,
+      "R7": 0.9418
     },
     "seed_percents": [
       0,
@@ -89,20 +89,20 @@
       20,
       25
     ],
-    "total_gain_R0_R5": 0.0098,
+    "total_gain_R1_R7": 0.0098,
     "incremental_gains": {
-      "R0_to_R1": 0.0072,
-      "R1_to_R2": 0.001,
-      "R2_to_R3": 0.0003,
+      "R1_to_R3": 0.0072,
       "R3_to_R4": 0.001,
-      "R4_to_R5": 0.0002
+      "R4_to_R5": 0.0003,
+      "R5_to_R6": 0.001,
+      "R6_to_R7": 0.0002
     },
-    "k_90_pct_gain": 4,
-    "k_95_pct_gain": 4,
+    "k_90_pct_gain": 6,
+    "k_95_pct_gain": 6,
     "saturation_curve": {
       "fitted_ok": true,
-      "a": 0.009279,
-      "b": 0.269042,
+      "a": 0.009271,
+      "b": 0.26955,
       "c": 0.932,
       "fitted_means": [
         0.932,
@@ -112,7 +112,7 @@
         0.9413,
         0.9413
       ],
-      "seed_pct_at_90pct_gain": 8.6,
+      "seed_pct_at_90pct_gain": 8.5,
       "seed_pct_at_95pct_gain": 11.1
     }
   },
@@ -122,171 +122,171 @@
         "n": 80,
         "n_non_ceiling": 75,
         "per_round_mean_bt": {
-          "R0": 0.9282,
-          "R1": 0.9445,
-          "R2": 0.9475,
-          "R3": 0.9436,
-          "R4": 0.9465,
-          "R5": 0.9441
+          "R1": 0.9282,
+          "R3": 0.9445,
+          "R4": 0.9475,
+          "R5": 0.9436,
+          "R6": 0.9465,
+          "R7": 0.9441
         },
-        "best_round": 2,
+        "best_round": 4,
         "best_round_mean": 0.9475,
-        "gain_R0_to_best": 0.0194,
-        "pct_improved_R5": 48.0,
-        "mean_gain_R5": 0.0178
+        "gain_R1_to_best": 0.0194,
+        "pct_improved_R7": 48.0,
+        "mean_gain_R7": 0.0178
       },
       "NESTED": {
         "n": 79,
         "n_non_ceiling": 73,
         "per_round_mean_bt": {
-          "R0": 0.9425,
-          "R1": 0.9467,
-          "R2": 0.9461,
-          "R3": 0.9528,
-          "R4": 0.9502,
-          "R5": 0.951
+          "R1": 0.9425,
+          "R3": 0.9467,
+          "R4": 0.9461,
+          "R5": 0.9528,
+          "R6": 0.9502,
+          "R7": 0.951
         },
-        "best_round": 3,
+        "best_round": 5,
         "best_round_mean": 0.9528,
-        "gain_R0_to_best": 0.0103,
-        "pct_improved_R5": 41.1,
-        "mean_gain_R5": 0.0099
+        "gain_R1_to_best": 0.0103,
+        "pct_improved_R7": 41.1,
+        "mean_gain_R7": 0.0099
       },
       "GROUP_HAVING": {
         "n": 71,
         "n_non_ceiling": 63,
         "per_round_mean_bt": {
-          "R0": 0.9353,
-          "R1": 0.9349,
-          "R2": 0.9426,
-          "R3": 0.9371,
-          "R4": 0.934,
-          "R5": 0.945
+          "R1": 0.9353,
+          "R3": 0.9349,
+          "R4": 0.9426,
+          "R5": 0.9371,
+          "R6": 0.934,
+          "R7": 0.945
         },
-        "best_round": 5,
+        "best_round": 7,
         "best_round_mean": 0.945,
-        "gain_R0_to_best": 0.0097,
-        "pct_improved_R5": 39.7,
-        "mean_gain_R5": 0.0142
+        "gain_R1_to_best": 0.0097,
+        "pct_improved_R7": 39.7,
+        "mean_gain_R7": 0.0142
       },
       "GROUP_BY": {
         "n": 194,
         "n_non_ceiling": 177,
         "per_round_mean_bt": {
-          "R0": 0.9339,
-          "R1": 0.9389,
-          "R2": 0.9432,
-          "R3": 0.9408,
-          "R4": 0.9391,
-          "R5": 0.9393
+          "R1": 0.9339,
+          "R3": 0.9389,
+          "R4": 0.9432,
+          "R5": 0.9408,
+          "R6": 0.9391,
+          "R7": 0.9393
         },
-        "best_round": 2,
+        "best_round": 4,
         "best_round_mean": 0.9432,
-        "gain_R0_to_best": 0.0093,
-        "pct_improved_R5": 37.3,
-        "mean_gain_R5": 0.0066
+        "gain_R1_to_best": 0.0093,
+        "pct_improved_R7": 37.3,
+        "mean_gain_R7": 0.0066
       },
       "JOIN_ORDER": {
         "n": 31,
         "n_non_ceiling": 29,
         "per_round_mean_bt": {
-          "R0": 0.9144,
-          "R1": 0.9192,
-          "R2": 0.9192,
-          "R3": 0.9137,
-          "R4": 0.9204,
-          "R5": 0.9204
+          "R1": 0.9144,
+          "R3": 0.9192,
+          "R4": 0.9192,
+          "R5": 0.9137,
+          "R6": 0.9204,
+          "R7": 0.9204
         },
-        "best_round": 4,
+        "best_round": 6,
         "best_round_mean": 0.9204,
-        "gain_R0_to_best": 0.0061,
-        "pct_improved_R5": 31.0,
-        "mean_gain_R5": 0.0071
+        "gain_R1_to_best": 0.0061,
+        "pct_improved_R7": 31.0,
+        "mean_gain_R7": 0.0071
       },
       "JOIN": {
         "n": 151,
         "n_non_ceiling": 141,
         "per_round_mean_bt": {
-          "R0": 0.9306,
-          "R1": 0.934,
-          "R2": 0.9337,
-          "R3": 0.9329,
-          "R4": 0.9353,
-          "R5": 0.9353
+          "R1": 0.9306,
+          "R3": 0.934,
+          "R4": 0.9337,
+          "R5": 0.9327,
+          "R6": 0.9353,
+          "R7": 0.9353
         },
-        "best_round": 4,
+        "best_round": 6,
         "best_round_mean": 0.9353,
-        "gain_R0_to_best": 0.0047,
-        "pct_improved_R5": 29.1,
-        "mean_gain_R5": 0.0064
+        "gain_R1_to_best": 0.0047,
+        "pct_improved_R7": 29.1,
+        "mean_gain_R7": 0.0064
       },
       "ORDER_LIMIT": {
         "n": 95,
         "n_non_ceiling": 90,
         "per_round_mean_bt": {
-          "R0": 0.9264,
-          "R1": 0.9333,
-          "R2": 0.9325,
-          "R3": 0.93,
-          "R4": 0.9385,
-          "R5": 0.9396
+          "R1": 0.9264,
+          "R3": 0.9333,
+          "R4": 0.9325,
+          "R5": 0.93,
+          "R6": 0.9385,
+          "R7": 0.9396
         },
-        "best_round": 5,
+        "best_round": 7,
         "best_round_mean": 0.9396,
-        "gain_R0_to_best": 0.0132,
-        "pct_improved_R5": 47.8,
-        "mean_gain_R5": 0.0144
+        "gain_R1_to_best": 0.0132,
+        "pct_improved_R7": 47.8,
+        "mean_gain_R7": 0.0144
       },
       "AGG_ONLY": {
         "n": 176,
         "n_non_ceiling": 149,
         "per_round_mean_bt": {
-          "R0": 0.9377,
-          "R1": 0.9471,
-          "R2": 0.9496,
-          "R3": 0.9546,
-          "R4": 0.951,
-          "R5": 0.9507
+          "R1": 0.9377,
+          "R3": 0.9471,
+          "R4": 0.9496,
+          "R5": 0.9546,
+          "R6": 0.951,
+          "R7": 0.9507
         },
-        "best_round": 3,
+        "best_round": 5,
         "best_round_mean": 0.9546,
-        "gain_R0_to_best": 0.0169,
-        "pct_improved_R5": 38.9,
-        "mean_gain_R5": 0.0173
+        "gain_R1_to_best": 0.0169,
+        "pct_improved_R7": 38.9,
+        "mean_gain_R7": 0.0173
       },
       "SELECT_WHERE": {
         "n": 120,
         "n_non_ceiling": 108,
         "per_round_mean_bt": {
-          "R0": 0.9283,
-          "R1": 0.9385,
-          "R2": 0.9348,
-          "R3": 0.9373,
-          "R4": 0.9429,
-          "R5": 0.939
+          "R1": 0.9283,
+          "R3": 0.9385,
+          "R4": 0.9348,
+          "R5": 0.9373,
+          "R6": 0.9429,
+          "R7": 0.939
         },
-        "best_round": 4,
+        "best_round": 6,
         "best_round_mean": 0.9429,
-        "gain_R0_to_best": 0.0146,
-        "pct_improved_R5": 45.4,
-        "mean_gain_R5": 0.0131
+        "gain_R1_to_best": 0.0146,
+        "pct_improved_R7": 45.4,
+        "mean_gain_R7": 0.0131
       },
       "SIMPLE": {
         "n": 37,
         "n_non_ceiling": 35,
         "per_round_mean_bt": {
-          "R0": 0.9206,
-          "R1": 0.9398,
-          "R2": 0.9291,
-          "R3": 0.9382,
-          "R4": 0.9423,
-          "R5": 0.9395
+          "R1": 0.9206,
+          "R3": 0.9398,
+          "R4": 0.9291,
+          "R5": 0.9382,
+          "R6": 0.9423,
+          "R7": 0.9395
         },
-        "best_round": 4,
+        "best_round": 6,
         "best_round_mean": 0.9423,
-        "gain_R0_to_best": 0.0217,
-        "pct_improved_R5": 48.6,
-        "mean_gain_R5": 0.0215
+        "gain_R1_to_best": 0.0217,
+        "pct_improved_R7": 48.6,
+        "mean_gain_R7": 0.0215
       }
     },
     "ranked_by_gain": [
@@ -333,58 +333,58 @@
     ]
   },
   "ec_on_improved": {
-    "R1": {
-      "n_improved_bt": 372,
-      "ec_R0_on_improved": 0.0,
-      "ec_Rk_on_improved": 0.0,
-      "ec_diff_mean": 0.0,
-      "pct_ec_also_improved": 0.0
-    },
-    "R2": {
-      "n_improved_bt": 380,
-      "ec_R0_on_improved": 0.0,
-      "ec_Rk_on_improved": 0.0,
-      "ec_diff_mean": 0.0,
-      "pct_ec_also_improved": 0.0
-    },
     "R3": {
-      "n_improved_bt": 384,
-      "ec_R0_on_improved": 0.0,
+      "n_improved_bt": 372,
+      "ec_R1_on_improved": 0.0,
       "ec_Rk_on_improved": 0.0,
       "ec_diff_mean": 0.0,
       "pct_ec_also_improved": 0.0
     },
     "R4": {
-      "n_improved_bt": 402,
-      "ec_R0_on_improved": 0.0,
+      "n_improved_bt": 380,
+      "ec_R1_on_improved": 0.0,
       "ec_Rk_on_improved": 0.0,
       "ec_diff_mean": 0.0,
       "pct_ec_also_improved": 0.0
     },
     "R5": {
+      "n_improved_bt": 383,
+      "ec_R1_on_improved": 0.0,
+      "ec_Rk_on_improved": 0.0,
+      "ec_diff_mean": 0.0,
+      "pct_ec_also_improved": 0.0
+    },
+    "R6": {
+      "n_improved_bt": 402,
+      "ec_R1_on_improved": 0.0,
+      "ec_Rk_on_improved": 0.0,
+      "ec_diff_mean": 0.0,
+      "pct_ec_also_improved": 0.0
+    },
+    "R7": {
       "n_improved_bt": 374,
-      "ec_R0_on_improved": 0.0,
+      "ec_R1_on_improved": 0.0,
       "ec_Rk_on_improved": 0.0,
       "ec_diff_mean": 0.0,
       "pct_ec_also_improved": 0.0
     }
   },
-  "control_group_R0_vs_R05_vs_R1": {
+  "control_group_R1_vs_R2_vs_R3": {
     "n_items": 1034,
-    "mean_bt_R0": 0.932,
-    "mean_bt_R0_5": 0.9276,
-    "mean_bt_R1": 0.9392,
-    "gap_R0_to_R05": -0.0044,
-    "gap_R05_to_R1": 0.0116,
-    "total_gap_R0_to_R1": 0.0072,
+    "mean_bt_R1": 0.932,
+    "mean_bt_R2": 0.9276,
+    "mean_bt_R3": 0.9392,
+    "gap_R1_to_R2": -0.0044,
+    "gap_R2_to_R3": 0.0116,
+    "total_gap_R1_to_R3": 0.0072,
     "pct_gap_from_fewshot": -60.4,
     "pct_gap_from_human_qual": 160.4,
-    "wilcoxon_R0_vs_R05_p": 0.9996,
-    "wilcoxon_R0_vs_R1_p": 0.0,
-    "wilcoxon_R05_vs_R1_p": 0.0,
-    "R0_vs_R05_significant": false,
-    "R0_vs_R1_significant": true,
-    "R05_vs_R1_significant": true,
-    "interpretation": "If R0.5 ≈ R0: any few-shot context doesn't help; human quality is essential. If R0.5 ≈ R1: any examples help equally (human quality marginal). If R0 < R0.5 < R1: both effects present (expected outcome)."
+    "wilcoxon_R1_vs_R2_p": 0.9996,
+    "wilcoxon_R1_vs_R3_p": 0.0,
+    "wilcoxon_R2_vs_R3_p": 0.0,
+    "R1_vs_R2_significant": false,
+    "R1_vs_R3_significant": true,
+    "R2_vs_R3_significant": true,
+    "interpretation": "If R2 ≈ R1: any few-shot context doesn't help; human quality is essential. If R2 ≈ R3: any examples help equally (human quality marginal). If R1 < R2 < R3: both effects present (expected outcome)."
   }
 }

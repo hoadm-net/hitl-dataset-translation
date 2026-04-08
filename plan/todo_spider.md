@@ -64,19 +64,19 @@ VI/EN length ratio mean 1.265 — consistent sentence expansion across all sql_c
 ## Phase 3 — GPT Translation  ✅ COMPLETE
 
 ### Dev-Set Translation (BKD-Select, 1,034 items × 7 rounds)
-- ✅ Round 0 (zero-shot): `data/spider/gpt/dev_rounds/round_0/translations.json`
-- ✅ Round 0.5 (GPT exemplar control): `data/spider/gpt/dev_rounds/round_0_5/translations.json`
-  - GPT seed: `data/spider/gpt/round_0_5/gpt_L1_vi.json` (433 items, zero-shot)
-- ✅ Round 1–5: `data/spider/gpt/dev_rounds/round_{1-5}/translations.json`
+- ✅ Round 1 (zero-shot): `data/spider/gpt/dev_rounds/round_1/translations.json`
+- ✅ Round 2 (GPT exemplar control): `data/spider/gpt/dev_rounds/round_2/translations.json`
+  - GPT seed: `data/spider/gpt/round_2/gpt_L1_vi.json` (433 items, zero-shot)
+- ✅ Round 3–7: `data/spider/gpt/dev_rounds/round_{3-7}/translations.json`
 
 ### Phase 3 Evaluation  ✅ COMPLETE
 - ✅ `scripts/spider/phase3_gpt/05_backtranslation.py` — Helsinki-NLP/opus-mt-vi-en back-translation
-  — Back-translate `question_vi` (R0–R5) → EN, measure multilingual-e5-large sim vs original EN
-  — Key result: Spearman r=1.0 (p=0.0); bt_e5_sim: R0=0.9320 → R5=0.9418
+  — Back-translate `question_vi` (R1–R7) → EN, measure multilingual-e5-large sim vs original EN
+  — Key result: Spearman r=1.0 (p=0.0); bt_e5_sim: R1=0.9320 → R7=0.9418
   — Outputs: `data/spider/gpt/analysis/backtrans_report.json`, `backtrans_items.json`
 - ✅ `scripts/spider/phase3_gpt/06_prove_improvement.py` — statistical proof for RQ1 + RQ2
-  — RQ1: ceiling-corrected Wilcoxon (n=940) R0 vs R1–R5: all p=0.000 ✓
-  — RQ2: saturation at R4 (seed=20%): 90% and 95% of total gain R0→R5 achieved
+  — RQ1: ceiling-corrected Wilcoxon (n=940) R1 vs R3–R7: all p=0.000 ✓
+  — RQ2: saturation at R6 (seed=20%): 90% and 95% of total gain R1→R7 achieved
   — Per-class: SIMPLE (+0.022), SET_OP (+0.019), AGG_ONLY (+0.017) benefit most
   — Outputs: `data/spider/gpt/analysis/improvement_report.json`, `improvement_summary.txt`
 
@@ -84,7 +84,7 @@ VI/EN length ratio mean 1.265 — consistent sentence expansion across all sql_c
 
 ## Phase 4 — Fine-tune OSS Model  ⏳
 
-- ⏳ Translate Remaining 75% (6,494 items) with GPT at k* = R4 using L4_vi as BKD exemplars
+- ⏳ Translate Remaining 75% (6,494 items) with GPT at k* = R6 using L4_vi as BKD exemplars
   — Script: `scripts/spider/phase4_finetune/01_translate_remaining.py` (to implement)
   — Output: `data/spider/gpt/remaining_vi.json`
 - ⏳ `scripts/spider/phase4_finetune/02_finetune.py`

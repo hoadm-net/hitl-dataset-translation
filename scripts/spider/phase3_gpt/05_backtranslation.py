@@ -6,7 +6,7 @@ depend on a downstream NL2SQL model.
 
 Method
 ──────
-  question_vi (R0–R5)
+  question_vi (R1–R7)
       ↓  Helsinki-NLP/opus-mt-vi-en  (MarianMT, ~300 MB, CPU/GPU)
   question_en_back
       ↓  multilingual-e5-large cosine similarity vs original question
@@ -19,12 +19,12 @@ Rationale
   This metric does NOT require query execution or a fine-tuned NL2SQL model.
 
   Known caveat: both this metric and direct similarity mildly favor
-  literal translations (R0).  Any advantage of R1–R5 here is a conservative
+  literal translations (R1).  Any advantage of R3–R7 here is a conservative
   lower bound.  Ground-truth validation of H1 requires Phase 5 (EX).
 
 Inputs
 ──────
-  data/spider/gpt/dev_rounds/round_{k}/translations.json  (R0-R5)
+  data/spider/gpt/dev_rounds/round_{k}/translations.json  (R1-R7)
 
 Outputs → data/spider/gpt/analysis/
   backtrans_items.json     per-item per-round back-translation + scores
@@ -33,7 +33,7 @@ Outputs → data/spider/gpt/analysis/
 Usage
 ─────
   python scripts/spider/phase3_gpt/05_backtranslation.py
-  python scripts/spider/phase3_gpt/05_backtranslation.py --rounds 0 1 --batch-size 64
+  python scripts/spider/phase3_gpt/05_backtranslation.py --rounds 1 3 --batch-size 64
   python scripts/spider/phase3_gpt/05_backtranslation.py --force
 """
 
@@ -76,8 +76,8 @@ from utils.similarity import compute_similarities_batch  # noqa: E402
 DEV_ROUNDS_DIR = ROOT / "data/spider/gpt/dev_rounds"
 OUT_DIR        = ROOT / "data/spider/gpt/analysis"
 
-ROUNDS             = list(range(6))
-CONTROL_ROUND_LABEL = "0_5"   # Round 0.5: GPT-exemplar control group
+ROUNDS             = [1, 3, 4, 5, 6, 7]  # R1=zero-shot, R3-R7=human few-shot (R2=GPT-ctrl)
+CONTROL_ROUND_LABEL = "2"   # Round 2: GPT-exemplar control group
 VI_EN_MODEL        = "Helsinki-NLP/opus-mt-vi-en"
 DEFAULT_BATCH_SIZE = 32
 
@@ -149,7 +149,7 @@ def compute_round(
 ) -> tuple[list[str], list[float], list[float]]:
     """
     Returns back-translated texts and e5 similarity scores for one round.
-    k can be an int (0-5) or the string "0_5" for the control group.
+    k can be an int (1,3-7) or the string "2" for the control group.
     Also returns chrF if sacrebleu is available.
     """
     path = DEV_ROUNDS_DIR / f"round_{k}" / "translations.json"
@@ -192,13 +192,13 @@ def main() -> None:
     )
     parser.add_argument(
         "--rounds", nargs="+", type=int, default=ROUNDS,
-        help="Which rounds to process (default: 0 1 2 3 4 5).",
+        help="Which rounds to process (default: 1 3 4 5 6 7).",
     )
     parser.add_argument(
         "--include-control", action="store_true",
         help=(
-            "Also process Round 0.5 (GPT-exemplar control group). "
-            "Requires round_0_5/translations.json to exist first "
+            "Also process Round 2 (GPT-exemplar control group). "
+            "Requires round_2/translations.json to exist first "
             "(run: python 02_translate_dev.py --control)."
         ),
     )
@@ -316,26 +316,26 @@ def main() -> None:
             **({"chrf_mean": round(float(np.mean(chrf_vals)), 2)} if chrf_vals else {}),
         }
 
-    # Pairwise Wilcoxon: R0 vs Rk on back-translation e5 sim
+    # Pairwise Wilcoxon: R1 vs Rk on back-translation e5 sim
     comparisons: dict[str, dict] = {}
-    if 0 in sim_by_round:
-        sim_r0 = sim_by_round[0]
+    if 1 in sim_by_round:
+        sim_r1 = sim_by_round[1]
         for k in all_present_labels:
-            if k == 0:
+            if k == 1:
                 continue
             sim_rk = sim_by_round[k]
-            label  = f"R0_vs_R{k}"
-            _, p   = _wilcoxon_safe(sim_r0, sim_rk)
+            label  = f"R1_vs_R{k}"
+            _, p   = _wilcoxon_safe(sim_r1, sim_rk)
             comparisons[label] = {
-                "bt_e5_sim_R0": round(float(np.mean(sim_r0)), 4),
+                "bt_e5_sim_R1": round(float(np.mean(sim_r1)), 4),
                 "bt_e5_sim_Rk": round(float(np.mean(sim_rk)), 4),
-                "mean_diff":    round(float(np.mean([b - a for a, b in zip(sim_r0, sim_rk)])), 4),
+                "mean_diff":    round(float(np.mean([b - a for a, b in zip(sim_r1, sim_rk)])), 4),
                 "wilcoxon_p":   round(float(p), 4),
                 "significant":  bool(p < 0.05),
-                "direction":    "R0>Rk" if float(np.mean(sim_r0)) > float(np.mean(sim_rk)) else "Rk>R0",
+                "direction":    "R1>Rk" if float(np.mean(sim_r1)) > float(np.mean(sim_rk)) else "Rk>R1",
                 **({
                     "control_note": (
-                        "GPT-translated exemplars at 5%. Compare with R0_vs_R1 "
+                        "GPT-translated exemplars at 5%. Compare with R1_vs_R3 "
                         "(human-translated) to isolate human quality benefit."
                     )
                 } if k == CONTROL_ROUND_LABEL else {}),
@@ -351,11 +351,7 @@ def main() -> None:
         "model":              VI_EN_MODEL,
         "metric":             "back_translation_e5_similarity (bt_e5_sim)",
         "aggregate_by_round": aggregate,
-        "pairwise_R0_vs_Rk":  comparisons,
-        "model":              VI_EN_MODEL,
-        "metric":             "back_translation_e5_similarity (bt_e5_sim)",
-        "aggregate_by_round": aggregate,
-        "pairwise_R0_vs_Rk":  comparisons,
+        "pairwise_R1_vs_Rk":  comparisons,
         "trend_spearman": {
             "r":           round(float(rho), 4),
             "p":           round(float(p_trend), 4),
@@ -389,11 +385,11 @@ def main() -> None:
 
     if comparisons:
         print()
-        print(f"  Wilcoxon (R0 vs Rk on bt_e5_sim):")
+        print(f"  Wilcoxon (R1 vs Rk on bt_e5_sim):")
         for cmp_key, c in comparisons.items():
             sig = "✓ p<.05" if c["significant"] else "  n.s. "
             print(
-                f"    {cmp_key}: R0={c['bt_e5_sim_R0']:.4f}  Rk={c['bt_e5_sim_Rk']:.4f}"
+                f"    {cmp_key}: R1={c['bt_e5_sim_R1']:.4f}  Rk={c['bt_e5_sim_Rk']:.4f}"
                 f"  Δ={c['mean_diff']:+.4f}  p={c['wilcoxon_p']:.4f}  {sig}"
             )
 

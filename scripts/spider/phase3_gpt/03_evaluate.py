@@ -49,9 +49,9 @@ EVAL_DIR         = GPT_DIR / "eval"
 EXTRACTED_TRAIN  = ROOT / "data/spider/extracted/train.json"
 TABLES_JSON      = ROOT / "data/spider/tables.json"
 DB_DIR           = ROOT / "data/spider/database"
-EVAL_IDS_SOURCE  = GPT_DIR / "round_5/samples_with_fewshot.json"
+EVAL_IDS_SOURCE  = GPT_DIR / "round_7/samples_with_fewshot.json"
 
-ROUNDS           = list(range(6))
+ROUNDS           = [1, 3, 4, 5, 6, 7]  # R1=zero-shot, R3-R7=human few-shot
 SEED_PERCENTS    = [0, 5, 10, 15, 20, 25]
 MODEL            = "gpt-5.4-nano"
 FLOAT_TOL        = 1e-3

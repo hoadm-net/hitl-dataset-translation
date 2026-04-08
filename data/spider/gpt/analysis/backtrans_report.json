@@ -2,98 +2,98 @@
   "model": "Helsinki-NLP/opus-mt-vi-en",
   "metric": "back_translation_e5_similarity (bt_e5_sim)",
   "aggregate_by_round": {
-    "round_0": {
-      "round": 0,
+    "round_1": {
+      "round": 1,
       "n": 1034,
       "bt_e5_sim_mean": 0.932,
       "bt_e5_sim_std": 0.0514
     },
-    "round_1": {
-      "round": 1,
+    "round_3": {
+      "round": 3,
       "n": 1034,
       "bt_e5_sim_mean": 0.9392,
       "bt_e5_sim_std": 0.046
     },
-    "round_2": {
-      "round": 2,
+    "round_4": {
+      "round": 4,
       "n": 1034,
       "bt_e5_sim_mean": 0.9402,
       "bt_e5_sim_std": 0.0455
     },
-    "round_3": {
-      "round": 3,
+    "round_5": {
+      "round": 5,
       "n": 1034,
-      "bt_e5_sim_mean": 0.9406,
-      "bt_e5_sim_std": 0.044
+      "bt_e5_sim_mean": 0.9405,
+      "bt_e5_sim_std": 0.0439
     },
-    "round_4": {
-      "round": 4,
+    "round_6": {
+      "round": 6,
       "n": 1034,
       "bt_e5_sim_mean": 0.9416,
       "bt_e5_sim_std": 0.0445
     },
-    "round_5": {
-      "round": 5,
+    "round_7": {
+      "round": 7,
       "n": 1034,
       "bt_e5_sim_mean": 0.9418,
       "bt_e5_sim_std": 0.0443
     },
-    "round_0_5": {
-      "round": "0_5",
+    "round_2": {
+      "round": "2",
       "n": 1034,
       "bt_e5_sim_mean": 0.9276,
       "bt_e5_sim_std": 0.0489
     }
   },
-  "pairwise_R0_vs_Rk": {
-    "R0_vs_R1": {
-      "bt_e5_sim_R0": 0.932,
+  "pairwise_R1_vs_Rk": {
+    "R1_vs_R3": {
+      "bt_e5_sim_R1": 0.932,
       "bt_e5_sim_Rk": 0.9392,
       "mean_diff": 0.0072,
       "wilcoxon_p": 1.0,
       "significant": false,
-      "direction": "Rk>R0"
+      "direction": "Rk>R1"
     },
-    "R0_vs_R2": {
-      "bt_e5_sim_R0": 0.932,
+    "R1_vs_R4": {
+      "bt_e5_sim_R1": 0.932,
       "bt_e5_sim_Rk": 0.9402,
       "mean_diff": 0.0082,
       "wilcoxon_p": 1.0,
       "significant": false,
-      "direction": "Rk>R0"
+      "direction": "Rk>R1"
     },
-    "R0_vs_R3": {
-      "bt_e5_sim_R0": 0.932,
-      "bt_e5_sim_Rk": 0.9406,
-      "mean_diff": 0.0086,
+    "R1_vs_R5": {
+      "bt_e5_sim_R1": 0.932,
+      "bt_e5_sim_Rk": 0.9405,
+      "mean_diff": 0.0085,
       "wilcoxon_p": 1.0,
       "significant": false,
-      "direction": "Rk>R0"
+      "direction": "Rk>R1"
     },
-    "R0_vs_R4": {
-      "bt_e5_sim_R0": 0.932,
+    "R1_vs_R6": {
+      "bt_e5_sim_R1": 0.932,
       "bt_e5_sim_Rk": 0.9416,
       "mean_diff": 0.0096,
       "wilcoxon_p": 1.0,
       "significant": false,
-      "direction": "Rk>R0"
+      "direction": "Rk>R1"
     },
-    "R0_vs_R5": {
-      "bt_e5_sim_R0": 0.932,
+    "R1_vs_R7": {
+      "bt_e5_sim_R1": 0.932,
       "bt_e5_sim_Rk": 0.9418,
       "mean_diff": 0.0098,
       "wilcoxon_p": 1.0,
       "significant": false,
-      "direction": "Rk>R0"
+      "direction": "Rk>R1"
     },
-    "R0_vs_R0_5": {
-      "bt_e5_sim_R0": 0.932,
+    "R1_vs_R2": {
+      "bt_e5_sim_R1": 0.932,
       "bt_e5_sim_Rk": 0.9276,
       "mean_diff": -0.0044,
       "wilcoxon_p": 1.0,
       "significant": false,
-      "direction": "R0>Rk",
-      "control_note": "GPT-translated exemplars at 5%. Compare with R0_vs_R1 (human-translated) to isolate human quality benefit."
+      "direction": "R1>Rk",
+      "control_note": "GPT-translated exemplars at 5%. Compare with R1_vs_R3 (human-translated) to isolate human quality benefit."
     }
   },
   "trend_spearman": {

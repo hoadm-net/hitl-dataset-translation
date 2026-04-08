@@ -19,7 +19,7 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 THRESHOLD = 0.75
-ROUNDS = list(range(6))
+ROUNDS = [1, 3, 4, 5, 6, 7]  # R1=zero-shot, R3-R7=human few-shot (archived pool)
 ROOT = Path(__file__).resolve().parents[3]
 GPT_DIR = ROOT / "data/spider/gpt"
 MODEL_NAME = "intfloat/multilingual-e5-large"

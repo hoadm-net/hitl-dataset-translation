@@ -1,19 +1,28 @@
 """
 Phase 3 — Spider: Translate Dev Set at Each Round (BKD exemplar selection)
 
-For each round k (0-5):
+For each round k (1-7, excluding 2):
   - Input  : data/spider/extracted/dev.json (1,034 items — held-out)
-  - Seed   : data/spider/manual/L{k}_greedy_vi.json  (empty for Round 0)
+  - Seed   : data/spider/manual/L{seed}_greedy_vi.json  (empty for Round 1 zero-shot)
   - Select : BKD-Select — MMR (α=0.7, β=0.3), k=3 exemplars, DB penalty λ=0.1
   - Output : data/spider/gpt/dev_rounds/round_{k}/translations.json
 
 Dev embeddings cached at : data/spider/extracted/dev_embeddings_e5.npz
 Seed embeddings cached at: data/spider/manual/seed_embeddings_e5.npz
 
+Round labeling:
+  R1 = zero-shot (no seed)
+  R2 = GPT-exemplar control  (--control flag,  seed  = GPT-translated L1)
+  R3 = BKD L1 seed  (5% human)
+  R4 = BKD L2 seed  (10% human)
+  R5 = BKD L3 seed  (15% human)
+  R6 = BKD L4 seed  (20% human)
+  R7 = BKD L5 seed  (25% human)
+
 Usage:
-    python 02_translate_dev.py --round 0   # zero-shot
-    python 02_translate_dev.py --round 3   # BKD with L3 seed
-    python 02_translate_dev.py --all       # run all 6 rounds sequentially
+    python 02_translate_dev.py --round 1   # zero-shot
+    python 02_translate_dev.py --round 3   # BKD with L1 seed
+    python 02_translate_dev.py --all       # run all rounds sequentially
 """
 
 from __future__ import annotations
@@ -45,14 +54,19 @@ OUT_BASE        = ROOT / "data/spider/gpt/dev_rounds"
 TABLES_JSON     = str(ROOT / "data/spider/tables.json")
 PROMPTS_DIR     = Path(__file__).parent / "prompts"
 
-# ── Round 0.5 — GPT control group paths ─────────────────────────────────────
+# ── Round 2 — GPT control group paths ──────────────────────────────────────────────
 # L1 items translated zero-shot by GPT (no human input) → used as BKD exemplars
 # to isolate whether RQ1 improvement comes from (a) human quality or (b) any few-shot
-GPT_CTRL_DIR       = ROOT / "data/spider/gpt/round_0_5"
+GPT_CTRL_DIR       = ROOT / "data/spider/gpt/round_2"
 GPT_CTRL_SEED_FILE = GPT_CTRL_DIR / "gpt_L1_vi.json"
 GPT_CTRL_EMB_CACHE = GPT_CTRL_DIR / "gpt_L1_emb_e5.npz"
 GPT_CTRL_CKPT      = GPT_CTRL_DIR / "gpt_L1_checkpoint.json"
 L1_EXTRACT_PATH    = ROOT / "data/spider/extracted/seeds/L1_greedy.json"
+
+# ── Round → seed level mapping ───────────────────────────────────────────────────
+# R1=0% seed, R3=5%(L1), R4=10%(L2), R5=15%(L3), R6=20%(L4), R7=25%(L5)
+SEED_LEVEL_MAP = {1: 0, 3: 1, 4: 2, 5: 3, 6: 4, 7: 5}  # round k → L{seed} number
+ALL_ROUNDS     = [1, 3, 4, 5, 6, 7]                      # all non-control rounds
 
 # ── Hyper-parameters ────────────────────────────────────────────────────────
 FEW_SHOT_K       = 3
@@ -542,17 +556,17 @@ def main() -> None:
     )
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument(
-        "--round", "-r", type=int, choices=range(0, 6), metavar="K",
-        help="Round number (0 = zero-shot, 1-5 = use L{K}_greedy_vi.json as seed)",
+        "--round", "-r", type=int, choices=ALL_ROUNDS, metavar="K",
+        help="Round number (1=zero-shot, 3-7=use L{seed}_greedy_vi.json as seed)",
     )
     group.add_argument(
         "--all", action="store_true",
-        help="Run all 6 rounds sequentially (0 → 5)",
+        help="Run all rounds sequentially (1, 3, 4, 5, 6, 7)",
     )
     group.add_argument(
         "--control", action="store_true",
         help=(
-            "Round 0.5 control group: zero-shot GPT translate L1 items, "
+            "Round 2 control group: zero-shot GPT translate L1 items, "
             "then use those GPT-translated exemplars for dev set translation. "
             "Isolates human quality benefit vs any few-shot benefit for RQ1."
         ),
@@ -600,7 +614,7 @@ def main() -> None:
 
     if args.control:
         print(f"\n{'='*60}")
-        print("Round 0.5 — Control: GPT-translated exemplars at 5%")
+        print("Round 2 — Control: GPT-translated exemplars at 5%")
         print(f"{'='*60}")
         seed, seed_by_class, seed_id_to_emb, quality_scores_gpt = prepare_gpt_control_seed(
             dry_run=args.dry_run,
@@ -612,28 +626,29 @@ def main() -> None:
             seed_by_class=seed_by_class,
             seed_id_to_emb=seed_id_to_emb,
             quality_scores=quality_scores_gpt,
-            round_k="0_5",
+            round_k="2",
             dry_run=args.dry_run,
             force=args.force,
             out_suffix=args.out_suffix,
         )
         return
 
-    rounds = list(range(0, 6)) if args.all else [args.round]
+    rounds = ALL_ROUNDS if args.all else [args.round]
 
     for k in rounds:
+        seed_level = SEED_LEVEL_MAP[k]
         print(f"\n{'='*60}")
-        print(f"Round {k} — seed: {'zero-shot' if k == 0 else f'L{k}_greedy_vi.json'}")
+        print(f"Round {k} — seed: {'zero-shot' if seed_level == 0 else f'L{seed_level}_greedy_vi.json'}")
         print(f"{'='*60}")
 
         # ── Load seed ─────────────────────────────────────────────────────
         seed: list[dict] = []
-        if k > 0:
-            seed_path = SEED_DIR / f"L{k}_greedy_vi.json"
+        if seed_level > 0:
+            seed_path = SEED_DIR / f"L{seed_level}_greedy_vi.json"
             if not seed_path.exists():
                 sys.exit(f"[main] Seed file not found: {seed_path}")
             seed = json.load(seed_path.open(encoding="utf-8"))
-            print(f"[main] Seed L{k}: {len(seed)} items")
+            print(f"[main] Seed L{seed_level}: {len(seed)} items")
 
         seed_id_to_emb = (
             _load_or_compute_embeddings(seed, SEED_EMB_CACHE, desc="seed items")
