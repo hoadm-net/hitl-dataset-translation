@@ -103,27 +103,27 @@ Vietnamese: {vietnamese_translation}
 
 ## 5. Scripts
 
-### `02_translate_dev.py` — main translation script
+### `01_translate_dev.py` — main translation script
 
 ```bash
 # Single round
-python scripts/spider/phase3_gpt/02_translate_dev.py --round 1
-python scripts/spider/phase3_gpt/02_translate_dev.py --round 3
+python scripts/spider/phase3_gpt/01_translate_dev.py --round 1
+python scripts/spider/phase3_gpt/01_translate_dev.py --round 3
 
 # Control group (Round 2)
-python scripts/spider/phase3_gpt/02_translate_dev.py --control
+python scripts/spider/phase3_gpt/01_translate_dev.py --control
 
 # All rounds sequentially (R1, R3, R4, R5, R6, R7)
-python scripts/spider/phase3_gpt/02_translate_dev.py --all
+python scripts/spider/phase3_gpt/01_translate_dev.py --all
 
 # Dry run: print BKD exemplar stats per round without calling GPT
-python scripts/spider/phase3_gpt/02_translate_dev.py --all --dry-run
+python scripts/spider/phase3_gpt/01_translate_dev.py --all --dry-run
 
 # Overwrite existing output
-python scripts/spider/phase3_gpt/02_translate_dev.py --round 3 --force
+python scripts/spider/phase3_gpt/01_translate_dev.py --round 3 --force
 
 # Smoke test (first N items only)
-python scripts/spider/phase3_gpt/02_translate_dev.py --round 3 --n 50
+python scripts/spider/phase3_gpt/01_translate_dev.py --round 3 --n 50
 ```
 
 Output per round: `data/spider/gpt/dev_rounds/round_{k}/`
@@ -133,14 +133,14 @@ Output per round: `data/spider/gpt/dev_rounds/round_{k}/`
 
 See [docs/bkd_select.md](bkd_select.md) for the QF-BKD exemplar selection algorithm.
 
-### `05_backtranslation.py` — back-translation fidelity
+### `03_backtranslation.py` — back-translation fidelity
 
 Computes `bt_e5_sim` per item per round as the primary hypothesis-agnostic metric for RQ1/RQ2. Does not require query execution or a NL2SQL model.
 
 ```bash
-python scripts/spider/phase3_gpt/05_backtranslation.py
-python scripts/spider/phase3_gpt/05_backtranslation.py --rounds 1 3 --batch-size 64
-python scripts/spider/phase3_gpt/05_backtranslation.py --force
+python scripts/spider/phase3_gpt/03_backtranslation.py
+python scripts/spider/phase3_gpt/03_backtranslation.py --rounds 1 3 --batch-size 64
+python scripts/spider/phase3_gpt/03_backtranslation.py --force
 ```
 
 Method: `question_vi` → VI→EN via `Helsinki-NLP/opus-mt-vi-en` → e5 cosine similarity of back-translated EN vs original EN.
@@ -149,10 +149,10 @@ Output: `data/spider/gpt/analysis/`
 - `backtrans_items.json` — per-item per-round `bt_e5_sim` + back-translated text
 - `backtrans_report.json` — aggregate statistics, pairwise R1-vs-Rk Wilcoxon, Spearman trend
 
-### `06_prove_improvement.py` — saturation & hypothesis tests
+### `04_prove_improvement.py` — saturation & hypothesis tests
 
 ```bash
-python scripts/spider/phase3_gpt/06_prove_improvement.py
+python scripts/spider/phase3_gpt/04_prove_improvement.py
 ```
 
 Analyses run on `backtrans_items.json`:
@@ -164,10 +164,10 @@ Analyses run on `backtrans_items.json`:
 
 Output: `data/spider/gpt/analysis/improvement_report.json`, `improvement_summary.txt`
 
-### `07_lexical_localization.py` — Lexical Localization Rate (LLR)
+### `05_lexical_localization.py` — Lexical Localization Rate (LLR)
 
 ```bash
-python scripts/spider/phase3_gpt/07_lexical_localization.py
+python scripts/spider/phase3_gpt/05_lexical_localization.py
 ```
 
 Measures how naturally GPT localizes 42 domain terms (e.g. `age` → `tuổi`, `singer` → `ca sĩ`) across rounds. LLR = fraction of localizable source terms that are translated into Vietnamese rather than kept as English — a higher LLR means a more natural, less technical translation.
@@ -189,9 +189,9 @@ Two complementary dimensions are measured:
 | Dimension | Metric | Tool | What it proves |
 |---|---|---|---|
 | **Fidelity** | `e5_sim`, `bt_e5_sim` | multilingual-e5-large + opus-vi-en | Translation preserves semantic content across rounds |
-| **Naturalness** | LLR, Hedging rate | `07_lexical_localization.py` | Human seeds push GPT toward fully Vietnamese phrasing |
+| **Naturalness** | LLR, Hedging rate | `05_lexical_localization.py` | Human seeds push GPT toward fully Vietnamese phrasing |
 
-EC (`03_evaluate.py`) is collected but not used as a core claim metric — its range across rounds is only Δ=0.011 (71.0%–72.2%), providing a stability check but no directional signal.
+EC (`02_evaluate.py`) is collected but not used as a core claim metric — its range across rounds is only Δ=0.011 (71.0%–72.2%), providing a stability check but no directional signal.
 
 ---
 
@@ -302,4 +302,4 @@ BIRD Phase 3 follows the same pipeline with two differences:
 1. The prompt `example_block.txt` adds `Evidence` and `Evidence (VI)` fields alongside the question–SQL pair.
 2. Both `question` and `evidence` are jointly embedded (concatenated) for BKD similarity computation.
 
-Script: `scripts/bird/phase3_gpt/02_translate_dev.py` (to be implemented).
+Script: `scripts/bird/phase3_gpt/01_translate_dev.py` (to be implemented).
