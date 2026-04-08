@@ -77,7 +77,7 @@ SIM_THRESHOLD    = 0.75
 CHECKPOINT_EVERY = 10
 
 # Quality-Filtered BKD-Select (QF-BKD)
-# Phase 2 labse_score threshold — prefer candidates with score >= this.
+# Phase 2 e5_sim threshold — prefer candidates with score >= this.
 # Hard filter: if enough quality candidates (>= FEW_SHOT_K) exist for the
 # same sql_class, use ONLY those.  Otherwise fall back to the full class pool.
 # Quality weighting: relevance score is multiplied by quality_weight ∈ [0.7, 1.2]
@@ -93,13 +93,13 @@ SQL_CLASS_COMPLEXITY = [
 # ── Quality helpers ─────────────────────────────────────────────────────────
 
 def _load_quality_scores() -> dict[str, float]:
-    """Return {item_id: labse_score} from Phase 2 quality annotations."""
+    """Return {item_id: similarity_score} from Phase 2 quality annotations."""
     if not ANNOTATIONS_PATH.exists():
         print("[quality] annotations_with_scores.json not found — quality weighting disabled.")
         return {}
     records = json.loads(ANNOTATIONS_PATH.read_text(encoding="utf-8"))
-    mapping = {r["id"]: float(r.get("labse_score", QUALITY_THRESHOLD)) for r in records}
-    print(f"[quality] Loaded {len(mapping)} labse scores from Phase 2 annotations.")
+    mapping = {r["id"]: float(r.get("e5_sim", QUALITY_THRESHOLD)) for r in records}
+    print(f"[quality] Loaded {len(mapping)} similarity scores from Phase 2 annotations.")
     return mapping
 
 
@@ -158,9 +158,9 @@ def select_bkd(
     """Quality-Filtered BKD-Select (QF-BKD).
 
     Improvement over vanilla BKD: prefer high-quality human translations
-    (labse_score >= QUALITY_THRESHOLD) as candidates before falling back to
+    (e5_sim >= QUALITY_THRESHOLD) as candidates before falling back to
     the full pool.  MMR relevance is additionally weighted by each candidate's
-    labse_score so that better translations score higher during greedy selection.
+    similarity score so that better translations score higher during greedy selection.
 
     Monotonic guarantee: as the seed pool grows across rounds (R1→R5), more
     quality candidates per sql_class become available, so the 3 selected
@@ -279,7 +279,7 @@ def _dry_run_report(
     if exemplar_qualities:
         mean_q = sum(exemplar_qualities) / len(exemplar_qualities)
         pct_hi = sum(1 for q in exemplar_qualities if q >= QUALITY_THRESHOLD) / len(exemplar_qualities)
-        print(f"  exemplar mean labse  : {mean_q:.4f}")
+        print(f"  exemplar mean sim    : {mean_q:.4f}")
         print(f"  exemplar pct quality : {100*pct_hi:.1f}%")
         print(f"  cross-class fallback : {cross_class_count}/{len(dev_items)} items")
 
@@ -364,7 +364,7 @@ def prepare_gpt_control_seed(
 
     Returns (seed, seed_by_class, seed_id_to_emb, quality_scores_gpt).
     quality_scores_gpt maps item_id → e5 similarity_score (proxy for QF-BKD
-    instead of human labse_score, since these are GPT-produced translations).
+    instead of human similarity_score, since these are GPT-produced translations).
     """
     GPT_CTRL_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -589,7 +589,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    # ── Load quality scores (Phase 2 labse) ─────────────────────────────
+    # ── Load quality scores (Phase 2 e5_sim) ──────────────────────────────
     quality_scores = _load_quality_scores()
 
     # ── Load dev set ──────────────────────────────────────────────────────

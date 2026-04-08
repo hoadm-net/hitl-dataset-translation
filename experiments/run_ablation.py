@@ -3,7 +3,7 @@ Ablation Experiment Runner
 
 Orchestrates the seed-ratio ablation study (Research Question 2).
 For each combination of (dataset, seed_ratio, seed_strategy, run_id),
-runs Phase 2 seed sampling → Phase 3 GPT translation → LaBSE quality eval.
+runs Phase 2 seed sampling → Phase 3 GPT translation → similarity quality eval.
 
 Usage:
     python experiments/run_ablation.py --config experiments/configs/ablation.yaml
@@ -18,7 +18,7 @@ Output structure:
                 └── run_{run_id}/
                     ├── seed.json          # sampled seed subset
                     ├── translations.json  # GPT-translated samples
-                    └── eval.json          # LaBSE scores + summary stats
+                    └── eval.json          # similarity scores + summary stats
 """
 
 # TODO: Implement after Phase 2 and Phase 3 scripts are complete.

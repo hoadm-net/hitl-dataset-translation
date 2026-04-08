@@ -46,7 +46,7 @@ n_runs_random: 3
 n_runs_greedy: 1   # deterministic
 
 # Quality thresholds
-labse_threshold: 0.85   # minimum LaBSE score to accept a GPT translation
+similarity_threshold: 0.85   # minimum similarity score to accept a GPT translation
 
 # GPT settings
 gpt_model: gpt-5.4-nano

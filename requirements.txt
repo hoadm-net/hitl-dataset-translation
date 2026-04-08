@@ -8,7 +8,7 @@ pyyaml>=6.0.1
 pandas>=2.0.0
 numpy>=1.26.0
 
-# Translation quality — LaBSE semantic similarity
+# Translation quality — multilingual E5 similarity
 sentence-transformers>=3.0.0
 torch>=2.2.0
 

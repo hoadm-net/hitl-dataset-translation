@@ -74,7 +74,7 @@ plan/
   todo.md               full implementation checklist
 scripts/
   utils/                shared utilities (sampler, sql_validator, gpt_client,
-                          labse, schema_loader, filter_level)
+                          similarity, schema_loader, filter_level)
   spider/               Spider-specific phase scripts (phase1–5)
   bird/                 BIRD-specific phase scripts (phase1–5)
 ```

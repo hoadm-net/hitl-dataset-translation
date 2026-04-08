@@ -1,6 +1,6 @@
 """
 One-off migration: recompute similarity_score for all Phase 3 Spider translation
-outputs using intfloat/multilingual-e5-large (replacing historical LaBSE scores).
+outputs using intfloat/multilingual-e5-large (replacing historical similarity scores).
 
 Strategy: deduplicate all unique EN/VI texts across rounds, encode once,
 map back to each item — avoids redundant computation on shared pool items.

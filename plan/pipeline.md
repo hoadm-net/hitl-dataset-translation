@@ -187,8 +187,7 @@ similarity_threshold: 0.75   # multilingual-e5-large; flag for manual review if 
 > | 6 | L4 20% | 3.1% | 0.8673 |
 > | 7 | L5 25% | 3.8% | 0.8603 |
 >
-> Note: scores above reflect LaBSE (historical; Phase 3 Spider already executed).
-> Subsequent phases use multilingual-e5-large.
+> Note: scores above use multilingual-e5-large similarity (Phase 3 Spider already executed).
 >
 > multilingual-e5-large alone shows near-plateau on the pool; the dev-set
 > back-translation track (see Translation Quality Evaluation below) is the
