@@ -184,14 +184,19 @@ Output: `data/spider/gpt/analysis/improvement_report.json`, `improvement_summary
 
 ### Evidence framework
 
-Two complementary dimensions are measured:
+Three metrics form a complementary triangle of evidence:
 
-| Dimension | Metric | Tool | What it proves |
-|---|---|---|---|
-| **Fidelity** | `e5_sim`, `bt_e5_sim` | multilingual-e5-large + opus-vi-en | Translation preserves semantic content across rounds |
-| **Naturalness** | LLR, Hedging rate | `04_lexical_localization.py` | Human seeds push GPT toward fully Vietnamese phrasing |
+| Metric | Trend across rounds | What it proves |
+|---|---|---|
+| `bt_e5_sim` | ↑ 0.932 → 0.942 | Semantic content preserved and improves with human seeds |
+| `LLR` | ↑ 0.872 → 0.920 | Translation becomes more natural, less English-heavy |
+| `EC` (Qwen 2.5 Coder 7B) | ≈ flat ~71% | Downstream NL2SQL utility unaffected |
 
-EC (`02_evaluate.py`) is collected but not used as a core claim metric — its range across rounds is only Δ=0.011 (71.0%–72.2%), providing a stability check but no directional signal.
+**Core narrative:** as human seed coverage increases, translations become more natural (LLR↑) and more semantically faithful (bt↑), while downstream utility stays stable (EC flat). Naturalness is "free" — it does not trade off fidelity or usability.
+
+**Why EC is supplementary, not primary:** EC measures downstream utility only — it cannot distinguish a natural translation from a technical one. The R2 anomaly demonstrates this clearly: R2 (GPT seeds) has LLR=0.694 (worst naturalness, GPT copies English field names from exemplars) yet EC≈71%, same as all other rounds. EC is insensitive to the naturalization effect that LLR captures. This makes LLR the necessary complement to EC.
+
+EC is re-run with Qwen 2.5 Coder 7B across all 7 rounds including R2 (`02_evaluate.py`). Results are stored in `data/spider/gpt/eval/ec_summary.json` as supplementary evidence.
 
 ---
 
