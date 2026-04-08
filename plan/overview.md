@@ -28,18 +28,18 @@ LLM translation, then fine-tune an open-source model to reduce API dependency.
 
 | # | Question | Answered by |
 |---|---|---|
-| RQ1 | Does HITL seed translation outperform zero-shot LLM? | Phase 3: back-translation similarity + ceiling-corrected Wilcoxon (R0 vs R0.5 vs R1–R5); Phase 5: EX on fine-tuned model |
-| RQ2 | What is the **minimum seed ratio** to bootstrap quality? | Phase 3: back-translation saturation curve (k*=R4, 20% seed); Phase 5: EX(k) ablation |
+| RQ1 | Does HITL seed translation outperform zero-shot LLM? | Phase 3: back-translation similarity + ceiling-corrected Wilcoxon (R1 vs R2 vs R3–R7); Phase 5: EX on fine-tuned model |
+| RQ2 | What is the **minimum seed ratio** to bootstrap quality? | Phase 3: back-translation saturation curve (k*=R6, 20% seed); Phase 5: EX(k) ablation |
 | RQ3 | Can a fine-tuned open-source model replace commercial APIs for the remaining 75%? | Phase 4 OSS model vs GPT-5.4-nano |
 
 > **RQ1 experimental design (locked):**
 > Three-condition comparison isolates the source of improvement:
-> - R0: zero-shot (no exemplars)
-> - R0.5: few-shot with **GPT-translated** exemplars at 5% — control group
-> - R1: few-shot with **human-translated** exemplars at 5%
+> - R1: zero-shot (no exemplars)
+> - R2: few-shot with **GPT-translated** exemplars at 5% — control group
+> - R3: few-shot with **human-translated** exemplars at 5%
 >
-> If bt_sim(R0.5) ≈ bt_sim(R0): improvement requires human-quality exemplars
-> If bt_sim(R0.5) ≈ bt_sim(R1): any few-shot examples suffice (human vs GPT similar)
+> If bt_sim(R2) ≈ bt_sim(R1): improvement requires human-quality exemplars
+> If bt_sim(R2) ≈ bt_sim(R3): any few-shot examples suffice (human vs GPT similar)
 > Either finding is publishable and strengthens the RQ1 answer.
 
 ---

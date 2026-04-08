@@ -106,8 +106,8 @@ VI/EN length ratio mean 1.265 — consistent sentence expansion across all sql_c
 
 ### Execution
 - ⏳ EN baseline: fine-tune + eval on English dev
-- ⏳ VI Rounds 0–5 (greedy): fine-tune + eval on `dev_vi_gpt.json`
-- ⏳ VI Rounds 1–5 (random, 3 seeds): after greedy runs complete
+- ⏳ VI Rounds 1–7 (greedy): fine-tune + eval on `dev_vi_gpt.json`
+- ⏳ VI Rounds 3–7 (random, 3 seeds): after greedy runs complete
 - ⏳ Secondary eval on `dev_vi_oss_round{k}.json` (supplementary analysis)
 
 ---

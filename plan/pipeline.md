@@ -9,7 +9,7 @@ Train set (100%)
 └── Remaining (75% = 6,494)  ← GPT translates ONCE at k*    Phase 4
 
 Dev set (held-out, 1,034 items — Spider / 1,534 — BIRD)
-└── GPT translates at each round k=0…5 using L_k as exemplars  Phase 3
+└── GPT translates at each round k (R1–R7) using L_k as exemplars  Phase 3
                         │
                         ▼
           Back-translation similarity (bt_sim)       ← RQ1/RQ2 proxy
@@ -127,7 +127,7 @@ Produces `L{1..5}_greedy_vi.json` for each dataset.
 
 ## Phase 3 — GPT Translation  ✅ COMPLETE (Spider) / ⏳ BIRD
 
-**Goal:** GPT-5.4-nano translates the **dev set** at each round k = 0…5, using `L_k_vi.json` as few-shot context (BKD-Select, k=3 exemplars). Per-round dev translations serve as the primary evidence for RQ1 and RQ2 via back-translation similarity evaluation.
+**Goal:** GPT-5.4-nano translates the **dev set** at each round (R1–R7), using `L_k_vi.json` as few-shot context (BKD-Select, k=3 exemplars). Per-round dev translations serve as the primary evidence for RQ1 and RQ2 via back-translation similarity evaluation.
 
 ### Round breakdown
 
@@ -162,9 +162,9 @@ few_shot_k: 3               # k=3 balances prompt length and exemplar diversity
 similarity_threshold: 0.75   # multilingual-e5-large; flag for manual review if below — no auto-retry
 ```
 
-> **Round 0 — zero-shot definition:** "zero-shot" means the prompt contains
+> **Round 1 — zero-shot definition:** "zero-shot" means the prompt contains
 > **no translation examples**. The `{database}` schema and `{sql_query}` fields
-> are always present in all rounds including Round 0.
+> are always present in all rounds including Round 1.
 >
 > **Two prompt templates (locked):**
 > - `system.txt` / `user.txt` — used for Rounds 3–7 (few-shot); includes
@@ -278,7 +278,7 @@ for researcher inspection. No sample is dropped automatically.
 
 ### Dev set translation — all rounds (primary evaluation target)
 
-GPT-5.4-nano translates the **dev set at every round k = 0…5**, using `L_k_vi` as
+GPT-5.4-nano translates the **dev set at every round (R1–R7)**, using `L_k_vi` as
 the exemplar pool (BKD-Select, k=3 exemplars). Per-round translations are directly
 compared to measure the effect of increasing seed size on translation quality.
 
@@ -344,8 +344,8 @@ achieves near-optimal GPT translation quality"* (still a publishable finding).
 
 | Test | Purpose |
 |---|---|
-| Bootstrap 95% CI (N=1,000) | Confidence interval on bt_sim difference: R0 vs R1–R5 |
-| Wilcoxon (ceiling-corrected) | Pairwise bt_sim: R0 vs R1–R5, excluding R0 ceiling items (bt_sim ≥ 0.99) |
+| Bootstrap 95% CI (N=1,000) | Confidence interval on bt_sim difference: R1 vs R3–R7 |
+| Wilcoxon (ceiling-corrected) | Pairwise bt_sim: R1 vs R3–R7, excluding R1 ceiling items (bt_sim ≥ 0.99) |
 | Saturation curve R² | Curve fit quality on bt_sim(k); low R² = no saturation trend |
 
 Per-`sql_class` breakdown alongside aggregate results.
@@ -362,25 +362,25 @@ that k* generalises across datasets. BIRD prompt additionally includes `evidence
 scripts/spider/phase3_gpt/
     01_select_samples.py       # BKD exemplar selection (updated from max-min)
     02_translate_dev.py        # translate dev set at each round k using BKD
-                               # --control flag: zero-shot GPT translate L1 → use as exemplars (Round 0.5)
+                               # --control flag: zero-shot GPT translate L1 → use as exemplars (Round 2)
     05_backtranslation.py      # back-translate vi→en, compute bt_e5_sim per round
-                               # --include-control: also process round_0_5
+                               # --include-control: also process round_2
     06_prove_improvement.py    # ceiling-corrected Wilcoxon, saturation curve, per-class
-                               # --include-control: R0 vs R0.5 vs R1 comparison
+                               # --include-control: R1 vs R2 vs R3 comparison
 ```
 
 **Outputs:**
 ```
 data/spider/gpt/dev_rounds/
     round_{k}/translations.json    # per-item: {id, question_vi, similarity_score, flagged}
-    round_0_5/translations.json    # control group: GPT-exemplar few-shot at 5%
+    round_2/translations.json      # control group: GPT-exemplar few-shot at 5%
 
-data/spider/gpt/round_0_5/
+data/spider/gpt/round_2/
     gpt_L1_vi.json                 # zero-shot GPT translations of L1 items (control seed)
 
 data/spider/gpt/analysis/
     backtrans_report.json          # per-round bt_e5_sim mean/std, trend Spearman
-    backtrans_items.json           # per-item × per-round back-translation scores (incl. round_0_5)
+    backtrans_items.json           # per-item × per-round back-translation scores (incl. round_2)
     improvement_report.json        # Wilcoxon results, saturation curve params, per-class
     improvement_summary.txt        # human-readable summary of key findings
 ```
