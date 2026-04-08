@@ -335,38 +335,56 @@
   "ec_on_improved": {
     "R1": {
       "n_improved_bt": 372,
-      "ec_R0_on_improved": 0.7392,
-      "ec_Rk_on_improved": 0.672,
-      "ec_diff_mean": -0.0672,
-      "pct_ec_also_improved": 4.0
+      "ec_R0_on_improved": 0.0,
+      "ec_Rk_on_improved": 0.0,
+      "ec_diff_mean": 0.0,
+      "pct_ec_also_improved": 0.0
     },
     "R2": {
       "n_improved_bt": 380,
-      "ec_R0_on_improved": 0.7395,
-      "ec_Rk_on_improved": 0.6947,
-      "ec_diff_mean": -0.0447,
-      "pct_ec_also_improved": 5.5
+      "ec_R0_on_improved": 0.0,
+      "ec_Rk_on_improved": 0.0,
+      "ec_diff_mean": 0.0,
+      "pct_ec_also_improved": 0.0
     },
     "R3": {
       "n_improved_bt": 384,
-      "ec_R0_on_improved": 0.7292,
-      "ec_Rk_on_improved": 0.6875,
-      "ec_diff_mean": -0.0417,
-      "pct_ec_also_improved": 5.2
+      "ec_R0_on_improved": 0.0,
+      "ec_Rk_on_improved": 0.0,
+      "ec_diff_mean": 0.0,
+      "pct_ec_also_improved": 0.0
     },
     "R4": {
       "n_improved_bt": 402,
-      "ec_R0_on_improved": 0.7313,
-      "ec_Rk_on_improved": 0.7139,
-      "ec_diff_mean": -0.0174,
-      "pct_ec_also_improved": 5.5
+      "ec_R0_on_improved": 0.0,
+      "ec_Rk_on_improved": 0.0,
+      "ec_diff_mean": 0.0,
+      "pct_ec_also_improved": 0.0
     },
     "R5": {
       "n_improved_bt": 374,
-      "ec_R0_on_improved": 0.746,
-      "ec_Rk_on_improved": 0.6925,
-      "ec_diff_mean": -0.0535,
-      "pct_ec_also_improved": 5.3
+      "ec_R0_on_improved": 0.0,
+      "ec_Rk_on_improved": 0.0,
+      "ec_diff_mean": 0.0,
+      "pct_ec_also_improved": 0.0
     }
+  },
+  "control_group_R0_vs_R05_vs_R1": {
+    "n_items": 1034,
+    "mean_bt_R0": 0.932,
+    "mean_bt_R0_5": 0.9276,
+    "mean_bt_R1": 0.9392,
+    "gap_R0_to_R05": -0.0044,
+    "gap_R05_to_R1": 0.0116,
+    "total_gap_R0_to_R1": 0.0072,
+    "pct_gap_from_fewshot": -60.4,
+    "pct_gap_from_human_qual": 160.4,
+    "wilcoxon_R0_vs_R05_p": 0.9996,
+    "wilcoxon_R0_vs_R1_p": 0.0,
+    "wilcoxon_R05_vs_R1_p": 0.0,
+    "R0_vs_R05_significant": false,
+    "R0_vs_R1_significant": true,
+    "R05_vs_R1_significant": true,
+    "interpretation": "If R0.5 ≈ R0: any few-shot context doesn't help; human quality is essential. If R0.5 ≈ R1: any examples help equally (human quality marginal). If R0 < R0.5 < R1: both effects present (expected outcome)."
   }
 }

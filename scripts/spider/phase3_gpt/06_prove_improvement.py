@@ -42,6 +42,7 @@ EC_RESULTS     = ROOT / "data/spider/gpt/eval_qwen/ec_results.json"
 OUT_DIR        = ROOT / "data/spider/gpt/analysis"
 
 ROUNDS = list(range(6))
+CONTROL_ROUND_LABEL = "0_5"   # Round 0.5 GPT-exemplar control group
 SQL_CLASSES = [
     "SET_OP", "NESTED", "GROUP_HAVING", "GROUP_BY", "JOIN_ORDER",
     "JOIN", "ORDER_LIMIT", "AGG_ONLY", "SELECT_WHERE", "SIMPLE",
@@ -88,6 +89,17 @@ def load_bt_items() -> dict[int, dict[str, float]]:
     return result
 
 
+def load_bt_control() -> dict[str, float] | None:
+    """Return {item_id: bt_e5_sim} for round_0_5, or None if not present."""
+    if not BT_ITEMS_PATH.exists():
+        return None
+    raw = json.loads(BT_ITEMS_PATH.read_text(encoding="utf-8"))
+    key = f"round_{CONTROL_ROUND_LABEL}"
+    if key not in raw:
+        return None
+    return {d["id"]: d["bt_e5_sim"] for d in raw[key]}
+
+
 def load_translations() -> dict[int, dict[str, dict]]:
     result = {}
     for k in ROUNDS:
@@ -98,6 +110,8 @@ def load_translations() -> dict[int, dict[str, dict]]:
 
 
 def load_ec() -> dict[str, dict[int, int]]:
+    if not EC_RESULTS.exists():
+        return {}
     raw = json.loads(EC_RESULTS.read_text(encoding="utf-8"))
     result: dict[str, dict[int, int]] = defaultdict(dict)
     for entry in raw:
@@ -459,9 +473,82 @@ def format_summary(report: dict) -> str:
     return "\n".join(lines)
 
 
+# ── Analysis 5: R0 vs R0.5 vs R1 control group comparison ────────────────────
+
+def control_group_analysis(
+    bt: dict[int, dict[str, float]],
+    bt_ctrl: dict[str, float],
+) -> dict:
+    """
+    Compare R0 vs R0.5 (GPT exemplars) vs R1 (human exemplars), all at 5% size.
+
+    Key decomposition:
+      Gap (R0 → R0.5) = benefit of any few-shot context
+      Gap (R0.5 → R1) = benefit of human-quality exemplars specifically
+    """
+    ids = sorted(bt[0].keys())
+    common_ids = [i for i in ids if i in bt_ctrl]
+
+    r0_c   = [bt[0][i]   for i in common_ids]
+    r05_c  = [bt_ctrl[i] for i in common_ids]
+    r1_c   = [bt[1][i]   for i in common_ids]
+
+    _, p_r0_r05 = _wilcoxon_one_sided_greater(r05_c, r0_c)
+    _, p_r0_r1  = _wilcoxon_one_sided_greater(r1_c,  r0_c)
+    _, p_r05_r1 = _wilcoxon_one_sided_greater(r1_c,  r05_c)
+
+    mean_r0   = float(np.mean(r0_c))
+    mean_r05  = float(np.mean(r05_c))
+    mean_r1   = float(np.mean(r1_c))
+
+    total_gap   = mean_r1  - mean_r0
+    fewshot_gap = mean_r05 - mean_r0
+    human_gap   = mean_r1  - mean_r05
+
+    pct_fewshot = round(100 * fewshot_gap / total_gap, 1) if total_gap != 0 else None
+    pct_human   = round(100 * human_gap   / total_gap, 1) if total_gap != 0 else None
+
+    return {
+        "n_items":                 len(common_ids),
+        "mean_bt_R0":              round(mean_r0,  4),
+        "mean_bt_R0_5":            round(mean_r05, 4),
+        "mean_bt_R1":              round(mean_r1,  4),
+        "gap_R0_to_R05":           round(fewshot_gap, 4),
+        "gap_R05_to_R1":           round(human_gap,   4),
+        "total_gap_R0_to_R1":      round(total_gap,   4),
+        "pct_gap_from_fewshot":    pct_fewshot,
+        "pct_gap_from_human_qual": pct_human,
+        "wilcoxon_R0_vs_R05_p":    round(p_r0_r05, 4),
+        "wilcoxon_R0_vs_R1_p":     round(p_r0_r1,  4),
+        "wilcoxon_R05_vs_R1_p":    round(p_r05_r1, 4),
+        "R0_vs_R05_significant":   bool(p_r0_r05 < 0.05),
+        "R0_vs_R1_significant":    bool(p_r0_r1  < 0.05),
+        "R05_vs_R1_significant":   bool(p_r05_r1 < 0.05),
+        "interpretation": (
+            "If R0.5 ≈ R0: any few-shot context doesn't help; human quality is essential. "
+            "If R0.5 ≈ R1: any examples help equally (human quality marginal). "
+            "If R0 < R0.5 < R1: both effects present (expected outcome)."
+        ),
+    }
+
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(
+        description="Prove R1-R5 > R0. Add --include-control for R0 vs R0.5 vs R1 analysis."
+    )
+    parser.add_argument(
+        "--include-control", action="store_true",
+        help=(
+            "Include Round 0.5 (GPT-exemplar control group) in analysis. "
+            "Requires round_0_5 bt_sim scores in backtrans_items.json "
+            "(run: python 05_backtranslation.py --include-control first)."
+        ),
+    )
+    args = parser.parse_args()
+
     print("Loading data...")
     bt           = load_bt_items()
     translations = load_translations()
@@ -485,6 +572,28 @@ def main():
         "per_class_improvement":       pc,
         "ec_on_improved":              ec_imp,
     }
+
+    if args.include_control:
+        print("[5] Control group analysis (R0 vs R0.5 vs R1)...")
+        bt_ctrl = load_bt_control()
+        if bt_ctrl is None:
+            print("  [warn] round_0_5 not found in backtrans_items.json. "
+                  "Run: python 05_backtranslation.py --include-control")
+        else:
+            ctrl = control_group_analysis(bt, bt_ctrl)
+            report["control_group_R0_vs_R05_vs_R1"] = ctrl
+            print(f"\n── Control Group (R0 vs R0.5 vs R1) ──────────────────────────────")
+            print(f"  R0   (zero-shot)       = {ctrl['mean_bt_R0']:.4f}")
+            print(f"  R0.5 (GPT exemplars)   = {ctrl['mean_bt_R0_5']:.4f}  "
+                  f"gap={ctrl['gap_R0_to_R05']:+.4f} "
+                  f"{'sig' if ctrl['R0_vs_R05_significant'] else 'n.s.'}")
+            print(f"  R1   (human exemplars) = {ctrl['mean_bt_R1']:.4f}  "
+                  f"gap from R0.5={ctrl['gap_R05_to_R1']:+.4f} "
+                  f"{'sig' if ctrl['R05_vs_R1_significant'] else 'n.s.'}")
+            print()
+            if ctrl["pct_gap_from_fewshot"] is not None:
+                print(f"  Any few-shot benefit  : {ctrl['pct_gap_from_fewshot']:.1f}% of R0→R1 gain")
+                print(f"  Human quality benefit : {ctrl['pct_gap_from_human_qual']:.1f}% of R0→R1 gain")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_json = OUT_DIR / "improvement_report.json"

@@ -12,10 +12,13 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 - ✅ Extraction with `sql_class` field → `data/spider/extracted/train.json`, `dev.json`
 - ✅ 10-class SQL taxonomy in `sql_validator.py`
 - ✅ Greedy + random sampler in `sampler.py`
-- ✅ Seeds: `partition.json`, `pool_greedy.json`, `L1..L5_greedy.json`, `remaining.json`
-- ✅ Random baseline seeds: `pool_random_{42,123,456}.json`, `L{1..5}_random_*.json`
+- ✅ Pool = L5_greedy (25%) = 2,165 items; subsets `L1..L5_greedy.json`
+- ✅ Remaining (75%) = 6,494 items → `remaining.json`
+- ✅ Random baseline seeds: `L{1..5}_random_{42,123,456}.json`
 - ✅ `filter_level.py`: derive any Lk from a translated L5 file
-- ✅ `docs/phase1.md`: full documentation of Phase 1 design
+
+> Note: `pool_greedy.json` (45%, 3,897 items) is an artifact of the old design
+> and is archived. The current Pool is `L5_greedy.json` (25%).
 
 ---
 
@@ -49,27 +52,11 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 
 ## Phase 3 — GPT Translation  ✅ COMPLETE
 
-### Implementation
-- ✅ `scripts/spider/phase3_gpt/01_select_samples.py`
-  — Intra-Class Diversity Selection (greedy max-min multilingual-e5-large cosine distance); outputs `samples_with_fewshot.json`
-- ✅ `scripts/spider/phase3_gpt/02_translate.py`
-  — GPT-5.4-nano, checkpoint/resume, multilingual-e5-large flag-only (< 0.75), dual zero-shot/few-shot templates
-  — `--out-dir` flag for flexible output directory
-
-### Execution
-- ✅ Round 0 (`round_0/`, 1,732 items) — zero-shot, clean template (`system_zeroshot.txt`)
-  - Note: `round_0_deprecated/` contains 3,897-item run with old broken template (archived)
-- ✅ Round 1 (`round_1/`, 3,464 items) — few-shot with L1 seed (5%)
-- ✅ Round 2 (`round_2/`, 3,031 items) — few-shot with L2 seed (10%)
-- ✅ Round 3 (`round_3/`, 2,598 items) — few-shot with L3 seed (15%)
-- ✅ Round 4 (`round_4/`, 2,165 items) — few-shot with L4 seed (20%)
-- ✅ Round 5 (`round_5/`, 1,732 items) — few-shot with L5 seed (25%)
-
-### Dev-Set Translation (QF-BKD, 1034 items × 6 rounds)
-- ✅ `scripts/spider/phase3_gpt/02_translate_dev.py` — QF-BKD exemplar selection fixed + wired
-  — Outputs: `data/spider/gpt/dev_rounds/round_{0-5}/translations.json`
-  — Fields: question_vi, similarity_score, exemplar_mean_quality, num_exemplars
-  — exemplar_mean_quality trend: R1=0.9074 → R5=0.9204 (pool growth confirmed)
+### Dev-Set Translation (BKD-Select, 1,034 items × 7 rounds)
+- ✅ Round 0 (zero-shot): `data/spider/gpt/dev_rounds/round_0/translations.json`
+- ✅ Round 0.5 (GPT exemplar control): `data/spider/gpt/dev_rounds/round_0_5/translations.json`
+  - GPT seed: `data/spider/gpt/round_0_5/gpt_L1_vi.json` (433 items, zero-shot)
+- ✅ Round 1–5: `data/spider/gpt/dev_rounds/round_{1-5}/translations.json`
 
 ### Phase 3 Evaluation  ✅ COMPLETE
 - ✅ `scripts/spider/phase3_gpt/05_backtranslation.py` — Helsinki-NLP/opus-mt-vi-en back-translation
@@ -86,18 +73,14 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 
 ## Phase 4 — Fine-tune OSS Model  ⏳
 
-### Implementation
-- ⏳ `scripts/spider/phase4_finetune/01_merge_and_split.py`
-  — merge `L_k_vi` + `GPT_k_vi` → full pool (45%); split for training
+- ⏳ Translate Remaining 75% (6,494 items) with GPT at k* = R4 using L4_vi as BKD exemplars
+  — Script: `scripts/spider/phase4_finetune/01_translate_remaining.py` (to implement)
+  — Output: `data/spider/gpt/remaining_vi.json`
 - ⏳ `scripts/spider/phase4_finetune/02_finetune.py`
-  — QLoRA fine-tune Qwen2.5-7B-Instruct; after each round translate dev
-    → `data/spider/oss/dev_vi_oss_round{k}.json`
+  — QLoRA fine-tune Qwen2.5-7B-Instruct on L5_vi (2,165) + remaining_vi (6,494)
+  — After fine-tune: translate dev → `data/spider/oss/dev_vi_oss.json`
 - ⏳ `scripts/spider/phase4_finetune/03_evaluate.py`
-  — multilingual-e5-large on `remaining_round{k}_vi.json`; output mean score + flagged list
-
-### Execution (greedy strategy first, then random)
-- ⏳ Round 0 — fine-tune on GPT zero-shot pool; translate remaining
-- ⏳ Round 1 → 5 — fine-tune per round after GPT translation done
+  — multilingual-e5-large on `remaining_vi.json`; output mean score + flagged list
 
 ---
 

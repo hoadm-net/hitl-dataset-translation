@@ -76,8 +76,9 @@ from utils.similarity import compute_similarities_batch  # noqa: E402
 DEV_ROUNDS_DIR = ROOT / "data/spider/gpt/dev_rounds"
 OUT_DIR        = ROOT / "data/spider/gpt/analysis"
 
-ROUNDS            = list(range(6))
-VI_EN_MODEL       = "Helsinki-NLP/opus-mt-vi-en"
+ROUNDS             = list(range(6))
+CONTROL_ROUND_LABEL = "0_5"   # Round 0.5: GPT-exemplar control group
+VI_EN_MODEL        = "Helsinki-NLP/opus-mt-vi-en"
 DEFAULT_BATCH_SIZE = 32
 
 
@@ -140,7 +141,7 @@ def _mcnemar_p(x: list[int], y: list[int]) -> float:
 # ── Core computation ─────────────────────────────────────────────────────────
 
 def compute_round(
-    k: int,
+    k,
     tokenizer: MarianTokenizer,
     model: MarianMTModel,
     device: str,
@@ -148,6 +149,7 @@ def compute_round(
 ) -> tuple[list[str], list[float], list[float]]:
     """
     Returns back-translated texts and e5 similarity scores for one round.
+    k can be an int (0-5) or the string "0_5" for the control group.
     Also returns chrF if sacrebleu is available.
     """
     path = DEV_ROUNDS_DIR / f"round_{k}" / "translations.json"
@@ -193,6 +195,14 @@ def main() -> None:
         help="Which rounds to process (default: 0 1 2 3 4 5).",
     )
     parser.add_argument(
+        "--include-control", action="store_true",
+        help=(
+            "Also process Round 0.5 (GPT-exemplar control group). "
+            "Requires round_0_5/translations.json to exist first "
+            "(run: python 02_translate_dev.py --control)."
+        ),
+    )
+    parser.add_argument(
         "--batch-size", type=int, default=DEFAULT_BATCH_SIZE,
         help="Translation batch size (default: 32).",
     )
@@ -205,21 +215,54 @@ def main() -> None:
     items_path  = OUT_DIR / "backtrans_items.json"
     report_path = OUT_DIR / "backtrans_report.json"
 
-    if report_path.exists() and not args.force:
+    # Determine which rounds actually need back-translation
+    all_round_labels = list(args.rounds)
+    if args.include_control:
+        ctrl_path = DEV_ROUNDS_DIR / f"round_{CONTROL_ROUND_LABEL}" / "translations.json"
+        if not ctrl_path.exists():
+            print(f"[warn] --include-control: {ctrl_path} not found — skipping control round.")
+        else:
+            all_round_labels.append(CONTROL_ROUND_LABEL)
+
+    # If existing results cover all requested rounds and not --force, skip
+    existing_items: dict[str, list[dict]] = {}
+    if items_path.exists() and not args.force:
+        existing_items = json.loads(items_path.read_text(encoding="utf-8"))
+        already_done = [k for k in all_round_labels if f"round_{k}" in existing_items]
+        todo = [k for k in all_round_labels if f"round_{k}" not in existing_items]
+        if not todo:
+            print(f"All rounds already in {items_path.name}. Use --force to recompute.")
+            # Still regenerate report & print summary
+        else:
+            print(f"Rounds already computed: {already_done}. Running only: {todo}")
+            all_round_labels = todo
+    elif report_path.exists() and not args.force and not args.include_control:
         print(f"Output already exists at {report_path}. Use --force to overwrite.")
         return
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    tokenizer, model = load_backtrans_model(device)
-
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Per-item results keyed by round
-    items_by_round: dict[str, list[dict]] = {}
+    # Per-item results keyed by round — start from existing if merging
+    items_by_round: dict[str, list[dict]] = dict(existing_items)
     # Aggregate e5 sim per round (for statistical comparison)
-    sim_by_round: dict[int, list[float]] = {}
+    sim_by_round: dict = {}
+    # Pre-populate sim_by_round from existing items
+    for k in list(args.rounds):
+        key = f"round_{k}"
+        if key in items_by_round:
+            sim_by_round[k] = [d["bt_e5_sim"] for d in items_by_round[key]]
+    ctrl_key = f"round_{CONTROL_ROUND_LABEL}"
+    if ctrl_key in items_by_round:
+        sim_by_round[CONTROL_ROUND_LABEL] = [d["bt_e5_sim"] for d in items_by_round[ctrl_key]]
 
-    for k in args.rounds:
+    if not all_round_labels:
+        # Nothing new to compute — fall through to stats + summary
+        pass
+    else:
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        tokenizer, model = load_backtrans_model(device)
+
+    for k in all_round_labels:
         back_en, sim_scores, chrf_scores = compute_round(
             k, tokenizer, model, device, args.batch_size
         )
@@ -255,10 +298,15 @@ def main() -> None:
     )
 
     # ── Statistical tests across processed rounds ──────────────────────────
+    # Use all rounds present in sim_by_round (existing + newly computed)
+    all_present_labels = sorted(sim_by_round.keys(),
+                                key=lambda x: (1, float(str(x).replace("_", ".")))
+                                if isinstance(x, str) else (0, x))
     aggregate: dict[str, dict] = {}
-    for k in args.rounds:
+    for k in all_present_labels:
         sc = sim_by_round[k]
-        has_chrf  = "chrf" in items_by_round[f"round_{k}"][0]
+        has_chrf  = bool(items_by_round.get(f"round_{k}") and
+                         "chrf" in items_by_round[f"round_{k}"][0])
         chrf_vals = [x["chrf"] for x in items_by_round[f"round_{k}"]] if has_chrf else []
         aggregate[f"round_{k}"] = {
             "round":       k,
@@ -272,26 +320,38 @@ def main() -> None:
     comparisons: dict[str, dict] = {}
     if 0 in sim_by_round:
         sim_r0 = sim_by_round[0]
-        for k in args.rounds:
+        for k in all_present_labels:
             if k == 0:
                 continue
             sim_rk = sim_by_round[k]
+            label  = f"R0_vs_R{k}"
             _, p   = _wilcoxon_safe(sim_r0, sim_rk)
-            comparisons[f"R0_vs_R{k}"] = {
+            comparisons[label] = {
                 "bt_e5_sim_R0": round(float(np.mean(sim_r0)), 4),
                 "bt_e5_sim_Rk": round(float(np.mean(sim_rk)), 4),
                 "mean_diff":    round(float(np.mean([b - a for a, b in zip(sim_r0, sim_rk)])), 4),
                 "wilcoxon_p":   round(float(p), 4),
                 "significant":  bool(p < 0.05),
                 "direction":    "R0>Rk" if float(np.mean(sim_r0)) > float(np.mean(sim_rk)) else "Rk>R0",
+                **({
+                    "control_note": (
+                        "GPT-translated exemplars at 5%. Compare with R0_vs_R1 "
+                        "(human-translated) to isolate human quality benefit."
+                    )
+                } if k == CONTROL_ROUND_LABEL else {}),
             }
 
-    # Trend across rounds: Spearman r(round_index, mean_bt_sim)
-    round_indices  = sorted(sim_by_round.keys())
-    mean_sims      = [float(np.mean(sim_by_round[k])) for k in round_indices]
-    rho, p_trend   = spearmanr(round_indices, mean_sims)
+    # Trend across rounds: Spearman r on integer rounds only (exclude control)
+    int_rounds   = sorted(k for k in sim_by_round if isinstance(k, int))
+    round_indices = int_rounds
+    mean_sims     = [float(np.mean(sim_by_round[k])) for k in int_rounds]
+    rho, p_trend  = spearmanr(round_indices, mean_sims)
 
     report = {
+        "model":              VI_EN_MODEL,
+        "metric":             "back_translation_e5_similarity (bt_e5_sim)",
+        "aggregate_by_round": aggregate,
+        "pairwise_R0_vs_Rk":  comparisons,
         "model":              VI_EN_MODEL,
         "metric":             "back_translation_e5_similarity (bt_e5_sim)",
         "aggregate_by_round": aggregate,
@@ -319,12 +379,13 @@ def main() -> None:
 
     # Print summary
     print("\n── Back-translation Fidelity Summary ───────────────────────────────")
-    print(f"  {'Round':<8}  {'bt_e5_sim':>10}  {'chrF':>8}")
-    print(f"  {'─'*8}  {'─'*10}  {'─'*8}")
-    for k in args.rounds:
+    print(f"  {'Round':<10}  {'bt_e5_sim':>10}  {'chrF':>8}")
+    print(f"  {'─'*10}  {'─'*10}  {'─'*8}")
+    for k in all_present_labels:
         agg = aggregate[f"round_{k}"]
+        label = f"R{k}" if isinstance(k, int) else f"R{k} (ctrl)"
         chrf_str = f"{agg['chrf_mean']:>8.2f}" if "chrf_mean" in agg else "       N/A"
-        print(f"  R{k:<7}  {agg['bt_e5_sim_mean']:>10.4f}  {chrf_str}")
+        print(f"  {label:<10}  {agg['bt_e5_sim_mean']:>10.4f}  {chrf_str}")
 
     if comparisons:
         print()

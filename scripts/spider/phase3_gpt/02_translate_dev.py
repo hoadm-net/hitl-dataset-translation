@@ -45,6 +45,15 @@ OUT_BASE        = ROOT / "data/spider/gpt/dev_rounds"
 TABLES_JSON     = str(ROOT / "data/spider/tables.json")
 PROMPTS_DIR     = Path(__file__).parent / "prompts"
 
+# ── Round 0.5 — GPT control group paths ─────────────────────────────────────
+# L1 items translated zero-shot by GPT (no human input) → used as BKD exemplars
+# to isolate whether RQ1 improvement comes from (a) human quality or (b) any few-shot
+GPT_CTRL_DIR       = ROOT / "data/spider/gpt/round_0_5"
+GPT_CTRL_SEED_FILE = GPT_CTRL_DIR / "gpt_L1_vi.json"
+GPT_CTRL_EMB_CACHE = GPT_CTRL_DIR / "gpt_L1_emb_e5.npz"
+GPT_CTRL_CKPT      = GPT_CTRL_DIR / "gpt_L1_checkpoint.json"
+L1_EXTRACT_PATH    = ROOT / "data/spider/extracted/seeds/L1_greedy.json"
+
 # ── Hyper-parameters ────────────────────────────────────────────────────────
 FEW_SHOT_K       = 3
 MMR_ALPHA        = 0.7
@@ -333,13 +342,102 @@ def _save_checkpoint(path: Path, completed: dict[str, dict], total: int) -> None
 
 # ── Translation loop ─────────────────────────────────────────────────────────
 
+def prepare_gpt_control_seed(
+    dry_run: bool = False,
+    force: bool = False,
+) -> tuple[list[dict], dict[str, list[dict]], dict[str, np.ndarray], dict[str, float]]:
+    """Zero-shot GPT translate L1 items to produce a control seed for Round 0.5.
+
+    Returns (seed, seed_by_class, seed_id_to_emb, quality_scores_gpt).
+    quality_scores_gpt maps item_id → e5 similarity_score (proxy for QF-BKD
+    instead of human labse_score, since these are GPT-produced translations).
+    """
+    GPT_CTRL_DIR.mkdir(parents=True, exist_ok=True)
+
+    # ── Load L1 base items (English only, no human translation) ─────────────
+    if not L1_EXTRACT_PATH.exists():
+        sys.exit(f"[control] L1 seed file not found: {L1_EXTRACT_PATH}")
+    raw_l1: list[dict] = json.load(L1_EXTRACT_PATH.open(encoding="utf-8"))
+    l1_items = [
+        {
+            "id":        it["id"],
+            "db_id":     it["db_id"],
+            "question":  it["question"],
+            "query":     it["query"],
+            "sql_class": it.get("sql_class", ""),
+            "hardness":  it.get("hardness", ""),
+        }
+        for it in raw_l1
+    ]
+    print(f"[control] L1 base items: {len(l1_items)}")
+
+    # ── Translate L1 zero-shot by GPT (with checkpoint) ──────────────────────
+    if GPT_CTRL_SEED_FILE.exists() and not force:
+        seed = json.load(GPT_CTRL_SEED_FILE.open(encoding="utf-8"))
+        print(f"[control] GPT seed loaded from cache: {len(seed)} items")
+    elif dry_run:
+        print(f"[control] dry-run: would zero-shot translate {len(l1_items)} L1 items → GPT seed.")
+        return [], {}, {}, {}
+    else:
+        tmpls     = _load_templates()
+        completed = _load_checkpoint(GPT_CTRL_CKPT) if not force else {}
+        if completed:
+            print(f"[control] Resuming GPT seed: {len(completed)}/{len(l1_items)} done.")
+        pending = [it for it in l1_items if it["id"] not in completed]
+
+        with tqdm(total=len(l1_items), initial=len(completed),
+                  unit="item", desc="gpt_L1_zeroshot") as pbar:
+            for item in pending:
+                # Force zero-shot: empty few_shot_examples → uses system_zeroshot.txt
+                item_zs = {**item, "few_shot_examples": []}
+                system_p, user_p = _build_prompt(item_zs, tmpls)
+                question_vi = responses_completion(system_p, user_p)
+
+                scores = compute_similarities_batch([item["question"]], [question_vi])
+                sim    = float(scores[0])
+                record = {
+                    **item,
+                    "question_vi":      question_vi,
+                    "similarity_score": round(sim, 4),
+                    "flagged":          sim < SIM_THRESHOLD,
+                }
+                completed[item["id"]] = record
+                pbar.update(1)
+                if len(completed) % CHECKPOINT_EVERY == 0:
+                    _save_checkpoint(GPT_CTRL_CKPT, completed, len(l1_items))
+
+        _save_checkpoint(GPT_CTRL_CKPT, completed, len(l1_items))
+        seed = list(completed.values())
+        mean_sim = sum(r["similarity_score"] for r in seed) / len(seed)
+        flagged  = [r for r in seed if r["flagged"]]
+        print(f"[control] GPT L1 done — {len(seed)} items, "
+              f"mean_sim={mean_sim:.4f}, flagged={len(flagged)}")
+        GPT_CTRL_SEED_FILE.write_text(
+            json.dumps(seed, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print(f"[control] GPT seed saved → {GPT_CTRL_SEED_FILE}")
+
+    # ── Quality scores: e5 similarity as proxy for QF-BKD ────────────────────
+    quality_scores_gpt = {s["id"]: s["similarity_score"] for s in seed}
+
+    # ── Embeddings ────────────────────────────────────────────────────────────
+    seed_id_to_emb = _load_or_compute_embeddings(
+        seed, GPT_CTRL_EMB_CACHE, "control seed (GPT L1)"
+    )
+    seed_by_class: dict[str, list[dict]] = {}
+    for item in seed:
+        seed_by_class.setdefault(item.get("sql_class", ""), []).append(item)
+
+    return seed, seed_by_class, seed_id_to_emb, quality_scores_gpt
+
+
 def translate_round(
     dev_items: list[dict],
     dev_id_to_emb: dict[str, np.ndarray],
     seed_by_class: dict[str, list[dict]],
     seed_id_to_emb: dict[str, np.ndarray],
     quality_scores: dict[str, float],
-    round_k: int,
+    round_k,
     dry_run: bool = False,
     force: bool = False,
     out_suffix: str = "",
@@ -451,6 +549,14 @@ def main() -> None:
         "--all", action="store_true",
         help="Run all 6 rounds sequentially (0 → 5)",
     )
+    group.add_argument(
+        "--control", action="store_true",
+        help=(
+            "Round 0.5 control group: zero-shot GPT translate L1 items, "
+            "then use those GPT-translated exemplars for dev set translation. "
+            "Isolates human quality benefit vs any few-shot benefit for RQ1."
+        ),
+    )
     parser.add_argument(
         "--dry-run", action="store_true",
         help="Print exemplar quality stats per round without calling the GPT API.",
@@ -491,6 +597,27 @@ def main() -> None:
         print(f"[main] Limited to {len(dev_items)} items (--n {args.n})")
     # ── Dev embeddings (computed once, shared across rounds) ──────────────
     dev_id_to_emb = _load_or_compute_embeddings(dev_items, DEV_EMB_CACHE, desc="dev items")
+
+    if args.control:
+        print(f"\n{'='*60}")
+        print("Round 0.5 — Control: GPT-translated exemplars at 5%")
+        print(f"{'='*60}")
+        seed, seed_by_class, seed_id_to_emb, quality_scores_gpt = prepare_gpt_control_seed(
+            dry_run=args.dry_run,
+            force=args.force,
+        )
+        translate_round(
+            dev_items=dev_items,
+            dev_id_to_emb=dev_id_to_emb,
+            seed_by_class=seed_by_class,
+            seed_id_to_emb=seed_id_to_emb,
+            quality_scores=quality_scores_gpt,
+            round_k="0_5",
+            dry_run=args.dry_run,
+            force=args.force,
+            out_suffix=args.out_suffix,
+        )
+        return
 
     rounds = list(range(0, 6)) if args.all else [args.round]
 

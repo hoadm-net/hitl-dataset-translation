@@ -37234,5 +37234,6211 @@
       "back_en": "Which of these real estates is home or apartments has more than one room?",
       "bt_e5_sim": 0.9599
     }
+  ],
+  "round_0_5": [
+    {
+      "id": "spider-dev-00001",
+      "round": "0_5",
+      "back_en": "How many eggs do we have?",
+      "bt_e5_sim": 0.8559
+    },
+    {
+      "id": "spider-dev-00002",
+      "round": "0_5",
+      "back_en": "What's the total amount?",
+      "bt_e5_sim": 0.8081
+    },
+    {
+      "id": "spider-dev-00003",
+      "round": "0_5",
+      "back_en": "Shows the name, country and age of all the Sisters, organized by age from the oldest to the youngest.",
+      "bt_e5_sim": 0.9075
+    },
+    {
+      "id": "spider-dev-00004",
+      "round": "0_5",
+      "back_en": "State the name, country and age of all runners, which are organized in the falling order of age.",
+      "bt_e5_sim": 0.8969
+    },
+    {
+      "id": "spider-dev-00005",
+      "round": "0_5",
+      "back_en": "What's the average age, the smallest and largest of all of the Teterboro coming from France?",
+      "bt_e5_sim": 0.8551
+    },
+    {
+      "id": "spider-dev-00006",
+      "round": "0_5",
+      "back_en": "What's the average age, the smallest and greatest of all French pesos?",
+      "bt_e5_sim": 0.8916
+    },
+    {
+      "id": "spider-dev-00007",
+      "round": "0_5",
+      "back_en": "Shows the names and five releases of the song sung by the youngest ESU.",
+      "bt_e5_sim": 0.8895
+    },
+    {
+      "id": "spider-dev-00008",
+      "round": "0_5",
+      "back_en": "What are the names and years of all the songs of the youngest Scamander?",
+      "bt_e5_sim": 0.8955
+    },
+    {
+      "id": "spider-dev-00009",
+      "round": "0_5",
+      "back_en": "What are the different countries from which the singers are over 20 years old?",
+      "bt_e5_sim": 0.9735
+    },
+    {
+      "id": "spider-dev-00010",
+      "round": "0_5",
+      "back_en": "What different countrys have twenty-year-olds?",
+      "bt_e5_sim": 0.92
+    },
+    {
+      "id": "spider-dev-00011",
+      "round": "0_5",
+      "back_en": "Let's show all the countries and numbers of Sisters in each country.",
+      "bt_e5_sim": 0.9239
+    },
+    {
+      "id": "spider-dev-00012",
+      "round": "0_5",
+      "back_en": "How many men come from each country?",
+      "bt_e5_sim": 0.8947
+    },
+    {
+      "id": "spider-dev-00013",
+      "round": "0_5",
+      "back_en": "Let's list all the parallel names of those older than average age.",
+      "bt_e5_sim": 0.8991
+    },
+    {
+      "id": "spider-dev-00014",
+      "round": "0_5",
+      "back_en": "Let's find all of these parallel names because these are older than the average.",
+      "bt_e5_sim": 0.835
+    },
+    {
+      "id": "spider-dev-00015",
+      "round": "0_5",
+      "back_en": "Let's show the profile and name for all of the capacity between 5,000 and 10,000.",
+      "bt_e5_sim": 0.8818
+    },
+    {
+      "id": "spider-dev-00016",
+      "round": "0_5",
+      "back_en": "What are the LOCATIONs and the names of all the staliums that have capacity between 5,000 and 10,000?",
+      "bt_e5_sim": 0.9078
+    },
+    {
+      "id": "spider-dev-00017",
+      "round": "0_5",
+      "back_en": "What's the maximum capacity and the average value of all of these stadium?",
+      "bt_e5_sim": 0.9464
+    },
+    {
+      "id": "spider-dev-00018",
+      "round": "0_5",
+      "back_en": "What's the average and greatest quantity of all of these stadium?",
+      "bt_e5_sim": 0.9183
+    },
+    {
+      "id": "spider-dev-00019",
+      "round": "0_5",
+      "back_en": "What's the average audience's name and capacity?",
+      "bt_e5_sim": 0.8881
+    },
+    {
+      "id": "spider-dev-00020",
+      "round": "0_5",
+      "back_en": "What is the highest average name and capacity of stoxium?",
+      "bt_e5_sim": 0.8055
+    },
+    {
+      "id": "spider-dev-00021",
+      "round": "0_5",
+      "back_en": "How many concerts took place in 2014 or 2015?",
+      "bt_e5_sim": 0.9837
+    },
+    {
+      "id": "spider-dev-00022",
+      "round": "0_5",
+      "back_en": "How many concerts took place in 2014 or 2015?",
+      "bt_e5_sim": 0.999
+    },
+    {
+      "id": "spider-dev-00023",
+      "round": "0_5",
+      "back_en": "Let's show the stadium and concert numbers in each stadium.",
+      "bt_e5_sim": 0.9672
+    },
+    {
+      "id": "spider-dev-00024",
+      "round": "0_5",
+      "back_en": "For each stadium, how many concerts are held there?",
+      "bt_e5_sim": 0.9938
+    },
+    {
+      "id": "spider-dev-00025",
+      "round": "0_5",
+      "back_en": "Let's show the names stadium and capacity of stadium that has the largest concerts in 2014 onwards.",
+      "bt_e5_sim": 0.9661
+    },
+    {
+      "id": "spider-dev-00026",
+      "round": "0_5",
+      "back_en": "What were the names and capacity of stadium the most concerts after 2013?",
+      "bt_e5_sim": 0.9702
+    },
+    {
+      "id": "spider-dev-00027",
+      "round": "0_5",
+      "back_en": "What year has the biggest concerts?",
+      "bt_e5_sim": 0.9598
+    },
+    {
+      "id": "spider-dev-00028",
+      "round": "0_5",
+      "back_en": "What year has the most concerts?",
+      "bt_e5_sim": 0.9786
+    },
+    {
+      "id": "spider-dev-00029",
+      "round": "0_5",
+      "back_en": "Show the names of the stadium without any concerts.",
+      "bt_e5_sim": 0.9887
+    },
+    {
+      "id": "spider-dev-00030",
+      "round": "0_5",
+      "back_en": "Let's find the names of those stadiums that don't have any concerts.",
+      "bt_e5_sim": 0.9108
+    },
+    {
+      "id": "spider-dev-00031",
+      "round": "0_5",
+      "back_en": "Let's list the country from which an oscillator is 40 years older and a protract is younger than 30 belongs.",
+      "bt_e5_sim": 0.8804
+    },
+    {
+      "id": "spider-dev-00032",
+      "round": "0_5",
+      "back_en": "Let's list the names of all the stadiums except the ones that held concerts in 2014.",
+      "bt_e5_sim": 0.9555
+    },
+    {
+      "id": "spider-dev-00033",
+      "round": "0_5",
+      "back_en": "Please tell us the names of all of the stadium none of the concerts that took place in 2014.",
+      "bt_e5_sim": 0.9018
+    },
+    {
+      "id": "spider-dev-00034",
+      "round": "0_5",
+      "back_en": "Show concert_name and theme for all concerts, and the number of concerts in each concert.",
+      "bt_e5_sim": 0.9737
+    },
+    {
+      "id": "spider-dev-00035",
+      "round": "0_5",
+      "back_en": "Every concert has what names, what themes, and how many hinges?",
+      "bt_e5_sim": 0.9325
+    },
+    {
+      "id": "spider-dev-00036",
+      "round": "0_5",
+      "back_en": "Let's list the FOXOs and the number of concerts for each of them.",
+      "bt_e5_sim": 0.9063
+    },
+    {
+      "id": "spider-dev-00037",
+      "round": "0_5",
+      "back_en": "What are your names and how many concerts are there for each of you?",
+      "bt_e5_sim": 0.9132
+    },
+    {
+      "id": "spider-dev-00038",
+      "round": "0_5",
+      "back_en": "Let's list all the names of the FOXOs that appear in the concert with the yaar being 2014.",
+      "bt_e5_sim": 0.8978
+    },
+    {
+      "id": "spider-dev-00039",
+      "round": "0_5",
+      "back_en": "Please state the names of the Aires performed in a concert in 2014.",
+      "bt_e5_sim": 0.898
+    },
+    {
+      "id": "spider-dev-00040",
+      "round": "0_5",
+      "back_en": "Which FOXI's name and content has a parallel name that contains 'Hey'?",
+      "bt_e5_sim": 0.8573
+    },
+    {
+      "id": "spider-dev-00041",
+      "round": "0_5",
+      "back_en": "What's their name and country of origin' all of these songs that have a song with a 'Hey' in their title?",
+      "bt_e5_sim": 0.9519
+    },
+    {
+      "id": "spider-dev-00042",
+      "round": "0_5",
+      "back_en": "Let's find the names and locations of the staliums where some concerts have taken place throughout 2014 and 2015.",
+      "bt_e5_sim": 0.8972
+    },
+    {
+      "id": "spider-dev-00043",
+      "round": "0_5",
+      "back_en": "What types of concerts have been taking place during 2014 and 2015?",
+      "bt_e5_sim": 0.9316
+    },
+    {
+      "id": "spider-dev-00044",
+      "round": "0_5",
+      "back_en": "Let's look for the number of concerts that have taken place at stadium with the highest Capacity.",
+      "bt_e5_sim": 0.9649
+    },
+    {
+      "id": "spider-dev-00045",
+      "round": "0_5",
+      "back_en": "How many concerts have taken place at stalium with the largest Capacity?",
+      "bt_e5_sim": 0.9073
+    },
+    {
+      "id": "spider-dev-00046",
+      "round": "0_5",
+      "back_en": "Let's find out how much cash is heavier than 10.",
+      "bt_e5_sim": 0.9024
+    },
+    {
+      "id": "spider-dev-00047",
+      "round": "0_5",
+      "back_en": "How many bets have weight greater than 10?",
+      "bt_e5_sim": 0.9002
+    },
+    {
+      "id": "spider-dev-00048",
+      "round": "0_5",
+      "back_en": "Find us the youngest dog.",
+      "bt_e5_sim": 0.9435
+    },
+    {
+      "id": "spider-dev-00049",
+      "round": "0_5",
+      "back_en": "How much does the youngest dog weigh?",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00050",
+      "round": "0_5",
+      "back_en": "Find the largest weight for each pet type. Please list the largest weight and pet type.",
+      "bt_e5_sim": 0.975
+    },
+    {
+      "id": "spider-dev-00051",
+      "round": "0_5",
+      "back_en": "Let's list the largest weight and type of each pet.",
+      "bt_e5_sim": 0.9599
+    },
+    {
+      "id": "spider-dev-00052",
+      "round": "0_5",
+      "back_en": "Let's find the amount of pts that the student owns, under the condition that the CTents have a bigger Age than 20.",
+      "bt_e5_sim": 0.9079
+    },
+    {
+      "id": "spider-dev-00053",
+      "round": "0_5",
+      "back_en": "How many of these chips are owned by the blogs that are older than 20 years old?",
+      "bt_e5_sim": 0.8332
+    },
+    {
+      "id": "spider-dev-00054",
+      "round": "0_5",
+      "back_en": "Let's look for the number of presets that are fed by female students.",
+      "bt_e5_sim": 0.8717
+    },
+    {
+      "id": "spider-dev-00055",
+      "round": "0_5",
+      "back_en": "How many dogs are raised by the female studs?",
+      "bt_e5_sim": 0.892
+    },
+    {
+      "id": "spider-dev-00056",
+      "round": "0_5",
+      "back_en": "Find the number of percolation types.",
+      "bt_e5_sim": 0.8977
+    },
+    {
+      "id": "spider-dev-00057",
+      "round": "0_5",
+      "back_en": "How many different pets are there now?",
+      "bt_e5_sim": 0.9666
+    },
+    {
+      "id": "spider-dev-00058",
+      "round": "0_5",
+      "back_en": "Let's find Fname of the blogs that have pet pet type cat or dog.",
+      "bt_e5_sim": 0.8833
+    },
+    {
+      "id": "spider-dev-00059",
+      "round": "0_5",
+      "back_en": "What's their name? All the students have a cat or a dog.",
+      "bt_e5_sim": 0.9453
+    },
+    {
+      "id": "spider-dev-00060",
+      "round": "0_5",
+      "back_en": "Let's find first name of those studs that have cat and dog dicks.",
+      "bt_e5_sim": 0.8888
+    },
+    {
+      "id": "spider-dev-00061",
+      "round": "0_5",
+      "back_en": "Who's the students' names for them, including the cats and the dogs that make the pets?",
+      "bt_e5_sim": 0.9367
+    },
+    {
+      "id": "spider-dev-00062",
+      "round": "0_5",
+      "back_en": "Let's find the major and age of students who don't raise their pets the cat.",
+      "bt_e5_sim": 0.9478
+    },
+    {
+      "id": "spider-dev-00063",
+      "round": "0_5",
+      "back_en": "The majors of every student don't have a pet cat, and at the same time how old are they?",
+      "bt_e5_sim": 0.9705
+    },
+    {
+      "id": "spider-dev-00064",
+      "round": "0_5",
+      "back_en": "Let's find the ids of the sods that don't have a cat pet.",
+      "bt_e5_sim": 0.9179
+    },
+    {
+      "id": "spider-dev-00065",
+      "round": "0_5",
+      "back_en": "What are all the ids of the non-cats that are pets?",
+      "bt_e5_sim": 0.8922
+    },
+    {
+      "id": "spider-dev-00066",
+      "round": "0_5",
+      "back_en": "Let's find first name and age of students who have a dog but don't have a cat for pet.",
+      "bt_e5_sim": 0.9833
+    },
+    {
+      "id": "spider-dev-00067",
+      "round": "0_5",
+      "back_en": "What's the name of every student who has a dog but doesn't have a cat?",
+      "bt_e5_sim": 0.9829
+    },
+    {
+      "id": "spider-dev-00068",
+      "round": "0_5",
+      "back_en": "Let's find pettype and weight of the youngest pet.",
+      "bt_e5_sim": 0.9778
+    },
+    {
+      "id": "spider-dev-00069",
+      "round": "0_5",
+      "back_en": "What kind of pet is the youngest animal, and how much does it weigh?",
+      "bt_e5_sim": 0.9997
+    },
+    {
+      "id": "spider-dev-00070",
+      "round": "0_5",
+      "back_en": "Let's find all Pets that have a larger petID and weight report.",
+      "bt_e5_sim": 0.928
+    },
+    {
+      "id": "spider-dev-00071",
+      "round": "0_5",
+      "back_en": "Let's look for id and weight of every pet that has a bigger pet.",
+      "bt_e5_sim": 0.8887
+    },
+    {
+      "id": "spider-dev-00072",
+      "round": "0_5",
+      "back_en": "Look for the average and oldest age of every pet.",
+      "bt_e5_sim": 0.9629
+    },
+    {
+      "id": "spider-dev-00073",
+      "round": "0_5",
+      "back_en": "What's the average age and the oldest age in every pet type?",
+      "bt_e5_sim": 0.9691
+    },
+    {
+      "id": "spider-dev-00074",
+      "round": "0_5",
+      "back_en": "Let's find the average value weight for each pet type.",
+      "bt_e5_sim": 0.979
+    },
+    {
+      "id": "spider-dev-00075",
+      "round": "0_5",
+      "back_en": "What's the average weight for each pet?",
+      "bt_e5_sim": 0.9824
+    },
+    {
+      "id": "spider-dev-00076",
+      "round": "0_5",
+      "back_en": "Let's find first names and age of raised Pet.",
+      "bt_e5_sim": 0.9127
+    },
+    {
+      "id": "spider-dev-00077",
+      "round": "0_5",
+      "back_en": "What's the middle name and different age of the blogs that raise the pts?",
+      "bt_e5_sim": 0.839
+    },
+    {
+      "id": "spider-dev-00078",
+      "round": "0_5",
+      "back_en": "Find pet pet pet pet petid that is owned by a CIent with LName ‘ Squirt ’.",
+      "bt_e5_sim": 0.8517
+    },
+    {
+      "id": "spider-dev-00079",
+      "round": "0_5",
+      "back_en": "What's the code of pet that students have last name as 'split'?",
+      "bt_e5_sim": 0.8797
+    },
+    {
+      "id": "spider-dev-00080",
+      "round": "0_5",
+      "back_en": "Let's find the number of pts for each of these capents, who has any pets, and along with the CIent id.",
+      "bt_e5_sim": 0.9285
+    },
+    {
+      "id": "spider-dev-00081",
+      "round": "0_5",
+      "back_en": "How many pets does every student have? Let's list their StuIDs instead of their names.",
+      "bt_e5_sim": 0.9567
+    },
+    {
+      "id": "spider-dev-00082",
+      "round": "0_5",
+      "back_en": "Find out which family's middle and gender names are more than one pet.",
+      "bt_e5_sim": 0.9016
+    },
+    {
+      "id": "spider-dev-00083",
+      "round": "0_5",
+      "back_en": "What's the name and gender of all of the blogs that have more than one pet?",
+      "bt_e5_sim": 0.9068
+    },
+    {
+      "id": "spider-dev-00084",
+      "round": "0_5",
+      "back_en": "Find last name of the Claireent with a cat with pet_age is 3.",
+      "bt_e5_sim": 0.8937
+    },
+    {
+      "id": "spider-dev-00085",
+      "round": "0_5",
+      "back_en": "What are they (last name) of students who have a cat (cat) 3 years old?",
+      "bt_e5_sim": 0.9599
+    },
+    {
+      "id": "spider-dev-00086",
+      "round": "0_5",
+      "back_en": "Let's find the average age of students who don't have any pets.",
+      "bt_e5_sim": 0.9853
+    },
+    {
+      "id": "spider-dev-00087",
+      "round": "0_5",
+      "back_en": "What's the average age of all the blogs that don't own any pets?",
+      "bt_e5_sim": 0.9121
+    },
+    {
+      "id": "spider-dev-00088",
+      "round": "0_5",
+      "back_en": "How many percolations are there in total?",
+      "bt_e5_sim": 0.842
+    },
+    {
+      "id": "spider-dev-00089",
+      "round": "0_5",
+      "back_en": "How many hostages are there?",
+      "bt_e5_sim": 0.7896
+    },
+    {
+      "id": "spider-dev-00090",
+      "round": "0_5",
+      "back_en": "Let's see how many corantents each has.",
+      "bt_e5_sim": 0.8233
+    },
+    {
+      "id": "spider-dev-00091",
+      "round": "0_5",
+      "back_en": "For each of the per centents, let's list the centent id, the name and number of countries that the Continent has?",
+      "bt_e5_sim": 0.927
+    },
+    {
+      "id": "spider-dev-00092",
+      "round": "0_5",
+      "back_en": "How many countries are listed?",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00093",
+      "round": "0_5",
+      "back_en": "How many countries exist in total?",
+      "bt_e5_sim": 0.9904
+    },
+    {
+      "id": "spider-dev-00094",
+      "round": "0_5",
+      "back_en": "Let's list the full name of the car Maker, Id and number.",
+      "bt_e5_sim": 0.8905
+    },
+    {
+      "id": "spider-dev-00095",
+      "round": "0_5",
+      "back_en": "What's the full name of every car machiner, attached to its id, and how many models does it create?",
+      "bt_e5_sim": 0.9451
+    },
+    {
+      "id": "spider-dev-00096",
+      "round": "0_5",
+      "back_en": "Which car model has the smallest capacity.",
+      "bt_e5_sim": 0.9047
+    },
+    {
+      "id": "spider-dev-00097",
+      "round": "0_5",
+      "back_en": "What's the minist car model of the car?",
+      "bt_e5_sim": 0.867
+    },
+    {
+      "id": "spider-dev-00098",
+      "round": "0_5",
+      "back_en": "Let's find the model of the car with weight lower than average.",
+      "bt_e5_sim": 0.9815
+    },
+    {
+      "id": "spider-dev-00099",
+      "round": "0_5",
+      "back_en": "What's the model for the car that weighs less than average?",
+      "bt_e5_sim": 0.9807
+    },
+    {
+      "id": "spider-dev-00100",
+      "round": "0_5",
+      "back_en": "Let's look for the names of the makers that produced some cabs in 1970?",
+      "bt_e5_sim": 0.9247
+    },
+    {
+      "id": "spider-dev-00101",
+      "round": "0_5",
+      "back_en": "What names of different carkers produced a car in 1970?",
+      "bt_e5_sim": 0.9515
+    },
+    {
+      "id": "spider-dev-00102",
+      "round": "0_5",
+      "back_en": "Let's find the manufacturers and make time for the cars that were made early this year.",
+      "bt_e5_sim": 0.8756
+    },
+    {
+      "id": "spider-dev-00103",
+      "round": "0_5",
+      "back_en": "What was the manufacturer of the first-year production of the car, and what year was it?",
+      "bt_e5_sim": 0.8775
+    },
+    {
+      "id": "spider-dev-00104",
+      "round": "0_5",
+      "back_en": "What ENCOM models were made after 1980?",
+      "bt_e5_sim": 0.8669
+    },
+    {
+      "id": "spider-dev-00105",
+      "round": "0_5",
+      "back_en": "What are the different models of the cards produced after 1980?",
+      "bt_e5_sim": 0.9989
+    },
+    {
+      "id": "spider-dev-00106",
+      "round": "0_5",
+      "back_en": "How many carkers does each of them have?",
+      "bt_e5_sim": 0.8476
+    },
+    {
+      "id": "spider-dev-00107",
+      "round": "0_5",
+      "back_en": "What are each of the names and how many carkers are there?",
+      "bt_e5_sim": 0.8776
+    },
+    {
+      "id": "spider-dev-00108",
+      "round": "0_5",
+      "back_en": "Which country has the most carkers?",
+      "bt_e5_sim": 0.8858
+    },
+    {
+      "id": "spider-dev-00109",
+      "round": "0_5",
+      "back_en": "What's the country's largest number of car_makers?",
+      "bt_e5_sim": 0.9478
+    },
+    {
+      "id": "spider-dev-00110",
+      "round": "0_5",
+      "back_en": "How many car models does a maller produce?",
+      "bt_e5_sim": 0.8537
+    },
+    {
+      "id": "spider-dev-00111",
+      "round": "0_5",
+      "back_en": "Let's list the id and full name of each wheeler, along with the model number.",
+      "bt_e5_sim": 0.8438
+    },
+    {
+      "id": "spider-dev-00112",
+      "round": "0_5",
+      "back_en": "What's the acceleration of the amp model?",
+      "bt_e5_sim": 0.8411
+    },
+    {
+      "id": "spider-dev-00113",
+      "round": "0_5",
+      "back_en": "How much speed does the company/model amc hetet speed up?",
+      "bt_e5_sim": 0.8799
+    },
+    {
+      "id": "spider-dev-00114",
+      "round": "0_5",
+      "back_en": "How many carkers are there in Tahoe?",
+      "bt_e5_sim": 0.7994
+    },
+    {
+      "id": "spider-dev-00115",
+      "round": "0_5",
+      "back_en": "What's the number of carkers in France?",
+      "bt_e5_sim": 0.8752
+    },
+    {
+      "id": "spider-dev-00116",
+      "round": "0_5",
+      "back_en": "How many models are made in usa?",
+      "bt_e5_sim": 0.9361
+    },
+    {
+      "id": "spider-dev-00117",
+      "round": "0_5",
+      "back_en": "How many models are made in United States?",
+      "bt_e5_sim": 0.9204
+    },
+    {
+      "id": "spider-dev-00118",
+      "round": "0_5",
+      "back_en": "What is the average cost of miles per gallon(mpg) of carrs that have four cylinds?",
+      "bt_e5_sim": 0.9605
+    },
+    {
+      "id": "spider-dev-00119",
+      "round": "0_5",
+      "back_en": "What's the average miles per gallon of all the cards that have four cylinds?",
+      "bt_e5_sim": 0.991
+    },
+    {
+      "id": "spider-dev-00120",
+      "round": "0_5",
+      "back_en": "What was the smallest weight of the car produced with eight lylisners in 1974?",
+      "bt_e5_sim": 0.9452
+    },
+    {
+      "id": "spider-dev-00121",
+      "round": "0_5",
+      "back_en": "What was the smallest weight of the car that was produced in 1974?",
+      "bt_e5_sim": 0.9329
+    },
+    {
+      "id": "spider-dev-00122",
+      "round": "0_5",
+      "back_en": "What are all these makers and models?",
+      "bt_e5_sim": 0.9809
+    },
+    {
+      "id": "spider-dev-00123",
+      "round": "0_5",
+      "back_en": "What are the makers and the model?",
+      "bt_e5_sim": 0.9746
+    },
+    {
+      "id": "spider-dev-00124",
+      "round": "0_5",
+      "back_en": "What countries have at least one car machiner?",
+      "bt_e5_sim": 0.9041
+    },
+    {
+      "id": "spider-dev-00125",
+      "round": "0_5",
+      "back_en": "What is the name and id of all the countries that have at least one car maker?",
+      "bt_e5_sim": 0.9925
+    },
+    {
+      "id": "spider-dev-00126",
+      "round": "0_5",
+      "back_en": "How many casses have horsesex greater than 150?",
+      "bt_e5_sim": 0.8632
+    },
+    {
+      "id": "spider-dev-00127",
+      "round": "0_5",
+      "back_en": "How many cars have horse Power greater than 150?",
+      "bt_e5_sim": 0.9848
+    },
+    {
+      "id": "spider-dev-00128",
+      "round": "0_5",
+      "back_en": "What's the average weight of the carrs every year?",
+      "bt_e5_sim": 0.9059
+    },
+    {
+      "id": "spider-dev-00129",
+      "round": "0_5",
+      "back_en": "What is the average value of Weight and Five per year?",
+      "bt_e5_sim": 0.9251
+    },
+    {
+      "id": "spider-dev-00130",
+      "round": "0_5",
+      "back_en": "Which countries of europe have at least three manucturers?",
+      "bt_e5_sim": 0.9388
+    },
+    {
+      "id": "spider-dev-00131",
+      "round": "0_5",
+      "back_en": "What's the name of all of the centen enuntries that have at least 3 manufacrers?",
+      "bt_e5_sim": 0.9145
+    },
+    {
+      "id": "spider-dev-00132",
+      "round": "0_5",
+      "back_en": "What is the number of products that has the number of cylinders of three and what is the largest cougherex?",
+      "bt_e5_sim": 0.8649
+    },
+    {
+      "id": "spider-dev-00133",
+      "round": "0_5",
+      "back_en": "What's the largest horsesex level of the model that has three cyliders and what's the corresponding make?",
+      "bt_e5_sim": 0.902
+    },
+    {
+      "id": "spider-dev-00134",
+      "round": "0_5",
+      "back_en": "In other words, look for the highest miles per gallon.",
+      "bt_e5_sim": 0.8571
+    },
+    {
+      "id": "spider-dev-00135",
+      "round": "0_5",
+      "back_en": "Which car model has the highest MPG?",
+      "bt_e5_sim": 0.9934
+    },
+    {
+      "id": "spider-dev-00136",
+      "round": "0_5",
+      "back_en": "What was the average value of the car before 1980?",
+      "bt_e5_sim": 0.926
+    },
+    {
+      "id": "spider-dev-00137",
+      "round": "0_5",
+      "back_en": "What's the average horsexes of all the cars produced before 1980?",
+      "bt_e5_sim": 0.9612
+    },
+    {
+      "id": "spider-dev-00138",
+      "round": "0_5",
+      "back_en": "What is the average edispl of the model volvo?",
+      "bt_e5_sim": 0.9809
+    },
+    {
+      "id": "spider-dev-00139",
+      "round": "0_5",
+      "back_en": "What is the average edispl value of all volvo?",
+      "bt_e5_sim": 0.9848
+    },
+    {
+      "id": "spider-dev-00140",
+      "round": "0_5",
+      "back_en": "What's the biggest acelerate value for each of the different Cyliders?",
+      "bt_e5_sim": 0.9014
+    },
+    {
+      "id": "spider-dev-00141",
+      "round": "0_5",
+      "back_en": "What's the biggest rate of accelerate for all different kinds of cylinders?",
+      "bt_e5_sim": 0.9518
+    },
+    {
+      "id": "spider-dev-00142",
+      "round": "0_5",
+      "back_en": "Which model has the highest version of the car?",
+      "bt_e5_sim": 0.8968
+    },
+    {
+      "id": "spider-dev-00143",
+      "round": "0_5",
+      "back_en": "Which Model has the most different version?",
+      "bt_e5_sim": 0.973
+    },
+    {
+      "id": "spider-dev-00144",
+      "round": "0_5",
+      "back_en": "How many carrs have Cylinders greater than four?",
+      "bt_e5_sim": 0.92
+    },
+    {
+      "id": "spider-dev-00145",
+      "round": "0_5",
+      "back_en": "How many carloads of Cyliders are larger than four?",
+      "bt_e5_sim": 0.9024
+    },
+    {
+      "id": "spider-dev-00146",
+      "round": "0_5",
+      "back_en": "How many carrs were produced in 1980?",
+      "bt_e5_sim": 0.9022
+    },
+    {
+      "id": "spider-dev-00147",
+      "round": "0_5",
+      "back_en": "In 1980, how many carrs were produced?",
+      "bt_e5_sim": 0.903
+    },
+    {
+      "id": "spider-dev-00148",
+      "round": "0_5",
+      "back_en": "How many model cars are produced by Makers with FullName \"American Motor Company\"?",
+      "bt_e5_sim": 0.9804
+    },
+    {
+      "id": "spider-dev-00149",
+      "round": "0_5",
+      "back_en": "How many model car cars did American Motor Company make?",
+      "bt_e5_sim": 0.9704
+    },
+    {
+      "id": "spider-dev-00150",
+      "round": "0_5",
+      "back_en": "What machines have designed more than 3 car models?",
+      "bt_e5_sim": 0.927
+    },
+    {
+      "id": "spider-dev-00151",
+      "round": "0_5",
+      "back_en": "What are more than 3 models? Give us their names and ids.",
+      "bt_e5_sim": 0.9464
+    },
+    {
+      "id": "spider-dev-00152",
+      "round": "0_5",
+      "back_en": "What distinguishive models are produced by Makers with FullName is ' General Motors' or are Weight greater than 3500?",
+      "bt_e5_sim": 0.9813
+    },
+    {
+      "id": "spider-dev-00153",
+      "round": "0_5",
+      "back_en": "What different models are created by carker General Motors or by weight greater than 3500?",
+      "bt_e5_sim": 0.9586
+    },
+    {
+      "id": "spider-dev-00154",
+      "round": "0_5",
+      "back_en": "What are the years when cars are produced that are not less than 3,000 and they're not more than 4,000?",
+      "bt_e5_sim": 0.9304
+    },
+    {
+      "id": "spider-dev-00155",
+      "round": "0_5",
+      "back_en": "What are the different years when cars were made, had a weight less than 4,000, and also had a car that had a weight greater than 3,000?",
+      "bt_e5_sim": 0.9749
+    },
+    {
+      "id": "spider-dev-00156",
+      "round": "0_5",
+      "back_en": "What's the biggest horse power of the car worth accelerater?",
+      "bt_e5_sim": 0.9431
+    },
+    {
+      "id": "spider-dev-00157",
+      "round": "0_5",
+      "back_en": "What's the biggest force of accelerate car?",
+      "bt_e5_sim": 0.9217
+    },
+    {
+      "id": "spider-dev-00158",
+      "round": "0_5",
+      "back_en": "With the 'vovovo' model, how many cylinds of the car have the lowest acelerate?",
+      "bt_e5_sim": 0.9125
+    },
+    {
+      "id": "spider-dev-00159",
+      "round": "0_5",
+      "back_en": "For a model of volvo, how much cyliders does the smallest version have?",
+      "bt_e5_sim": 0.9353
+    },
+    {
+      "id": "spider-dev-00160",
+      "round": "0_5",
+      "back_en": "How many carrs have accelerate greater than carcelerte that has the biggest horse Power?",
+      "bt_e5_sim": 0.9046
+    },
+    {
+      "id": "spider-dev-00161",
+      "round": "0_5",
+      "back_en": "What's the number of cars that have Accelerate greater than Accelerate's car with Horse Power at its highest?",
+      "bt_e5_sim": 0.9256
+    },
+    {
+      "id": "spider-dev-00162",
+      "round": "0_5",
+      "back_en": "How many countries have more than 2 carkers?",
+      "bt_e5_sim": 0.9049
+    },
+    {
+      "id": "spider-dev-00163",
+      "round": "0_5",
+      "back_en": "What is the number of countries that have more than 2 carkers?",
+      "bt_e5_sim": 0.9048
+    },
+    {
+      "id": "spider-dev-00164",
+      "round": "0_5",
+      "back_en": "How many carrs have Cylinders bigger than 6?",
+      "bt_e5_sim": 0.9215
+    },
+    {
+      "id": "spider-dev-00165",
+      "round": "0_5",
+      "back_en": "How many cars have more than 6 Cylinds?",
+      "bt_e5_sim": 0.967
+    },
+    {
+      "id": "spider-dev-00166",
+      "round": "0_5",
+      "back_en": "For the carrs there are four cylinders, which model has the largest horsesex?",
+      "bt_e5_sim": 0.9047
+    },
+    {
+      "id": "spider-dev-00167",
+      "round": "0_5",
+      "back_en": "For all of the car that has four cylinders, which model has the highest horse Power?",
+      "bt_e5_sim": 0.9824
+    },
+    {
+      "id": "spider-dev-00168",
+      "round": "0_5",
+      "back_en": "Which car doesn't have more than 3 lylisners? Please list MakeId's car and make name.",
+      "bt_e5_sim": 0.9077
+    },
+    {
+      "id": "spider-dev-00169",
+      "round": "0_5",
+      "back_en": "Of the carrs without the smallest coughpower, let's say the make ids and the names of all the carrs have the number of cylids smaller than 4.",
+      "bt_e5_sim": 0.8606
+    },
+    {
+      "id": "spider-dev-00170",
+      "round": "0_5",
+      "back_en": "What's the maximum miles per gallon of a car that has eight cylinds or pre-minent 1980?",
+      "bt_e5_sim": 0.9765
+    },
+    {
+      "id": "spider-dev-00171",
+      "round": "0_5",
+      "back_en": "What's the biggest mpg of the carrs that have cylinders equal to 8 or are produced before 1980?",
+      "bt_e5_sim": 0.9446
+    },
+    {
+      "id": "spider-dev-00172",
+      "round": "0_5",
+      "back_en": "Which model has a lighter weight than 3500 but not made by the 'Ford Motor Company'?",
+      "bt_e5_sim": 0.983
+    },
+    {
+      "id": "spider-dev-00173",
+      "round": "0_5",
+      "back_en": "Which different models are less than 3500 but not produced by Ford Motor Company?",
+      "bt_e5_sim": 0.9569
+    },
+    {
+      "id": "spider-dev-00174",
+      "round": "0_5",
+      "back_en": "The name of any countries without any car_makers?",
+      "bt_e5_sim": 0.9672
+    },
+    {
+      "id": "spider-dev-00175",
+      "round": "0_5",
+      "back_en": "What country doesn't have car machiners?",
+      "bt_e5_sim": 0.9061
+    },
+    {
+      "id": "spider-dev-00176",
+      "round": "0_5",
+      "back_en": "What car machiners produce at least 2 models and more than 3 carkers?",
+      "bt_e5_sim": 0.9025
+    },
+    {
+      "id": "spider-dev-00177",
+      "round": "0_5",
+      "back_en": "What cars produce at least 2 modeles and produce more than 3 carkers?",
+      "bt_e5_sim": 0.9407
+    },
+    {
+      "id": "spider-dev-00178",
+      "round": "0_5",
+      "back_en": "Which countries have more than 3 car_makers or produce model 'fiat'? Please tell me what id and the names of those countries are.",
+      "bt_e5_sim": 0.9801
+    },
+    {
+      "id": "spider-dev-00179",
+      "round": "0_5",
+      "back_en": "Which countries have more than three carkers or produce model fiat? Please list the country id and coruntry name of all those countries.",
+      "bt_e5_sim": 0.9526
+    },
+    {
+      "id": "spider-dev-00180",
+      "round": "0_5",
+      "back_en": "Which country does JetBlues belong to?",
+      "bt_e5_sim": 0.9714
+    },
+    {
+      "id": "spider-dev-00181",
+      "round": "0_5",
+      "back_en": "Jetblue Fresnos is connected to which country?",
+      "bt_e5_sim": 0.8997
+    },
+    {
+      "id": "spider-dev-00182",
+      "round": "0_5",
+      "back_en": "Airline stands for “What Is the Group ofBlue Peutingers?",
+      "bt_e5_sim": 0.8469
+    },
+    {
+      "id": "spider-dev-00183",
+      "round": "0_5",
+      "back_en": "What stands for Jetblue Entebbes?",
+      "bt_e5_sim": 0.9218
+    },
+    {
+      "id": "spider-dev-00184",
+      "round": "0_5",
+      "back_en": "List all the names of the airlines and their corresponding Abreviation in “USAREA.",
+      "bt_e5_sim": 0.9467
+    },
+    {
+      "id": "spider-dev-00185",
+      "round": "0_5",
+      "back_en": "Give me their Airline and Abreviation.",
+      "bt_e5_sim": 0.9003
+    },
+    {
+      "id": "spider-dev-00186",
+      "round": "0_5",
+      "back_en": "List AirportCode and AirportName of the Airporters in Anthony City.",
+      "bt_e5_sim": 0.9449
+    },
+    {
+      "id": "spider-dev-00187",
+      "round": "0_5",
+      "back_en": "Please tell us whoport code and Airport name correspond to city Anthony.",
+      "bt_e5_sim": 0.9815
+    },
+    {
+      "id": "spider-dev-00188",
+      "round": "0_5",
+      "back_en": "How many airlines do we have?",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00189",
+      "round": "0_5",
+      "back_en": "What's the total number of the airlines?",
+      "bt_e5_sim": 0.9887
+    },
+    {
+      "id": "spider-dev-00190",
+      "round": "0_5",
+      "back_en": "How many airports do we have right now?",
+      "bt_e5_sim": 0.9785
+    },
+    {
+      "id": "spider-dev-00191",
+      "round": "0_5",
+      "back_en": "Return the number of Airports.",
+      "bt_e5_sim": 0.9975
+    },
+    {
+      "id": "spider-dev-00192",
+      "round": "0_5",
+      "back_en": "Now, how many frees do we have?",
+      "bt_e5_sim": 0.8632
+    },
+    {
+      "id": "spider-dev-00193",
+      "round": "0_5",
+      "back_en": "Let's return to the number of fires.",
+      "bt_e5_sim": 0.8894
+    },
+    {
+      "id": "spider-dev-00194",
+      "round": "0_5",
+      "back_en": "Which Airline has the Abreviation as 'UAL'?",
+      "bt_e5_sim": 0.9972
+    },
+    {
+      "id": "spider-dev-00195",
+      "round": "0_5",
+      "back_en": "Please supply airline with abreviation 'UAL'.",
+      "bt_e5_sim": 0.9597
+    },
+    {
+      "id": "spider-dev-00196",
+      "round": "0_5",
+      "back_en": "How many airlines are in the USA?",
+      "bt_e5_sim": 0.9756
+    },
+    {
+      "id": "spider-dev-00197",
+      "round": "0_5",
+      "back_en": "Return the airlines in USA.",
+      "bt_e5_sim": 0.9199
+    },
+    {
+      "id": "spider-dev-00198",
+      "round": "0_5",
+      "back_en": "Which city and country have any airport Alton?",
+      "bt_e5_sim": 0.9937
+    },
+    {
+      "id": "spider-dev-00199",
+      "round": "0_5",
+      "back_en": "Tell us the city and the country of the airport Alton.",
+      "bt_e5_sim": 0.9778
+    },
+    {
+      "id": "spider-dev-00200",
+      "round": "0_5",
+      "back_en": "What's the name of the airport with the code 'AKO'?",
+      "bt_e5_sim": 0.9865
+    },
+    {
+      "id": "spider-dev-00201",
+      "round": "0_5",
+      "back_en": "Let's return the name of the airport with the \"AKK\" code.",
+      "bt_e5_sim": 0.9223
+    },
+    {
+      "id": "spider-dev-00202",
+      "round": "0_5",
+      "back_en": "Which Airports in City'Aberdeen?",
+      "bt_e5_sim": 0.9747
+    },
+    {
+      "id": "spider-dev-00203",
+      "round": "0_5",
+      "back_en": "What's the name of the airports in Wallis?",
+      "bt_e5_sim": 0.8402
+    },
+    {
+      "id": "spider-dev-00204",
+      "round": "0_5",
+      "back_en": "How many frees go from 'APG'?",
+      "bt_e5_sim": 0.9167
+    },
+    {
+      "id": "spider-dev-00205",
+      "round": "0_5",
+      "back_en": "Counting the number oflights leaving from 'APG'.",
+      "bt_e5_sim": 0.931
+    },
+    {
+      "id": "spider-dev-00206",
+      "round": "0_5",
+      "back_en": "How many frees have destination as ATO?",
+      "bt_e5_sim": 0.9227
+    },
+    {
+      "id": "spider-dev-00207",
+      "round": "0_5",
+      "back_en": "Count the number of flights going into ATO.",
+      "bt_e5_sim": 0.9952
+    },
+    {
+      "id": "spider-dev-00208",
+      "round": "0_5",
+      "back_en": "How many frees from City Walley?",
+      "bt_e5_sim": 0.7865
+    },
+    {
+      "id": "spider-dev-00209",
+      "round": "0_5",
+      "back_en": "Let's return the number of fires that go from Wallis.",
+      "bt_e5_sim": 0.8772
+    },
+    {
+      "id": "spider-dev-00210",
+      "round": "0_5",
+      "back_en": "How many flights go to Walley City?",
+      "bt_e5_sim": 0.8324
+    },
+    {
+      "id": "spider-dev-00211",
+      "round": "0_5",
+      "back_en": "Let's return the number of fires to Wallis.",
+      "bt_e5_sim": 0.8525
+    },
+    {
+      "id": "spider-dev-00212",
+      "round": "0_5",
+      "back_en": "How many flights set off from City 'Aberdeen' and the destination is City 'Ashley'?",
+      "bt_e5_sim": 0.9931
+    },
+    {
+      "id": "spider-dev-00213",
+      "round": "0_5",
+      "back_en": "How many flights fly from Woodbury to Ashley?",
+      "bt_e5_sim": 0.91
+    },
+    {
+      "id": "spider-dev-00214",
+      "round": "0_5",
+      "back_en": "JetBluePylls how many frees?",
+      "bt_e5_sim": 0.8795
+    },
+    {
+      "id": "spider-dev-00215",
+      "round": "0_5",
+      "back_en": "Tell me the number of flights by JetBlue Airways.",
+      "bt_e5_sim": 0.9807
+    },
+    {
+      "id": "spider-dev-00216",
+      "round": "0_5",
+      "back_en": "How many flights of 'ASY' arrived at 'ASY'?",
+      "bt_e5_sim": 0.926
+    },
+    {
+      "id": "spider-dev-00217",
+      "round": "0_5",
+      "back_en": "Let's count United obtainers' flights to the ASY airport.",
+      "bt_e5_sim": 0.9345
+    },
+    {
+      "id": "spider-dev-00218",
+      "round": "0_5",
+      "back_en": "How many flights of 'Adven' departed from Airport'?",
+      "bt_e5_sim": 0.843
+    },
+    {
+      "id": "spider-dev-00219",
+      "round": "0_5",
+      "back_en": "Let's return U.S. Airport ABN Flights.",
+      "bt_e5_sim": 0.8724
+    },
+    {
+      "id": "spider-dev-00220",
+      "round": "0_5",
+      "back_en": "How many flights to City'Aberdeen?",
+      "bt_e5_sim": 0.9424
+    },
+    {
+      "id": "spider-dev-00221",
+      "round": "0_5",
+      "back_en": "Count the flights of United obtaining the flights to Wallbrook.",
+      "bt_e5_sim": 0.8993
+    },
+    {
+      "id": "spider-dev-00222",
+      "round": "0_5",
+      "back_en": "Which city has the largest number of flights?",
+      "bt_e5_sim": 0.9441
+    },
+    {
+      "id": "spider-dev-00223",
+      "round": "0_5",
+      "back_en": "What city has destination airports that appear most often?",
+      "bt_e5_sim": 0.9521
+    },
+    {
+      "id": "spider-dev-00224",
+      "round": "0_5",
+      "back_en": "Which city has the highest number of flights?",
+      "bt_e5_sim": 0.9534
+    },
+    {
+      "id": "spider-dev-00225",
+      "round": "0_5",
+      "back_en": "Which city is the source of the most frequent airport?",
+      "bt_e5_sim": 0.9726
+    },
+    {
+      "id": "spider-dev-00226",
+      "round": "0_5",
+      "back_en": "What's the top number of skylights on Airport's code?",
+      "bt_e5_sim": 0.8805
+    },
+    {
+      "id": "spider-dev-00227",
+      "round": "0_5",
+      "back_en": "What's the most Airport number of flights?",
+      "bt_e5_sim": 0.9386
+    },
+    {
+      "id": "spider-dev-00228",
+      "round": "0_5",
+      "back_en": "What's the number of numbers of flights at least?",
+      "bt_e5_sim": 0.8654
+    },
+    {
+      "id": "spider-dev-00229",
+      "round": "0_5",
+      "back_en": "Let's give Airport's code a minimum number of flights.",
+      "bt_e5_sim": 0.9078
+    },
+    {
+      "id": "spider-dev-00230",
+      "round": "0_5",
+      "back_en": "What airline has the highest number of flights?",
+      "bt_e5_sim": 0.9883
+    },
+    {
+      "id": "spider-dev-00231",
+      "round": "0_5",
+      "back_en": "What airline serves the most skylights?",
+      "bt_e5_sim": 0.8891
+    },
+    {
+      "id": "spider-dev-00232",
+      "round": "0_5",
+      "back_en": "Let's find the Abbreviation and country of the airline at least number of flights?",
+      "bt_e5_sim": 0.9529
+    },
+    {
+      "id": "spider-dev-00233",
+      "round": "0_5",
+      "back_en": "Let's say the short for `airline' has the minimum number `flights' and `cuntry' of `airline'?",
+      "bt_e5_sim": 0.8577
+    },
+    {
+      "id": "spider-dev-00234",
+      "round": "0_5",
+      "back_en": "Who the hell has a departure flight from the airport'ABN?",
+      "bt_e5_sim": 0.8427
+    },
+    {
+      "id": "spider-dev-00235",
+      "round": "0_5",
+      "back_en": "Who has flights with source Airport as A.B.?",
+      "bt_e5_sim": 0.8862
+    },
+    {
+      "id": "spider-dev-00236",
+      "round": "0_5",
+      "back_en": "Who has flights to the airport 'ABB'?",
+      "bt_e5_sim": 0.8481
+    },
+    {
+      "id": "spider-dev-00237",
+      "round": "0_5",
+      "back_en": "Who is it that's got a plane to the destination of ABN?",
+      "bt_e5_sim": 0.8377
+    },
+    {
+      "id": "spider-dev-00238",
+      "round": "0_5",
+      "back_en": "Let's find all the airlines whose flights come from both sides of 'APG' and 'CVO'.",
+      "bt_e5_sim": 0.9253
+    },
+    {
+      "id": "spider-dev-00239",
+      "round": "0_5",
+      "back_en": "Who has flights from both APG and GPO airports?",
+      "bt_e5_sim": 0.9156
+    },
+    {
+      "id": "spider-dev-00240",
+      "round": "0_5",
+      "back_en": "Let's find all the airlines whose flights come from the airport'CVO' but no flights from 'APG'.",
+      "bt_e5_sim": 0.9817
+    },
+    {
+      "id": "spider-dev-00241",
+      "round": "0_5",
+      "back_en": "Who's AirportCode with a DADO departure but no departure from the airports with an APG?",
+      "bt_e5_sim": 0.8798
+    },
+    {
+      "id": "spider-dev-00242",
+      "round": "0_5",
+      "back_en": "Let's find all the airlines that have at least 10 flights.",
+      "bt_e5_sim": 0.988
+    },
+    {
+      "id": "spider-dev-00243",
+      "round": "0_5",
+      "back_en": "Who has at least 10 frees?",
+      "bt_e5_sim": 0.8495
+    },
+    {
+      "id": "spider-dev-00244",
+      "round": "0_5",
+      "back_en": "Let's find all airlines with less flights than 200.",
+      "bt_e5_sim": 0.9873
+    },
+    {
+      "id": "spider-dev-00245",
+      "round": "0_5",
+      "back_en": "Who has less than 200lights?",
+      "bt_e5_sim": 0.8579
+    },
+    {
+      "id": "spider-dev-00246",
+      "round": "0_5",
+      "back_en": "What's Airline's Flight No?",
+      "bt_e5_sim": 0.8964
+    },
+    {
+      "id": "spider-dev-00247",
+      "round": "0_5",
+      "back_en": "What are the flight numbers that correspond to U.S. flights?",
+      "bt_e5_sim": 0.9438
+    },
+    {
+      "id": "spider-dev-00248",
+      "round": "0_5",
+      "back_en": "What's the flight number for flight flights from Airport \"APG\"?",
+      "bt_e5_sim": 0.9831
+    },
+    {
+      "id": "spider-dev-00249",
+      "round": "0_5",
+      "back_en": "Let's give the flight number of flights departure from APG.",
+      "bt_e5_sim": 0.9402
+    },
+    {
+      "id": "spider-dev-00250",
+      "round": "0_5",
+      "back_en": "What are the flight numbers for flights to the airport \"APG\"?",
+      "bt_e5_sim": 0.9851
+    },
+    {
+      "id": "spider-dev-00251",
+      "round": "0_5",
+      "back_en": "Let's put out the FlightNo of the flightlights landing at APG.",
+      "bt_e5_sim": 0.8972
+    },
+    {
+      "id": "spider-dev-00252",
+      "round": "0_5",
+      "back_en": "What's the number of flights leaving City'Aberdeen?",
+      "bt_e5_sim": 0.9542
+    },
+    {
+      "id": "spider-dev-00253",
+      "round": "0_5",
+      "back_en": "Let's say the flight number of these fires are starting from Wallis.",
+      "bt_e5_sim": 0.8229
+    },
+    {
+      "id": "spider-dev-00254",
+      "round": "0_5",
+      "back_en": "What are the flight number of flights to City \"Aberdeen\"?",
+      "bt_e5_sim": 0.98
+    },
+    {
+      "id": "spider-dev-00255",
+      "round": "0_5",
+      "back_en": "Let's say the FlightNo of the firelights to Wallis.",
+      "bt_e5_sim": 0.8197
+    },
+    {
+      "id": "spider-dev-00256",
+      "round": "0_5",
+      "back_en": "Let's find out how many flights land in the city of Wallis or Abilene.",
+      "bt_e5_sim": 0.9071
+    },
+    {
+      "id": "spider-dev-00257",
+      "round": "0_5",
+      "back_en": "How many landing flights are there in Aberdeen or Abilene?",
+      "bt_e5_sim": 0.9891
+    },
+    {
+      "id": "spider-dev-00258",
+      "round": "0_5",
+      "back_en": "Find Airports of the airports without any flight coming in or out.",
+      "bt_e5_sim": 0.9632
+    },
+    {
+      "id": "spider-dev-00259",
+      "round": "0_5",
+      "back_en": "Who's the ports that don't have thelights going or coming?",
+      "bt_e5_sim": 0.8706
+    },
+    {
+      "id": "spider-dev-00260",
+      "round": "0_5",
+      "back_en": "How manyployees?",
+      "bt_e5_sim": 0.9713
+    },
+    {
+      "id": "spider-dev-00261",
+      "round": "0_5",
+      "back_en": "Count the Employees.",
+      "bt_e5_sim": 0.9796
+    },
+    {
+      "id": "spider-dev-00262",
+      "round": "0_5",
+      "back_en": "Putployee’s name in the increasing order of Age.",
+      "bt_e5_sim": 0.9158
+    },
+    {
+      "id": "spider-dev-00263",
+      "round": "0_5",
+      "back_en": "List the names of Brotherployees and arrange them in the progressive order of Age.",
+      "bt_e5_sim": 0.9206
+    },
+    {
+      "id": "spider-dev-00264",
+      "round": "0_5",
+      "back_en": "How manyployees do you have in every city?",
+      "bt_e5_sim": 0.9378
+    },
+    {
+      "id": "spider-dev-00265",
+      "round": "0_5",
+      "back_en": "Count the Employees for every city.",
+      "bt_e5_sim": 0.9891
+    },
+    {
+      "id": "spider-dev-00266",
+      "round": "0_5",
+      "back_en": "Which cities have more than aployee under 30 from there?",
+      "bt_e5_sim": 0.9685
+    },
+    {
+      "id": "spider-dev-00267",
+      "round": "0_5",
+      "back_en": "Look for cities with more than aployee under 30 years of age.",
+      "bt_e5_sim": 0.9659
+    },
+    {
+      "id": "spider-dev-00268",
+      "round": "0_5",
+      "back_en": "Let's find the number of stores at every station.",
+      "bt_e5_sim": 0.9458
+    },
+    {
+      "id": "spider-dev-00269",
+      "round": "0_5",
+      "back_en": "How many stores are there at each location?",
+      "bt_e5_sim": 0.978
+    },
+    {
+      "id": "spider-dev-00270",
+      "round": "0_5",
+      "back_en": "Look for the names of the wildgers and behalf of the shop that has the largest number_proposs.",
+      "bt_e5_sim": 0.855
+    },
+    {
+      "id": "spider-dev-00271",
+      "round": "0_5",
+      "back_en": "Please state that the number of products sold by the shop’s wildgers is the most popular number.",
+      "bt_e5_sim": 0.8473
+    },
+    {
+      "id": "spider-dev-00272",
+      "round": "0_5",
+      "back_en": "Let's find the least and greatest number of all of these products.",
+      "bt_e5_sim": 0.9304
+    },
+    {
+      "id": "spider-dev-00273",
+      "round": "0_5",
+      "back_en": "How many minimum and maximum products are there on all the shops?",
+      "bt_e5_sim": 0.9852
+    },
+    {
+      "id": "spider-dev-00274",
+      "round": "0_5",
+      "back_en": "Return to Name, Loction and dibs of all the shops in the falling order of their Number_proscripts.",
+      "bt_e5_sim": 0.8832
+    },
+    {
+      "id": "spider-dev-00275",
+      "round": "0_5",
+      "back_en": "Sort all the stores according to Number_propris fall, and return to Name, Loction and District of each shop.",
+      "bt_e5_sim": 0.9171
+    },
+    {
+      "id": "spider-dev-00276",
+      "round": "0_5",
+      "back_en": "Let's look for names of stores that have more than average number number of numbers.",
+      "bt_e5_sim": 0.9588
+    },
+    {
+      "id": "spider-dev-00277",
+      "round": "0_5",
+      "back_en": "Which store is number_prospers higher than average? Tell me the name of the store.",
+      "bt_e5_sim": 0.9033
+    },
+    {
+      "id": "spider-dev-00278",
+      "round": "0_5",
+      "back_en": "Find my nameployee that has been offered the most time in evalluation.",
+      "bt_e5_sim": 0.9026
+    },
+    {
+      "id": "spider-dev-00279",
+      "round": "0_5",
+      "back_en": "Which officer gets the most of the staff's names?",
+      "bt_e5_sim": 0.8394
+    },
+    {
+      "id": "spider-dev-00280",
+      "round": "0_5",
+      "back_en": "Find the name of Employee who received bonus one of the highest times.",
+      "bt_e5_sim": 0.9646
+    },
+    {
+      "id": "spider-dev-00281",
+      "round": "0_5",
+      "back_en": "Which officer received the biggest bonus?",
+      "bt_e5_sim": 0.91
+    },
+    {
+      "id": "spider-dev-00282",
+      "round": "0_5",
+      "back_en": "Look for names of employees who have never won any awards in the evalition board.",
+      "bt_e5_sim": 0.9571
+    },
+    {
+      "id": "spider-dev-00283",
+      "round": "0_5",
+      "back_en": "Look for names of employees who never received any evalation.",
+      "bt_e5_sim": 0.8937
+    },
+    {
+      "id": "spider-dev-00284",
+      "round": "0_5",
+      "back_en": "What's the name of the store that's hiring at the most?",
+      "bt_e5_sim": 0.9427
+    },
+    {
+      "id": "spider-dev-00285",
+      "round": "0_5",
+      "back_en": "Which store has the most Employees?",
+      "bt_e5_sim": 0.946
+    },
+    {
+      "id": "spider-dev-00286",
+      "round": "0_5",
+      "back_en": "Let's find names of stores that don't employ anyployees.",
+      "bt_e5_sim": 0.9613
+    },
+    {
+      "id": "spider-dev-00287",
+      "round": "0_5",
+      "back_en": "What stores run without employees?",
+      "bt_e5_sim": 0.9496
+    },
+    {
+      "id": "spider-dev-00288",
+      "round": "0_5",
+      "back_en": "Look for the number of Employees that are hiedd in every shop; at the same time, the shop name.",
+      "bt_e5_sim": 0.956
+    },
+    {
+      "id": "spider-dev-00289",
+      "round": "0_5",
+      "back_en": "For every shop, return the number of Employees working there and the name of the shop.",
+      "bt_e5_sim": 0.9968
+    },
+    {
+      "id": "spider-dev-00290",
+      "round": "0_5",
+      "back_en": "What is the total number of bonus given in all the evaliations?",
+      "bt_e5_sim": 0.9516
+    },
+    {
+      "id": "spider-dev-00291",
+      "round": "0_5",
+      "back_en": "Let's find the sum of bonus that's given in all the evalutations.",
+      "bt_e5_sim": 0.9627
+    },
+    {
+      "id": "spider-dev-00292",
+      "round": "0_5",
+      "back_en": "Please provide all the information on the hiring.",
+      "bt_e5_sim": 0.9789
+    },
+    {
+      "id": "spider-dev-00293",
+      "round": "0_5",
+      "back_en": "What's the full information on the hiring?",
+      "bt_e5_sim": 0.9535
+    },
+    {
+      "id": "spider-dev-00294",
+      "round": "0_5",
+      "back_en": "Which district has more prods than 3,000 and stores that have more prods than 10,000?",
+      "bt_e5_sim": 0.9289
+    },
+    {
+      "id": "spider-dev-00295",
+      "round": "0_5",
+      "back_en": "Let's find the didors where there's a shop that sells less than 3,000 prosciuts and stores that sell more than 10,000 pros.",
+      "bt_e5_sim": 0.8693
+    },
+    {
+      "id": "spider-dev-00296",
+      "round": "0_5",
+      "back_en": "How many different stores are there?",
+      "bt_e5_sim": 0.9789
+    },
+    {
+      "id": "spider-dev-00297",
+      "round": "0_5",
+      "back_en": "Let's count the number of ibuprofen stor locations.",
+      "bt_e5_sim": 0.9006
+    },
+    {
+      "id": "spider-dev-00298",
+      "round": "0_5",
+      "back_en": "How many dinars do we have right now?",
+      "bt_e5_sim": 0.8333
+    },
+    {
+      "id": "spider-dev-00299",
+      "round": "0_5",
+      "back_en": "Count the number of documents.",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00300",
+      "round": "0_5",
+      "back_en": "Please list document_id, document_name and document_description of all documents.",
+      "bt_e5_sim": 0.9394
+    },
+    {
+      "id": "spider-dev-00301",
+      "round": "0_5",
+      "back_en": "What are the id, names and descriptions of all the documents?",
+      "bt_e5_sim": 0.9863
+    },
+    {
+      "id": "spider-dev-00302",
+      "round": "0_5",
+      "back_en": "What's the name of the document and the name of the document id with an ocrad_Description containing 'w'?",
+      "bt_e5_sim": 0.9313
+    },
+    {
+      "id": "spider-dev-00303",
+      "round": "0_5",
+      "back_en": "Return to the document_name and t ocrads of the documents containing w letters in the h_sptabDescription.",
+      "bt_e5_sim": 0.9064
+    },
+    {
+      "id": "spider-dev-00304",
+      "round": "0_5",
+      "back_en": "What is the code bycument id, tetragram id, and description of document called \"Robbin DTC?\"",
+      "bt_e5_sim": 0.8978
+    },
+    {
+      "id": "spider-dev-00305",
+      "round": "0_5",
+      "back_en": "Return to the document id, tetra id, and description of the document which has document name is Robbin DTC.",
+      "bt_e5_sim": 0.9031
+    },
+    {
+      "id": "spider-dev-00306",
+      "round": "0_5",
+      "back_en": "All the documents use how many different types of territos?",
+      "bt_e5_sim": 0.8779
+    },
+    {
+      "id": "spider-dev-00307",
+      "round": "0_5",
+      "back_en": "Let's count the number of differents used for the documents.",
+      "bt_e5_sim": 0.9469
+    },
+    {
+      "id": "spider-dev-00308",
+      "round": "0_5",
+      "back_en": "How many documents are using textos with Tet_Edit_Code as 'PPT'?",
+      "bt_e5_sim": 0.9319
+    },
+    {
+      "id": "spider-dev-00309",
+      "round": "0_5",
+      "back_en": "Please count the number of rpts using tetratype PPT.",
+      "bt_e5_sim": 0.8952
+    },
+    {
+      "id": "spider-dev-00310",
+      "round": "0_5",
+      "back_en": "Let's show all the tectol ids and the number of documents used by that tetragram.",
+      "bt_e5_sim": 0.8877
+    },
+    {
+      "id": "spider-dev-00311",
+      "round": "0_5",
+      "back_en": "What different ids have been used for documents, and how many times has each of those tectros been used?",
+      "bt_e5_sim": 0.945
+    },
+    {
+      "id": "spider-dev-00312",
+      "round": "0_5",
+      "back_en": "tphoto_id and tetragram type code is used by the most documents?",
+      "bt_e5_sim": 0.8631
+    },
+    {
+      "id": "spider-dev-00313",
+      "round": "0_5",
+      "back_en": "Let's return the id and Tetts_File_Code of the tpm used for the maximum number of rpms.",
+      "bt_e5_sim": 0.8857
+    },
+    {
+      "id": "spider-dev-00314",
+      "round": "0_5",
+      "back_en": "Let's show the ids of all the tectos that are used by more than one document.",
+      "bt_e5_sim": 0.9397
+    },
+    {
+      "id": "spider-dev-00315",
+      "round": "0_5",
+      "back_en": "What are the tetragrams used in more than one document?",
+      "bt_e5_sim": 0.8675
+    },
+    {
+      "id": "spider-dev-00316",
+      "round": "0_5",
+      "back_en": "Let's show the ids of all tellers not to be any interferons used.",
+      "bt_e5_sim": 0.8774
+    },
+    {
+      "id": "spider-dev-00317",
+      "round": "0_5",
+      "back_en": "What tsmbs aren't used in any ioslaves? Please list their ids.",
+      "bt_e5_sim": 0.8514
+    },
+    {
+      "id": "spider-dev-00318",
+      "round": "0_5",
+      "back_en": "Now, how many tellos do we have?",
+      "bt_e5_sim": 0.863
+    },
+    {
+      "id": "spider-dev-00319",
+      "round": "0_5",
+      "back_en": "Let's count the number of tellos.",
+      "bt_e5_sim": 0.91
+    },
+    {
+      "id": "spider-dev-00320",
+      "round": "0_5",
+      "back_en": "Show the textre ids, version numberes and tetras_type_code of all tellers.",
+      "bt_e5_sim": 0.907
+    },
+    {
+      "id": "spider-dev-00321",
+      "round": "0_5",
+      "back_en": "What are the tex_ids, version_numbers and tetras_type_codes of each Tetters?",
+      "bt_e5_sim": 0.8763
+    },
+    {
+      "id": "spider-dev-00322",
+      "round": "0_5",
+      "back_en": "Show all different tphotos_type_code for all the texons.",
+      "bt_e5_sim": 0.8976
+    },
+    {
+      "id": "spider-dev-00323",
+      "round": "0_5",
+      "back_en": "What's the different texon_type_code code that we have?",
+      "bt_e5_sim": 0.8697
+    },
+    {
+      "id": "spider-dev-00324",
+      "round": "0_5",
+      "back_en": "What are the ids of the textons that have tetragram type code as PP or PPT?",
+      "bt_e5_sim": 0.906
+    },
+    {
+      "id": "spider-dev-00325",
+      "round": "0_5",
+      "back_en": "Return the ids of the tetratos with Teto_Type_Code equals PP or PPT.",
+      "bt_e5_sim": 0.9255
+    },
+    {
+      "id": "spider-dev-00326",
+      "round": "0_5",
+      "back_en": "How many gigabytes have a tectonic code code as GPD?",
+      "bt_e5_sim": 0.7856
+    },
+    {
+      "id": "spider-dev-00327",
+      "round": "0_5",
+      "back_en": "Count the number of Tshogs of the GTO type.",
+      "bt_e5_sim": 0.8706
+    },
+    {
+      "id": "spider-dev-00328",
+      "round": "0_5",
+      "back_en": "What's the version number and the plot type of code of the tetragram has a higher version number than 5?",
+      "bt_e5_sim": 0.8745
+    },
+    {
+      "id": "spider-dev-00329",
+      "round": "0_5",
+      "back_en": "Let's return to the version numberes and tell them to type code of the tellos that have a higher version number than 5.",
+      "bt_e5_sim": 0.8958
+    },
+    {
+      "id": "spider-dev-00330",
+      "round": "0_5",
+      "back_en": "Show all texton type codes and the corresponding textons for each code.",
+      "bt_e5_sim": 0.9133
+    },
+    {
+      "id": "spider-dev-00331",
+      "round": "0_5",
+      "back_en": "What are the different types of codes, and how many tpms correspond to each tetragram type code?",
+      "bt_e5_sim": 0.9094
+    },
+    {
+      "id": "spider-dev-00332",
+      "round": "0_5",
+      "back_en": "Tell me, do you have the greatest number of Tsubs?",
+      "bt_e5_sim": 0.7804
+    },
+    {
+      "id": "spider-dev-00333",
+      "round": "0_5",
+      "back_en": "Let's return to the Tett_Edit_Code of the tpm type which has the most tpms.",
+      "bt_e5_sim": 0.8681
+    },
+    {
+      "id": "spider-dev-00334",
+      "round": "0_5",
+      "back_en": "Let's show all tellers type codes that have less than three tetragrams.",
+      "bt_e5_sim": 0.9154
+    },
+    {
+      "id": "spider-dev-00335",
+      "round": "0_5",
+      "back_en": "What are the tetras_type_codes of the tetratypes that have less than 3 tetragrams?",
+      "bt_e5_sim": 0.8854
+    },
+    {
+      "id": "spider-dev-00336",
+      "round": "0_5",
+      "back_en": "What's the minimum version number, and what's the corresponding type of code?",
+      "bt_e5_sim": 0.9043
+    },
+    {
+      "id": "spider-dev-00337",
+      "round": "0_5",
+      "back_en": "Let's return to the smallest version number, along with its corresponding tetratype code.",
+      "bt_e5_sim": 0.9091
+    },
+    {
+      "id": "spider-dev-00338",
+      "round": "0_5",
+      "back_en": "What's the tetratype code used by document called \"Data Base\"?",
+      "bt_e5_sim": 0.9288
+    },
+    {
+      "id": "spider-dev-00339",
+      "round": "0_5",
+      "back_en": "Let's return to the tecto_type_code used by document called \"Data Base\".",
+      "bt_e5_sim": 0.9069
+    },
+    {
+      "id": "spider-dev-00340",
+      "round": "0_5",
+      "back_en": "Let's show all of the documentname of the document used with the textons with tphotos_type_code as \"BK\".",
+      "bt_e5_sim": 0.9226
+    },
+    {
+      "id": "spider-dev-00341",
+      "round": "0_5",
+      "back_en": "What names of the documents use the trombones with the BK code?",
+      "bt_e5_sim": 0.9278
+    },
+    {
+      "id": "spider-dev-00342",
+      "round": "0_5",
+      "back_en": "Show all texton type codes and number documents using each type.",
+      "bt_e5_sim": 0.9383
+    },
+    {
+      "id": "spider-dev-00343",
+      "round": "0_5",
+      "back_en": "What are the different types of code, and how many documents use each of those types?",
+      "bt_e5_sim": 0.9604
+    },
+    {
+      "id": "spider-dev-00344",
+      "round": "0_5",
+      "back_en": "Tomb_type_code which is used by the highest number of documents?",
+      "bt_e5_sim": 0.8968
+    },
+    {
+      "id": "spider-dev-00345",
+      "round": "0_5",
+      "back_en": "Let's return to the Tett_File_Code of the texton type that is most used in the LPDs.",
+      "bt_e5_sim": 0.8762
+    },
+    {
+      "id": "spider-dev-00346",
+      "round": "0_5",
+      "back_en": "Let's show all tellers type codes not to be any use bycument.",
+      "bt_e5_sim": 0.9164
+    },
+    {
+      "id": "spider-dev-00347",
+      "round": "0_5",
+      "back_en": "What type of code of tphoto types is not used for any document?",
+      "bt_e5_sim": 0.9023
+    },
+    {
+      "id": "spider-dev-00348",
+      "round": "0_5",
+      "back_en": "Show all tphotos_type_code and tex_type_description.",
+      "bt_e5_sim": 0.9195
+    },
+    {
+      "id": "spider-dev-00349",
+      "round": "0_5",
+      "back_en": "What's the code type code and description for all of these tellers?",
+      "bt_e5_sim": 0.8763
+    },
+    {
+      "id": "spider-dev-00350",
+      "round": "0_5",
+      "back_en": "What's the description of the tetratype for the \"AD\" code type?",
+      "bt_e5_sim": 0.918
+    },
+    {
+      "id": "spider-dev-00351",
+      "round": "0_5",
+      "back_en": "Please return to the tetratype description of the Octave type coded AD.",
+      "bt_e5_sim": 0.8883
+    },
+    {
+      "id": "spider-dev-00352",
+      "round": "0_5",
+      "back_en": "What is the code for the tetratype description \"Book\" code?",
+      "bt_e5_sim": 0.9119
+    },
+    {
+      "id": "spider-dev-00353",
+      "round": "0_5",
+      "back_en": "Please return to the type code of the tetratype with tphoto_type_description as \"Book\".",
+      "bt_e5_sim": 0.9178
+    },
+    {
+      "id": "spider-dev-00354",
+      "round": "0_5",
+      "back_en": "What different tphotos_type_description of the tetragrams used by any document?",
+      "bt_e5_sim": 0.8556
+    },
+    {
+      "id": "spider-dev-00355",
+      "round": "0_5",
+      "back_en": "Let's return the different descriptions to the tellers that were used in a document.",
+      "bt_e5_sim": 0.9192
+    },
+    {
+      "id": "spider-dev-00356",
+      "round": "0_5",
+      "back_en": "What are the tetraglobin type description called \"Presentex\"?",
+      "bt_e5_sim": 0.8257
+    },
+    {
+      "id": "spider-dev-00357",
+      "round": "0_5",
+      "back_en": "Let's return the associated id to the textos with the Tets_Type_Description is \"Presentex\".",
+      "bt_e5_sim": 0.8775
+    },
+    {
+      "id": "spider-dev-00358",
+      "round": "0_5",
+      "back_en": "How many paragraphs are there in total?",
+      "bt_e5_sim": 0.9965
+    },
+    {
+      "id": "spider-dev-00359",
+      "round": "0_5",
+      "back_en": "Count the number of paragraphs.",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00360",
+      "round": "0_5",
+      "back_en": "How many paragraphs for document are called 'Summer Show'?",
+      "bt_e5_sim": 0.9919
+    },
+    {
+      "id": "spider-dev-00361",
+      "round": "0_5",
+      "back_en": "Let's count the paragraphs in document called 'Summer Show'.",
+      "bt_e5_sim": 0.9726
+    },
+    {
+      "id": "spider-dev-00362",
+      "round": "0_5",
+      "back_en": "Show the detailed information of the text with paragraph_text as 'norea'.",
+      "bt_e5_sim": 0.8686
+    },
+    {
+      "id": "spider-dev-00363",
+      "round": "0_5",
+      "back_en": "What Other_Details for Paragraphs contains text 'norea'?",
+      "bt_e5_sim": 0.8366
+    },
+    {
+      "id": "spider-dev-00364",
+      "round": "0_5",
+      "back_en": "Show all paragraph_id and paragraph_text of document called 'Worple to NY'.",
+      "bt_e5_sim": 0.9276
+    },
+    {
+      "id": "spider-dev-00365",
+      "round": "0_5",
+      "back_en": "What are the ids and texts of the paragraphs in document called 'Worple to NY'?",
+      "bt_e5_sim": 0.9157
+    },
+    {
+      "id": "spider-dev-00366",
+      "round": "0_5",
+      "back_en": "Show all paragraph_text of document called \"Customer Reviews\".",
+      "bt_e5_sim": 0.9831
+    },
+    {
+      "id": "spider-dev-00367",
+      "round": "0_5",
+      "back_en": "What's the text in the text(Paragraph_Seat) of document named 'Customer Reviews'?",
+      "bt_e5_sim": 0.9442
+    },
+    {
+      "id": "spider-dev-00368",
+      "round": "0_5",
+      "back_en": "Let's show all of the document ids and number of paragraphs in each document.",
+      "bt_e5_sim": 0.9504
+    },
+    {
+      "id": "spider-dev-00369",
+      "round": "0_5",
+      "back_en": "Let's return the different number of paragraphs that correspond to each document, sort by id.",
+      "bt_e5_sim": 0.9726
+    },
+    {
+      "id": "spider-dev-00370",
+      "round": "0_5",
+      "back_en": "Let's show all of these document ids, their names and their paragraphs in each document.",
+      "bt_e5_sim": 0.9673
+    },
+    {
+      "id": "spider-dev-00371",
+      "round": "0_5",
+      "back_en": "Each document has these document id and document name, and let's say how many paragraphs of each document?",
+      "bt_e5_sim": 0.9678
+    },
+    {
+      "id": "spider-dev-00372",
+      "round": "0_5",
+      "back_en": "Please list all of the document ids that have at least 2 paragraphs.",
+      "bt_e5_sim": 0.9694
+    },
+    {
+      "id": "spider-dev-00373",
+      "round": "0_5",
+      "back_en": "What ids of the documents have from 2 paragraphs up?",
+      "bt_e5_sim": 0.9512
+    },
+    {
+      "id": "spider-dev-00374",
+      "round": "0_5",
+      "back_en": "Document and Document codes have the most paragraphs? Please list bycument id and document name.",
+      "bt_e5_sim": 0.9326
+    },
+    {
+      "id": "spider-dev-00375",
+      "round": "0_5",
+      "back_en": "Let's return the id and the name of the document has the most paragraphs.",
+      "bt_e5_sim": 0.9623
+    },
+    {
+      "id": "spider-dev-00376",
+      "round": "0_5",
+      "back_en": "Which document code has the minimum number Paragraphs?",
+      "bt_e5_sim": 0.9468
+    },
+    {
+      "id": "spider-dev-00377",
+      "round": "0_5",
+      "back_en": "Let's return to the id of document with the minimum paragraphs.",
+      "bt_e5_sim": 0.9379
+    },
+    {
+      "id": "spider-dev-00378",
+      "round": "0_5",
+      "back_en": "Which id has 1 to 2 paragraphs?",
+      "bt_e5_sim": 0.972
+    },
+    {
+      "id": "spider-dev-00379",
+      "round": "0_5",
+      "back_en": "Please provide the id of the transposes with the number of Paragraphs between 1 and 2.",
+      "bt_e5_sim": 0.9083
+    },
+    {
+      "id": "spider-dev-00380",
+      "round": "0_5",
+      "back_en": "Displays document id with paragraph text 'Brachil ' and 'Ireland'.",
+      "bt_e5_sim": 0.9375
+    },
+    {
+      "id": "spider-dev-00381",
+      "round": "0_5",
+      "back_en": "So let's find the document ids of these transposes that have the paragraph_text as 'Brazil' and 'Ireland'.",
+      "bt_e5_sim": 0.8881
+    },
+    {
+      "id": "spider-dev-00382",
+      "round": "0_5",
+      "back_en": "How many teachers?",
+      "bt_e5_sim": 0.9932
+    },
+    {
+      "id": "spider-dev-00383",
+      "round": "0_5",
+      "back_en": "How many teachers are there in total?",
+      "bt_e5_sim": 0.9903
+    },
+    {
+      "id": "spider-dev-00384",
+      "round": "0_5",
+      "back_en": "Please list the names of teacher in the progressive order of Age.",
+      "bt_e5_sim": 0.9708
+    },
+    {
+      "id": "spider-dev-00385",
+      "round": "0_5",
+      "back_en": "Please list the names of teacher in the progressive order of Age.",
+      "bt_e5_sim": 0.9264
+    },
+    {
+      "id": "spider-dev-00386",
+      "round": "0_5",
+      "back_en": "What's the age and hometown of the teachers?",
+      "bt_e5_sim": 0.976
+    },
+    {
+      "id": "spider-dev-00387",
+      "round": "0_5",
+      "back_en": "Show the age and Hometown of all teachers.",
+      "bt_e5_sim": 0.9457
+    },
+    {
+      "id": "spider-dev-00388",
+      "round": "0_5",
+      "back_en": "Listing the names of the teachers whose hometown isn't `' Little Oppression District'.",
+      "bt_e5_sim": 0.9441
+    },
+    {
+      "id": "spider-dev-00389",
+      "round": "0_5",
+      "back_en": "The teachers who have Hometown aren't ‘ Little Opposite District' tell them their names.",
+      "bt_e5_sim": 0.873
+    },
+    {
+      "id": "spider-dev-00390",
+      "round": "0_5",
+      "back_en": "Displays the names of the teachers 32 or 33.",
+      "bt_e5_sim": 0.9099
+    },
+    {
+      "id": "spider-dev-00391",
+      "round": "0_5",
+      "back_en": "What are the names of the teachers 32 or 33 years old?",
+      "bt_e5_sim": 0.9903
+    },
+    {
+      "id": "spider-dev-00392",
+      "round": "0_5",
+      "back_en": "What's the youngest Hometown of teacher?",
+      "bt_e5_sim": 0.9646
+    },
+    {
+      "id": "spider-dev-00393",
+      "round": "0_5",
+      "back_en": "Where does the youngest Teacher come from?",
+      "bt_e5_sim": 0.9785
+    },
+    {
+      "id": "spider-dev-00394",
+      "round": "0_5",
+      "back_en": "Show the different Hometowns of teacher and the corresponding teacher count in each Hometown.",
+      "bt_e5_sim": 0.9861
+    },
+    {
+      "id": "spider-dev-00395",
+      "round": "0_5",
+      "back_en": "For every Hometown, how many teachers?",
+      "bt_e5_sim": 0.9806
+    },
+    {
+      "id": "spider-dev-00396",
+      "round": "0_5",
+      "back_en": "Let's list the most common hometown of teachers.",
+      "bt_e5_sim": 0.9757
+    },
+    {
+      "id": "spider-dev-00397",
+      "round": "0_5",
+      "back_en": "What are the most common hometowns of teacher?",
+      "bt_e5_sim": 0.9887
+    },
+    {
+      "id": "spider-dev-00398",
+      "round": "0_5",
+      "back_en": "Let's show the hometown gets more or at least 2 teacher share.",
+      "bt_e5_sim": 0.9239
+    },
+    {
+      "id": "spider-dev-00399",
+      "round": "0_5",
+      "back_en": "Which towns are at least two teachers from there?",
+      "bt_e5_sim": 0.9819
+    },
+    {
+      "id": "spider-dev-00400",
+      "round": "0_5",
+      "back_en": "Show the names of the teacher and the courses where they were assigned to teach.",
+      "bt_e5_sim": 0.9817
+    },
+    {
+      "id": "spider-dev-00401",
+      "round": "0_5",
+      "back_en": "What's the name of every teacher and what do they teach course?",
+      "bt_e5_sim": 0.9779
+    },
+    {
+      "id": "spider-dev-00402",
+      "round": "0_5",
+      "back_en": "Let's show the names of the teachers and the courses that they're arranged to teach, in order to increase alphabet in the name of teacher.",
+      "bt_e5_sim": 0.9617
+    },
+    {
+      "id": "spider-dev-00403",
+      "round": "0_5",
+      "back_en": "What are the names of the teachers and the courses that they teach, which are organized in order to rise gradually after the name of teacher?",
+      "bt_e5_sim": 0.9432
+    },
+    {
+      "id": "spider-dev-00404",
+      "round": "0_5",
+      "back_en": "Show the name of teacher for course in \"Math\".",
+      "bt_e5_sim": 0.9664
+    },
+    {
+      "id": "spider-dev-00405",
+      "round": "0_5",
+      "back_en": "Tell me the names of those who teach the math courses.",
+      "bt_e5_sim": 0.9437
+    },
+    {
+      "id": "spider-dev-00406",
+      "round": "0_5",
+      "back_en": "Let's show the names of the teachers and the number of courses they teach.",
+      "bt_e5_sim": 0.9863
+    },
+    {
+      "id": "spider-dev-00407",
+      "round": "0_5",
+      "back_en": "What are the names of the teachers and how many courses do they teach?",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00408",
+      "round": "0_5",
+      "back_en": "Shows the name of the teacher teaching at least 2 course.",
+      "bt_e5_sim": 0.9711
+    },
+    {
+      "id": "spider-dev-00409",
+      "round": "0_5",
+      "back_en": "What are the names of the teachers that teach at least two courses?",
+      "bt_e5_sim": 0.9997
+    },
+    {
+      "id": "spider-dev-00410",
+      "round": "0_5",
+      "back_en": "Let's list the names of the teachers who weren't arranged to teach the course.",
+      "bt_e5_sim": 0.9654
+    },
+    {
+      "id": "spider-dev-00411",
+      "round": "0_5",
+      "back_en": "Look up the names of the teachers whose classes are not yet organized.",
+      "bt_e5_sim": 0.8696
+    },
+    {
+      "id": "spider-dev-00412",
+      "round": "0_5",
+      "back_en": "How many visitors are under 30?",
+      "bt_e5_sim": 0.9918
+    },
+    {
+      "id": "spider-dev-00413",
+      "round": "0_5",
+      "back_en": "Find names of the visitors with LLL_of_memships higher than 4, and arrange the results according to LLL_of_ofmership from high to low.",
+      "bt_e5_sim": 0.9576
+    },
+    {
+      "id": "spider-dev-00414",
+      "round": "0_5",
+      "back_en": "What is the average age of the visitor with LLL_of_memship not much higher than 4?",
+      "bt_e5_sim": 0.9311
+    },
+    {
+      "id": "spider-dev-00415",
+      "round": "0_5",
+      "back_en": "Find the names and LLLL_of_memships of the visitors with LL_of_of_memship greater than 4, and then arrange by age from old to young.",
+      "bt_e5_sim": 0.9533
+    },
+    {
+      "id": "spider-dev-00416",
+      "round": "0_5",
+      "back_en": "Let's find id and name of musem that has the highest number of employees?",
+      "bt_e5_sim": 0.9339
+    },
+    {
+      "id": "spider-dev-00417",
+      "round": "0_5",
+      "back_en": "Let's look for the average number of stiffs that worked at the musem that were opened before 2009.",
+      "bt_e5_sim": 0.9153
+    },
+    {
+      "id": "spider-dev-00418",
+      "round": "0_5",
+      "back_en": "What's the open year and the number of museum employees called the Plaza Museum?",
+      "bt_e5_sim": 0.9758
+    },
+    {
+      "id": "spider-dev-00419",
+      "round": "0_5",
+      "back_en": "Let's find the names of the musems that have more stiffs than the smallest number of stafs in all the musems opened after 2010.",
+      "bt_e5_sim": 0.922
+    },
+    {
+      "id": "spider-dev-00420",
+      "round": "0_5",
+      "back_en": "Find id, name and age of these visitors that have reached some museum more than once.",
+      "bt_e5_sim": 0.9791
+    },
+    {
+      "id": "spider-dev-00421",
+      "round": "0_5",
+      "back_en": "The visitors had spent the most money on all the museum tickets who were they?",
+      "bt_e5_sim": 0.9253
+    },
+    {
+      "id": "spider-dev-00422",
+      "round": "0_5",
+      "back_en": "Which museum is most visited? Tell me id and name of that museeum.",
+      "bt_e5_sim": 0.9304
+    },
+    {
+      "id": "spider-dev-00423",
+      "round": "0_5",
+      "back_en": "Any names of museums that haven't had a visitator to the present?",
+      "bt_e5_sim": 0.8933
+    },
+    {
+      "id": "spider-dev-00424",
+      "round": "0_5",
+      "back_en": "Find the name and age of the visitor bought most of the tickets in one time.",
+      "bt_e5_sim": 0.9839
+    },
+    {
+      "id": "spider-dev-00425",
+      "round": "0_5",
+      "back_en": "Of all the visits, what's the average amount of tickets bought and the largest number?",
+      "bt_e5_sim": 0.9681
+    },
+    {
+      "id": "spider-dev-00426",
+      "round": "0_5",
+      "back_en": "What's the total cost of tickets to the visitors with LLL_of_memships?",
+      "bt_e5_sim": 0.8842
+    },
+    {
+      "id": "spider-dev-00427",
+      "round": "0_5",
+      "back_en": "Which Visitator name visited an entire museum that was opened before 2009 and a museum opened after 2011?",
+      "bt_e5_sim": 0.9455
+    },
+    {
+      "id": "spider-dev-00428",
+      "round": "0_5",
+      "back_en": "Find the number of visitors that have never been to any museum that was opened after 2010.",
+      "bt_e5_sim": 0.9786
+    },
+    {
+      "id": "spider-dev-00429",
+      "round": "0_5",
+      "back_en": "How many museums were opened after 2013 or before 2008?",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00430",
+      "round": "0_5",
+      "back_en": "Find the total number of players.",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00431",
+      "round": "0_5",
+      "back_en": "How many players are there?",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00432",
+      "round": "0_5",
+      "back_en": "Let's find out what the total number of aminos is.",
+      "bt_e5_sim": 0.8807
+    },
+    {
+      "id": "spider-dev-00433",
+      "round": "0_5",
+      "back_en": "Count the numbers of mascara.",
+      "bt_e5_sim": 0.9026
+    },
+    {
+      "id": "spider-dev-00434",
+      "round": "0_5",
+      "back_en": "Please list first ofname and birt_dates of all players from country with code USA.",
+      "bt_e5_sim": 0.9755
+    },
+    {
+      "id": "spider-dev-00435",
+      "round": "0_5",
+      "back_en": "Will you tell me first name and bith_date of the players from USA?",
+      "bt_e5_sim": 0.9653
+    },
+    {
+      "id": "spider-dev-00436",
+      "round": "0_5",
+      "back_en": "Let's find the average value of age of losers and winners in all matrixes.",
+      "bt_e5_sim": 0.9526
+    },
+    {
+      "id": "spider-dev-00437",
+      "round": "0_5",
+      "back_en": "What's the average age of the loser and winner in all the mascara?",
+      "bt_e5_sim": 0.9177
+    },
+    {
+      "id": "spider-dev-00438",
+      "round": "0_5",
+      "back_en": "Let's find the average GPD of the winners in all of the mascara.",
+      "bt_e5_sim": 0.9036
+    },
+    {
+      "id": "spider-dev-00439",
+      "round": "0_5",
+      "back_en": "What's the average winner in all of these mascara?",
+      "bt_e5_sim": 0.8652
+    },
+    {
+      "id": "spider-dev-00440",
+      "round": "0_5",
+      "back_en": "Let's find the highest Airbus of losers in all mascara.",
+      "bt_e5_sim": 0.8917
+    },
+    {
+      "id": "spider-dev-00441",
+      "round": "0_5",
+      "back_en": "What's the best Rank of the loser on all mascara?",
+      "bt_e5_sim": 0.9041
+    },
+    {
+      "id": "spider-dev-00442",
+      "round": "0_5",
+      "back_en": "Let's find out how many greeks of all players.",
+      "bt_e5_sim": 0.893
+    },
+    {
+      "id": "spider-dev-00443",
+      "round": "0_5",
+      "back_en": "How many different countries are there that players come from?",
+      "bt_e5_sim": 0.9888
+    },
+    {
+      "id": "spider-dev-00444",
+      "round": "0_5",
+      "back_en": "Let's find a different number of loser_names.",
+      "bt_e5_sim": 0.9423
+    },
+    {
+      "id": "spider-dev-00445",
+      "round": "0_5",
+      "back_en": "How many different loser_names?",
+      "bt_e5_sim": 0.9854
+    },
+    {
+      "id": "spider-dev-00446",
+      "round": "0_5",
+      "back_en": "Find the name of the tourney there's more than 10 matrixes.",
+      "bt_e5_sim": 0.9241
+    },
+    {
+      "id": "spider-dev-00447",
+      "round": "0_5",
+      "back_en": "What's the name of the tourment has more than 10 matrixes?",
+      "bt_e5_sim": 0.9006
+    },
+    {
+      "id": "spider-dev-00448",
+      "round": "0_5",
+      "back_en": "Let's list the names of all the winners who fought for the entire year 2013 and 2016.",
+      "bt_e5_sim": 0.8972
+    },
+    {
+      "id": "spider-dev-00449",
+      "round": "0_5",
+      "back_en": "What names of the players have won over 2013 and 2016 all year?",
+      "bt_e5_sim": 0.9593
+    },
+    {
+      "id": "spider-dev-00450",
+      "round": "0_5",
+      "back_en": "Enumerate the number of all the mammons to compete in the 2013s or 2016s.",
+      "bt_e5_sim": 0.8809
+    },
+    {
+      "id": "spider-dev-00451",
+      "round": "0_5",
+      "back_en": "How many games were played in 2013 or 2016?",
+      "bt_e5_sim": 0.9804
+    },
+    {
+      "id": "spider-dev-00452",
+      "round": "0_5",
+      "back_en": "What is the code country code and first name of the players who won both the tourney WTA Championships and Australian Open?",
+      "bt_e5_sim": 0.9946
+    },
+    {
+      "id": "spider-dev-00453",
+      "round": "0_5",
+      "back_en": "What are the first names and country_codes that won both WTA Championships and Australian Open?",
+      "bt_e5_sim": 0.9929
+    },
+    {
+      "id": "spider-dev-00454",
+      "round": "0_5",
+      "back_en": "Find first name and older player's country_code.",
+      "bt_e5_sim": 0.9613
+    },
+    {
+      "id": "spider-dev-00455",
+      "round": "0_5",
+      "back_en": "What are the names (first_name) and the oldest country_code of player?",
+      "bt_e5_sim": 0.9446
+    },
+    {
+      "id": "spider-dev-00456",
+      "round": "0_5",
+      "back_en": "Please list first_name and last_name of all playser in order bith_date.",
+      "bt_e5_sim": 0.9459
+    },
+    {
+      "id": "spider-dev-00457",
+      "round": "0_5",
+      "back_en": "Let's say full name of all the players, is organized by bith_date.",
+      "bt_e5_sim": 0.8267
+    },
+    {
+      "id": "spider-dev-00458",
+      "round": "0_5",
+      "back_en": "Please list first_name and lastname of all the players whose hand is 'L', in the order birt_date.",
+      "bt_e5_sim": 0.9589
+    },
+    {
+      "id": "spider-dev-00459",
+      "round": "0_5",
+      "back_en": "Please state the full name of all left-handed players (letthanded), arranged in the order of the birth date (bith_date).",
+      "bt_e5_sim": 0.9454
+    },
+    {
+      "id": "spider-dev-00460",
+      "round": "0_5",
+      "back_en": "Let's find first name and country_code of player which has made the most of the tours.",
+      "bt_e5_sim": 0.9379
+    },
+    {
+      "id": "spider-dev-00461",
+      "round": "0_5",
+      "back_en": "What are the names of the players, and what is the number of tours most?",
+      "bt_e5_sim": 0.9177
+    },
+    {
+      "id": "spider-dev-00462",
+      "round": "0_5",
+      "back_en": "Let's find the most mascara you can find.",
+      "bt_e5_sim": 0.8357
+    },
+    {
+      "id": "spider-dev-00463",
+      "round": "0_5",
+      "back_en": "What year is there the most mascara?",
+      "bt_e5_sim": 0.8464
+    },
+    {
+      "id": "spider-dev-00464",
+      "round": "0_5",
+      "back_en": "Find the winner's winner_name and winner's winner many times.",
+      "bt_e5_sim": 0.9277
+    },
+    {
+      "id": "spider-dev-00465",
+      "round": "0_5",
+      "back_en": "What's the name of the racket that won the most of the mascara, and how many ranking points did he have?",
+      "bt_e5_sim": 0.8922
+    },
+    {
+      "id": "spider-dev-00466",
+      "round": "0_5",
+      "back_en": "Find the name of winner with the highest railing score and join the Australian Open tour.",
+      "bt_e5_sim": 0.9066
+    },
+    {
+      "id": "spider-dev-00467",
+      "round": "0_5",
+      "back_en": "What is the name of the highest winner (winner_name) who entered the Australian Open Prize?",
+      "bt_e5_sim": 0.9011
+    },
+    {
+      "id": "spider-dev-00468",
+      "round": "0_5",
+      "back_en": "Find the names of loser and winner who fought in the match with the greatest number of minutes of the game.",
+      "bt_e5_sim": 0.9837
+    },
+    {
+      "id": "spider-dev-00469",
+      "round": "0_5",
+      "back_en": "What's the name of the winner and the loser who fought in the longest game?",
+      "bt_e5_sim": 0.9648
+    },
+    {
+      "id": "spider-dev-00470",
+      "round": "0_5",
+      "back_en": "Let's find average rapking of each player and their first name.",
+      "bt_e5_sim": 0.9587
+    },
+    {
+      "id": "spider-dev-00471",
+      "round": "0_5",
+      "back_en": "What is the first name of all players, and what is their average railing?",
+      "bt_e5_sim": 0.9427
+    },
+    {
+      "id": "spider-dev-00472",
+      "round": "0_5",
+      "back_en": "Let's find the total Ranking_points of each player and their first name.",
+      "bt_e5_sim": 0.9786
+    },
+    {
+      "id": "spider-dev-00473",
+      "round": "0_5",
+      "back_en": "What's the first name of all the players, and their general rapking points?",
+      "bt_e5_sim": 0.9448
+    },
+    {
+      "id": "spider-dev-00474",
+      "round": "0_5",
+      "back_en": "Let's find the number of players for each country_code.",
+      "bt_e5_sim": 0.9518
+    },
+    {
+      "id": "spider-dev-00475",
+      "round": "0_5",
+      "back_en": "How many players are there on each country_code?",
+      "bt_e5_sim": 0.9223
+    },
+    {
+      "id": "spider-dev-00476",
+      "round": "0_5",
+      "back_en": "Find country's code with the highest number of players.",
+      "bt_e5_sim": 0.9864
+    },
+    {
+      "id": "spider-dev-00477",
+      "round": "0_5",
+      "back_en": "What's the top number of players in the country?",
+      "bt_e5_sim": 0.9242
+    },
+    {
+      "id": "spider-dev-00478",
+      "round": "0_5",
+      "back_en": "Let's find more country codes than 50 players.",
+      "bt_e5_sim": 0.9528
+    },
+    {
+      "id": "spider-dev-00479",
+      "round": "0_5",
+      "back_en": "What is the code of the country that has more than 50 players?",
+      "bt_e5_sim": 0.9796
+    },
+    {
+      "id": "spider-dev-00480",
+      "round": "0_5",
+      "back_en": "Find the total number of tours for each railing_date.",
+      "bt_e5_sim": 0.939
+    },
+    {
+      "id": "spider-dev-00481",
+      "round": "0_5",
+      "back_en": "How many tours do you have in total for every railing date?",
+      "bt_e5_sim": 0.8648
+    },
+    {
+      "id": "spider-dev-00482",
+      "round": "0_5",
+      "back_en": "Let's find out how many mammons it's been going on in each of them yaars.",
+      "bt_e5_sim": 0.8731
+    },
+    {
+      "id": "spider-dev-00483",
+      "round": "0_5",
+      "back_en": "How many mascara have been played at every year?",
+      "bt_e5_sim": 0.8391
+    },
+    {
+      "id": "spider-dev-00484",
+      "round": "0_5",
+      "back_en": "Find the names and rank of the three youngest winners of all mascara.",
+      "bt_e5_sim": 0.9158
+    },
+    {
+      "id": "spider-dev-00485",
+      "round": "0_5",
+      "back_en": "Give me the names and winner_Plain of the youngest three winners of all mascara.",
+      "bt_e5_sim": 0.8778
+    },
+    {
+      "id": "spider-dev-00486",
+      "round": "0_5",
+      "back_en": "How many winners join the WTA Championships and have left arms?",
+      "bt_e5_sim": 0.9355
+    },
+    {
+      "id": "spider-dev-00487",
+      "round": "0_5",
+      "back_en": "Find the number of left-hand winners that have joined the WTA Championships.",
+      "bt_e5_sim": 0.9877
+    },
+    {
+      "id": "spider-dev-00488",
+      "round": "0_5",
+      "back_en": "Let's find first name, country_code and bith_date of winner that has the highest ratking_points of all matrixes.",
+      "bt_e5_sim": 0.9254
+    },
+    {
+      "id": "spider-dev-00489",
+      "round": "0_5",
+      "back_en": "What's the name, country code and bith date of player have the most winner_Gentres_points above all mascara?",
+      "bt_e5_sim": 0.9029
+    },
+    {
+      "id": "spider-dev-00490",
+      "round": "0_5",
+      "back_en": "Let's find the number of players in each hand type.",
+      "bt_e5_sim": 0.9837
+    },
+    {
+      "id": "spider-dev-00491",
+      "round": "0_5",
+      "back_en": "How many players in each hand?",
+      "bt_e5_sim": 0.9514
+    },
+    {
+      "id": "spider-dev-00492",
+      "round": "0_5",
+      "back_en": "How many ships have ended up being 'Cacred' in theship?",
+      "bt_e5_sim": 0.8682
+    },
+    {
+      "id": "spider-dev-00493",
+      "round": "0_5",
+      "back_en": "Please list the names and tnages of the ships in order to fade in the order of the letter (alphabetical letters) of the name.",
+      "bt_e5_sim": 0.9058
+    },
+    {
+      "id": "spider-dev-00494",
+      "round": "0_5",
+      "back_en": "Please list the names, date and result of each bat.",
+      "bt_e5_sim": 0.9084
+    },
+    {
+      "id": "spider-dev-00495",
+      "round": "0_5",
+      "back_en": "Each time, what's the number of deaths caused by the highest and lowest train?",
+      "bt_e5_sim": 0.9084
+    },
+    {
+      "id": "spider-dev-00496",
+      "round": "0_5",
+      "back_en": "What's the average number of injuries caused by each bat?",
+      "bt_e5_sim": 0.9165
+    },
+    {
+      "id": "spider-dev-00497",
+      "round": "0_5",
+      "back_en": "What are the deaths and injuries of a ship whose tnage is 't'?",
+      "bt_e5_sim": 0.9499
+    },
+    {
+      "id": "spider-dev-00498",
+      "round": "0_5",
+      "back_en": "What are the names and results of the bulgarin_commander that's not 'Boril'?",
+      "bt_e5_sim": 0.942
+    },
+    {
+      "id": "spider-dev-00499",
+      "round": "0_5",
+      "back_en": "What are the ids and different names of the bttles that have lost any of theships of theship_types that are 'Brig'?",
+      "bt_e5_sim": 0.9458
+    },
+    {
+      "id": "spider-dev-00500",
+      "round": "0_5",
+      "back_en": "What are the ids and names of which have led to more than 10 deaths?",
+      "bt_e5_sim": 0.8959
+    },
+    {
+      "id": "spider-dev-00501",
+      "round": "0_5",
+      "back_en": "Theship has id and which name causes the maximum number of injuries injured? Please list theship id and name.",
+      "bt_e5_sim": 0.9291
+    },
+    {
+      "id": "spider-dev-00502",
+      "round": "0_5",
+      "back_en": "What different bulgarian commander are found between “Kaloyan (2006) and latin commander“ Tallwin IREAD?",
+      "bt_e5_sim": 0.8974
+    },
+    {
+      "id": "spider-dev-00503",
+      "round": "0_5",
+      "back_en": "How many different results for the packs?",
+      "bt_e5_sim": 0.8915
+    },
+    {
+      "id": "spider-dev-00504",
+      "round": "0_5",
+      "back_en": "How many battles don't lose anyships have tnage equal to '225'?",
+      "bt_e5_sim": 0.9693
+    },
+    {
+      "id": "spider-dev-00505",
+      "round": "0_5",
+      "back_en": "Let's list the name and date of the bate that's lost (lost_in_battle) the ship's name is 'Lettice' and the ship's name is 'HMS Atlanta'.",
+      "bt_e5_sim": 0.9109
+    },
+    {
+      "id": "spider-dev-00506",
+      "round": "0_5",
+      "back_en": "Let's show the names, result and bulgarn_commander of the bttles that don't lose anyships at 'English Channel'.",
+      "bt_e5_sim": 0.9648
+    },
+    {
+      "id": "spider-dev-00507",
+      "round": "0_5",
+      "back_en": "The note of death events contains the “Estrellis ” child chain?",
+      "bt_e5_sim": 0.8529
+    },
+    {
+      "id": "spider-dev-00508",
+      "round": "0_5",
+      "back_en": "What are all of these, including line_1 and line_2?",
+      "bt_e5_sim": 0.9094
+    },
+    {
+      "id": "spider-dev-00509",
+      "round": "0_5",
+      "back_en": "What's the line_1 and line_2 of all the angles?",
+      "bt_e5_sim": 0.8674
+    },
+    {
+      "id": "spider-dev-00510",
+      "round": "0_5",
+      "back_en": "Is there a total number of courses listed?",
+      "bt_e5_sim": 0.9722
+    },
+    {
+      "id": "spider-dev-00511",
+      "round": "0_5",
+      "back_en": "How many courses are there in total?",
+      "bt_e5_sim": 0.9959
+    },
+    {
+      "id": "spider-dev-00512",
+      "round": "0_5",
+      "back_en": "How is the Math course described?",
+      "bt_e5_sim": 0.9903
+    },
+    {
+      "id": "spider-dev-00513",
+      "round": "0_5",
+      "back_en": "What's the description of all Math courses?",
+      "bt_e5_sim": 0.9718
+    },
+    {
+      "id": "spider-dev-00514",
+      "round": "0_5",
+      "back_en": "What's the zip code for Port Chelsea?",
+      "bt_e5_sim": 0.9824
+    },
+    {
+      "id": "spider-dev-00515",
+      "round": "0_5",
+      "back_en": "What's Port Chelsea' zip code?",
+      "bt_e5_sim": 0.9972
+    },
+    {
+      "id": "spider-dev-00516",
+      "round": "0_5",
+      "back_en": "Which department provides the highest volume of degree? Please list department name and department id.",
+      "bt_e5_sim": 0.9501
+    },
+    {
+      "id": "spider-dev-00517",
+      "round": "0_5",
+      "back_en": "What's the highest number degree number of names and department_ids?",
+      "bt_e5_sim": 0.9077
+    },
+    {
+      "id": "spider-dev-00518",
+      "round": "0_5",
+      "back_en": "How many departments provide any degree?",
+      "bt_e5_sim": 0.9914
+    },
+    {
+      "id": "spider-dev-00519",
+      "round": "0_5",
+      "back_en": "How many different department provides the degree?",
+      "bt_e5_sim": 0.9813
+    },
+    {
+      "id": "spider-dev-00520",
+      "round": "0_5",
+      "back_en": "How many different degree_summary_names are provided?",
+      "bt_e5_sim": 0.9363
+    },
+    {
+      "id": "spider-dev-00521",
+      "round": "0_5",
+      "back_en": "How many different types of degree are provided?",
+      "bt_e5_sim": 0.9756
+    },
+    {
+      "id": "spider-dev-00522",
+      "round": "0_5",
+      "back_en": "How much department do you provide?",
+      "bt_e5_sim": 0.8456
+    },
+    {
+      "id": "spider-dev-00523",
+      "round": "0_5",
+      "back_en": "How many degrees does Engineing department have?",
+      "bt_e5_sim": 0.9831
+    },
+    {
+      "id": "spider-dev-00524",
+      "round": "0_5",
+      "back_en": "Tell me what the names are and what are the derivatives of all of these names?",
+      "bt_e5_sim": 0.8462
+    },
+    {
+      "id": "spider-dev-00525",
+      "round": "0_5",
+      "back_en": "Please tell us where the names are and how they_description of all kinds of names.",
+      "bt_e5_sim": 0.8632
+    },
+    {
+      "id": "spider-dev-00526",
+      "round": "0_5",
+      "back_en": "What are their names and ids most likely to be?",
+      "bt_e5_sim": 0.8154
+    },
+    {
+      "id": "spider-dev-00527",
+      "round": "0_5",
+      "back_en": "What are the names and ids of each course that have less than 2 gigas?",
+      "bt_e5_sim": 0.9325
+    },
+    {
+      "id": "spider-dev-00528",
+      "round": "0_5",
+      "back_en": "Let's list the names in order to decrease in the order of the dictionary.",
+      "bt_e5_sim": 0.8416
+    },
+    {
+      "id": "spider-dev-00529",
+      "round": "0_5",
+      "back_en": "List the names of the alphabets in the order of the alphabet (alphabetical letters) down.",
+      "bt_e5_sim": 0.8088
+    },
+    {
+      "id": "spider-dev-00530",
+      "round": "0_5",
+      "back_en": "Which semester has the most `studd Escondido' registered? Show both semester name and setester id.",
+      "bt_e5_sim": 0.9147
+    },
+    {
+      "id": "spider-dev-00531",
+      "round": "0_5",
+      "back_en": "For each setester, what are the names and semester_ids of the semester's most registered principals?",
+      "bt_e5_sim": 0.9163
+    },
+    {
+      "id": "spider-dev-00532",
+      "round": "0_5",
+      "back_en": "What's the description of department with the name substring \"the moth\"?",
+      "bt_e5_sim": 0.8833
+    },
+    {
+      "id": "spider-dev-00533",
+      "round": "0_5",
+      "back_en": "What's the description of department with the word \"soul\"?",
+      "bt_e5_sim": 0.8719
+    },
+    {
+      "id": "spider-dev-00534",
+      "round": "0_5",
+      "back_en": "Who's registered to study in 2 degreem_Param in the same setester? Please list first_name, midddle_name, lastname and id.",
+      "bt_e5_sim": 0.9213
+    },
+    {
+      "id": "spider-dev-00535",
+      "round": "0_5",
+      "back_en": "These first names, misddle_name and last_name, along with the id, of all the Spikes that have enrolled in 2 degre_Params at the same setster?",
+      "bt_e5_sim": 0.8822
+    },
+    {
+      "id": "spider-dev-00536",
+      "round": "0_5",
+      "back_en": "Who registered to study in a Bachelor degree program? list first_name, misddle_name, lastname.",
+      "bt_e5_sim": 0.9323
+    },
+    {
+      "id": "spider-dev-00537",
+      "round": "0_5",
+      "back_en": "First name (first_name), buffer name (middle_name) and last name (last_name) of all who have enrolled in a Bachelors program?",
+      "bt_e5_sim": 0.9523
+    },
+    {
+      "id": "spider-dev-00538",
+      "round": "0_5",
+      "back_en": "Let's find out what kind of program has the highest amount of SCSI get enrol?",
+      "bt_e5_sim": 0.8823
+    },
+    {
+      "id": "spider-dev-00539",
+      "round": "0_5",
+      "back_en": "Which name of degree_summary_name has the most Cappella number ever?",
+      "bt_e5_sim": 0.8649
+    },
+    {
+      "id": "spider-dev-00540",
+      "round": "0_5",
+      "back_en": "Find `degeree_Plasram`, which has many `stud Estim`s most educated registration. Please list even `degere_id_and `degree_summary_name\" by `degree_aptraram.",
+      "bt_e5_sim": 0.8518
+    },
+    {
+      "id": "spider-dev-00541",
+      "round": "0_5",
+      "back_en": "Which program has the largest GLSLT number? Please state the program id and degree_summary_name of that program.",
+      "bt_e5_sim": 0.8743
+    },
+    {
+      "id": "spider-dev-00542",
+      "round": "0_5",
+      "back_en": "List the id, first name, last name, the number of enrollments and id ids.",
+      "bt_e5_sim": 0.9082
+    },
+    {
+      "id": "spider-dev-00543",
+      "round": "0_5",
+      "back_en": "The name, middle family and last name of the student have the largest enrollments in any program, plus the CIent id and what's the corresponding enrollments?",
+      "bt_e5_sim": 0.9483
+    },
+    {
+      "id": "spider-dev-00544",
+      "round": "0_5",
+      "back_en": "What semesters do not have any students registered?",
+      "bt_e5_sim": 0.9391
+    },
+    {
+      "id": "spider-dev-00545",
+      "round": "0_5",
+      "back_en": "Which name of semester has no Suscartes enrolled?",
+      "bt_e5_sim": 0.8719
+    },
+    {
+      "id": "spider-dev-00546",
+      "round": "0_5",
+      "back_en": "Let's say all the course names of the courses that once had students participate.",
+      "bt_e5_sim": 0.8736
+    },
+    {
+      "id": "spider-dev-00547",
+      "round": "0_5",
+      "back_en": "What's the name of all the courses that have some studs that are enrolled?",
+      "bt_e5_sim": 0.9348
+    },
+    {
+      "id": "spider-dev-00548",
+      "round": "0_5",
+      "back_en": "What's the biggest number of enrollments in course?",
+      "bt_e5_sim": 0.97
+    },
+    {
+      "id": "spider-dev-00549",
+      "round": "0_5",
+      "back_en": "What's the name of course with the number of FOXOCs that get the most enroment?",
+      "bt_e5_sim": 0.8638
+    },
+    {
+      "id": "spider-dev-00550",
+      "round": "0_5",
+      "back_en": "Let's look at last_name of the FSCS currently living in the state_provance_prounty 'LestyCarolina' but has not registered to any degree program.",
+      "bt_e5_sim": 0.8912
+    },
+    {
+      "id": "spider-dev-00551",
+      "round": "0_5",
+      "back_en": "What's the last name of the students who lived in North Carolina but didn't register any of them yet?",
+      "bt_e5_sim": 0.9516
+    },
+    {
+      "id": "spider-dev-00552",
+      "round": "0_5",
+      "back_en": "Display the date and transcript_id of Transcript has at least 2 results course.",
+      "bt_e5_sim": 0.9541
+    },
+    {
+      "id": "spider-dev-00553",
+      "round": "0_5",
+      "back_en": "What are the dates and ids of transcript listed at least 2 courses?",
+      "bt_e5_sim": 0.9853
+    },
+    {
+      "id": "spider-dev-00554",
+      "round": "0_5",
+      "back_en": "What is the number of the man whose first name is \"Catty\" and the last name is \"D\"?",
+      "bt_e5_sim": 0.809
+    },
+    {
+      "id": "spider-dev-00555",
+      "round": "0_5",
+      "back_en": "What's the student's cell phone number called Timmented Ward?",
+      "bt_e5_sim": 0.9293
+    },
+    {
+      "id": "spider-dev-00556",
+      "round": "0_5",
+      "back_en": "Who was the first student to register? List first_name, midddle_name and lastname.",
+      "bt_e5_sim": 0.982
+    },
+    {
+      "id": "spider-dev-00557",
+      "round": "0_5",
+      "back_en": "What was the first name (first), middle name (middle), and last name of the student (student) registered?",
+      "bt_e5_sim": 0.9597
+    },
+    {
+      "id": "spider-dev-00558",
+      "round": "0_5",
+      "back_en": "Who's the earliest graduate of school? List firstname, misddle_name and lastname.",
+      "bt_e5_sim": 0.9519
+    },
+    {
+      "id": "spider-dev-00559",
+      "round": "0_5",
+      "back_en": "What is the name (first_name), buffer name (middle_name), and the last name (last_name) of the earliest graduating student?",
+      "bt_e5_sim": 0.9191
+    },
+    {
+      "id": "spider-dev-00560",
+      "round": "0_5",
+      "back_en": "Whose permanent address differs from his current address? Please list first of his name.",
+      "bt_e5_sim": 0.9733
+    },
+    {
+      "id": "spider-dev-00561",
+      "round": "0_5",
+      "back_en": "What's the first name of a student with a permanent address different from the current address?",
+      "bt_e5_sim": 0.989
+    },
+    {
+      "id": "spider-dev-00562",
+      "round": "0_5",
+      "back_en": "What address contains the most current GLSLPL address? Please list a list of displayed file(s) and all address lines (line).",
+      "bt_e5_sim": 0.8783
+    },
+    {
+      "id": "spider-dev-00563",
+      "round": "0_5",
+      "back_en": "Id, line one and line two of the CSV's what's the biggest sod?",
+      "bt_e5_sim": 0.8475
+    },
+    {
+      "id": "spider-dev-00564",
+      "round": "0_5",
+      "back_en": "On average, when were the Transcripts printed?",
+      "bt_e5_sim": 0.9894
+    },
+    {
+      "id": "spider-dev-00565",
+      "round": "0_5",
+      "back_en": "What's the average Transcript Day?",
+      "bt_e5_sim": 0.9668
+    },
+    {
+      "id": "spider-dev-00566",
+      "round": "0_5",
+      "back_en": "When was the first transcript released? Please list the date and the details.",
+      "bt_e5_sim": 0.9916
+    },
+    {
+      "id": "spider-dev-00567",
+      "round": "0_5",
+      "back_en": "The earliest day of the release of a transcript is what, and can you tell me which details?",
+      "bt_e5_sim": 0.9817
+    },
+    {
+      "id": "spider-dev-00568",
+      "round": "0_5",
+      "back_en": "How many transcripts were released?",
+      "bt_e5_sim": 0.98
+    },
+    {
+      "id": "spider-dev-00569",
+      "round": "0_5",
+      "back_en": "How many Transcripts are listed?",
+      "bt_e5_sim": 0.9898
+    },
+    {
+      "id": "spider-dev-00570",
+      "round": "0_5",
+      "back_en": "What's the most recent broadcast date?",
+      "bt_e5_sim": 0.8707
+    },
+    {
+      "id": "spider-dev-00571",
+      "round": "0_5",
+      "back_en": "When was the most recently released score board given?",
+      "bt_e5_sim": 0.8242
+    },
+    {
+      "id": "spider-dev-00572",
+      "round": "0_5",
+      "back_en": "How many times can a maximum course appear in different Transcripts? Please also show course enrollment id.",
+      "bt_e5_sim": 0.9771
+    },
+    {
+      "id": "spider-dev-00573",
+      "round": "0_5",
+      "back_en": "What's the maximum number of times an `course` appear in the `transferres`, and what's the enrollment of `course`?",
+      "bt_e5_sim": 0.9383
+    },
+    {
+      "id": "spider-dev-00574",
+      "round": "0_5",
+      "back_en": "Show transcript_date of Transcript with the minimum resulsts, and list transcript_id.",
+      "bt_e5_sim": 0.9376
+    },
+    {
+      "id": "spider-dev-00575",
+      "round": "0_5",
+      "back_en": "What are the days and numbers of the transcript that have at least the results?",
+      "bt_e5_sim": 0.9294
+    },
+    {
+      "id": "spider-dev-00576",
+      "round": "0_5",
+      "back_en": "Let's find setester, and both Masters studsherd and Bachelorcas are enromment.",
+      "bt_e5_sim": 0.8377
+    },
+    {
+      "id": "spider-dev-00577",
+      "round": "0_5",
+      "back_en": "What is the ID of the setester that both Masters and the Bachelers are enrolled?",
+      "bt_e5_sim": 0.8849
+    },
+    {
+      "id": "spider-dev-00578",
+      "round": "0_5",
+      "back_en": "How many different addresses are there right now that the blogs are living in?",
+      "bt_e5_sim": 0.9119
+    },
+    {
+      "id": "spider-dev-00579",
+      "round": "0_5",
+      "back_en": "What different addresses are there where students live?",
+      "bt_e5_sim": 0.9821
+    },
+    {
+      "id": "spider-dev-00580",
+      "round": "0_5",
+      "back_en": "Let's list all the details in the DJC in order to go down in the order of the dictionary.",
+      "bt_e5_sim": 0.8451
+    },
+    {
+      "id": "spider-dev-00581",
+      "round": "0_5",
+      "back_en": "Can you tell me which of these non-details is about the blogs, in reverse alphabet order?",
+      "bt_e5_sim": 0.8591
+    },
+    {
+      "id": "spider-dev-00582",
+      "round": "0_5",
+      "back_en": "Describe the sedation_description of h.",
+      "bt_e5_sim": 0.8969
+    },
+    {
+      "id": "spider-dev-00583",
+      "round": "0_5",
+      "back_en": "What's the description of the SOPA called 'h'?",
+      "bt_e5_sim": 0.8474
+    },
+    {
+      "id": "spider-dev-00584",
+      "round": "0_5",
+      "back_en": "Find the first name of the blogs that live in Haiti or have cell_mobile_number as 99700166582.",
+      "bt_e5_sim": 0.9132
+    },
+    {
+      "id": "spider-dev-00585",
+      "round": "0_5",
+      "back_en": "What's the first name of the blogs that live in Haiti forever or have a cell phone number of 99700166582?",
+      "bt_e5_sim": 0.9223
+    },
+    {
+      "id": "spider-dev-00586",
+      "round": "0_5",
+      "back_en": "List all of Cartoon's Titoons in increasing alphabetical order.",
+      "bt_e5_sim": 0.9184
+    },
+    {
+      "id": "spider-dev-00587",
+      "round": "0_5",
+      "back_en": "The title of the cartoons is organized in alphabetical order.",
+      "bt_e5_sim": 0.9358
+    },
+    {
+      "id": "spider-dev-00588",
+      "round": "0_5",
+      "back_en": "Let's list all the cartoons directed by \"Ben Jones.\"",
+      "bt_e5_sim": 0.9297
+    },
+    {
+      "id": "spider-dev-00589",
+      "round": "0_5",
+      "back_en": "What's the name of every cartoon conducted by Ben Jones?",
+      "bt_e5_sim": 0.9727
+    },
+    {
+      "id": "spider-dev-00590",
+      "round": "0_5",
+      "back_en": "How many Cartoons are written by \"Shit Kuhr\"?",
+      "bt_e5_sim": 0.9165
+    },
+    {
+      "id": "spider-dev-00591",
+      "round": "0_5",
+      "back_en": "How many cartoones did Joseph Kuhr write?",
+      "bt_e5_sim": 0.9916
+    },
+    {
+      "id": "spider-dev-00592",
+      "round": "0_5",
+      "back_en": "Let's list all of their cartoon titles and diretos, which are arranged according to OGI_air_date.",
+      "bt_e5_sim": 0.8458
+    },
+    {
+      "id": "spider-dev-00593",
+      "round": "0_5",
+      "back_en": "The names of all Cartoons, organized after Orion_air_date, what is the name and Directed_by of them?",
+      "bt_e5_sim": 0.9317
+    },
+    {
+      "id": "spider-dev-00594",
+      "round": "0_5",
+      "back_en": "Please list the Title of all cartoon being directed by \"Ben Jones\" or \"Brandon Vietti.\"",
+      "bt_e5_sim": 0.9971
+    },
+    {
+      "id": "spider-dev-00595",
+      "round": "0_5",
+      "back_en": "What's the title of all Cartoons directed by Ben Jones or Brandon Vietti?",
+      "bt_e5_sim": 0.997
+    },
+    {
+      "id": "spider-dev-00596",
+      "round": "0_5",
+      "back_en": "Which country has the largest number of Channels, so let's list the Country and the number of Channels that the country has.",
+      "bt_e5_sim": 0.9563
+    },
+    {
+      "id": "spider-dev-00597",
+      "round": "0_5",
+      "back_en": "Which country has the largest number of TVs_Channel, and what's the number of them?",
+      "bt_e5_sim": 0.972
+    },
+    {
+      "id": "spider-dev-00598",
+      "round": "0_5",
+      "back_en": "List the numbers of different series_name and content in the TV board_Channel.",
+      "bt_e5_sim": 0.9498
+    },
+    {
+      "id": "spider-dev-00599",
+      "round": "0_5",
+      "back_en": "TV_Channel (id, series_name, Country, Language, Contensive, Pixel_aptio_PAR, Hight_definition_TV, Pay_per_view_PPV, Package_Oser) TV (id, Episode, Air_Ring, Share, 18_Ring_Ring_Ring_are, View_m, Rank, Channeloon ( Title, Directed_Wendy, Way, Invertre)",
+      "bt_e5_sim": 0.7872
+    },
+    {
+      "id": "spider-dev-00600",
+      "round": "0_5",
+      "back_en": "What's the content of the Channel with the serial name \"Sky Radio\"?",
+      "bt_e5_sim": 0.9827
+    },
+    {
+      "id": "spider-dev-00601",
+      "round": "0_5",
+      "back_en": "What's the content of the Sky Radio series?",
+      "bt_e5_sim": 0.9919
+    },
+    {
+      "id": "spider-dev-00602",
+      "round": "0_5",
+      "back_en": "What's Package_Owal of Channel TV with a series of names called \"Sky Radio\"?",
+      "bt_e5_sim": 0.934
+    },
+    {
+      "id": "spider-dev-00603",
+      "round": "0_5",
+      "back_en": "What's the Package_Odge of the TVs_Channel with the series_named Sky Radio?",
+      "bt_e5_sim": 0.93
+    },
+    {
+      "id": "spider-dev-00604",
+      "round": "0_5",
+      "back_en": "How many TVs does Channel use louage English?",
+      "bt_e5_sim": 0.9269
+    },
+    {
+      "id": "spider-dev-00605",
+      "round": "0_5",
+      "back_en": "How many TVs does Channel use English?",
+      "bt_e5_sim": 0.9516
+    },
+    {
+      "id": "spider-dev-00606",
+      "round": "0_5",
+      "back_en": "List the louages that appear on at least on TV_Channel. Please display the yakuage and the number of TVs_Channel.",
+      "bt_e5_sim": 0.8842
+    },
+    {
+      "id": "spider-dev-00607",
+      "round": "0_5",
+      "back_en": "What languages are used by the minimum number of TV_Channel, and how many televisions_Channel uses each of those languages?",
+      "bt_e5_sim": 0.9696
+    },
+    {
+      "id": "spider-dev-00608",
+      "round": "0_5",
+      "back_en": "List each louage and the number of TVs_Channel is used for each of them.",
+      "bt_e5_sim": 0.9361
+    },
+    {
+      "id": "spider-dev-00609",
+      "round": "0_5",
+      "back_en": "For each louage, list the number of TVs_Channel uses that louage.",
+      "bt_e5_sim": 0.9294
+    },
+    {
+      "id": "spider-dev-00610",
+      "round": "0_5",
+      "back_en": "What TV shows are \"The Rise of the Blue ought to be!\" Let's list the series name of that TV channel.",
+      "bt_e5_sim": 0.9052
+    },
+    {
+      "id": "spider-dev-00611",
+      "round": "0_5",
+      "back_en": "What's the name of the series of Channels that shows Cartoon \"The Rise of the Blue ought to be\"?",
+      "bt_e5_sim": 0.9181
+    },
+    {
+      "id": "spider-dev-00612",
+      "round": "0_5",
+      "back_en": "Please list the title of all Cartoons shown on TV_Channel with a series_named \"Sky Radio.\"",
+      "bt_e5_sim": 0.9858
+    },
+    {
+      "id": "spider-dev-00613",
+      "round": "0_5",
+      "back_en": "What's the title of all the cartools that are on TV channel with the series called \"Sky Radio\"?",
+      "bt_e5_sim": 0.9939
+    },
+    {
+      "id": "spider-dev-00614",
+      "round": "0_5",
+      "back_en": "Listing Episode of all TVs_series, is organized by definition.",
+      "bt_e5_sim": 0.905
+    },
+    {
+      "id": "spider-dev-00615",
+      "round": "0_5",
+      "back_en": "List all of these volumes, organized by railings.",
+      "bt_e5_sim": 0.7896
+    },
+    {
+      "id": "spider-dev-00616",
+      "round": "0_5",
+      "back_en": "List the top 3 series with the highest Rating. Please list Episode and Rating of each series.",
+      "bt_e5_sim": 0.9832
+    },
+    {
+      "id": "spider-dev-00617",
+      "round": "0_5",
+      "back_en": "Let's say 3 episodes are most highly rated in the television table_series and their corresponding raping board.",
+      "bt_e5_sim": 0.888
+    },
+    {
+      "id": "spider-dev-00618",
+      "round": "0_5",
+      "back_en": "What's the minimum share in the series and the maximum?",
+      "bt_e5_sim": 0.9502
+    },
+    {
+      "id": "spider-dev-00619",
+      "round": "0_5",
+      "back_en": "What's the biggest and smallest video series?",
+      "bt_e5_sim": 0.8387
+    },
+    {
+      "id": "spider-dev-00620",
+      "round": "0_5",
+      "back_en": "What's a Love of a Lifetime?",
+      "bt_e5_sim": 0.8742
+    },
+    {
+      "id": "spider-dev-00621",
+      "round": "0_5",
+      "back_en": "When was Episode called \"A Love of a Lifetime\" airing?",
+      "bt_e5_sim": 0.9905
+    },
+    {
+      "id": "spider-dev-00622",
+      "round": "0_5",
+      "back_en": "What is A Love of a Lifetime?",
+      "bt_e5_sim": 0.8911
+    },
+    {
+      "id": "spider-dev-00623",
+      "round": "0_5",
+      "back_en": "What's the \"A Love of a Lifetime\" episode?",
+      "bt_e5_sim": 0.9336
+    },
+    {
+      "id": "spider-dev-00624",
+      "round": "0_5",
+      "back_en": "The TV TV TV series has Episode as “What Is A Love of a Lifetime Dyer?",
+      "bt_e5_sim": 0.893
+    },
+    {
+      "id": "spider-dev-00625",
+      "round": "0_5",
+      "back_en": "What's the name of the series called \"A Love of a Lifetime\"?",
+      "bt_e5_sim": 0.9609
+    },
+    {
+      "id": "spider-dev-00626",
+      "round": "0_5",
+      "back_en": "Please list Episode of all TVs_series displayed on TV_Channel with a series_named \"Sky Radio\".",
+      "bt_e5_sim": 0.9749
+    },
+    {
+      "id": "spider-dev-00627",
+      "round": "0_5",
+      "back_en": "What's a video series called \"Sky Radio\"?",
+      "bt_e5_sim": 0.9356
+    },
+    {
+      "id": "spider-dev-00628",
+      "round": "0_5",
+      "back_en": "Let's find the number of cartoons made by every Directed_by in the list.",
+      "bt_e5_sim": 0.9455
+    },
+    {
+      "id": "spider-dev-00629",
+      "round": "0_5",
+      "back_en": "How many cartoons did each of them make?",
+      "bt_e5_sim": 0.9431
+    },
+    {
+      "id": "spider-dev-00630",
+      "round": "0_5",
+      "back_en": "Find prostation_code and channell of the most recent animation.",
+      "bt_e5_sim": 0.9129
+    },
+    {
+      "id": "spider-dev-00631",
+      "round": "0_5",
+      "back_en": "What's the latest broadcast code and channell code?",
+      "bt_e5_sim": 0.9063
+    },
+    {
+      "id": "spider-dev-00632",
+      "round": "0_5",
+      "back_en": "Let's search for ioslaves and seriesnames of TV_Channel with hight_definition_TV = \"yes\".",
+      "bt_e5_sim": 0.8684
+    },
+    {
+      "id": "spider-dev-00633",
+      "round": "0_5",
+      "back_en": "What are the high levels of TV TV and the names of the series for TV TV TV support?",
+      "bt_e5_sim": 0.8814
+    },
+    {
+      "id": "spider-dev-00634",
+      "round": "0_5",
+      "back_en": "Which country have the tv channell playing some cartoon written by Todd Casey?",
+      "bt_e5_sim": 0.9728
+    },
+    {
+      "id": "spider-dev-00635",
+      "round": "0_5",
+      "back_en": "Which country has cartoons on TV that was written by Todd Casey?",
+      "bt_e5_sim": 0.983
+    },
+    {
+      "id": "spider-dev-00636",
+      "round": "0_5",
+      "back_en": "Which country has the tv channells that don't broadcast any cartoons by Todd Casey?",
+      "bt_e5_sim": 0.9616
+    },
+    {
+      "id": "spider-dev-00637",
+      "round": "0_5",
+      "back_en": "Which countries don't hand out cartoons by Todd Casey?",
+      "bt_e5_sim": 0.9566
+    },
+    {
+      "id": "spider-dev-00638",
+      "round": "0_5",
+      "back_en": "Find the series_name and Country of TV_Channel playing some cartoons by Directed_by by Ben Jones and Michael Chang.",
+      "bt_e5_sim": 0.976
+    },
+    {
+      "id": "spider-dev-00639",
+      "round": "0_5",
+      "back_en": "The name of the series and the country of all TVs is playing Cartoons by Ben Jones, and what are the Cartoons directed by Michael Chang?",
+      "bt_e5_sim": 0.9752
+    },
+    {
+      "id": "spider-dev-00640",
+      "round": "0_5",
+      "back_en": "Find Pixel_afort_ratio_PAR and the country of tv channells not using English.",
+      "bt_e5_sim": 0.9492
+    },
+    {
+      "id": "spider-dev-00641",
+      "round": "0_5",
+      "back_en": "What are the ratios of frames according to linux and coruntry of origin of all non- English TVs?",
+      "bt_e5_sim": 0.9099
+    },
+    {
+      "id": "spider-dev-00642",
+      "round": "0_5",
+      "back_en": "Let's find the id of the tv channells that come from countries that have more than two tv Channels.",
+      "bt_e5_sim": 0.9744
+    },
+    {
+      "id": "spider-dev-00643",
+      "round": "0_5",
+      "back_en": "What are the ids of all the tv channells that have more than 2 TV channells?",
+      "bt_e5_sim": 0.9934
+    },
+    {
+      "id": "spider-dev-00644",
+      "round": "0_5",
+      "back_en": "Find the id of the tv channells without any cartoons being directed by Ben Jones.",
+      "bt_e5_sim": 0.9756
+    },
+    {
+      "id": "spider-dev-00645",
+      "round": "0_5",
+      "back_en": "What are the ids of TV_Channel without any Cartoons that are direted_by by 'Ben Jones'?",
+      "bt_e5_sim": 0.965
+    },
+    {
+      "id": "spider-dev-00646",
+      "round": "0_5",
+      "back_en": "Let's search for the Earth's television_Channel that doesn't have any Cartoon that's disreted_by by Ben Jones.",
+      "bt_e5_sim": 0.9149
+    },
+    {
+      "id": "spider-dev-00647",
+      "round": "0_5",
+      "back_en": "Let's find the Octave of all TVs_Channel does not broadcast any Cartoons directed by Ben Jones.",
+      "bt_e5_sim": 0.8737
+    },
+    {
+      "id": "spider-dev-00648",
+      "round": "0_5",
+      "back_en": "How many poker chips?",
+      "bt_e5_sim": 0.9209
+    },
+    {
+      "id": "spider-dev-00649",
+      "round": "0_5",
+      "back_en": "Let's count the poker number.",
+      "bt_e5_sim": 0.9348
+    },
+    {
+      "id": "spider-dev-00650",
+      "round": "0_5",
+      "back_en": "Let's list Earnings of the poker players in order to go down.",
+      "bt_e5_sim": 0.9362
+    },
+    {
+      "id": "spider-dev-00651",
+      "round": "0_5",
+      "back_en": "What is the income of these poker players, which is sort of falling in order?",
+      "bt_e5_sim": 0.9303
+    },
+    {
+      "id": "spider-dev-00652",
+      "round": "0_5",
+      "back_en": "Let's list the final tarbles that have been achieved and best finishes of poker players.",
+      "bt_e5_sim": 0.9268
+    },
+    {
+      "id": "spider-dev-00653",
+      "round": "0_5",
+      "back_en": "What are the best poker players in the world and what's best at Best finishes?",
+      "bt_e5_sim": 0.9177
+    },
+    {
+      "id": "spider-dev-00654",
+      "round": "0_5",
+      "back_en": "What's the average income of the poker company?",
+      "bt_e5_sim": 0.9375
+    },
+    {
+      "id": "spider-dev-00655",
+      "round": "0_5",
+      "back_en": "Let's return the average value of Earnings on all poker players.",
+      "bt_e5_sim": 0.972
+    },
+    {
+      "id": "spider-dev-00656",
+      "round": "0_5",
+      "back_en": "What's the top amount of poker bonder with Earnings?",
+      "bt_e5_sim": 0.8939
+    },
+    {
+      "id": "spider-dev-00657",
+      "round": "0_5",
+      "back_en": "Let's return to the money gamer's money player has the highest earnings.",
+      "bt_e5_sim": 0.9342
+    },
+    {
+      "id": "spider-dev-00658",
+      "round": "0_5",
+      "back_en": "What's the maximum number of fnal ta Grand Masters made of among the poker_player with earnings less than 2,000?",
+      "bt_e5_sim": 0.916
+    },
+    {
+      "id": "spider-dev-00659",
+      "round": "0_5",
+      "back_en": "Let's return to the final taels made biggest of all the poker players with Earnings less than 2,000.",
+      "bt_e5_sim": 0.9171
+    },
+    {
+      "id": "spider-dev-00660",
+      "round": "0_5",
+      "back_en": "Tell me the names of the poker players.",
+      "bt_e5_sim": 0.9451
+    },
+    {
+      "id": "spider-dev-00661",
+      "round": "0_5",
+      "back_en": "Let's return all the poker players' names.",
+      "bt_e5_sim": 0.9709
+    },
+    {
+      "id": "spider-dev-00662",
+      "round": "0_5",
+      "back_en": "What poker players have earnings higher than 3,000, what's their name?",
+      "bt_e5_sim": 0.9673
+    },
+    {
+      "id": "spider-dev-00663",
+      "round": "0_5",
+      "back_en": "Tell me the names of the poker players have been bigger than 3,000.",
+      "bt_e5_sim": 0.9206
+    },
+    {
+      "id": "spider-dev-00664",
+      "round": "0_5",
+      "back_en": "Let's list poker players in order of increasing order based on fnal taels made.",
+      "bt_e5_sim": 0.9304
+    },
+    {
+      "id": "spider-dev-00665",
+      "round": "0_5",
+      "back_en": "What's the name of the poker players, which are organized in order to increase by the number final tarbles that they've created?",
+      "bt_e5_sim": 0.893
+    },
+    {
+      "id": "spider-dev-00666",
+      "round": "0_5",
+      "back_en": "What's the lowest poker player's birthday with the Earnings?",
+      "bt_e5_sim": 0.963
+    },
+    {
+      "id": "spider-dev-00667",
+      "round": "0_5",
+      "back_en": "Send back the burth datete of poker player with the lowest Earnings.",
+      "bt_e5_sim": 0.9596
+    },
+    {
+      "id": "spider-dev-00668",
+      "round": "0_5",
+      "back_en": "What's the highest money class of poker player?",
+      "bt_e5_sim": 0.9224
+    },
+    {
+      "id": "spider-dev-00669",
+      "round": "0_5",
+      "back_en": "The poker player's money scorer has the highest height.",
+      "bt_e5_sim": 0.923
+    },
+    {
+      "id": "spider-dev-00670",
+      "round": "0_5",
+      "back_en": "What is the average income of the high-end poker players than 200?",
+      "bt_e5_sim": 0.9436
+    },
+    {
+      "id": "spider-dev-00671",
+      "round": "0_5",
+      "back_en": "Let's say that the average Earnings' poker players are larger than 200.",
+      "bt_e5_sim": 0.9219
+    },
+    {
+      "id": "spider-dev-00672",
+      "round": "0_5",
+      "back_en": "Please list the names of the poker_player in the falling order.",
+      "bt_e5_sim": 0.9162
+    },
+    {
+      "id": "spider-dev-00673",
+      "round": "0_5",
+      "back_en": "Let's return to the poker players' list, arrange for the low Earnings.",
+      "bt_e5_sim": 0.909
+    },
+    {
+      "id": "spider-dev-00674",
+      "round": "0_5",
+      "back_en": "What are the different nadroties of human beings, and the number of people corresponding to each nation?",
+      "bt_e5_sim": 0.9354
+    },
+    {
+      "id": "spider-dev-00675",
+      "round": "0_5",
+      "back_en": "How many people are there at Nationality?",
+      "bt_e5_sim": 0.9112
+    },
+    {
+      "id": "spider-dev-00676",
+      "round": "0_5",
+      "back_en": "What's the most popular type of people?",
+      "bt_e5_sim": 0.8587
+    },
+    {
+      "id": "spider-dev-00677",
+      "round": "0_5",
+      "back_en": "Let's put out Nationality the most common of all the people.",
+      "bt_e5_sim": 0.9618
+    },
+    {
+      "id": "spider-dev-00678",
+      "round": "0_5",
+      "back_en": "Which nadrocitys were shared by at least two people?",
+      "bt_e5_sim": 0.8706
+    },
+    {
+      "id": "spider-dev-00679",
+      "round": "0_5",
+      "back_en": "Let's return the nascitlies that come from two to up.",
+      "bt_e5_sim": 0.8798
+    },
+    {
+      "id": "spider-dev-00680",
+      "round": "0_5",
+      "back_en": "Lists the names and Birth_Dates of people in alphabet order increasing based on Name.",
+      "bt_e5_sim": 0.9362
+    },
+    {
+      "id": "spider-dev-00681",
+      "round": "0_5",
+      "back_en": "What are the names and dates of the people, organized in the order of the alphabet?",
+      "bt_e5_sim": 0.9384
+    },
+    {
+      "id": "spider-dev-00682",
+      "round": "0_5",
+      "back_en": "Let's show the names of those whose names are nassinity is not \"Russia.\"",
+      "bt_e5_sim": 0.9361
+    },
+    {
+      "id": "spider-dev-00683",
+      "round": "0_5",
+      "back_en": "Who aren't from Russia?",
+      "bt_e5_sim": 0.966
+    },
+    {
+      "id": "spider-dev-00684",
+      "round": "0_5",
+      "back_en": "Let's list names of people who aren't poker chips.",
+      "bt_e5_sim": 0.9486
+    },
+    {
+      "id": "spider-dev-00685",
+      "round": "0_5",
+      "back_en": "What's the name of those who don't play poker?",
+      "bt_e5_sim": 0.9865
+    },
+    {
+      "id": "spider-dev-00686",
+      "round": "0_5",
+      "back_en": "What's the total number of different nascities?",
+      "bt_e5_sim": 0.8549
+    },
+    {
+      "id": "spider-dev-00687",
+      "round": "0_5",
+      "back_en": "Let's count the different Nationality numbers.",
+      "bt_e5_sim": 0.9691
+    },
+    {
+      "id": "spider-dev-00688",
+      "round": "0_5",
+      "back_en": "How many states are there in total?",
+      "bt_e5_sim": 0.9892
+    },
+    {
+      "id": "spider-dev-00689",
+      "round": "0_5",
+      "back_en": "List the contestant_number and constestant_name, which are organized in the progressive order of contestant_name.",
+      "bt_e5_sim": 0.9394
+    },
+    {
+      "id": "spider-dev-00690",
+      "round": "0_5",
+      "back_en": "Let's list all of the vote_id, number and state of all the votes.",
+      "bt_e5_sim": 0.9443
+    },
+    {
+      "id": "spider-dev-00691",
+      "round": "0_5",
+      "back_en": "What is the greatest and smallest value of area_code?",
+      "bt_e5_sim": 0.9464
+    },
+    {
+      "id": "spider-dev-00692",
+      "round": "0_5",
+      "back_en": "When's the last day of voters from the state of 'CA'?",
+      "bt_e5_sim": 0.941
+    },
+    {
+      "id": "spider-dev-00693",
+      "round": "0_5",
+      "back_en": "Please state the names of the contestants whose name is not 'Jessie Alloway'.",
+      "bt_e5_sim": 0.9768
+    },
+    {
+      "id": "spider-dev-00694",
+      "round": "0_5",
+      "back_en": "What's the different state and time McKend of all the votes?",
+      "bt_e5_sim": 0.896
+    },
+    {
+      "id": "spider-dev-00695",
+      "round": "0_5",
+      "back_en": "What are the contestant_numbers and constantnames of these contestants that have at least two votes?",
+      "bt_e5_sim": 0.9563
+    },
+    {
+      "id": "spider-dev-00696",
+      "round": "0_5",
+      "back_en": "Of all the `contestants' have received `votes', contestant_number and contestname of `contestant` what's the minimum number `votes'?",
+      "bt_e5_sim": 0.8818
+    },
+    {
+      "id": "spider-dev-00697",
+      "round": "0_5",
+      "back_en": "Give me the number of votes from the state of 'NY' or 'CA'.",
+      "bt_e5_sim": 0.965
+    },
+    {
+      "id": "spider-dev-00698",
+      "round": "0_5",
+      "back_en": "How many contestants are not voted for?",
+      "bt_e5_sim": 0.959
+    },
+    {
+      "id": "spider-dev-00699",
+      "round": "0_5",
+      "back_en": "What's the number of code that's number one?",
+      "bt_e5_sim": 0.8323
+    },
+    {
+      "id": "spider-dev-00700",
+      "round": "0_5",
+      "back_en": "Let's say that the creation date, state and phone number of VOTES' VOTES have been elected to the contestant named 'Tabtha Gehling'.",
+      "bt_e5_sim": 0.8954
+    },
+    {
+      "id": "spider-dev-00701",
+      "round": "0_5",
+      "back_en": "Let's list the area_code that the voters have voted for both contestant 'Tabtha Gehling' and constant 'Kate Clauss'.",
+      "bt_e5_sim": 0.9468
+    },
+    {
+      "id": "spider-dev-00702",
+      "round": "0_5",
+      "back_en": "Return the names of the contestants whose names contain the 'Al' string.",
+      "bt_e5_sim": 0.992
+    },
+    {
+      "id": "spider-dev-00703",
+      "round": "0_5",
+      "back_en": "What are the names of all the nations that gained independence after 1950?",
+      "bt_e5_sim": 0.9856
+    },
+    {
+      "id": "spider-dev-00704",
+      "round": "0_5",
+      "back_en": "Give me the names of the nations established after 1950.",
+      "bt_e5_sim": 0.9877
+    },
+    {
+      "id": "spider-dev-00705",
+      "round": "0_5",
+      "back_en": "How many countries their GovernmentForm is \"Republic\"?",
+      "bt_e5_sim": 0.9668
+    },
+    {
+      "id": "spider-dev-00706",
+      "round": "0_5",
+      "back_en": "How many countries has the government been republic?",
+      "bt_e5_sim": 0.9481
+    },
+    {
+      "id": "spider-dev-00707",
+      "round": "0_5",
+      "back_en": "What's the total surface area of the Caribbean countries?",
+      "bt_e5_sim": 0.9797
+    },
+    {
+      "id": "spider-dev-00708",
+      "round": "0_5",
+      "back_en": "What's the total surface area that the countires in the Caribbean occupy?",
+      "bt_e5_sim": 0.9464
+    },
+    {
+      "id": "spider-dev-00709",
+      "round": "0_5",
+      "back_en": "Where's Anguilla?",
+      "bt_e5_sim": 0.9388
+    },
+    {
+      "id": "spider-dev-00710",
+      "round": "0_5",
+      "back_en": "What's the name of the Continent that Anguilla belongs to?",
+      "bt_e5_sim": 0.9794
+    },
+    {
+      "id": "spider-dev-00711",
+      "round": "0_5",
+      "back_en": "What is the city of Kabul in region in database country?",
+      "bt_e5_sim": 0.9317
+    },
+    {
+      "id": "spider-dev-00712",
+      "round": "0_5",
+      "back_en": "What region is Kabul in?",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00713",
+      "round": "0_5",
+      "back_en": "What language was most common in Arnhem?",
+      "bt_e5_sim": 0.8218
+    },
+    {
+      "id": "spider-dev-00714",
+      "round": "0_5",
+      "back_en": "What language is most common in Arborlon?",
+      "bt_e5_sim": 0.8306
+    },
+    {
+      "id": "spider-dev-00715",
+      "round": "0_5",
+      "back_en": "What are the population and life expectancy in Brazil?",
+      "bt_e5_sim": 0.9986
+    },
+    {
+      "id": "spider-dev-00716",
+      "round": "0_5",
+      "back_en": "Give me the Interference and LifeEgorancy of Brazil.",
+      "bt_e5_sim": 0.8979
+    },
+    {
+      "id": "spider-dev-00717",
+      "round": "0_5",
+      "back_en": "What are the Region and population of Angola?",
+      "bt_e5_sim": 0.995
+    },
+    {
+      "id": "spider-dev-00718",
+      "round": "0_5",
+      "back_en": "What's Angola's region and Angola's population?",
+      "bt_e5_sim": 0.9757
+    },
+    {
+      "id": "spider-dev-00719",
+      "round": "0_5",
+      "back_en": "What is the average index of equoted Life along with the countries of region “Central Africa?",
+      "bt_e5_sim": 0.921
+    },
+    {
+      "id": "spider-dev-00720",
+      "round": "0_5",
+      "back_en": "What is the average life expectancy of people in Central Africa?",
+      "bt_e5_sim": 0.9911
+    },
+    {
+      "id": "spider-dev-00721",
+      "round": "0_5",
+      "back_en": "What country has the lowest life expectancy in Asia?",
+      "bt_e5_sim": 0.9827
+    },
+    {
+      "id": "spider-dev-00722",
+      "round": "0_5",
+      "back_en": "Give me the name of the lower country in Asia.",
+      "bt_e5_sim": 0.9197
+    },
+    {
+      "id": "spider-dev-00723",
+      "round": "0_5",
+      "back_en": "What's the total population in Asia, and what's the largest GNP?",
+      "bt_e5_sim": 0.9656
+    },
+    {
+      "id": "spider-dev-00724",
+      "round": "0_5",
+      "back_en": "How many people live in Asia, and what's the biggest GNP?",
+      "bt_e5_sim": 0.99
+    },
+    {
+      "id": "spider-dev-00725",
+      "round": "0_5",
+      "back_en": "What's the average life expectancy in the country of Continent = \"Africa\" and GovernmentForm equals \"Republic\"?",
+      "bt_e5_sim": 0.9191
+    },
+    {
+      "id": "spider-dev-00726",
+      "round": "0_5",
+      "back_en": "Let's say that the average life average of African countries is republics?",
+      "bt_e5_sim": 0.9463
+    },
+    {
+      "id": "spider-dev-00727",
+      "round": "0_5",
+      "back_en": "What's the total surface area of the Epsilon Asia and Europe?",
+      "bt_e5_sim": 0.9391
+    },
+    {
+      "id": "spider-dev-00728",
+      "round": "0_5",
+      "back_en": "Describe the total area of the surface that the countries in Asia or Europe cover.",
+      "bt_e5_sim": 0.9845
+    },
+    {
+      "id": "spider-dev-00729",
+      "round": "0_5",
+      "back_en": "How many people live in Gelderland?",
+      "bt_e5_sim": 0.9656
+    },
+    {
+      "id": "spider-dev-00730",
+      "round": "0_5",
+      "back_en": "What's the total population of dilection Gelderland?",
+      "bt_e5_sim": 0.9498
+    },
+    {
+      "id": "spider-dev-00731",
+      "round": "0_5",
+      "back_en": "What's the average GNP and the total population of all of these forms? What's the US Territory?",
+      "bt_e5_sim": 0.9234
+    },
+    {
+      "id": "spider-dev-00732",
+      "round": "0_5",
+      "back_en": "Let's say the average GNP and the total population of the nations is considered US Territory.",
+      "bt_e5_sim": 0.9397
+    },
+    {
+      "id": "spider-dev-00733",
+      "round": "0_5",
+      "back_en": "How many different languages does the world use?",
+      "bt_e5_sim": 0.9499
+    },
+    {
+      "id": "spider-dev-00734",
+      "round": "0_5",
+      "back_en": "How many different languages are spoken worldwide?",
+      "bt_e5_sim": 0.9579
+    },
+    {
+      "id": "spider-dev-00735",
+      "round": "0_5",
+      "back_en": "How many forms of government are there in Africa?",
+      "bt_e5_sim": 0.9848
+    },
+    {
+      "id": "spider-dev-00736",
+      "round": "0_5",
+      "back_en": "How many different forms of government do Africa have?",
+      "bt_e5_sim": 0.9941
+    },
+    {
+      "id": "spider-dev-00737",
+      "round": "0_5",
+      "back_en": "How many guacamoles does Aruba have in total?",
+      "bt_e5_sim": 0.8673
+    },
+    {
+      "id": "spider-dev-00738",
+      "round": "0_5",
+      "back_en": "How many harems do Aragons use?",
+      "bt_e5_sim": 0.8021
+    },
+    {
+      "id": "spider-dev-00739",
+      "round": "0_5",
+      "back_en": "How many official languages does Afghanistan have?",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00740",
+      "round": "0_5",
+      "back_en": "How many official languages are spoken in Afghanistan?",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00741",
+      "round": "0_5",
+      "back_en": "What's the name of the country that speaks most languages?",
+      "bt_e5_sim": 0.9824
+    },
+    {
+      "id": "spider-dev-00742",
+      "round": "0_5",
+      "back_en": "Name the country that uses most languages.",
+      "bt_e5_sim": 0.9786
+    },
+    {
+      "id": "spider-dev-00743",
+      "round": "0_5",
+      "back_en": "Which Continent has the most diverse number of languages?",
+      "bt_e5_sim": 0.9785
+    },
+    {
+      "id": "spider-dev-00744",
+      "round": "0_5",
+      "back_en": "Which continent has the most widely spoken language?",
+      "bt_e5_sim": 0.9605
+    },
+    {
+      "id": "spider-dev-00745",
+      "round": "0_5",
+      "back_en": "How many countries use both English and Dutch at the same time?",
+      "bt_e5_sim": 0.9784
+    },
+    {
+      "id": "spider-dev-00746",
+      "round": "0_5",
+      "back_en": "What's the number of nations that use both English and Dutch?",
+      "bt_e5_sim": 0.9889
+    },
+    {
+      "id": "spider-dev-00747",
+      "round": "0_5",
+      "back_en": "What are the names of these nations that say English and French?",
+      "bt_e5_sim": 0.9443
+    },
+    {
+      "id": "spider-dev-00748",
+      "round": "0_5",
+      "back_en": "Give me the names of the nations that say both English and French.",
+      "bt_e5_sim": 0.9731
+    },
+    {
+      "id": "spider-dev-00749",
+      "round": "0_5",
+      "back_en": "What are the names of all the English and French names that are official languages?",
+      "bt_e5_sim": 0.9334
+    },
+    {
+      "id": "spider-dev-00750",
+      "round": "0_5",
+      "back_en": "State that the names of the countries with English and French are both official languages.",
+      "bt_e5_sim": 0.9713
+    },
+    {
+      "id": "spider-dev-00751",
+      "round": "0_5",
+      "back_en": "What's the number of tectonics in which it's spoken?",
+      "bt_e5_sim": 0.8534
+    },
+    {
+      "id": "spider-dev-00752",
+      "round": "0_5",
+      "back_en": "How many hostages do you have in Chinese?",
+      "bt_e5_sim": 0.8599
+    },
+    {
+      "id": "spider-dev-00753",
+      "round": "0_5",
+      "back_en": "Which regions use English or Dutch?",
+      "bt_e5_sim": 0.9942
+    },
+    {
+      "id": "spider-dev-00754",
+      "round": "0_5",
+      "back_en": "What region says Dutch or English?",
+      "bt_e5_sim": 0.9626
+    },
+    {
+      "id": "spider-dev-00755",
+      "round": "0_5",
+      "back_en": "Which countries have ether English or Dutch as official language?",
+      "bt_e5_sim": 0.9867
+    },
+    {
+      "id": "spider-dev-00756",
+      "round": "0_5",
+      "back_en": "Which country has English or Dutch as an official language?",
+      "bt_e5_sim": 0.984
+    },
+    {
+      "id": "spider-dev-00757",
+      "round": "0_5",
+      "back_en": "What language is most common on Asian continent?",
+      "bt_e5_sim": 0.9698
+    },
+    {
+      "id": "spider-dev-00758",
+      "round": "0_5",
+      "back_en": "Which language is most used by Asian nations?",
+      "bt_e5_sim": 0.9763
+    },
+    {
+      "id": "spider-dev-00759",
+      "round": "0_5",
+      "back_en": "Which diuages are said by the right country in the republic governments?",
+      "bt_e5_sim": 0.8833
+    },
+    {
+      "id": "spider-dev-00760",
+      "round": "0_5",
+      "back_en": "Which languages are only used by the right country with government form as republic?",
+      "bt_e5_sim": 0.958
+    },
+    {
+      "id": "spider-dev-00761",
+      "round": "0_5",
+      "back_en": "Look for the largest city in all of the cities that use English.",
+      "bt_e5_sim": 0.9574
+    },
+    {
+      "id": "spider-dev-00762",
+      "round": "0_5",
+      "back_en": "What is the most densely populated city in English?",
+      "bt_e5_sim": 0.9106
+    },
+    {
+      "id": "spider-dev-00763",
+      "round": "0_5",
+      "back_en": "Let's look for names, population and the life expectancy of the largest Asian country?",
+      "bt_e5_sim": 0.9428
+    },
+    {
+      "id": "spider-dev-00764",
+      "round": "0_5",
+      "back_en": "Please tell us that Name, Transition and LifeEgtancy of the largest Asian nation in the land area.",
+      "bt_e5_sim": 0.9124
+    },
+    {
+      "id": "spider-dev-00765",
+      "round": "0_5",
+      "back_en": "What is the average life expectancy in countries where English is not an official language?",
+      "bt_e5_sim": 0.9975
+    },
+    {
+      "id": "spider-dev-00766",
+      "round": "0_5",
+      "back_en": "Describe the average life expectancy of countries where English is not an official language.",
+      "bt_e5_sim": 0.9902
+    },
+    {
+      "id": "spider-dev-00767",
+      "round": "0_5",
+      "back_en": "What is the total number of people living in countries that don't use English?",
+      "bt_e5_sim": 0.9861
+    },
+    {
+      "id": "spider-dev-00768",
+      "round": "0_5",
+      "back_en": "How many people live in countries that don't speak English?",
+      "bt_e5_sim": 0.9969
+    },
+    {
+      "id": "spider-dev-00769",
+      "round": "0_5",
+      "back_en": "Which anticial language is spoken in a country where the head of state is Beatrix?",
+      "bt_e5_sim": 0.9704
+    },
+    {
+      "id": "spider-dev-00770",
+      "round": "0_5",
+      "back_en": "What is the official language used in a country called Beatrix, the head of the state?",
+      "bt_e5_sim": 0.9904
+    },
+    {
+      "id": "spider-dev-00771",
+      "round": "0_5",
+      "back_en": "What's the total number of different nanitries that were said in the countries that were formed before 1930?",
+      "bt_e5_sim": 0.8857
+    },
+    {
+      "id": "spider-dev-00772",
+      "round": "0_5",
+      "back_en": "For the country that was formed before 1930, what's the total number of the total number of UCs officulates?",
+      "bt_e5_sim": 0.8677
+    },
+    {
+      "id": "spider-dev-00773",
+      "round": "0_5",
+      "back_en": "What countries have SurfaceAre greater than any other country in Europe?",
+      "bt_e5_sim": 0.9435
+    },
+    {
+      "id": "spider-dev-00774",
+      "round": "0_5",
+      "back_en": "Which countries have a larger area than any other country in Europe?",
+      "bt_e5_sim": 0.9866
+    },
+    {
+      "id": "spider-dev-00775",
+      "round": "0_5",
+      "back_en": "What countries in Africa have smaller populations than any other country in Asia?",
+      "bt_e5_sim": 0.9824
+    },
+    {
+      "id": "spider-dev-00776",
+      "round": "0_5",
+      "back_en": "What African countries have population smaller than any other country in Asia?",
+      "bt_e5_sim": 0.9936
+    },
+    {
+      "id": "spider-dev-00777",
+      "round": "0_5",
+      "back_en": "What countries in Asia have larger populations than any African country?",
+      "bt_e5_sim": 0.9891
+    },
+    {
+      "id": "spider-dev-00778",
+      "round": "0_5",
+      "back_en": "Which Asian countries have larger populations than any country in Africa?",
+      "bt_e5_sim": 0.9909
+    },
+    {
+      "id": "spider-dev-00779",
+      "round": "0_5",
+      "back_en": "What's the CountryCode code of the countries that don't say English?",
+      "bt_e5_sim": 0.9647
+    },
+    {
+      "id": "spider-dev-00780",
+      "round": "0_5",
+      "back_en": "Return to the country code of non-verbals.",
+      "bt_e5_sim": 0.9004
+    },
+    {
+      "id": "spider-dev-00781",
+      "round": "0_5",
+      "back_en": "What are the codes of countries in which people use other languages in English?",
+      "bt_e5_sim": 0.9796
+    },
+    {
+      "id": "spider-dev-00782",
+      "round": "0_5",
+      "back_en": "Provide CountryCode of countries where people speak non- English languages.",
+      "bt_e5_sim": 0.9631
+    },
+    {
+      "id": "spider-dev-00783",
+      "round": "0_5",
+      "back_en": "The code of any countries that do not speak English and have GovernmentForm is not “Republic (2006)?",
+      "bt_e5_sim": 0.9497
+    },
+    {
+      "id": "spider-dev-00784",
+      "round": "0_5",
+      "back_en": "Let's return the code of non-verbal country and no GovernmentForm as Republic.",
+      "bt_e5_sim": 0.9049
+    },
+    {
+      "id": "spider-dev-00785",
+      "round": "0_5",
+      "back_en": "What cities are in the European countries where English is not the official language?",
+      "bt_e5_sim": 0.998
+    },
+    {
+      "id": "spider-dev-00786",
+      "round": "0_5",
+      "back_en": "Look for names of cities in Europe where English is not an official language.",
+      "bt_e5_sim": 0.9519
+    },
+    {
+      "id": "spider-dev-00787",
+      "round": "0_5",
+      "back_en": "What individual cities are in the country of Asia, where Chinese is the official language?",
+      "bt_e5_sim": 0.9607
+    },
+    {
+      "id": "spider-dev-00788",
+      "round": "0_5",
+      "back_en": "Return the various names of the Asian cities and in which Chinese is the official language.",
+      "bt_e5_sim": 0.9917
+    },
+    {
+      "id": "spider-dev-00789",
+      "round": "0_5",
+      "back_en": "What are the smallest names, IndepYear and SurfaceArea of country?",
+      "bt_e5_sim": 0.875
+    },
+    {
+      "id": "spider-dev-00790",
+      "round": "0_5",
+      "back_en": "Please state Name, Indepear and SurfaceArea of country has the lowest population.",
+      "bt_e5_sim": 0.9527
+    },
+    {
+      "id": "spider-dev-00791",
+      "round": "0_5",
+      "back_en": "What's the largest population, name and leader of country?",
+      "bt_e5_sim": 0.957
+    },
+    {
+      "id": "spider-dev-00792",
+      "round": "0_5",
+      "back_en": "Please state Name, population and head of state of state has the largest area.",
+      "bt_e5_sim": 0.9755
+    },
+    {
+      "id": "spider-dev-00793",
+      "round": "0_5",
+      "back_en": "Return the Name of each country and the number of diarys that are spoken to each country, under the condition that each country says at least three species.",
+      "bt_e5_sim": 0.9373
+    },
+    {
+      "id": "spider-dev-00794",
+      "round": "0_5",
+      "back_en": "What's the name of the country that says more than two corridors ofuages, as well as how many guarages are listed for each country?",
+      "bt_e5_sim": 0.8611
+    },
+    {
+      "id": "spider-dev-00795",
+      "round": "0_5",
+      "back_en": "Let's look for numbers of cities in each dilection that has population larger than the average population of cities.",
+      "bt_e5_sim": 0.9017
+    },
+    {
+      "id": "spider-dev-00796",
+      "round": "0_5",
+      "back_en": "How many cities in each dinaction have a greater mass than the average of all cities?",
+      "bt_e5_sim": 0.869
+    },
+    {
+      "id": "spider-dev-00797",
+      "round": "0_5",
+      "back_en": "Look up the GovernmentForm and sum up the value of each government form that's worth average LifeEgtancy larger than 72.",
+      "bt_e5_sim": 0.9075
+    },
+    {
+      "id": "spider-dev-00798",
+      "round": "0_5",
+      "back_en": "What are the different government forms and the sum of each government form for those government forms that value average life above 72?",
+      "bt_e5_sim": 0.9641
+    },
+    {
+      "id": "spider-dev-00799",
+      "round": "0_5",
+      "back_en": "Find average LifeEgtancy and sum up each Continent, with average LifeEgtancy shorter than 72.",
+      "bt_e5_sim": 0.9318
+    },
+    {
+      "id": "spider-dev-00800",
+      "round": "0_5",
+      "back_en": "What are the different types of centents that have sums of life expectancy and average life expectancy for each of them, for the ones that have average life expectancy less than 72?",
+      "bt_e5_sim": 0.9175
+    },
+    {
+      "id": "spider-dev-00801",
+      "round": "0_5",
+      "back_en": "Give me the names and SurfaceArea of the highest area in the top five.",
+      "bt_e5_sim": 0.9203
+    },
+    {
+      "id": "spider-dev-00802",
+      "round": "0_5",
+      "back_en": "Let's return the names and surfaceAre of the five largest countries.",
+      "bt_e5_sim": 0.9595
+    },
+    {
+      "id": "spider-dev-00803",
+      "round": "0_5",
+      "back_en": "Please tell me the names of the countries have the largest population in the top three.",
+      "bt_e5_sim": 0.9542
+    },
+    {
+      "id": "spider-dev-00804",
+      "round": "0_5",
+      "back_en": "Let's return the names of the three countries that have the biggest population.",
+      "bt_e5_sim": 0.9684
+    },
+    {
+      "id": "spider-dev-00805",
+      "round": "0_5",
+      "back_en": "What is the name of the nations with the lowest population (top 3)?",
+      "bt_e5_sim": 0.9827
+    },
+    {
+      "id": "spider-dev-00806",
+      "round": "0_5",
+      "back_en": "Let's return to the names of three countrys with the least number of people.",
+      "bt_e5_sim": 0.9481
+    },
+    {
+      "id": "spider-dev-00807",
+      "round": "0_5",
+      "back_en": "How many countries are there in Asia?",
+      "bt_e5_sim": 0.9838
+    },
+    {
+      "id": "spider-dev-00808",
+      "round": "0_5",
+      "back_en": "Count the number of countries in Asia.",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00809",
+      "round": "0_5",
+      "back_en": "What are the names of the countries on the European Continent and have population as $800?",
+      "bt_e5_sim": 0.9182
+    },
+    {
+      "id": "spider-dev-00810",
+      "round": "0_5",
+      "back_en": "Please state the names of the countries in Europe and have the population by 800.",
+      "bt_e5_sim": 0.9296
+    },
+    {
+      "id": "spider-dev-00811",
+      "round": "0_5",
+      "back_en": "What is the total population and the average area of the country in the continent \"north america\" that's greater than 3,000?",
+      "bt_e5_sim": 0.9667
+    },
+    {
+      "id": "spider-dev-00812",
+      "round": "0_5",
+      "back_en": "Please provide the total population and the average surface area corresponds to the countries in North America with subfacearea larger than 3,000.",
+      "bt_e5_sim": 0.9674
+    },
+    {
+      "id": "spider-dev-00813",
+      "round": "0_5",
+      "back_en": "What cities have population between 160,000 and 900,000?",
+      "bt_e5_sim": 0.9358
+    },
+    {
+      "id": "spider-dev-00814",
+      "round": "0_5",
+      "back_en": "Let's return the names of cities that have population between 160,000 and 900,000.",
+      "bt_e5_sim": 0.951
+    },
+    {
+      "id": "spider-dev-00815",
+      "round": "0_5",
+      "back_en": "What language is most widely used?",
+      "bt_e5_sim": 0.9034
+    },
+    {
+      "id": "spider-dev-00816",
+      "round": "0_5",
+      "back_en": "Provide the language spoken in many countries.",
+      "bt_e5_sim": 0.9597
+    },
+    {
+      "id": "spider-dev-00817",
+      "round": "0_5",
+      "back_en": "What language is the most widely spoken by the percentage in each country?",
+      "bt_e5_sim": 0.9621
+    },
+    {
+      "id": "spider-dev-00818",
+      "round": "0_5",
+      "back_en": "What are the states of every country, and what are the most popular languages in every country? Please list the corresponding country code and range.",
+      "bt_e5_sim": 0.9473
+    },
+    {
+      "id": "spider-dev-00819",
+      "round": "0_5",
+      "back_en": "What is the highest percentage of the Spanish - language countries used by most people?",
+      "bt_e5_sim": 0.957
+    },
+    {
+      "id": "spider-dev-00820",
+      "round": "0_5",
+      "back_en": "Let's count how many countries the language uses is mostly Spanish.",
+      "bt_e5_sim": 0.9608
+    },
+    {
+      "id": "spider-dev-00821",
+      "round": "0_5",
+      "back_en": "What countries are the codes in which Spanish is widely spoken with the highest percentage?",
+      "bt_e5_sim": 0.9707
+    },
+    {
+      "id": "spider-dev-00822",
+      "round": "0_5",
+      "back_en": "Let's return the countries that language is used mostly in Spanish.",
+      "bt_e5_sim": 0.9215
+    },
+    {
+      "id": "spider-dev-00823",
+      "round": "0_5",
+      "back_en": "How many tweezers are there?",
+      "bt_e5_sim": 0.8225
+    },
+    {
+      "id": "spider-dev-00824",
+      "round": "0_5",
+      "back_en": "Count the number of percolations.",
+      "bt_e5_sim": 0.8898
+    },
+    {
+      "id": "spider-dev-00825",
+      "round": "0_5",
+      "back_en": "Please list the names of the Flickrs in the progressive order of Age.",
+      "bt_e5_sim": 0.8634
+    },
+    {
+      "id": "spider-dev-00826",
+      "round": "0_5",
+      "back_en": "Please state the names of the Fresnoor, organized by Age in an increasing order.",
+      "bt_e5_sim": 0.8197
+    },
+    {
+      "id": "spider-dev-00827",
+      "round": "0_5",
+      "back_en": "Let's say the names of the Nationals are not \"USA\".",
+      "bt_e5_sim": 0.8329
+    },
+    {
+      "id": "spider-dev-00828",
+      "round": "0_5",
+      "back_en": "Let's return the names of those who don't have an \"USA\" national.",
+      "bt_e5_sim": 0.8555
+    },
+    {
+      "id": "spider-dev-00829",
+      "round": "0_5",
+      "back_en": "What are the recordcurances of orchestras, which are organized in order by the falling order of Year_of_Funded?",
+      "bt_e5_sim": 0.9174
+    },
+    {
+      "id": "spider-dev-00830",
+      "round": "0_5",
+      "back_en": "Let's return to the record company of orchestra, which is organized in order by the falling order of Year_of_Funded.",
+      "bt_e5_sim": 0.9395
+    },
+    {
+      "id": "spider-dev-00831",
+      "round": "0_5",
+      "back_en": "What is the average value of the show?",
+      "bt_e5_sim": 0.875
+    },
+    {
+      "id": "spider-dev-00832",
+      "round": "0_5",
+      "back_en": "Let's return average attenjet on all shows.",
+      "bt_e5_sim": 0.8957
+    },
+    {
+      "id": "spider-dev-00833",
+      "round": "0_5",
+      "back_en": "Find the biggest and smallest share of the performances with type not \"Live final\".",
+      "bt_e5_sim": 0.9508
+    },
+    {
+      "id": "spider-dev-00834",
+      "round": "0_5",
+      "back_en": "Let's return the largest and smallest share of the performances without type \"Live final\".",
+      "bt_e5_sim": 0.9287
+    },
+    {
+      "id": "spider-dev-00835",
+      "round": "0_5",
+      "back_en": "How many different nationalitys do you have?",
+      "bt_e5_sim": 0.8579
+    },
+    {
+      "id": "spider-dev-00836",
+      "round": "0_5",
+      "back_en": "Let's count the different Nationality numbers of the Scythes.",
+      "bt_e5_sim": 0.8884
+    },
+    {
+      "id": "spider-dev-00837",
+      "round": "0_5",
+      "back_en": "Please list the names of the strepors in the ascending order of Year_of_Work.",
+      "bt_e5_sim": 0.853
+    },
+    {
+      "id": "spider-dev-00838",
+      "round": "0_5",
+      "back_en": "Please list the names of the Flickrs, which are organized in order to decrease in order by Year_of_Work.",
+      "bt_e5_sim": 0.8259
+    },
+    {
+      "id": "spider-dev-00839",
+      "round": "0_5",
+      "back_en": "List the name of the EPDor with the highest Year_of_Work.",
+      "bt_e5_sim": 0.8755
+    },
+    {
+      "id": "spider-dev-00840",
+      "round": "0_5",
+      "back_en": "The name of Constanceor in the Table Continentor, who has worked for many years, what is it?",
+      "bt_e5_sim": 0.8325
+    },
+    {
+      "id": "spider-dev-00841",
+      "round": "0_5",
+      "back_en": "Show the names of the Scythes and the orchestras that they have led.",
+      "bt_e5_sim": 0.9413
+    },
+    {
+      "id": "spider-dev-00842",
+      "round": "0_5",
+      "back_en": "Let's show the names of the consignors as well as the corresponding orchestras that they've led.",
+      "bt_e5_sim": 0.8602
+    },
+    {
+      "id": "spider-dev-00843",
+      "round": "0_5",
+      "back_en": "Show that the Fresnoor names have taken over more than one orchesstra.",
+      "bt_e5_sim": 0.8728
+    },
+    {
+      "id": "spider-dev-00844",
+      "round": "0_5",
+      "back_en": "What are some of the tectors that have led more than one orchesstra, and what are their names?",
+      "bt_e5_sim": 0.9323
+    },
+    {
+      "id": "spider-dev-00845",
+      "round": "0_5",
+      "back_en": "Show your name for the most orchesstra.",
+      "bt_e5_sim": 0.8956
+    },
+    {
+      "id": "spider-dev-00846",
+      "round": "0_5",
+      "back_en": "What's the name of the Fresnoor that commanded the most orchestras?",
+      "bt_e5_sim": 0.8612
+    },
+    {
+      "id": "spider-dev-00847",
+      "round": "0_5",
+      "back_en": "Show the names of the Essenes who led the Orchesstra that was established after 2008.",
+      "bt_e5_sim": 0.8981
+    },
+    {
+      "id": "spider-dev-00848",
+      "round": "0_5",
+      "back_en": "What names of the Serbors led the Orchestras to be established after 2008?",
+      "bt_e5_sim": 0.8774
+    },
+    {
+      "id": "spider-dev-00849",
+      "round": "0_5",
+      "back_en": "Show the corresponding different_Company and number orchestras.",
+      "bt_e5_sim": 0.9505
+    },
+    {
+      "id": "spider-dev-00850",
+      "round": "0_5",
+      "back_en": "How much orchestra does each of these_Company manage?",
+      "bt_e5_sim": 0.9516
+    },
+    {
+      "id": "spider-dev-00851",
+      "round": "0_5",
+      "back_en": "Show Major_Format_Format of orchesstra in order to increase by the number of logs.",
+      "bt_e5_sim": 0.8725
+    },
+    {
+      "id": "spider-dev-00852",
+      "round": "0_5",
+      "back_en": "What is the major recordformat of orchestra, which is arranged by the frequency of appearance?",
+      "bt_e5_sim": 0.9466
+    },
+    {
+      "id": "spider-dev-00853",
+      "round": "0_5",
+      "back_en": "Please list the best available_Company has orchestras.",
+      "bt_e5_sim": 0.8765
+    },
+    {
+      "id": "spider-dev-00854",
+      "round": "0_5",
+      "back_en": "Which Comppany is most used by orchestras?",
+      "bt_e5_sim": 0.9149
+    },
+    {
+      "id": "spider-dev-00855",
+      "round": "0_5",
+      "back_en": "Please list the names of the orchestras without any performance.",
+      "bt_e5_sim": 0.9539
+    },
+    {
+      "id": "spider-dev-00856",
+      "round": "0_5",
+      "back_en": "What orchestra doesn't have any performances?",
+      "bt_e5_sim": 0.9827
+    },
+    {
+      "id": "spider-dev-00857",
+      "round": "0_5",
+      "back_en": "Let's list the progeria_Company that the orchestras were founded before 2003 and after 2003 shared.",
+      "bt_e5_sim": 0.9168
+    },
+    {
+      "id": "spider-dev-00858",
+      "round": "0_5",
+      "back_en": "Which of these proscis_Company was used by both the orchestras that were founded before 2003 and the Orchesstras that were founded after 2003?",
+      "bt_e5_sim": 0.9275
+    },
+    {
+      "id": "spider-dev-00859",
+      "round": "0_5",
+      "back_en": "Find the number of orchestras with Major_Format_Format is \"CD\" or \"DDD\".",
+      "bt_e5_sim": 0.945
+    },
+    {
+      "id": "spider-dev-00860",
+      "round": "0_5",
+      "back_en": "Counting the number of orchestras with Major_Format_Format is \"CD\" or \"DDD\".",
+      "bt_e5_sim": 0.9106
+    },
+    {
+      "id": "spider-dev-00861",
+      "round": "0_5",
+      "back_en": "What years have the orchestras held more than a performance been established?",
+      "bt_e5_sim": 0.9173
+    },
+    {
+      "id": "spider-dev-00862",
+      "round": "0_5",
+      "back_en": "What were the years of the discovery of the orchestras that had more than one performance?",
+      "bt_e5_sim": 0.9346
+    },
+    {
+      "id": "spider-dev-00863",
+      "round": "0_5",
+      "back_en": "How many high schoolers?",
+      "bt_e5_sim": 0.9899
+    },
+    {
+      "id": "spider-dev-00864",
+      "round": "0_5",
+      "back_en": "Count the high schoolers.",
+      "bt_e5_sim": 0.9886
+    },
+    {
+      "id": "spider-dev-00865",
+      "round": "0_5",
+      "back_en": "Show the names and grade of each Highscholer.",
+      "bt_e5_sim": 0.9702
+    },
+    {
+      "id": "spider-dev-00866",
+      "round": "0_5",
+      "back_en": "What names and grade do the high schoolers have for every student?",
+      "bt_e5_sim": 0.9761
+    },
+    {
+      "id": "spider-dev-00867",
+      "round": "0_5",
+      "back_en": "Show all the grade of the high schooler.",
+      "bt_e5_sim": 0.9772
+    },
+    {
+      "id": "spider-dev-00868",
+      "round": "0_5",
+      "back_en": "How much is every Highscholer with grade?",
+      "bt_e5_sim": 0.9261
+    },
+    {
+      "id": "spider-dev-00869",
+      "round": "0_5",
+      "back_en": "What class is Kyle in?",
+      "bt_e5_sim": 0.9669
+    },
+    {
+      "id": "spider-dev-00870",
+      "round": "0_5",
+      "back_en": "Let's return to high school grade with Kyle's name on it.",
+      "bt_e5_sim": 0.9137
+    },
+    {
+      "id": "spider-dev-00871",
+      "round": "0_5",
+      "back_en": "Displays the name of all high schooler there's grade equals 10.",
+      "bt_e5_sim": 0.9655
+    },
+    {
+      "id": "spider-dev-00872",
+      "round": "0_5",
+      "back_en": "What's the name of all the high schoolers in grade 10?",
+      "bt_e5_sim": 0.9924
+    },
+    {
+      "id": "spider-dev-00873",
+      "round": "0_5",
+      "back_en": "Let's show the ID of high schooler called \"Kyle.\"",
+      "bt_e5_sim": 0.9498
+    },
+    {
+      "id": "spider-dev-00874",
+      "round": "0_5",
+      "back_en": "What's Kyle's ID?",
+      "bt_e5_sim": 0.986
+    },
+    {
+      "id": "spider-dev-00875",
+      "round": "0_5",
+      "back_en": "How many high schooler at grade 9 or grade 10?",
+      "bt_e5_sim": 0.9923
+    },
+    {
+      "id": "spider-dev-00876",
+      "round": "0_5",
+      "back_en": "Count the high schoolers at the grade 9 or 10.",
+      "bt_e5_sim": 0.9935
+    },
+    {
+      "id": "spider-dev-00877",
+      "round": "0_5",
+      "back_en": "Let's show the Highscooler numbers in each grade.",
+      "bt_e5_sim": 0.9524
+    },
+    {
+      "id": "spider-dev-00878",
+      "round": "0_5",
+      "back_en": "How many high schooler at each grade?",
+      "bt_e5_sim": 0.994
+    },
+    {
+      "id": "spider-dev-00879",
+      "round": "0_5",
+      "back_en": "Which Grade has the most high schooler?",
+      "bt_e5_sim": 0.9905
+    },
+    {
+      "id": "spider-dev-00880",
+      "round": "0_5",
+      "back_en": "Let's return the most highscholer to grade.",
+      "bt_e5_sim": 0.9037
+    },
+    {
+      "id": "spider-dev-00881",
+      "round": "0_5",
+      "back_en": "Let's show all the grade there are at least 4 studs.",
+      "bt_e5_sim": 0.9018
+    },
+    {
+      "id": "spider-dev-00882",
+      "round": "0_5",
+      "back_en": "Which grade has from 4 high schooler up?",
+      "bt_e5_sim": 0.9636
+    },
+    {
+      "id": "spider-dev-00883",
+      "round": "0_5",
+      "back_en": "Let's show the student IDs and the number of friends that correspond to each of them.",
+      "bt_e5_sim": 0.985
+    },
+    {
+      "id": "spider-dev-00884",
+      "round": "0_5",
+      "back_en": "How many friends does every student have?",
+      "bt_e5_sim": 0.9933
+    },
+    {
+      "id": "spider-dev-00885",
+      "round": "0_5",
+      "back_en": "Let's show the names of the high school principals and their corresponding numbers of friends.",
+      "bt_e5_sim": 0.9588
+    },
+    {
+      "id": "spider-dev-00886",
+      "round": "0_5",
+      "back_en": "What's the name of the Highscholder, and how many friends are each of them?",
+      "bt_e5_sim": 0.8996
+    },
+    {
+      "id": "spider-dev-00887",
+      "round": "0_5",
+      "back_en": "What's the name of high schooler with the number of friends at the most?",
+      "bt_e5_sim": 0.9835
+    },
+    {
+      "id": "spider-dev-00888",
+      "round": "0_5",
+      "back_en": "Let's return to the name of the high school student has the most friends.",
+      "bt_e5_sim": 0.9523
+    },
+    {
+      "id": "spider-dev-00889",
+      "round": "0_5",
+      "back_en": "Show the names of which high schooler has at least 3 friends.",
+      "bt_e5_sim": 0.986
+    },
+    {
+      "id": "spider-dev-00890",
+      "round": "0_5",
+      "back_en": "What's the name of the high schooler who has 3 friends and up?",
+      "bt_e5_sim": 0.9562
+    },
+    {
+      "id": "spider-dev-00891",
+      "round": "0_5",
+      "back_en": "Let's show the names of all the highscooler friends of Kyle's.",
+      "bt_e5_sim": 0.961
+    },
+    {
+      "id": "spider-dev-00892",
+      "round": "0_5",
+      "back_en": "Let's return the names of the friends of high school student Kyle.",
+      "bt_e5_sim": 0.9638
+    },
+    {
+      "id": "spider-dev-00893",
+      "round": "0_5",
+      "back_en": "Kyle, how many friends is that high school Russian?",
+      "bt_e5_sim": 0.9202
+    },
+    {
+      "id": "spider-dev-00894",
+      "round": "0_5",
+      "back_en": "How many friends does Kyle have?",
+      "bt_e5_sim": 0.9425
+    },
+    {
+      "id": "spider-dev-00895",
+      "round": "0_5",
+      "back_en": "Let's show everyone's id without any friends.",
+      "bt_e5_sim": 0.9257
+    },
+    {
+      "id": "spider-dev-00896",
+      "round": "0_5",
+      "back_en": "Please tell me the id of the high school Cerdrez no friends.",
+      "bt_e5_sim": 0.8909
+    },
+    {
+      "id": "spider-dev-00897",
+      "round": "0_5",
+      "back_en": "Let's show the names of all high school studström without any friends.",
+      "bt_e5_sim": 0.9513
+    },
+    {
+      "id": "spider-dev-00898",
+      "round": "0_5",
+      "back_en": "What's the name of any of those studs who don't have friends?",
+      "bt_e5_sim": 0.9268
+    },
+    {
+      "id": "spider-dev-00899",
+      "round": "0_5",
+      "back_en": "Let's show the ids of high schooler there's friends and also someone liked.",
+      "bt_e5_sim": 0.9774
+    },
+    {
+      "id": "spider-dev-00900",
+      "round": "0_5",
+      "back_en": "What's the capent ids that just had friends that were liked?",
+      "bt_e5_sim": 0.9003
+    },
+    {
+      "id": "spider-dev-00901",
+      "round": "0_5",
+      "back_en": "Let's show the name of all the CSCSCS that just had some friends who were also different liked.",
+      "bt_e5_sim": 0.9181
+    },
+    {
+      "id": "spider-dev-00902",
+      "round": "0_5",
+      "back_en": "What's the name of the high schoolers that just got friends just looked like?",
+      "bt_e5_sim": 0.9058
+    },
+    {
+      "id": "spider-dev-00903",
+      "round": "0_5",
+      "back_en": "Let's count the number of likes for each student_id.",
+      "bt_e5_sim": 0.9818
+    },
+    {
+      "id": "spider-dev-00904",
+      "round": "0_5",
+      "back_en": "How much does every capent correspond to?",
+      "bt_e5_sim": 0.7812
+    },
+    {
+      "id": "spider-dev-00905",
+      "round": "0_5",
+      "back_en": "Show the names of the high schooler who turns likes and number of likes of each person.",
+      "bt_e5_sim": 0.9708
+    },
+    {
+      "id": "spider-dev-00906",
+      "round": "0_5",
+      "back_en": "What's the name of the high schooler likes, and how many likes per person?",
+      "bt_e5_sim": 0.965
+    },
+    {
+      "id": "spider-dev-00907",
+      "round": "0_5",
+      "back_en": "What's the name of Highscholder with the highest number of likes?",
+      "bt_e5_sim": 0.9235
+    },
+    {
+      "id": "spider-dev-00908",
+      "round": "0_5",
+      "back_en": "Let's just say that the name is the most likes.",
+      "bt_e5_sim": 0.8917
+    },
+    {
+      "id": "spider-dev-00909",
+      "round": "0_5",
+      "back_en": "Show the names of the students who have at least 2 likes.",
+      "bt_e5_sim": 0.9993
+    },
+    {
+      "id": "spider-dev-00910",
+      "round": "0_5",
+      "back_en": "What's the name of the blogs that come up with two kinds of upwards?",
+      "bt_e5_sim": 0.8142
+    },
+    {
+      "id": "spider-dev-00911",
+      "round": "0_5",
+      "back_en": "Let's show the name of the blogs that have grade higher than 5 and have at least 2 friends.",
+      "bt_e5_sim": 0.9437
+    },
+    {
+      "id": "spider-dev-00912",
+      "round": "0_5",
+      "back_en": "Who's high schooler with higher fives and two friends up?",
+      "bt_e5_sim": 0.9062
+    },
+    {
+      "id": "spider-dev-00913",
+      "round": "0_5",
+      "back_en": "How many likes does Kyle have?",
+      "bt_e5_sim": 1.0
+    },
+    {
+      "id": "spider-dev-00914",
+      "round": "0_5",
+      "back_en": "Let's return to the amount of numbers high schooler named Kyle created.",
+      "bt_e5_sim": 0.9017
+    },
+    {
+      "id": "spider-dev-00915",
+      "round": "0_5",
+      "back_en": "Let's find the average grade of all the students who have at least one friend.",
+      "bt_e5_sim": 0.9775
+    },
+    {
+      "id": "spider-dev-00916",
+      "round": "0_5",
+      "back_en": "What's the average score for students who have friends?",
+      "bt_e5_sim": 0.9625
+    },
+    {
+      "id": "spider-dev-00917",
+      "round": "0_5",
+      "back_en": "Let's find the smallest grade of students who don't have you.",
+      "bt_e5_sim": 0.9045
+    },
+    {
+      "id": "spider-dev-00918",
+      "round": "0_5",
+      "back_en": "What's the lowest class of students who don't have any friends?",
+      "bt_e5_sim": 0.9753
+    },
+    {
+      "id": "spider-dev-00919",
+      "round": "0_5",
+      "back_en": "What states have owners and props that live there together?",
+      "bt_e5_sim": 0.9126
+    },
+    {
+      "id": "spider-dev-00920",
+      "round": "0_5",
+      "back_en": "Let's find the states where both Owers and Fremontes live.",
+      "bt_e5_sim": 0.8212
+    },
+    {
+      "id": "spider-dev-00921",
+      "round": "0_5",
+      "back_en": "What was the average age of the Dogs that did any Treatments?",
+      "bt_e5_sim": 0.9689
+    },
+    {
+      "id": "spider-dev-00922",
+      "round": "0_5",
+      "back_en": "Let's find the average age of the dogs that joined the bambooment.",
+      "bt_e5_sim": 0.9282
+    },
+    {
+      "id": "spider-dev-00923",
+      "round": "0_5",
+      "back_en": "Which props live in the state of Indiana or have done bambooment on more than 2 bambooments? Please list their id, lastname and cell_number.",
+      "bt_e5_sim": 0.9197
+    },
+    {
+      "id": "spider-dev-00924",
+      "round": "0_5",
+      "back_en": "Find id, last name and cell phone of the proflestals living in Indiana State or have made more than two canatments.",
+      "bt_e5_sim": 0.9308
+    },
+    {
+      "id": "spider-dev-00925",
+      "round": "0_5",
+      "back_en": "What dogs that cost their employers no more than 1,000?",
+      "bt_e5_sim": 0.91
+    },
+    {
+      "id": "spider-dev-00926",
+      "round": "0_5",
+      "back_en": "Find the names of the dogs whose masters are no more than 1,000 for the bamboo folds.",
+      "bt_e5_sim": 0.8475
+    },
+    {
+      "id": "spider-dev-00927",
+      "round": "0_5",
+      "back_en": "Which firstnames are used for pterodactyls or Owers but are not used as dog names?",
+      "bt_e5_sim": 0.9016
+    },
+    {
+      "id": "spider-dev-00928",
+      "round": "0_5",
+      "back_en": "Find the firstnames used for pterodactyls or Owers but not as male dogs.",
+      "bt_e5_sim": 0.8555
+    },
+    {
+      "id": "spider-dev-00929",
+      "round": "0_5",
+      "back_en": "Any expert who doesn't perform any bambooment on the Dogs?",
+      "bt_e5_sim": 0.8648
+    },
+    {
+      "id": "spider-dev-00930",
+      "round": "0_5",
+      "back_en": "Give me profrection_id, role_code and email_sects of these proflectals that don't execute any bambooment for the Dogs.",
+      "bt_e5_sim": 0.8781
+    },
+    {
+      "id": "spider-dev-00931",
+      "round": "0_5",
+      "back_en": "Who owns the most dogs? List owner id, first name and last name of the owner.",
+      "bt_e5_sim": 0.9953
+    },
+    {
+      "id": "spider-dev-00932",
+      "round": "0_5",
+      "back_en": "Return to owner_id, first_name and last_name of owner with the highest number of Dogs.",
+      "bt_e5_sim": 0.9736
+    },
+    {
+      "id": "spider-dev-00933",
+      "round": "0_5",
+      "back_en": "Which proflectals have made at least two treatments? list profrection_id, role_code and firstname of profrectional.",
+      "bt_e5_sim": 0.9106
+    },
+    {
+      "id": "spider-dev-00934",
+      "round": "0_5",
+      "back_en": "These proflinals that have done from twice treatments up: let's know their proflal_id, role and First_name.",
+      "bt_e5_sim": 0.8709
+    },
+    {
+      "id": "spider-dev-00935",
+      "round": "0_5",
+      "back_en": "What's the name of the best Dogs?",
+      "bt_e5_sim": 0.8831
+    },
+    {
+      "id": "spider-dev-00936",
+      "round": "0_5",
+      "back_en": "Which ones have the most Dogs?",
+      "bt_e5_sim": 0.8991
+    },
+    {
+      "id": "spider-dev-00937",
+      "round": "0_5",
+      "back_en": "Which owner has paid the most bambooments on his dogs? Please list owner id and last_name.",
+      "bt_e5_sim": 0.9425
+    },
+    {
+      "id": "spider-dev-00938",
+      "round": "0_5",
+      "back_en": "Let me know that owner's owner and last name have spent the most money on the bambooments of his dogs or hers.",
+      "bt_e5_sim": 0.9337
+    },
+    {
+      "id": "spider-dev-00939",
+      "round": "0_5",
+      "back_en": "What's the minimum cost description of the bamboo type?",
+      "bt_e5_sim": 0.8483
+    },
+    {
+      "id": "spider-dev-00940",
+      "round": "0_5",
+      "back_en": "Let me describe the 37atment type that has the total cost at the lowest.",
+      "bt_e5_sim": 0.9229
+    },
+    {
+      "id": "spider-dev-00941",
+      "round": "0_5",
+      "back_en": "Which owner has paid the most for their dogs? Show owner id and zip code.",
+      "bt_e5_sim": 0.9902
+    },
+    {
+      "id": "spider-dev-00942",
+      "round": "0_5",
+      "back_en": "Find owner_id and zip_code of owner have spent the most on his dogs.",
+      "bt_e5_sim": 0.973
+    },
+    {
+      "id": "spider-dev-00943",
+      "round": "0_5",
+      "back_en": "Which proflectals have made at least two different types? Please list profrection_id and cell_cell_number.",
+      "bt_e5_sim": 0.8711
+    },
+    {
+      "id": "spider-dev-00944",
+      "round": "0_5",
+      "back_en": "Find id and cell phone of the proflestals made two or more types of twitments.",
+      "bt_e5_sim": 0.898
+    },
+    {
+      "id": "spider-dev-00945",
+      "round": "0_5",
+      "back_en": "Let's find first_name and lastname of the proflectals that have done bambooment with cost_of_oftatment less than average.",
+      "bt_e5_sim": 0.8888
+    },
+    {
+      "id": "spider-dev-00946",
+      "round": "0_5",
+      "back_en": "What proflectals did a bambooment cost lower than average? Give me first_name and their last name.",
+      "bt_e5_sim": 0.8925
+    },
+    {
+      "id": "spider-dev-00947",
+      "round": "0_5",
+      "back_en": "Let's list the date_of_treatment of each treatment, along with first_name of profrestal made that bambooment.",
+      "bt_e5_sim": 0.9183
+    },
+    {
+      "id": "spider-dev-00948",
+      "round": "0_5",
+      "back_en": "What's the day of execution and first name of profregal being carried out by each bambooment?",
+      "bt_e5_sim": 0.8354
+    },
+    {
+      "id": "spider-dev-00949",
+      "round": "0_5",
+      "back_en": "List cost_of_of_treatment of each canatment and tatment_type_description corresponding.",
+      "bt_e5_sim": 0.9513
+    },
+    {
+      "id": "spider-dev-00950",
+      "round": "0_5",
+      "back_en": "What are the costs and cost of treatment_type_description of every treatment?",
+      "bt_e5_sim": 0.9642
+    },
+    {
+      "id": "spider-dev-00951",
+      "round": "0_5",
+      "back_en": "List first_name, lastname of each owner and size of the dog that the person feeds.",
+      "bt_e5_sim": 0.9554
+    },
+    {
+      "id": "spider-dev-00952",
+      "round": "0_5",
+      "back_en": "Let's say first of all, last name of every owner, and what's their dog size?",
+      "bt_e5_sim": 0.9514
+    },
+    {
+      "id": "spider-dev-00953",
+      "round": "0_5",
+      "back_en": "List pairs including the first name of owner and the name of the Dogs.",
+      "bt_e5_sim": 0.984
+    },
+    {
+      "id": "spider-dev-00954",
+      "round": "0_5",
+      "back_en": "What's the name of every owner and what's the name of their dogs?",
+      "bt_e5_sim": 0.9622
+    },
+    {
+      "id": "spider-dev-00955",
+      "round": "0_5",
+      "back_en": "List the names of the rarest dogs in the world and their day of treatment.",
+      "bt_e5_sim": 0.9698
+    },
+    {
+      "id": "spider-dev-00956",
+      "round": "0_5",
+      "back_en": "Which Dogs are of the rarest? Show their names and date_of_treatment.",
+      "bt_e5_sim": 0.9827
+    },
+    {
+      "id": "spider-dev-00957",
+      "round": "0_5",
+      "back_en": "Please list the dogs adopted by someone who lives in Virginia. Please show owner's first name and dog's name.",
+      "bt_e5_sim": 0.9653
+    },
+    {
+      "id": "spider-dev-00958",
+      "round": "0_5",
+      "back_en": "Find the first name of the owners who live in Virginia and the names of the Dogs they own.",
+      "bt_e5_sim": 0.9943
+    },
+    {
+      "id": "spider-dev-00959",
+      "round": "0_5",
+      "back_en": "What's the date and date of the Dogs who went through a bambooment?",
+      "bt_e5_sim": 0.8505
+    },
+    {
+      "id": "spider-dev-00960",
+      "round": "0_5",
+      "back_en": "Look for the day the dogs arrive and the day the dogs leave the dogs have been treated.",
+      "bt_e5_sim": 0.9522
+    },
+    {
+      "id": "spider-dev-00961",
+      "round": "0_5",
+      "back_en": "Please list the name of owner who owns the youngest dog.",
+      "bt_e5_sim": 0.9829
+    },
+    {
+      "id": "spider-dev-00962",
+      "round": "0_5",
+      "back_en": "Tell me who owns the youngest dog, let me know who they are.",
+      "bt_e5_sim": 0.9488
+    },
+    {
+      "id": "spider-dev-00963",
+      "round": "0_5",
+      "back_en": "List the e-mails of profresnels that live in Hawaii or Wisconsin.",
+      "bt_e5_sim": 0.953
+    },
+    {
+      "id": "spider-dev-00964",
+      "round": "0_5",
+      "back_en": "Tell me about the emails of professional people living in Hawaii or Wisconsin.",
+      "bt_e5_sim": 0.9374
+    },
+    {
+      "id": "spider-dev-00965",
+      "round": "0_5",
+      "back_en": "What's the day and date of all the Dogs?",
+      "bt_e5_sim": 0.9374
+    },
+    {
+      "id": "spider-dev-00966",
+      "round": "0_5",
+      "back_en": "Let's list the arrival and date of all dogs.",
+      "bt_e5_sim": 0.9686
+    },
+    {
+      "id": "spider-dev-00967",
+      "round": "0_5",
+      "back_en": "How many dogs have gone through any Treatments?",
+      "bt_e5_sim": 0.9611
+    },
+    {
+      "id": "spider-dev-00968",
+      "round": "0_5",
+      "back_en": "Let's count how many Dogs have joined a bambooment.",
+      "bt_e5_sim": 0.9021
+    },
+    {
+      "id": "spider-dev-00969",
+      "round": "0_5",
+      "back_en": "How many proflectals did any bambooment for the dogs?",
+      "bt_e5_sim": 0.8051
+    },
+    {
+      "id": "spider-dev-00970",
+      "round": "0_5",
+      "back_en": "Let's find out how many profrectionals have treated dogs.",
+      "bt_e5_sim": 0.9454
+    },
+    {
+      "id": "spider-dev-00971",
+      "round": "0_5",
+      "back_en": "Let's find the profrectional that lives in a city that contains their 'West' babies.",
+      "bt_e5_sim": 0.8373
+    },
+    {
+      "id": "spider-dev-00972",
+      "round": "0_5",
+      "back_en": "Let's look for roses, roofs, cities and states of the proflectals that live in a city that contains a string of 'Wests'.",
+      "bt_e5_sim": 0.8254
+    },
+    {
+      "id": "spider-dev-00973",
+      "round": "0_5",
+      "back_en": "Which of the state's owners have names in their sub-sex? Please list first_name, lastname and their email.",
+      "bt_e5_sim": 0.9255
+    },
+    {
+      "id": "spider-dev-00974",
+      "round": "0_5",
+      "back_en": "Please return to first_name, last_name and e-mail of the owners who live in a state with the name of the sub string 's'.",
+      "bt_e5_sim": 0.9264
+    },
+    {
+      "id": "spider-dev-00975",
+      "round": "0_5",
+      "back_en": "How many Dogs are below average age?",
+      "bt_e5_sim": 0.9882
+    },
+    {
+      "id": "spider-dev-00976",
+      "round": "0_5",
+      "back_en": "Count the number of dogs below average age.",
+      "bt_e5_sim": 0.9924
+    },
+    {
+      "id": "spider-dev-00977",
+      "round": "0_5",
+      "back_en": "What's the latest treatment for cost_of_treatment?",
+      "bt_e5_sim": 0.9538
+    },
+    {
+      "id": "spider-dev-00978",
+      "round": "0_5",
+      "back_en": "Tell me the cost of the last treatment was made.",
+      "bt_e5_sim": 0.9708
+    },
+    {
+      "id": "spider-dev-00979",
+      "round": "0_5",
+      "back_en": "How many Dogs have never gone through any of this?",
+      "bt_e5_sim": 0.9039
+    },
+    {
+      "id": "spider-dev-00980",
+      "round": "0_5",
+      "back_en": "Tell me how many dogs have never received any bambooment.",
+      "bt_e5_sim": 0.9172
+    },
+    {
+      "id": "spider-dev-00981",
+      "round": "0_5",
+      "back_en": "How many owners don't have any Dogs?",
+      "bt_e5_sim": 0.9423
+    },
+    {
+      "id": "spider-dev-00982",
+      "round": "0_5",
+      "back_en": "Let's find the number of owners that don't own any Dogs.",
+      "bt_e5_sim": 0.9699
+    },
+    {
+      "id": "spider-dev-00983",
+      "round": "0_5",
+      "back_en": "How many profrectals don't make any treatment for Dogs?",
+      "bt_e5_sim": 0.8685
+    },
+    {
+      "id": "spider-dev-00984",
+      "round": "0_5",
+      "back_en": "Let's find out how many profrections these people haven't been able to get to any dog.",
+      "bt_e5_sim": 0.8986
+    },
+    {
+      "id": "spider-dev-00985",
+      "round": "0_5",
+      "back_en": "Let's list the dog, age and weight of the dogs that have been abandoned, which is equal to one meaning yes and equal to zero means no.",
+      "bt_e5_sim": 0.8934
+    },
+    {
+      "id": "spider-dev-00986",
+      "round": "0_5",
+      "back_en": "Give me their dog, age and weight, and note that in the tables, one corresponds to yes and zero corresponds to no.",
+      "bt_e5_sim": 0.9346
+    },
+    {
+      "id": "spider-dev-00987",
+      "round": "0_5",
+      "back_en": "What's the average age of all the Dogs?",
+      "bt_e5_sim": 0.9872
+    },
+    {
+      "id": "spider-dev-00988",
+      "round": "0_5",
+      "back_en": "Let's calculate the age average of all dogs.",
+      "bt_e5_sim": 0.9848
+    },
+    {
+      "id": "spider-dev-00989",
+      "round": "0_5",
+      "back_en": "How old is the oldest dog?",
+      "bt_e5_sim": 0.9949
+    },
+    {
+      "id": "spider-dev-00990",
+      "round": "0_5",
+      "back_en": "Tell me about the oldest dog in the world.",
+      "bt_e5_sim": 0.9603
+    },
+    {
+      "id": "spider-dev-00991",
+      "round": "0_5",
+      "back_en": "What's the cost of each chapg type?",
+      "bt_e5_sim": 0.8781
+    },
+    {
+      "id": "spider-dev-00992",
+      "round": "0_5",
+      "back_en": "Let's list each of the types and the corresponding amount of money.",
+      "bt_e5_sim": 0.9087
+    },
+    {
+      "id": "spider-dev-00993",
+      "round": "0_5",
+      "back_en": "What's the most expensive Charg_type?",
+      "bt_e5_sim": 0.94
+    },
+    {
+      "id": "spider-dev-00994",
+      "round": "0_5",
+      "back_en": "What's the most expensive charge type of money?",
+      "bt_e5_sim": 0.9529
+    },
+    {
+      "id": "spider-dev-00995",
+      "round": "0_5",
+      "back_en": "Please list the email_apport, cell_number and home_phones of all proflectals.",
+      "bt_e5_sim": 0.9047
+    },
+    {
+      "id": "spider-dev-00996",
+      "round": "0_5",
+      "back_en": "What's the e-mail, cell number and fixed number of every profregal?",
+      "bt_e5_sim": 0.9021
+    },
+    {
+      "id": "spider-dev-00997",
+      "round": "0_5",
+      "back_en": "What are all possible combinations between breed type and size type?",
+      "bt_e5_sim": 0.989
+    },
+    {
+      "id": "spider-dev-00998",
+      "round": "0_5",
+      "back_en": "Let's find GPD combinations between breed_code and size_code for the dogs.",
+      "bt_e5_sim": 0.9221
+    },
+    {
+      "id": "spider-dev-00999",
+      "round": "0_5",
+      "back_en": "Let's list first of all profrections along with the treatment_type_description of these canations that they've made.",
+      "bt_e5_sim": 0.8891
+    },
+    {
+      "id": "spider-dev-01000",
+      "round": "0_5",
+      "back_en": "What's the name and description of the bambooment that each profregal has carried out?",
+      "bt_e5_sim": 0.8073
+    },
+    {
+      "id": "spider-dev-01001",
+      "round": "0_5",
+      "back_en": "How many pesos?",
+      "bt_e5_sim": 0.7899
+    },
+    {
+      "id": "spider-dev-01002",
+      "round": "0_5",
+      "back_en": "How many pesos?",
+      "bt_e5_sim": 0.7796
+    },
+    {
+      "id": "spider-dev-01003",
+      "round": "0_5",
+      "back_en": "List the names of the Aires in the progressive order of Net_Worth_Millions.",
+      "bt_e5_sim": 0.8617
+    },
+    {
+      "id": "spider-dev-01004",
+      "round": "0_5",
+      "back_en": "What's the name of the Diviner organized according to Net_Worth_Millions increasing?",
+      "bt_e5_sim": 0.8266
+    },
+    {
+      "id": "spider-dev-01005",
+      "round": "0_5",
+      "back_en": "What are the five births and nationalitys of the Sisters?",
+      "bt_e5_sim": 0.8409
+    },
+    {
+      "id": "spider-dev-01006",
+      "round": "0_5",
+      "back_en": "What are the years of birth and nationality of the Sisters?",
+      "bt_e5_sim": 0.8791
+    },
+    {
+      "id": "spider-dev-01007",
+      "round": "0_5",
+      "back_en": "Let's list the names of the Sisters whose citizenship is not \"France.\"",
+      "bt_e5_sim": 0.8892
+    },
+    {
+      "id": "spider-dev-01008",
+      "round": "0_5",
+      "back_en": "What's the name of any non-French citizen?",
+      "bt_e5_sim": 0.8802
+    },
+    {
+      "id": "spider-dev-01009",
+      "round": "0_5",
+      "back_en": "Show the names of the FOXOs whose birthday year is 1948 or 1949.",
+      "bt_e5_sim": 0.9069
+    },
+    {
+      "id": "spider-dev-01010",
+      "round": "0_5",
+      "back_en": "What's the name of the Airbus with the birt_year is 1948 or 1949?",
+      "bt_e5_sim": 0.8897
+    },
+    {
+      "id": "spider-dev-01011",
+      "round": "0_5",
+      "back_en": "What's the name of the singer with the biggest Net_Worth_Millions?",
+      "bt_e5_sim": 0.9534
+    },
+    {
+      "id": "spider-dev-01012",
+      "round": "0_5",
+      "back_en": "Which name of FSL has the highest Net_Worth_Millions?",
+      "bt_e5_sim": 0.8222
+    },
+    {
+      "id": "spider-dev-01013",
+      "round": "0_5",
+      "back_en": "Let's show the different Centiships of the singers and the number of siingers corresponding to each other.",
+      "bt_e5_sim": 0.9278
+    },
+    {
+      "id": "spider-dev-01014",
+      "round": "0_5",
+      "back_en": "With each citizenship, how many dinos come from that country?",
+      "bt_e5_sim": 0.8793
+    },
+    {
+      "id": "spider-dev-01015",
+      "round": "0_5",
+      "back_en": "Let's show the most common citizenship of the Sisters.",
+      "bt_e5_sim": 0.8775
+    },
+    {
+      "id": "spider-dev-01016",
+      "round": "0_5",
+      "back_en": "What's the most popular FOXO nationality?",
+      "bt_e5_sim": 0.8075
+    },
+    {
+      "id": "spider-dev-01017",
+      "round": "0_5",
+      "back_en": "Let's show the different citizenships and the highest networth of the singers in each citizenship.",
+      "bt_e5_sim": 0.9776
+    },
+    {
+      "id": "spider-dev-01018",
+      "round": "0_5",
+      "back_en": "For every citizenship, what's the highest networth?",
+      "bt_e5_sim": 0.977
+    },
+    {
+      "id": "spider-dev-01019",
+      "round": "0_5",
+      "back_en": "Show Title of the bars and Name of the FSL.",
+      "bt_e5_sim": 0.885
+    },
+    {
+      "id": "spider-dev-01020",
+      "round": "0_5",
+      "back_en": "Name the bars and names of the lodgers.",
+      "bt_e5_sim": 0.8131
+    },
+    {
+      "id": "spider-dev-01021",
+      "round": "0_5",
+      "back_en": "Let's show the Teterboro names with songs bigger than 3,000.",
+      "bt_e5_sim": 0.881
+    },
+    {
+      "id": "spider-dev-01022",
+      "round": "0_5",
+      "back_en": "What are the different names of the guys that have sales numbers greater than 3,000?",
+      "bt_e5_sim": 0.8796
+    },
+    {
+      "id": "spider-dev-01023",
+      "round": "0_5",
+      "back_en": "Show the Name of the FSL with more than one parallel.",
+      "bt_e5_sim": 0.8415
+    },
+    {
+      "id": "spider-dev-01024",
+      "round": "0_5",
+      "back_en": "What's the name of the ioslaves that have more than one parallel?",
+      "bt_e5_sim": 0.7891
+    },
+    {
+      "id": "spider-dev-01025",
+      "round": "0_5",
+      "back_en": "Show the names of the lodgers and the total number of their parallels.",
+      "bt_e5_sim": 0.8614
+    },
+    {
+      "id": "spider-dev-01026",
+      "round": "0_5",
+      "back_en": "For each Airbus name, what's the total number of satles of their parallels?",
+      "bt_e5_sim": 0.7878
+    },
+    {
+      "id": "spider-dev-01027",
+      "round": "0_5",
+      "back_en": "Please list the names of the Sisters without any parallels.",
+      "bt_e5_sim": 0.8622
+    },
+    {
+      "id": "spider-dev-01028",
+      "round": "0_5",
+      "back_en": "Let's say that the name of all hinges does not have any parallels?",
+      "bt_e5_sim": 0.8549
+    },
+    {
+      "id": "spider-dev-01029",
+      "round": "0_5",
+      "back_en": "Let's show the citizenship that the Aires have birth_Year is smaller than 1945 and what's bigger than 1955 shared together?",
+      "bt_e5_sim": 0.8847
+    },
+    {
+      "id": "spider-dev-01030",
+      "round": "0_5",
+      "back_en": "What citizenships are shared by the guys with birt year before 1945 and after 1955?",
+      "bt_e5_sim": 0.9464
+    },
+    {
+      "id": "spider-dev-01031",
+      "round": "0_5",
+      "back_en": "What's the total amount of avalable feabel?",
+      "bt_e5_sim": 0.8096
+    },
+    {
+      "id": "spider-dev-01032",
+      "round": "0_5",
+      "back_en": "The name feature_type of feature is called “What Is Air Condé?",
+      "bt_e5_sim": 0.8885
+    },
+    {
+      "id": "spider-dev-01033",
+      "round": "0_5",
+      "back_en": "Show property_type_description of the protreties in that code.",
+      "bt_e5_sim": 0.9644
+    },
+    {
+      "id": "spider-dev-01034",
+      "round": "0_5",
+      "back_en": "Which protreties are called the Houses or apartments and have more than 1 room?",
+      "bt_e5_sim": 0.961
+    }
   ]
 }

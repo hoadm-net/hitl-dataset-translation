@@ -15,9 +15,12 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 ## Phase 1 — Data Preparation  ✅ COMPLETE
 
 - ✅ Extraction with `sql_class` field → `data/bird/extracted/train.json`, `dev.json`
-- ✅ Seeds: `partition.json`, `pool_greedy.json`, `L1..L5_greedy.json`, `remaining.json`
-- ✅ Random baseline seeds: `pool_random_{42,123,456}.json`, `L{1..5}_random_*.json`
+- ✅ Pool = L5_greedy (25%) = 2,357 items; subsets `L1..L5_greedy.json`
+- ✅ Remaining (75%) = 7,071 items → `remaining.json`
+- ✅ Random baseline seeds: `L{1..5}_random_{42,123,456}.json`
 - ✅ `filter_level.py`: derive any Lk from a translated L5 file
+
+> Note: `pool_greedy.json` (45%) is an artifact of the old design and is archived.
 
 ---
 
@@ -47,37 +50,29 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 
 ## Phase 3 — GPT Translation  ⏳
 
-### Implementation
-- ⏳ `scripts/bird/phase3_gpt/01_select_samples.py`
-- ⏳ `scripts/bird/phase3_gpt/02_translate.py`
-  — translate both `question` and `evidence`; multilingual-e5-large validation + checkpoint/resume
+### Dev-Set Translation (BKD-Select, 1,534 items × 7 rounds)
+- ⏳ Round 0 (zero-shot): `data/bird/gpt/dev_rounds/round_0/translations.json`
+- ⏳ Round 0.5 (GPT exemplar control): `data/bird/gpt/dev_rounds/round_0_5/translations.json`
+- ⏳ Round 1–5: `data/bird/gpt/dev_rounds/round_{1-5}/translations.json`
+  - Translate both `question` and `evidence` fields per round
 
-### Execution
-- ⏳ Round 0 (zero-shot)
-  - translate pool → `data/bird/gpt/round_0/translations.json`
-  - translate dev → `data/bird/gpt/dev_vi_gpt.json` (`question` + `evidence`)
-- ⏳ Rounds 1–5 — after Phase 2 complete
-
-### Evaluation
-- ⏳ `scripts/bird/phase3_gpt/05_backtranslation.py` — back-translate `question_vi` (R0–R5) → EN,
-  measure multilingual-e5-large bt_sim vs original EN (mirrors Spider approach)
-- ⏳ `scripts/bird/phase3_gpt/06_prove_improvement.py` — ceiling-corrected Wilcoxon + saturation curve
-  — Confirms RQ1/RQ2 findings generalise from Spider to BIRD
+### Scripts (mirror Spider)
+- ⏳ `scripts/bird/phase3_gpt/02_translate_dev.py`
+- ⏳ `scripts/bird/phase3_gpt/05_backtranslation.py` — bt_sim on `question` (primary), `evidence` (secondary)
+- ⏳ `scripts/bird/phase3_gpt/06_prove_improvement.py` — Wilcoxon + saturation, confirm k* from Spider
 
 ---
 
 ## Phase 4 — Fine-tune OSS Model  ⏳
 
-### Implementation
-- ⏳ `scripts/bird/phase4_finetune/01_merge_and_split.py`
+- ⏳ Translate Remaining 75% (7,071 items) with GPT at k* using L_k*_vi as BKD exemplars
+  — Script: `scripts/bird/phase4_finetune/01_translate_remaining.py` (to implement)
+  — Output: `data/bird/gpt/remaining_vi.json` (both `question_vi` + `evidence_vi`)
 - ⏳ `scripts/bird/phase4_finetune/02_finetune.py`
-  — model trained on `(EN question, EN evidence, SQL, schema) → (VI question, VI evidence)`
-  — after each round translate dev → `data/bird/oss/dev_vi_oss_round{k}.json`
+  — QLoRA fine-tune on L5_vi + remaining_vi; model translates both fields
+  — After fine-tune: translate dev → `data/bird/oss/dev_vi_oss.json`
 - ⏳ `scripts/bird/phase4_finetune/03_evaluate.py`
-  — multilingual-e5-large on remaining `(EN, VI)` pairs; output mean score + flagged list
-
-### Execution
-- ⏳ Round 0 → Round 5 (greedy first, then random)
+  — multilingual-e5-large on `remaining_vi.json`; output mean score + flagged list
 
 ---
 

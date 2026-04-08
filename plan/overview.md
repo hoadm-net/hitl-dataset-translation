@@ -28,18 +28,27 @@ LLM translation, then fine-tune an open-source model to reduce API dependency.
 
 | # | Question | Answered by |
 |---|---|---|
-| RQ1 | Does HITL seed translation outperform zero-shot LLM? | Phase 3: back-translation similarity + ceiling-corrected Wilcoxon (R0 vs R1–R5); Phase 5: EX on fine-tuned model |
+| RQ1 | Does HITL seed translation outperform zero-shot LLM? | Phase 3: back-translation similarity + ceiling-corrected Wilcoxon (R0 vs R0.5 vs R1–R5); Phase 5: EX on fine-tuned model |
 | RQ2 | What is the **minimum seed ratio** to bootstrap quality? | Phase 3: back-translation saturation curve (k*=R4, 20% seed); Phase 5: EX(k) ablation |
-| RQ3 | Can a fine-tuned open-source model replace commercial APIs for the remaining 55%? | Phase 4 OSS model vs GPT-5.4-nano |
+| RQ3 | Can a fine-tuned open-source model replace commercial APIs for the remaining 75%? | Phase 4 OSS model vs GPT-5.4-nano |
+
+> **RQ1 experimental design (locked):**
+> Three-condition comparison isolates the source of improvement:
+> - R0: zero-shot (no exemplars)
+> - R0.5: few-shot with **GPT-translated** exemplars at 5% — control group
+> - R1: few-shot with **human-translated** exemplars at 5%
+>
+> If bt_sim(R0.5) ≈ bt_sim(R0): improvement requires human-quality exemplars
+> If bt_sim(R0.5) ≈ bt_sim(R1): any few-shot examples suffice (human vs GPT similar)
+> Either finding is publishable and strengthens the RQ1 answer.
 
 ---
 
 ## Core Design Decisions (Locked)
 
-### D1 — Fixed pool size = 45%
-Fine-tune data (manual + GPT) is always 45% of train regardless of round.
-Eliminates **data quantity** as a confound — quality differences between rounds
-are attributable only to few-shot context quality.
+### D1 — Pool = L5 (25%), human-annotated
+Annotators translate exactly the 25% greedy seed (L5). Subsets L1–L4 are derived by ID filter.
+GPT does **not** translate any pool items in Phase 3 — its only role is translating the dev set at each round k to measure quality. This eliminates the confound where GPT translating fewer items per round would artificially reduce error rates.
 
 ### D2 — Single stratum: `sql_class` (10 classes)
 Original plan used `(db_id, hardness, sql_pattern)` triples — infeasible because
@@ -75,9 +84,9 @@ Evaluate on dev set. Metrics:
 - Spider: EM + EX, breakdown by hardness (computed on-the-fly from SQL structure)
 - BIRD: EX + VES, breakdown by difficulty (read from `difficulty` field in dev.json)
 
-VI downstream models are evaluated on **two Vietnamese dev translations**:
-- `dev_vi_gpt.json` — zero-shot GPT translation (Phase 3, Round 0, produced once)
-- `dev_vi_oss_round{k}.json` — fine-tuned OSS model translation (Phase 4, per round)
+VI downstream models are evaluated on Vietnamese dev translation at k*:
+- `dev_vi_round{k}.json` — GPT translation of dev set at round k (Phase 3)
+- `dev_vi_oss.json` — fine-tuned OSS model translation of dev set (Phase 4)
 
 EN baseline is evaluated on the original English dev (no translation).
 

@@ -37,6 +37,12 @@
       "n": 1034,
       "bt_e5_sim_mean": 0.9418,
       "bt_e5_sim_std": 0.0443
+    },
+    "round_0_5": {
+      "round": "0_5",
+      "n": 1034,
+      "bt_e5_sim_mean": 0.9276,
+      "bt_e5_sim_std": 0.0489
     }
   },
   "pairwise_R0_vs_Rk": {
@@ -79,6 +85,15 @@
       "wilcoxon_p": 1.0,
       "significant": false,
       "direction": "Rk>R0"
+    },
+    "R0_vs_R0_5": {
+      "bt_e5_sim_R0": 0.932,
+      "bt_e5_sim_Rk": 0.9276,
+      "mean_diff": -0.0044,
+      "wilcoxon_p": 1.0,
+      "significant": false,
+      "direction": "R0>Rk",
+      "control_note": "GPT-translated exemplars at 5%. Compare with R0_vs_R1 (human-translated) to isolate human quality benefit."
     }
   },
   "trend_spearman": {

@@ -4,20 +4,19 @@
 
 ```
 Train set (100%)
-├── Pool (45%)
-│   ├── L_k  = manual seed (L1–L5: 5%→25%)   Phase 2  ─┐  Phase 4 fine-tune data
-│   └── GPT_k = Pool \ L_k  (GPT translates) Phase 3  ─┘  = 45% (constant)
-└── Remaining (55%)  ←  fine-tuned OSS model translates          Phase 4
+├── Pool = L5 (25% = 2,165)  ← human-annotated              Phase 2
+│   └── L1 (5%) ⊂ L2 (10%) ⊂ L3 (15%) ⊂ L4 (20%) ⊂ L5 (25%)
+└── Remaining (75% = 6,494)  ← GPT translates ONCE at k*    Phase 4
 
 Dev set (held-out, 1,034 items — Spider / 1,534 — BIRD)
-└── GPT translates at each round k=0…5                           Phase 3
+└── GPT translates at each round k=0…5 using L_k as exemplars  Phase 3
                         │
                         ▼
           Back-translation similarity (bt_sim)       ← RQ1/RQ2 proxy
-          R1–R5 > R0 (Wilcoxon)  /  saturation at k*
+          R0/R0.5/R1–R5 Wilcoxon  /  saturation k*
                         │
                         ▼
-          Downstream eval: EN model vs VI model @ k              Phase 5
+          Downstream eval: EN model vs VI model @ k*            Phase 5
           EM + EX (Spider)  /  EX + VES (BIRD)
 ```
 
@@ -49,10 +48,12 @@ data/bird/extracted/
 
 | Partition | Spider | BIRD |
 |---|---|---|
-| Pool (45%) | 3,897 | 4,243 |
+| Pool = L5 (25%) | 2,165 | 2,357 |
 | L1 seed (5%) | 433 | 472 |
-| L5 seed (25%) | 2,165 | 2,357 |
-| Remaining (55%) | 4,762 | 5,185 |
+| L2 seed (10%) | 866 | 943 |
+| L3 seed (15%) | 1,299 | 1,415 |
+| L4 seed (20%) | 1,732 | 1,886 |
+| Remaining (75%) | 6,494 | 7,071 |
 | `sql_class` coverage @ L1 | **10/10** | **10/10** |
 | DB coverage @ L1 | **146/146** | **69/69** |
 
@@ -124,14 +125,27 @@ Acceptance threshold: similarity ≥ 0.85 (multilingual-e5-large).
 
 ### Round breakdown
 
-| Round | Seed (manual) | GPT translates | Few-shot source |
+| Round | Seed (manual) | Few-shot source | Dev items translated |
 |---|---|---|---|
-| 0 (baseline) | 0% | Pool (45%) | none — zero-shot |
-| 1 | L1 (5%) | Pool \ L1 (40%) | L1_vi |
-| 2 | L2 (10%) | Pool \ L2 (35%) | L2_vi |
-| 3 | L3 (15%) | Pool \ L3 (30%) | L3_vi |
-| 4 | L4 (20%) | Pool \ L4 (25%) | L4_vi |
-| 5 | L5 (25%) | Pool \ L5 (20%) | L5_vi |
+| 0 (baseline) | 0% | none — zero-shot | 1,034 |
+| **0.5 (control)** | 0% | **GPT-translated L1** (no human input) | 1,034 |
+| 1 | L1 (5%) | L1_vi | 1,034 |
+| 2 | L2 (10%) | L2_vi | 1,034 |
+| 3 | L3 (15%) | L3_vi | 1,034 |
+| 4 | L4 (20%) | L4_vi | 1,034 |
+| 5 | L5 (25%) | L5_vi | 1,034 |
+
+> **Round 0.5 — GPT Control Group:**
+> L1 items (433) are zero-shot translated by GPT → used as BKD exemplars for dev set translation.
+> This isolates whether improvement from R0→R1 comes from (a) human quality specifically, or (b) any few-shot examples regardless of source.
+>
+> Three-condition structure for RQ1:
+> - R0: zero-shot → R0.5: GPT exemplars 5% → R1: Human exemplars 5%
+> - Gap (R0 → R0.5): benefit of any few-shot context
+> - Gap (R0.5 → R1): benefit of human quality specifically
+>
+> Output: `data/spider/gpt/dev_rounds/round_0_5/translations.json`
+> GPT seed: `data/spider/gpt/round_0_5/gpt_L1_vi.json` (433 items, zero-shot)
 
 ### GPT config
 
@@ -177,9 +191,9 @@ similarity_threshold: 0.75   # multilingual-e5-large; flag for manual review if 
 ### Outputs
 
 ```
-data/{dataset}/gpt/round_{k}/translations.json             # pool translations (Phase 4 training data)
-data/{dataset}/gpt/round_{k}/flagged.json                  # samples with similarity_score < 0.75
 data/{dataset}/gpt/dev_rounds/round_{k}/translations.json  # dev set translations (Phase 3 eval)
+data/{dataset}/gpt/round_0_5/gpt_L1_vi.json               # control: L1 items translated zero-shot by GPT
+data/{dataset}/gpt/dev_rounds/round_0_5/translations.json  # control group dev translation
 ```
 
 ### Prompt template (locked)
@@ -269,9 +283,8 @@ compared to measure the effect of increasing seed size on translation quality.
 
 For BIRD, both `question` and `evidence` fields are translated.
 
-> **Separation of concerns:** Pool translations from the original R0–R5 runs
-> (`data/spider/gpt/round_{k}/`) are kept as-is and used as Phase 4 training data.
-> Dev translations are a separate, clean evaluation track.
+> **Separation of concerns:** Dev translations are a clean held-out evaluation track,
+> fully independent of the manual seed and the 75% remaining corpus.
 
 **Script:** `scripts/spider/phase3_gpt/02_translate_dev.py`
 
@@ -343,18 +356,25 @@ that k* generalises across datasets. BIRD prompt additionally includes `evidence
 scripts/spider/phase3_gpt/
     01_select_samples.py       # BKD exemplar selection (updated from max-min)
     02_translate_dev.py        # translate dev set at each round k using BKD
+                               # --control flag: zero-shot GPT translate L1 → use as exemplars (Round 0.5)
     05_backtranslation.py      # back-translate vi→en, compute bt_e5_sim per round
+                               # --include-control: also process round_0_5
     06_prove_improvement.py    # ceiling-corrected Wilcoxon, saturation curve, per-class
+                               # --include-control: R0 vs R0.5 vs R1 comparison
 ```
 
 **Outputs:**
 ```
 data/spider/gpt/dev_rounds/
     round_{k}/translations.json    # per-item: {id, question_vi, similarity_score, flagged}
+    round_0_5/translations.json    # control group: GPT-exemplar few-shot at 5%
+
+data/spider/gpt/round_0_5/
+    gpt_L1_vi.json                 # zero-shot GPT translations of L1 items (control seed)
 
 data/spider/gpt/analysis/
     backtrans_report.json          # per-round bt_e5_sim mean/std, trend Spearman
-    backtrans_items.json           # per-item × per-round back-translation scores
+    backtrans_items.json           # per-item × per-round back-translation scores (incl. round_0_5)
     improvement_report.json        # Wilcoxon results, saturation curve params, per-class
     improvement_summary.txt        # human-readable summary of key findings
 ```
@@ -363,19 +383,25 @@ data/spider/gpt/analysis/
 
 ## Phase 4 — Fine-tune Open-Source Model  ⏳ TODO
 
-**Goal:** Qwen2.5-7B-Instruct + QLoRA, trained on 45% pool per round,
-translates Remaining (55%).
+**Goal:** After Phase 3 identifies k*, use the best exemplar set (L_k*_vi) as few-shot context to GPT-translate the Remaining 75%. Then fine-tune Qwen2.5-7B-Instruct + QLoRA on the resulting augmented training set.
 
-### Training data per round
+### Step 1 — Translate Remaining 75% with GPT at k*
+
+GPT-5.4-nano translates all 6,494 remaining items (Spider) using L_k*_vi as BKD exemplars.
+This is a **single run** at the optimal round — no per-round variable volume.
 
 ```
-Fine-tune input = L_k_vi  ∪  GPT_k_vi  =  Pool (45%, constant size)
+Input : data/{dataset}/extracted/seeds/remaining.json   (75%)
+Output: data/{dataset}/gpt/remaining_vi.json            (75%)
 ```
 
-For **BIRD**, each training sample includes both translated `question` and `evidence`
-fields. The OSS model is trained on `(EN question, EN evidence, SQL, schema) →
-(VI question, VI evidence)` pairs, maintaining context consistency when the same
-model is applied to the dev set.
+### Step 2 — Fine-tune OSS model
+
+Training data = L5_vi (Pool 25%, human) ∪ GPT remaining (75%) = 100% of train.
+
+```
+Fine-tune input = L5_vi (2,165)  ∪  remaining_vi (6,494)  =  8,659 items
+```
 
 ### Model config
 
@@ -390,20 +416,19 @@ output_dir: models/qwen25_{dataset}_round{k}/
 ### Outputs
 
 ```
-data/{dataset}/merged/remaining_round{k}_vi.json    (55%)
-data/{dataset}/merged/train_vi_round{k}.json        (100% merged, for downstream eval)
-data/{dataset}/oss/dev_vi_oss_round{k}.json         (dev set, translated by OSS model)
+data/{dataset}/gpt/remaining_vi.json              # 75% remaining, GPT-translated at k*
+data/{dataset}/oss/dev_vi_oss.json                # dev set, translated by fine-tuned OSS model
 ```
 
 ### Dev set translation — OSS model
 
-At each round k, after fine-tuning, the OSS model also translates the dev set.
-This provides a second Vietnamese dev reference reflecting OSS translation quality:
+After fine-tuning, the OSS model also translates the dev set once.
+This provides a second Vietnamese dev reference to compare against GPT:
 
 | Dev translation | Produced by | When |
 |---|---|---|
-| `dev_vi_gpt.json` | GPT-5.4-nano, zero-shot | Phase 3, Round 0 (once) |
-| `dev_vi_oss_round{k}.json` | Fine-tuned OSS model | Phase 4, each round k |
+| `dev_vi_round{k}.json` | GPT-5.4-nano with L_k exemplars | Phase 3, one per round |
+| `dev_vi_oss.json` | Fine-tuned OSS model | Phase 4, once |
 
 Both versions are carried into Phase 5, allowing comparison of how dev translation
 quality affects downstream Text-to-SQL accuracy.
@@ -443,17 +468,11 @@ research — adopt an established format without modification.
 
 Local GPU only.
 
-### Merge strategy (locked — no conflict possible)
-
-L_k (manual seed) and GPT_k (`Pool \ L_k`) are **mutually disjoint by construction**
-— partition.json guarantees no sample appears in both sets. No conflict resolution
-logic is needed; the two sets can be concatenated directly.
-
 ### Translation quality evaluation
 
 Script: `scripts/{dataset}/phase4_finetune/03_evaluate.py`
 
-Measures **multilingual-e5-large similarity score** for each `(EN, VI)` pair in `remaining_round{k}_vi.json`.
+Measures **multilingual-e5-large similarity score** for each `(EN, VI)` pair in `remaining_vi.json`.
 Outputs: mean score, distribution histogram, list of flagged samples (< 0.75).
 Purpose: confirm OSS translation quality before merging into the full train set
 for Phase 5 downstream fine-tuning.
