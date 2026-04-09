@@ -1,0 +1,59 @@
+{
+  "n": 1034,
+  "ea": {
+    "mean": 0.705,
+    "ci_lower": 0.677,
+    "ci_upper": 0.735
+  },
+  "exec_errors": 49,
+  "per_sql_class": {
+    "AGG_ONLY": {
+      "n": 176,
+      "ea": 0.8693
+    },
+    "GROUP_BY": {
+      "n": 194,
+      "ea": 0.6649
+    },
+    "GROUP_HAVING": {
+      "n": 71,
+      "ea": 0.7183
+    },
+    "JOIN": {
+      "n": 151,
+      "ea": 0.6358
+    },
+    "JOIN_ORDER": {
+      "n": 31,
+      "ea": 0.4839
+    },
+    "NESTED": {
+      "n": 79,
+      "ea": 0.6456
+    },
+    "ORDER_LIMIT": {
+      "n": 95,
+      "ea": 0.7895
+    },
+    "SELECT_WHERE": {
+      "n": 120,
+      "ea": 0.775
+    },
+    "SET_OP": {
+      "n": 80,
+      "ea": 0.4625
+    },
+    "SIMPLE": {
+      "n": 37,
+      "ea": 0.7838
+    }
+  },
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "mode": "zero-shot (no fine-tuning)",
+  "input": "oss_dev.json (hybrid L3+GPT25+OSS VI translations)",
+  "phase3_gpt_r5_reference": {
+    "ea": 0.7427,
+    "mode": "zero-shot, GPT-only translations",
+    "note": "from data/spider/gpt/eval/ea_summary.json round=r5"
+  }
+}

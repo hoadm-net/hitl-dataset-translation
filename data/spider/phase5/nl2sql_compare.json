@@ -1,0 +1,79 @@
+{
+  "run_a": {
+    "label": "vi_hybrid_finetuned",
+    "description": "Qwen2.5-Coder-7B fine-tuned on L3+GPT25+OSS VI corpus (8,659 items)",
+    "n": 1034,
+    "ea": {
+      "mean": 0.705,
+      "ci_lower": 0.677,
+      "ci_upper": 0.735
+    },
+    "per_sql_class": {
+      "AGG_ONLY": {
+        "n": 176,
+        "ea": 0.8693
+      },
+      "GROUP_BY": {
+        "n": 194,
+        "ea": 0.6649
+      },
+      "GROUP_HAVING": {
+        "n": 71,
+        "ea": 0.7183
+      },
+      "JOIN": {
+        "n": 151,
+        "ea": 0.6358
+      },
+      "JOIN_ORDER": {
+        "n": 31,
+        "ea": 0.4839
+      },
+      "NESTED": {
+        "n": 79,
+        "ea": 0.6456
+      },
+      "ORDER_LIMIT": {
+        "n": 95,
+        "ea": 0.7895
+      },
+      "SELECT_WHERE": {
+        "n": 120,
+        "ea": 0.775
+      },
+      "SET_OP": {
+        "n": 80,
+        "ea": 0.4625
+      },
+      "SIMPLE": {
+        "n": 37,
+        "ea": 0.7838
+      }
+    }
+  },
+  "run_b": {
+    "label": "gpt_r5_zeroshot",
+    "description": "Qwen2.5-Coder-7B zero-shot on Phase 3 GPT-R5 VI dev (seed=15%)",
+    "n": 1034,
+    "ea": {
+      "mean": 0.7427,
+      "ci_lower": 0.7147,
+      "ci_upper": 0.7698
+    }
+  },
+  "comparison": {
+    "n_aligned": 1034,
+    "gap_a_minus_b": -0.0377,
+    "tost": {
+      "margin": 0.03,
+      "p_tost": 0.0,
+      "p_lower": 0.0,
+      "p_upper": 0.0,
+      "equivalent_at_05": true
+    }
+  },
+  "phase3_summary": {
+    "gpt_r5_ea_reference": 0.7427,
+    "note": "Phase 3 used zero-shot Qwen on GPT-only dev; Phase 5b fine-tunes on full hybrid VI train corpus."
+  }
+}
