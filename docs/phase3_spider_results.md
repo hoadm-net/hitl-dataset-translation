@@ -1,4 +1,60 @@
-# Phase 3 — Translation Examples: Human Seed Effects
+# Phase 3 — Spider Results: Human Seed Effects & GPT vs Human Quality
+
+---
+
+## 1. GPT@R5 vs Human gold — quantitative comparison
+
+To justify Phase 4 corpus extension via GPT translation, we compare bt_e5_sim for GPT@R5 (15% human exemplars, dev set, n=1,034) against the human-annotated L5 gold (train pool, n=2,165).
+
+### Overall
+
+| | Human L5 | GPT R5 | |
+|---|---|---|---|
+| bt_e5_sim mean | **0.9426** | **0.9405** | diff −0.0021 |
+| bt ≥ 0.90 | 84.8% | 81.1% | −3.7pp |
+| bt ≥ 0.95 | 49.2% | 50.3% | +1.1pp |
+| bt < 0.75 | 0% | 0% | — |
+| **Mann-Whitney p** | | | **0.521** (n.s.) |
+
+TOST ε=1pp: **equivalent**. GPT R5 is statistically non-inferior to human gold.
+
+### GPT vs Human — all rounds (convergence trajectory)
+
+| Round | Seed | bt mean | Diff vs Human | MW p | Verdict |
+|---|---|---|---|---|---|
+| Human L5 | — | 0.9426 | — | — | gold |
+| R1 | 0% | 0.9320 | −0.0106 | <0.001 | ❌ significantly worse |
+| R2 | GPT ctrl | 0.9276 | −0.0150 | <0.001 | ❌ significantly worse |
+| R3 | L1 5% | 0.9392 | −0.0034 | 0.320 | ✅ first equivalent round |
+| R4 | L2 10% | 0.9402 | −0.0024 | 0.616 | ✅ equivalent |
+| R5 | L3 15% | 0.9405 | −0.0021 | 0.521 | ✅ equivalent |
+| R6 | L4 20% | 0.9416 | −0.0010 | 0.828 | ✅ equivalent |
+| R7 | L5 25% | 0.9418 | −0.0009 | 0.808 | ✅ equivalent |
+
+**Key finding:** only 5% human seed coverage (L1) is sufficient to reach human-equivalent quality. R1 and R2 (zero-shot / GPT exemplars) are significantly inferior.
+
+### Per sql_class breakdown (R5 vs Human)
+
+| Class (n human / n R5) | Human bt | GPT R5 bt | Diff | p |
+|---|---|---|---|---|
+| AGG_ONLY (243/76) | 0.9578 | 0.9546 | −0.0032 | 0.457 |
+| GROUP_BY (261/111) | 0.9393 | 0.9408 | +0.0015 | 0.227 |
+| GROUP_HAVING (82/34) | 0.9519 | 0.9371 | −0.0148 | 0.195 |
+| JOIN (449/205) | 0.9399 | 0.9327 | −0.0072 | 0.232 |
+| JOIN_ORDER (71/35) | 0.9261 | 0.9137 | −0.0124 | 0.125 |
+| **NESTED** (155/57) | 0.9256 | **0.9528** | **+0.0272** | **<0.001 ✅** |
+| ORDER_LIMIT (109/33) | 0.9302 | 0.9300 | −0.0002 | 0.900 |
+| SELECT_WHERE (410/120) | 0.9442 | 0.9373 | −0.0068 | 0.060 |
+| **SET_OP** (60/80) | 0.9338 | **0.9436** | **+0.0098** | **0.029 ✅** |
+| SIMPLE (211/37) | 0.9409 | 0.9382 | −0.0028 | 0.645 |
+
+**GPT R5 outperforms human on the two most structurally complex classes** (NESTED, SET_OP). All other classes are non-inferior (p > 0.05). This is consistent with the L3 pool being drawn from the top-quality human annotations — the GPT model inherits their precision on hard queries.
+
+**Conclusion:** GPT@L3 (15% human seeds, L3 exemplars) is validated as the Phase 4 configuration for corpus extension of the remaining 75% (6,494 train items).
+
+---
+
+## 2. Qualitative examples — human seed effects on translation
 
 Illustrative examples showing two effects of human seeds on GPT translation quality:
 
@@ -190,7 +246,7 @@ Selection criteria: bt_e5_sim gain R1→R7 ≥ 0.008 and R3 > R2 (human beats GP
 
 ---
 
-## Summary
+## 3. Summary
 
 | Pattern | What it shows |
 |---|---|

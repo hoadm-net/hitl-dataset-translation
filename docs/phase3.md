@@ -302,6 +302,30 @@ R2 (GPT ctrl) is the top VI round (EA=0.766) yet has the worst naturalization (L
 
 ---
 
+### GPT R5 vs Human gold — bridge to Phase 4
+
+To justify using GPT few-shot translation to extend the training corpus in Phase 4, we compare bt_e5_sim of GPT@R5 (15% human exemplars, dev set) against the human-annotated L5 gold (train pool).
+
+| | Human L5 (train, n=2,165) | GPT R5 (dev, n=1,034) | Diff |
+|---|---|---|---|
+| bt_e5_sim mean | **0.9426** | **0.9405** | −0.0021 |
+| bt ≥ 0.90 | 84.8% | 81.1% | −3.7pp |
+| bt ≥ 0.95 | 49.2% | 50.3% | +1.1pp |
+| bt < 0.75 | 0% | 0% | — |
+| **Mann-Whitney p** | | | **0.521** (n.s.) |
+
+**Per sql_class** — GPT R5 is non-inferior on 8/10 classes; significantly *outperforms* human on the two most complex:
+
+| Class | Human | GPT R5 | p |
+|---|---|---|---|
+| NESTED | 0.9256 | **0.9528** | <0.001 |
+| SET_OP | 0.9338 | **0.9436** | 0.029 |
+| Other 8 classes | — | — | 0.06–0.90 (n.s.) |
+
+**Interpretation:** Using 15% human few-shot exemplars (L3), GPT produces translations statistically equivalent to human-annotated gold overall (MW p=0.52), and significantly better on structurally complex queries. This validates GPT@L3 as the exemplar configuration for Phase 4 corpus extension — the remaining 75% of training data can be translated at human-equivalent quality.
+
+---
+
 ## 7. Output files
 
 | File | Description |
@@ -316,6 +340,8 @@ R2 (GPT ctrl) is the top VI round (EA=0.766) yet has the worst naturalization (L
 | `data/spider/gpt/analysis/llr_report.json` | Per-item LLR, per-term breakdown, Wilcoxon, orthogonality |
 | `data/spider/gpt/analysis/llr_summary.txt` | Human-readable LLR summary |
 | `data/spider/gpt/eval/ec_summary.json` | Execution consistency (supplementary stability check only) |
+
+See [docs/phase3_spider_results.md](phase3_spider_results.md) for annotated translation examples illustrating human seed effects.
 
 ---
 

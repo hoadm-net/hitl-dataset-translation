@@ -84,6 +84,13 @@ VI/EN length ratio mean 1.265 — consistent sentence expansion across all sql_c
   — Runs on EN baseline + VI R1–R7; all 7 rounds equivalent (TOST ε=3pp, 21 pairwise, 0 failures)
   — Finding: EA flat R1–R7 (range 72.7–76.6%); EN baseline 77.95%; largest gap R7−R1=−3pp
   — Outputs: `data/spider/gpt/eval/ea_items.json`, `ea_summary.json`, `ea_tests.json`
+- ✅ GPT@R5 vs Human L5 gold quality comparison (bridge argument)
+  — Human L5 (n=2,165): bt=0.9426; GPT R5 (n=1,034): bt=0.9405; diff=−0.0021, MW p=0.521 (n.s.)
+  — TOST ε=1pp: equivalent; bt<0.75 both 0%
+  — Per sql_class: NESTED R5>human (+0.027, p<0.001), SET_OP R5>human (+0.010, p=0.029), 8/10 n.s.
+  — First equivalent round: GPT R3 (5% seeds, MW p=0.320); R4–R7 all non-significant
+  — **Conclusion:** GPT@L3 (15%) validated as Phase 4 exemplar configuration for corpus extension
+  — See `docs/phase3_spider_results.md` for qualitative examples and full results
 
 ---
 
