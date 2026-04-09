@@ -1,0 +1,55 @@
+{
+  "n_pairs": 1034,
+  "bt_sim": {
+    "oss": {
+      "n": 1034,
+      "mean": 0.9090415179383593,
+      "std": 0.023653779366914898,
+      "median": 0.9128708243370056,
+      "min": 0.8139057159423828,
+      "max": 0.9604694843292236
+    },
+    "gpt_r5": {
+      "n": 1034,
+      "mean": 0.9172271917244452,
+      "std": 0.021284064095386943,
+      "median": 0.9205602407455444,
+      "min": 0.7962185144424438,
+      "max": 0.961796224117279
+    },
+    "gap_oss_minus_gpt": -0.008185673786085923,
+    "wilcoxon": {
+      "n": 1034,
+      "p": 1.1077848758451179e-42,
+      "significant_at_05": true
+    },
+    "tost_eps0.01": {
+      "p_tost": 0.0010161132535850138,
+      "equivalent_at_05": true,
+      "epsilon": 0.01
+    }
+  },
+  "llr": {
+    "oss": {
+      "n_valid": 652,
+      "mean": 0.9760224948875256,
+      "median": 1.0
+    },
+    "gpt_r5": {
+      "n_valid": 652,
+      "mean": 0.9335122699386502,
+      "median": 1.0
+    },
+    "gap_oss_minus_gpt": 0.04251022494887535,
+    "wilcoxon": {
+      "n": 652,
+      "p": 1.0230906803775177e-05,
+      "significant_at_05": true
+    }
+  },
+  "phase3_gpt_r5_reference": {
+    "ea": 0.7427,
+    "seed_percent": 15,
+    "note": "from data/spider/gpt/eval/ea_summary.json round r5"
+  }
+}
