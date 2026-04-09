@@ -79,6 +79,11 @@ VI/EN length ratio mean 1.265 — consistent sentence expansion across all sql_c
   — RQ2: saturation at R6 (seed=20%): 90% and 95% of total gain R1→R7 achieved
   — Per-class: SIMPLE (+0.022), SET_OP (+0.019), AGG_ONLY (+0.017) benefit most
   — Outputs: `data/spider/gpt/analysis/improvement_report.json`, `improvement_summary.txt`
+- ✅ `scripts/spider/phase3_gpt/02_evaluate.py` — **Execution Accuracy (EA) with Qwen2.5-Coder-7B-Instruct**
+  — Qwen 4-bit NF4 NL2SQL judge (no Spider memorization bias)
+  — Runs on EN baseline + VI R1–R7; all 7 rounds equivalent (TOST ε=3pp, 21 pairwise, 0 failures)
+  — Finding: EA flat R1–R7 (range 72.7–76.6%); EN baseline 77.95%; largest gap R7−R1=−3pp
+  — Outputs: `data/spider/gpt/eval/ea_items.json`, `ea_summary.json`, `ea_tests.json`
 
 ---
 

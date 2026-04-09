@@ -1,0 +1,115 @@
+{
+  "friedman_across_rounds": {
+    "rounds": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r7"
+    ],
+    "statistic": 24.3381,
+    "p_value": 0.000453,
+    "flat": false,
+    "interpretation": "Significant difference detected across rounds"
+  },
+  "tost_r1_vs_r2": {
+    "mean_diff": 0.0087,
+    "equiv_margin": 0.03,
+    "p_lower": 0.0,
+    "p_upper": 0.0,
+    "equiv_p": 0.0,
+    "equivalent": true
+  },
+  "tost_r1_vs_r3": {
+    "mean_diff": -0.0184,
+    "equiv_margin": 0.03,
+    "p_lower": 0.0,
+    "p_upper": 0.0,
+    "equiv_p": 0.0,
+    "equivalent": true
+  },
+  "tost_r1_vs_r4": {
+    "mean_diff": -0.029,
+    "equiv_margin": 0.03,
+    "p_lower": 0.0,
+    "p_upper": 0.0,
+    "equiv_p": 0.0,
+    "equivalent": true
+  },
+  "tost_r1_vs_r5": {
+    "mean_diff": -0.0145,
+    "equiv_margin": 0.03,
+    "p_lower": 0.0,
+    "p_upper": 0.0,
+    "equiv_p": 0.0,
+    "equivalent": true
+  },
+  "tost_r1_vs_r6": {
+    "mean_diff": -0.0145,
+    "equiv_margin": 0.03,
+    "p_lower": 0.0,
+    "p_upper": 0.0,
+    "equiv_p": 0.0,
+    "equivalent": true
+  },
+  "tost_r1_vs_r7": {
+    "mean_diff": -0.03,
+    "equiv_margin": 0.03,
+    "p_lower": 0.0,
+    "p_upper": 0.0,
+    "equiv_p": 0.0,
+    "equivalent": true
+  },
+  "all_rounds_equivalent": true,
+  "bootstrap_ci": {
+    "en": {
+      "mean": 0.7795,
+      "ci_lower": 0.7544,
+      "ci_upper": 0.8056
+    },
+    "r1": {
+      "mean": 0.7573,
+      "ci_lower": 0.7292,
+      "ci_upper": 0.7834
+    },
+    "r2": {
+      "mean": 0.766,
+      "ci_lower": 0.7398,
+      "ci_upper": 0.7921
+    },
+    "r3": {
+      "mean": 0.7389,
+      "ci_lower": 0.7108,
+      "ci_upper": 0.765
+    },
+    "r4": {
+      "mean": 0.7282,
+      "ci_lower": 0.7012,
+      "ci_upper": 0.7544
+    },
+    "r5": {
+      "mean": 0.7427,
+      "ci_lower": 0.7147,
+      "ci_upper": 0.7698
+    },
+    "r6": {
+      "mean": 0.7427,
+      "ci_lower": 0.7157,
+      "ci_upper": 0.7698
+    },
+    "r7": {
+      "mean": 0.7273,
+      "ci_lower": 0.7002,
+      "ci_upper": 0.7563
+    }
+  },
+  "en_vs_r1": {
+    "en_ea": 0.7795,
+    "r1_ea": 0.7573,
+    "gap": -0.0222,
+    "tost_equiv_p": 0.0,
+    "equivalent": true
+  }
+}
