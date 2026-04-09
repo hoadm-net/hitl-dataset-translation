@@ -3,29 +3,29 @@
 # Phase 5 — Spider: full downstream validation pipeline
 #
 # Runs all 3 Phase 5 scripts in sequence:
-#   5a  01_quality_check.py   — bt_sim + LLR on full dev corpus
-#   5b  02_nl2sql_finetune.py — QLoRA NL2SQL fine-tune on VI hybrid corpus + EA eval
-#   5c  03_nl2sql_compare.py  — TOST hybrid vs full-GPT comparison
+#   5a  01_quality_check.py  — bt_sim + LLR on full dev corpus
+#   5b  02_nl2sql_eval.py    — zero-shot Qwen NL2SQL on hybrid VI dev (same setup as Phase 3)
+#   5c  03_nl2sql_compare.py — TOST: hybrid vi EA vs GPT R5 EA (apples-to-apples)
 #
 # After all scripts succeed, auto-commits results and pushes to origin/main.
 #
 # Usage:
 #   bash scripts/spider/run_phase5.sh
-#   bash scripts/spider/run_phase5.sh --skip-train        (re-eval only, no finetune)
+#   bash scripts/spider/run_phase5.sh --skip-step1        (skip 5a, already done)
 #   bash scripts/spider/run_phase5.sh --dry-run           (dry-run all scripts, no commit)
 #   bash scripts/spider/run_phase5.sh --no-push           (run + commit, skip push)
 # ─────────────────────────────────────────────────────────────────────────────
 set -euo pipefail
 
 # ── Parse args ────────────────────────────────────────────────────────────────
-SKIP_TRAIN=""
+SKIP_STEP1=""
 DRY_RUN=""
 NO_PUSH=""
 for arg in "$@"; do
     case "$arg" in
-        --skip-train) SKIP_TRAIN="--skip-train" ;;
-        --dry-run)    DRY_RUN="--dry-run" ;;
-        --no-push)    NO_PUSH="1" ;;
+        --skip-step1)  SKIP_STEP1="1" ;;
+        --dry-run)     DRY_RUN="--dry-run" ;;
+        --no-push)     NO_PUSH="1" ;;
     esac
 done
 
@@ -45,21 +45,26 @@ echo "  Phase 5 — Spider Downstream Validation"
 echo "  Started: $(date)"
 echo "  Log: $LOG_FILE"
 [[ -n "$DRY_RUN" ]]    && echo "  Mode: DRY-RUN"
-[[ -n "$SKIP_TRAIN" ]] && echo "  NL2SQL fine-tune: SKIPPED (using existing adapter)"
+[[ -n "$SKIP_STEP1" ]] && echo "  Step 5a: SKIPPED (--skip-step1)"
 echo "════════════════════════════════════════════════"
 echo ""
 
 cd "$ROOT"
 
 # ── Step 5a: Translation quality check ───────────────────────────────────────
-echo "─── Step 5a: Translation Quality Check ───"
-python3 "$PHASE5_SCRIPTS/01_quality_check.py" $DRY_RUN
-echo "✔  Step 5a complete"
-echo ""
+if [[ -z "$SKIP_STEP1" ]]; then
+    echo "─── Step 5a: Translation Quality Check ───"
+    python3 "$PHASE5_SCRIPTS/01_quality_check.py" $DRY_RUN
+    echo "✔  Step 5a complete"
+    echo ""
+else
+    echo "─── Step 5a: SKIPPED ───"
+    echo ""
+fi
 
-# ── Step 5b: NL2SQL fine-tune + EA eval ──────────────────────────────────────
-echo "─── Step 5b: NL2SQL Fine-tune + EA Eval ───"
-python3 "$PHASE5_SCRIPTS/02_nl2sql_finetune.py" $SKIP_TRAIN $DRY_RUN
+# ── Step 5b: NL2SQL zero-shot EA eval on hybrid VI dev ───────────────────────
+echo "─── Step 5b: NL2SQL Zero-shot EA Eval ───"
+python3 "$PHASE5_SCRIPTS/02_nl2sql_eval.py" $DRY_RUN
 echo "✔  Step 5b complete"
 echo ""
 
