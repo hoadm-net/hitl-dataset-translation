@@ -96,14 +96,30 @@ VI/EN length ratio mean 1.265 — consistent sentence expansion across all sql_c
 
 ## Phase 4 — Fine-tune OSS Model  ⏳
 
-- ⏳ Translate Remaining 75% (6,494 items) with GPT at k* = R6 using L4_vi as BKD exemplars
-  — Script: `scripts/spider/phase4_finetune/01_translate_remaining.py` (to implement)
-  — Output: `data/spider/gpt/remaining_vi.json`
-- ⏳ `scripts/spider/phase4_finetune/02_finetune.py`
-  — QLoRA fine-tune Qwen2.5-7B-Instruct on L5_vi (2,165) + remaining_vi (6,494)
+> **Validated config (from Phase 3):** GPT@L3 (15% seeds, L3_vi exemplars). First equivalent round to human = R3 (5%); operating point for bt saturation = R6 (20%). Using **R6 + L4_vi exemplars** to maximize bt quality for Phase 4 corpus.
+
+### Step 1 — Translate remaining 75% (6,494 train items)
+- ⏳ Implement `scripts/spider/phase4_finetune/01_translate_remaining.py` *(new)*
+  — GPT same prompt pipeline as Phase 3, but applied to train items not in L5 seed pool
+  — Exemplar config: R6 (k=20%), use L4_vi (1,732 items) as BKD exemplars pool
+  — Input: `data/spider/extracted/train.json` (8,659 items) minus L5 IDs (2,165)
+  — Output: `data/spider/gpt/remaining_vi.json` (6,494 items)
+
+### Step 2 — Merge seed + GPT into training corpus
+- ⏳ Implement `scripts/spider/phase4_finetune/01_merge_and_split.py` *(stub exists, needs filling)*
+  — Merge L5_vi (2,165 human gold) + remaining_vi (6,494 GPT) → full corpus (8,659)
+  — Gold L5 takes priority on any ID overlap
+  — Output: `data/spider/merged/train.json` + optional stats
+
+### Step 3 — Fine-tune
+- ⏳ Implement `scripts/spider/phase4_finetune/02_finetune.py` *(stub exists)*
+  — QLoRA fine-tune Qwen2.5-7B-Instruct on merged corpus (8,659 items)
+  — Output: `models/qwen25_spider/`
   — After fine-tune: translate dev → `data/spider/oss/dev_vi_oss.json`
-- ⏳ `scripts/spider/phase4_finetune/03_evaluate.py`
-  — multilingual-e5-large on `remaining_vi.json`; output mean score + flagged list
+
+### Step 4 — Evaluate translation quality of remaining_vi
+- ⏳ Implement `scripts/spider/phase4_finetune/03_evaluate.py` *(stub exists)*
+  — multilingual-e5-large bt_e5_sim on `remaining_vi.json`; output mean score + flagged list
 
 ---
 
