@@ -4,6 +4,10 @@ Phase 4 — Spider: Fine-tune Translation Model (QLoRA)
 Fine-tunes Qwen2.5-7B-Instruct with QLoRA (4-bit NF4) on the merged corpus
 for the translation task: (EN question + SQL + db_id + schema) → VI question.
 
+Refs:
+  https://huggingface.co/docs/trl/sft_trainer   (TRL 1.0 SFTTrainer/SFTConfig)
+  https://huggingface.co/docs/peft/quicktour     (LoraConfig + peft_config pattern)
+
 Input:  data/spider/merged/finetune_corpus.json   (3464 items)
         data/spider/tables.json                   (schema)
 Output: models/qwen25_spider_translator/          (adapter + merged model)
@@ -96,10 +100,11 @@ def main():
         AutoModelForCausalLM,
         AutoTokenizer,
         BitsAndBytesConfig,
-        TrainingArguments,
     )
-    from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
-    from trl import SFTTrainer
+    # peft_config passed to SFTTrainer — it calls get_peft_model internally
+    # (per https://huggingface.co/docs/trl/sft_trainer#train-adapters-with-peft)
+    from peft import LoraConfig, prepare_model_for_kbit_training
+    from trl import SFTTrainer, SFTConfig
 
     # ── Load data ─────────────────────────────────────────────────────────────
     print("[load] Loading finetune corpus …")
@@ -107,7 +112,8 @@ def main():
     tables = json.loads(TABLES_PATH.read_text())
     tables_map = {t["db_id"]: t for t in tables}
 
-    # Build full-text samples
+    # Build samples using "text" field (standard language modeling format)
+    # https://huggingface.co/docs/trl/sft_trainer#expected-dataset-type-and-format
     samples = []
     for item in corpus:
         user_msg, assistant_msg = _make_prompt(item, tables_map)
@@ -135,6 +141,7 @@ def main():
     val_ds   = Dataset.from_list(val_s)
 
     # ── Quantization config (4-bit NF4) ───────────────────────────────────────
+    # https://huggingface.co/docs/transformers/main_classes/quantization
     bnb_cfg = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
@@ -145,6 +152,8 @@ def main():
     # ── Load base model + tokenizer ───────────────────────────────────────────
     print(f"[model] Loading {BASE_MODEL} in 4-bit …")
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
+    # pad_token must be set; falls back to eos_token if not set
+    # (per SFTTrainer docs: "A padding token must be set")
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "right"
@@ -155,9 +164,12 @@ def main():
         device_map="auto",
         trust_remote_code=True,
     )
+    # Required before LoRA when using quantized model
     model = prepare_model_for_kbit_training(model)
 
     # ── LoRA config ───────────────────────────────────────────────────────────
+    # Pass peft_config to SFTTrainer — it calls get_peft_model internally
+    # https://huggingface.co/docs/trl/sft_trainer#train-adapters-with-peft
     lora_cfg = LoraConfig(
         r=args.lora_r,
         lora_alpha=args.lora_alpha,
@@ -167,12 +179,17 @@ def main():
         bias="none",
         task_type="CAUSAL_LM",
     )
-    model = get_peft_model(model, lora_cfg)
-    model.print_trainable_parameters()
 
-    # ── Training args ─────────────────────────────────────────────────────────
+    # ── SFTConfig — combines TrainingArguments + SFT-specific params ──────────
+    # https://huggingface.co/docs/trl/sft_trainer#trl.SFTConfig
+    # Notes from docs:
+    #   - gradient_checkpointing defaults to True in SFTConfig
+    #   - bf16 defaults to True if fp16 not set
+    #   - eos_token: for Qwen2.5 set to "<|im_end|>" to align with chat template
+    #   - dataset_text_field: column name containing raw text (default: "text")
+    #   - max_length: truncate sequences longer than this (default: 1024)
     ADAPTER_DIR.mkdir(parents=True, exist_ok=True)
-    training_args = TrainingArguments(
+    sft_cfg = SFTConfig(
         output_dir=str(ADAPTER_DIR),
         num_train_epochs=args.epochs,
         per_device_train_batch_size=args.batch_size,
@@ -181,7 +198,7 @@ def main():
         optim="paged_adamw_8bit",
         learning_rate=args.lr,
         lr_scheduler_type="cosine",
-        warmup_ratio=0.05,
+        warmup_steps=100,
         bf16=True,
         tf32=True,
         logging_steps=20,
@@ -191,44 +208,49 @@ def main():
         metric_for_best_model="eval_loss",
         report_to="none",
         dataloader_num_workers=4,
-        group_by_length=True,
+        # SFT-specific params
+        dataset_text_field="text",
+        max_length=args.max_length,
+        eos_token="<|im_end|>",     # Qwen2.5 ChatML end-of-turn token
     )
 
     # ── Trainer ───────────────────────────────────────────────────────────────
+    # processing_class replaces tokenizer param (TRL 1.0)
+    # peft_config: SFTTrainer wraps model with get_peft_model internally
     trainer = SFTTrainer(
         model=model,
         train_dataset=train_ds,
         eval_dataset=val_ds,
-        tokenizer=tokenizer,
-        args=training_args,
-        max_seq_length=args.max_length,
-        dataset_text_field="text",
+        processing_class=tokenizer,
+        args=sft_cfg,
+        peft_config=lora_cfg,
     )
 
     print(f"[train] Starting QLoRA fine-tune: {len(train_s)} train, {len(val_s)} val …")
     trainer.train()
 
-    # ── Save adapter ─────────────────────────────────────────────────────────
-    trainer.model.save_pretrained(str(ADAPTER_DIR))
+    # ── Save adapter (trainer.save_model per TRL docs) ───────────────────────
+    trainer.save_model(str(ADAPTER_DIR))
     tokenizer.save_pretrained(str(ADAPTER_DIR))
     print(f"[save] Adapter saved → {ADAPTER_DIR}")
 
-    # ── Merge + save full model ───────────────────────────────────────────────
+    # ── Merge LoRA into base model + save ─────────────────────────────────────
     print("[merge] Merging LoRA weights into base model …")
-    from peft import PeftModel
-    import gc, torch
+    from peft import AutoPeftModelForCausalLM
+    import gc
 
     del model
     gc.collect()
     torch.cuda.empty_cache()
 
-    base = AutoModelForCausalLM.from_pretrained(
-        BASE_MODEL,
+    # Load adapter and merge
+    # https://huggingface.co/docs/peft/quicktour#inference
+    merged_model = AutoPeftModelForCausalLM.from_pretrained(
+        str(ADAPTER_DIR),
         torch_dtype=torch.bfloat16,
         device_map="cpu",
         trust_remote_code=True,
     )
-    merged_model = PeftModel.from_pretrained(base, str(ADAPTER_DIR))
     merged_model = merged_model.merge_and_unload()
 
     MERGED_DIR.mkdir(parents=True, exist_ok=True)
