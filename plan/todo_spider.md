@@ -94,7 +94,7 @@ VI/EN length ratio mean 1.265 — consistent sentence expansion across all sql_c
 
 ---
 
-## Phase 4 — Hybrid Corpus Construction + OSS Fine-tune  ⏳
+## Phase 4 — Hybrid Corpus Construction + OSS Fine-tune  ✅ COMPLETE
 
 > **Design (locked Apr 2026):** 15% human (L3_vi) + 25% GPT = 40% bootstrap corpus.
 > Fine-tune OSS on this 40% → OSS translator handles remaining 60% train + dev.
@@ -115,35 +115,35 @@ VI/EN length ratio mean 1.265 — consistent sentence expansion across all sql_c
 > OSS translates them too — and we have human gold to compare against. Free validation.
 
 ### Step 1 — GPT translates 25% of non-L5 train
-- ⏳ Implement `scripts/spider/phase4_finetune/01_gpt_translate.py` *(new)*
+- ✅ `scripts/spider/phase4_finetune/01_gpt_translate.py`
   — Same BKD-Select pipeline as Phase 3; R5 config: 3 exemplars drawn from L3_vi pool
   — Input: `data/spider/extracted/train.json` minus L5 IDs (6,494 items) → sample 2,165
   — Sampling: greedy by sql_class coverage (same strategy as L3 selection)
   — Output: `data/spider/gpt/gpt_train_25pct.json` (2,165 items)
 
 ### Step 2 — Merge into fine-tune corpus
-- ⏳ Rewrite `scripts/spider/phase4_finetune/01_merge_and_split.py` → rename to `02_merge.py`
+- ✅ `scripts/spider/phase4_finetune/02_merge.py`
   — Merge L3_vi (1,299) + gpt_train_25pct (2,165) → 3,464 items
   — Output: `data/spider/merged/finetune_corpus.json`
 
 ### Step 3 — Fine-tune Qwen2.5-7B-Instruct as translator
-- ⏳ Implement `scripts/spider/phase4_finetune/03_finetune.py` *(was 02_finetune.py, stub)*
-  — QLoRA 4-bit NF4; task: (EN question + SQL + db_id) → VI question
+- ✅ `scripts/spider/phase4_finetune/02_finetune.py` — QLoRA 4-bit NF4, 3 epochs
   — Training data: `data/spider/merged/finetune_corpus.json` (3,464 items)
-  — Output: `models/qwen25_spider_translator/`
+  — **eval_loss=0.1884, accuracy=94.6%, runtime=~100 min**
+  — Output: `models/qwen25_spider_translator/adapter/` + `merged/`
 
 ### Step 4 — OSS translates remaining 60% train + full dev
-- ⏳ Implement `scripts/spider/phase4_finetune/04_oss_translate.py` *(new)*
-  — Use fine-tuned `models/qwen25_spider_translator/`
-  — Input A (train): non-L5 \ GPT_25% (4,329) + L5_vi \ L3_vi (866) = 5,195 items
-  — Input B (dev): `data/spider/extracted/dev.json` = 1,034 items
+- ✅ `scripts/spider/phase4_finetune/03_evaluate.py` — batched inference, batch_size=8, ~1h44m
+  — Input A (train): 4,329 (non-L5 \ GPT25) + 866 (L5 \ L3 held-out) = **5,195 items**
+  — Input B (dev): **1,034 items**
   — Output A: `data/spider/oss/oss_train_remaining.json`
   — Output B: `data/spider/oss/oss_dev.json`
 
 ### Step 5 — Validate OSS translation quality on held-out gold
-- ⏳ Implement `scripts/spider/phase4_finetune/05_evaluate.py` *(was 03_evaluate.py, stub)*
-  — bt_e5_sim + LLR on 866 held-out items: OSS translations vs human gold (L5_vi \ L3_vi)
-  — TOST equivalence test: OSS ≡ human? (same method as Phase 3 GPT vs human, ε=1pp)
+- ✅ `scripts/spider/phase4_finetune/04_evaluate.py` — bt_sim + LLR + TOST + Wilcoxon
+  — n=866 held-out (L5_vi \ L3_vi), n_valid LLR=472
+  — **bt_sim: gold=0.9009, OSS=0.9089 (+0.0080) | TOST ε=0.01 p=0.001 → EQUIVALENT ✓**
+  — **LLR:    gold=0.9867, OSS=0.9737 (−0.013)  | Wilcoxon p=0.017 * (median=1.0 both)**
   — Output: `data/spider/oss/quality_report.json`
 
 ---
@@ -174,6 +174,6 @@ VI/EN length ratio mean 1.265 — consistent sentence expansion across all sql_c
 
 ## Infrastructure
 
-- ⏳ Set up `.env` with actual OpenAI API key
-- ⏳ Test GPU environment: bitsandbytes + transformers loadable in venv?
+- ✅ Set up `.env` with actual OpenAI API key
+- ✅ Test GPU environment: bitsandbytes + transformers loadable in venv
 - ✅ Compute setup: local GPU (locked)
