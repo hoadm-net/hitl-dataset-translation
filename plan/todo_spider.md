@@ -94,49 +94,81 @@ VI/EN length ratio mean 1.265 — consistent sentence expansion across all sql_c
 
 ---
 
-## Phase 4 — Fine-tune OSS Model  ⏳
+## Phase 4 — Hybrid Corpus Construction + OSS Fine-tune  ⏳
 
-> **Validated config (from Phase 3):** GPT@L3 (15% seeds, L3_vi exemplars). First equivalent round to human = R3 (5%); operating point for bt saturation = R6 (20%). Using **R6 + L4_vi exemplars** to maximize bt quality for Phase 4 corpus.
+> **Design (locked Apr 2026):** 15% human (L3_vi) + 25% GPT = 40% bootstrap corpus.
+> Fine-tune OSS on this 40% → OSS translator handles remaining 60% train + dev.
+> **Cost claim:** only 15% human + 25% GPT needed; OSS replaces GPT API for 60%.
 
-### Step 1 — Translate remaining 75% (6,494 train items)
-- ⏳ Implement `scripts/spider/phase4_finetune/01_translate_remaining.py` *(new)*
-  — GPT same prompt pipeline as Phase 3, but applied to train items not in L5 seed pool
-  — Exemplar config: R6 (k=20%), use L4_vi (1,732 items) as BKD exemplars pool
-  — Input: `data/spider/extracted/train.json` (8,659 items) minus L5 IDs (2,165)
-  — Output: `data/spider/gpt/remaining_vi.json` (6,494 items)
+### Data budget
 
-### Step 2 — Merge seed + GPT into training corpus
-- ⏳ Implement `scripts/spider/phase4_finetune/01_merge_and_split.py` *(stub exists, needs filling)*
-  — Merge L5_vi (2,165 human gold) + remaining_vi (6,494 GPT) → full corpus (8,659)
-  — Gold L5 takes priority on any ID overlap
-  — Output: `data/spider/merged/train.json` + optional stats
+| Partition | Size | Source | Role |
+|---|---|---|---|
+| L3_vi | 1,299 | Human (Phase 2) | Fine-tune input |
+| GPT_25% (non-L5 pool) | 2,165 | GPT@R5 + L3 exemplars | Fine-tune input |
+| **Fine-tune corpus** | **3,464** | **40% of train** | **Qwen2.5-7B-Instruct** |
+| L5_vi \ L3_vi | 866 | Human (Phase 2) | Held-out validation gold |
+| OSS_train_remaining | 4,329 | OSS translator | Final train corpus |
+| OSS_dev | 1,034 | OSS translator | Final dev corpus |
 
-### Step 3 — Fine-tune
-- ⏳ Implement `scripts/spider/phase4_finetune/02_finetune.py` *(stub exists)*
-  — QLoRA fine-tune Qwen2.5-7B-Instruct on merged corpus (8,659 items)
-  — Output: `models/qwen25_spider/`
-  — After fine-tune: translate dev → `data/spider/oss/dev_vi_oss.json`
+> Note: the 866 held-out items are inside the 5,195 OSS-translated train items.
+> OSS translates them too — and we have human gold to compare against. Free validation.
 
-### Step 4 — Evaluate translation quality of remaining_vi
-- ⏳ Implement `scripts/spider/phase4_finetune/03_evaluate.py` *(stub exists)*
-  — multilingual-e5-large bt_e5_sim on `remaining_vi.json`; output mean score + flagged list
+### Step 1 — GPT translates 25% of non-L5 train
+- ⏳ Implement `scripts/spider/phase4_finetune/01_gpt_translate.py` *(new)*
+  — Same BKD-Select pipeline as Phase 3; R5 config: 3 exemplars drawn from L3_vi pool
+  — Input: `data/spider/extracted/train.json` minus L5 IDs (6,494 items) → sample 2,165
+  — Sampling: greedy by sql_class coverage (same strategy as L3 selection)
+  — Output: `data/spider/gpt/gpt_train_25pct.json` (2,165 items)
+
+### Step 2 — Merge into fine-tune corpus
+- ⏳ Rewrite `scripts/spider/phase4_finetune/01_merge_and_split.py` → rename to `02_merge.py`
+  — Merge L3_vi (1,299) + gpt_train_25pct (2,165) → 3,464 items
+  — Output: `data/spider/merged/finetune_corpus.json`
+
+### Step 3 — Fine-tune Qwen2.5-7B-Instruct as translator
+- ⏳ Implement `scripts/spider/phase4_finetune/03_finetune.py` *(was 02_finetune.py, stub)*
+  — QLoRA 4-bit NF4; task: (EN question + SQL + db_id) → VI question
+  — Training data: `data/spider/merged/finetune_corpus.json` (3,464 items)
+  — Output: `models/qwen25_spider_translator/`
+
+### Step 4 — OSS translates remaining 60% train + full dev
+- ⏳ Implement `scripts/spider/phase4_finetune/04_oss_translate.py` *(new)*
+  — Use fine-tuned `models/qwen25_spider_translator/`
+  — Input A (train): non-L5 \ GPT_25% (4,329) + L5_vi \ L3_vi (866) = 5,195 items
+  — Input B (dev): `data/spider/extracted/dev.json` = 1,034 items
+  — Output A: `data/spider/oss/oss_train_remaining.json`
+  — Output B: `data/spider/oss/oss_dev.json`
+
+### Step 5 — Validate OSS translation quality on held-out gold
+- ⏳ Implement `scripts/spider/phase4_finetune/05_evaluate.py` *(was 03_evaluate.py, stub)*
+  — bt_e5_sim + LLR on 866 held-out items: OSS translations vs human gold (L5_vi \ L3_vi)
+  — TOST equivalence test: OSS ≡ human? (same method as Phase 3 GPT vs human, ε=1pp)
+  — Output: `data/spider/oss/quality_report.json`
 
 ---
 
-## Phase 5 — Downstream Evaluation  ⏳
+## Phase 5 — Downstream Validation  ⏳
 
-### Implementation
-- ⏳ `scripts/spider/phase5_evaluate/` — Python eval pipeline
-  - Structural EM: normalize SQL (aliases, keywords, clause order)
-  - Execution accuracy (EX): compare result sets on live DBs
-  - Hardness breakdown: computed on-the-fly from SQL structure (no field in dev.json)
-- ⏳ `experiments/run_ablation.py` — orchestrate ablation matrix (skeleton exists)
+### 5a — Translation quality: full corpus check
+- ⏳ `scripts/spider/phase5_evaluate/01_quality_check.py`
+  — bt_e5_sim + LLR + EA on OSS-translated dev (1,034 items)
+  — Compare: OSS_dev vs GPT R5 (Phase 3 baseline) — same 3-metric evidence triangle
+  — Extend Phase 4 Step 5 result (866 held-out) to full dev set
 
-### Execution
-- ⏳ EN baseline: fine-tune + eval on English dev
-- ⏳ VI Rounds 1–7 (greedy): fine-tune + eval on `dev_vi_gpt.json`
-- ⏳ VI Rounds 3–7 (random, 3 seeds): after greedy runs complete
-- ⏳ Secondary eval on `dev_vi_oss_round{k}.json` (supplementary analysis)
+### 5b — NL2SQL downstream: EX vs EN baseline (1 run)
+- ⏳ `scripts/spider/phase5_evaluate/02_nl2sql_finetune.py`
+  — Fine-tune Qwen2.5-Coder-7B-Instruct (NL2SQL task) on full VI train corpus (8,659 items)
+  — Eval EX (execution accuracy) on Spider dev using `oss_dev.json` (VI questions)
+  — Compare EX(VI hybrid corpus) vs EX(EN baseline)
+  — Claim: VI dataset usable for NL2SQL training in Vietnamese
+
+### 5c — Hybrid vs full-GPT comparison (Spider only, 2 runs)
+- ⏳ `scripts/spider/phase5_evaluate/03_nl2sql_compare.py`
+  — Run A (hybrid): NL2SQL on 15% human + 25% GPT + 60% OSS corpus
+  — Run B (full-GPT): NL2SQL on 100% GPT-translated corpus (re-use Phase 3 translations)
+  — TOST equivalence on EX(A) vs EX(B)
+  — Claim: hybrid cost strategy ≡ full-GPT quality at lower API cost
 
 ---
 

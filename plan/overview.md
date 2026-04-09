@@ -28,9 +28,9 @@ LLM translation, then fine-tune an open-source model to reduce API dependency.
 
 | # | Question | Answered by |
 |---|---|---|
-| RQ1 | Does HITL seed translation outperform zero-shot LLM? | Phase 3: back-translation similarity + ceiling-corrected Wilcoxon (R1 vs R2 vs R3–R7); Phase 5: EX on fine-tuned model |
-| RQ2 | What is the **minimum seed ratio** to bootstrap quality? | Phase 3: back-translation saturation curve (k*=R6, 20% seed); Phase 5: EX(k) ablation |
-| RQ3 | Can a fine-tuned open-source model replace commercial APIs for the remaining 75%? | Phase 4 OSS model vs GPT-5.4-nano |
+| RQ1 | Does HITL seed translation outperform zero-shot LLM? | Phase 3: bt_sim + LLR + EA (R1 vs R2 vs R3–R7); human-equivalent reached at R3 (5%), k*=R5 (15%) |
+| RQ2 | What is the **minimum seed ratio** to bootstrap quality? | Phase 3: saturation curve k*=R5 (15%); GPT@R3+ ≡ human (MW p=0.32+) |
+| RQ3 | Can a hybrid pipeline (15% human + 25% GPT + 60% OSS) match full-GPT quality at lower cost? | Phase 4: bt_sim + TOST on OSS vs human gold (866 held-out items); Phase 5c: EX(hybrid) ≡ EX(full-GPT) |
 
 > **RQ1 experimental design (locked):**
 > Three-condition comparison isolates the source of improvement:
@@ -78,17 +78,19 @@ Greedy = maximize `sql_class` coverage, tie-break by rarest db_id.
 Random = uniform shuffle, seeds 42 / 123 / 456.
 Comparison tests whether **selection strategy** matters beyond raw quantity.
 
-### D5 — Downstream eval: Qwen2.5-Coder-7B-Instruct
-Fine-tuned on EN and VI train separately, identical hyperparameters.
-Evaluate on dev set. Metrics:
-- Spider: EM + EX, breakdown by hardness (computed on-the-fly from SQL structure)
-- BIRD: EX + VES, breakdown by difficulty (read from `difficulty` field in dev.json)
+### D5 — Phase 4 hybrid corpus strategy (locked Apr 2026)
+Cost-optimal pipeline: annotate 15% (L3, 1,299 items) → GPT translates 25% (2,165 items, R5+L3 exemplars) → fine-tune Qwen2.5-7B-Instruct on 40% (3,464 items) → OSS translates remaining 60% train (5,195) + full dev (1,034).
 
-VI downstream models are evaluated on Vietnamese dev translation at k*:
-- `dev_vi_round{k}.json` — GPT translation of dev set at round k (Phase 3)
-- `dev_vi_oss.json` — fine-tuned OSS model translation of dev set (Phase 4)
+L5_vi \ L3_vi (866 items, human gold) serves as held-out validation — not used in fine-tune.
 
-EN baseline is evaluated on the original English dev (no translation).
+### D6 — Downstream NL2SQL eval: Qwen2.5-Coder-7B-Instruct (Spider only)
+Phase 5 runs **2 fine-tune NL2SQL runs** (no full ablation — Phase 3 already answered RQ1/RQ2):
+- Run A (hybrid): fine-tune on hybrid corpus (15% human + 25% GPT + 60% OSS), eval EX on OSS-translated dev
+- Run B (full-GPT): fine-tune on 100% GPT corpus, eval EX on same dev
+- TOST: EX(A) ≡ EX(B) → cost claim validated
+- EN baseline (1 additional run): EX on English dev
+
+Metric: EX (execution accuracy), hardness breakdown on-the-fly from SQL structure.
 
 ### D6 — Two parallel pipelines, shared utils
 `scripts/spider/` and `scripts/bird/` mirror each other.
