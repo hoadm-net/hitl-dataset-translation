@@ -28,19 +28,9 @@ LLM translation, then fine-tune an open-source model to reduce API dependency.
 
 | # | Question | Answered by |
 |---|---|---|
-| RQ1 | Does HITL seed translation outperform zero-shot LLM? | Phase 3: bt_sim + LLR + EA (R1 vs R2 vs R3–R7); human-equivalent reached at R3 (5%), k*=R5 (15%) |
-| RQ2 | What is the **minimum seed ratio** to bootstrap quality? | Phase 3: saturation curve k*=R5 (15%); GPT@R3+ ≡ human (MW p=0.32+) |
-| RQ3 | Can a hybrid pipeline (15% human + 25% GPT + 60% OSS) match full-GPT quality at lower cost? | Phase 4: bt_sim EQUIVALENT (TOST p=0.001) on OSS vs human gold; Phase 5: bt_sim/LLR EQUIVALENT on full dev, EX gap=−3.77pp within TOST ε=0.03 margin → **RQ3 confirmed ✓** |
-
-> **RQ1 experimental design (locked):**
-> Three-condition comparison isolates the source of improvement:
-> - R1: zero-shot (no exemplars)
-> - R2: few-shot with **GPT-translated** exemplars at 5% — control group
-> - R3: few-shot with **human-translated** exemplars at 5%
->
-> If bt_sim(R2) ≈ bt_sim(R1): improvement requires human-quality exemplars
-> If bt_sim(R2) ≈ bt_sim(R3): any few-shot examples suffice (human vs GPT similar)
-> Either finding is publishable and strengthens the RQ1 answer.
+| RQ1 | Does HITL seed translation outperform zero-shot LLM? | Phase 3: bt_sim + LLR pairwise comparison R1 vs R2 vs R3–R7 (Wilcoxon); EN retention rate as EC-bias indicator |
+| RQ2 | What is the **minimum seed ratio** to bootstrap quality? | Phase 3: bt_sim saturation curve across k=0–25%; k* = saturation point |
+| RQ3 | Can a hybrid pipeline (15% human + 25% GPT + 60% OSS) match full-GPT quality at lower cost? | Phase 4: bt_sim + LLR (OSS vs human held-out gold, TOST); Phase 5: bt_sim + LLR + EA zero-shot (OSS hybrid vs GPT R5, TOST) |
 
 ---
 
@@ -91,7 +81,7 @@ Phase 5 uses **zero-shot** Qwen2.5-Coder-7B-Instruct (4-bit NF4) as NL2SQL judge
 
 Note: fine-tuning on VI corpus is out of scope — Phase 3 already showed zero-shot Qwen2.5-Coder understands VI natively.
 
-### D6 — Two parallel pipelines, shared utils
+### D7 — Two parallel pipelines, shared utils
 `scripts/spider/` and `scripts/bird/` mirror each other.
 `scripts/utils/` is shared: `sampler`, `sql_validator`, `gpt_client`, `similarity`
 (wraps `intfloat/multilingual-e5-large` for cross-lingual similarity),

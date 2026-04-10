@@ -133,14 +133,14 @@ VI/EN length ratio mean 1.265 — consistent sentence expansion across all sql_c
   — Output: `models/qwen25_spider_translator/adapter/` + `merged/`
 
 ### Step 4 — OSS translates remaining 60% train + full dev
-- ✅ `scripts/spider/phase4_finetune/03_evaluate.py` — batched inference, batch_size=8, ~1h44m
+- ✅ `scripts/spider/phase4_finetune/03_translate_oss.py` — batched inference, batch_size=8, ~1h44m
   — Input A (train): 4,329 (non-L5 \ GPT25) + 866 (L5 \ L3 held-out) = **5,195 items**
   — Input B (dev): **1,034 items**
   — Output A: `data/spider/oss/oss_train_remaining.json`
   — Output B: `data/spider/oss/oss_dev.json`
 
 ### Step 5 — Validate OSS translation quality on held-out gold
-- ✅ `scripts/spider/phase4_finetune/04_evaluate.py` — bt_sim + LLR + TOST + Wilcoxon
+- ✅ `scripts/spider/phase4_finetune/04_evaluate_quality.py` — bt_sim + LLR + TOST + Wilcoxon
   — n=866 held-out (L5_vi \ L3_vi), n_valid LLR=472
   — **bt_sim: gold=0.9009, OSS=0.9089 (+0.0080) | TOST ε=0.01 p=0.001 → EQUIVALENT ✓**
   — **LLR:    gold=0.9867, OSS=0.9737 (−0.013)  | Wilcoxon p=0.017 * (median=1.0 both)**

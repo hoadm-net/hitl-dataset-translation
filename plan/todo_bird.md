@@ -51,49 +51,50 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 ## Phase 3 — GPT Translation  ⏳
 
 ### Dev-Set Translation (BKD-Select, 1,534 items × 7 rounds)
-- ⏳ Round 0 (zero-shot): `data/bird/gpt/dev_rounds/round_0/translations.json`
-- ⏳ Round 0.5 (GPT exemplar control): `data/bird/gpt/dev_rounds/round_0_5/translations.json`
-- ⏳ Round 1–5: `data/bird/gpt/dev_rounds/round_{1-5}/translations.json`
+- ⏳ Round R1 (zero-shot): `data/bird/gpt/dev_rounds/round_1/translations.json`
+- ⏳ Round R2 (GPT exemplar control): `data/bird/gpt/dev_rounds/round_2/translations.json`
+  - GPT seed: `data/bird/gpt/round_2/gpt_L1_vi.json` (472 items, zero-shot)
+- ⏳ Rounds R3–R7: `data/bird/gpt/dev_rounds/round_{3-7}/translations.json`
   - Translate both `question` and `evidence` fields per round
 
 ### Scripts (mirror Spider)
-- ⏳ `scripts/bird/phase3_gpt/02_translate_dev.py`
-- ⏳ `scripts/bird/phase3_gpt/05_backtranslation.py` — bt_sim on `question` (primary), `evidence` (secondary)
-- ⏳ `scripts/bird/phase3_gpt/06_prove_improvement.py` — Wilcoxon + saturation, confirm k* from Spider
+- ⏳ `scripts/bird/phase3_gpt/01_select_samples.py` — BKD exemplar selection
+- ⏳ `scripts/bird/phase3_gpt/02_translate.py` — translate dev at each round R1–R7
+- ⏳ back-translation, LLR, saturation scripts (to add, mirror Spider phase3_gpt/)
 
 ---
 
 ## Phase 4 — Fine-tune OSS Model  ⏳
 
-- ⏳ Translate Remaining 75% (7,071 items) with GPT at k* using L_k*_vi as BKD exemplars
-  — Script: `scripts/bird/phase4_finetune/01_translate_remaining.py` (to implement)
-  — Output: `data/bird/gpt/remaining_vi.json` (both `question_vi` + `evidence_vi`)
-- ⏳ `scripts/bird/phase4_finetune/02_finetune.py`
-  — QLoRA fine-tune on L5_vi + remaining_vi; model translates both fields
-  — After fine-tune: translate dev → `data/bird/oss/dev_vi_oss.json`
-- ⏳ `scripts/bird/phase4_finetune/03_evaluate.py`
-  — multilingual-e5-large on `remaining_vi.json`; output mean score + flagged list
+- ⏳ GPT translates 25% of non-L5 train (7,071 items → sample 2,357) using L3_vi as BKD exemplars
+  — Script: `scripts/bird/phase4_finetune/01_merge_and_split.py` (to implement; mirror Spider 01_gpt_translate.py)
+  — Output: `data/bird/gpt/gpt_train_25pct.json` (both `question_vi` + `evidence_vi`)
+- ⏳ Merge L3_vi (1,415) + gpt_train_25pct (2,357) → fine-tune corpus
+  — Script: `scripts/bird/phase4_finetune/01_merge_and_split.py`
+  — Output: `data/bird/merged/finetune_corpus.json`
+- ⏳ Fine-tune Qwen2.5-7B-Instruct (LoRA r=16) on fine-tune corpus
+  — Script: `scripts/bird/phase4_finetune/02_finetune.py`
+  — Output: `models/qwen25_bird_translator/`
+- ⏳ OSS translates remaining 60% train + full dev (both fields)
+  — Script: translate step (to add; mirror Spider 03_translate_oss.py)
+  — Outputs: `data/bird/oss/oss_train_remaining.json`, `oss_dev.json`
+- ⏳ Validate OSS quality on held-out gold (L5\\ L3)
+  — Script: `scripts/bird/phase4_finetune/03_evaluate.py`
+  — Output: `data/bird/oss/quality_report.json`
 
 ---
 
 ## Phase 5 — Downstream Evaluation  ⏳
 
-### Implementation
-- ⏳ `scripts/bird/phase5_evaluate/`
-  — copy official VES code from BIRD repo; cite original paper + repo
-  — EX + VES metrics; `difficulty` field read directly from dev.json
-- ⏳ `experiments/run_ablation.py` — shared with Spider, orchestrates both datasets
-
-### Execution
-- ⏳ EN baseline: fine-tune + eval on English dev
-- ⏳ VI Rounds 0–5 (greedy): fine-tune + eval on `dev_vi_gpt.json`
-- ⏳ VI Rounds 1–5 (random, 3 seeds): after greedy runs complete
-- ⏳ Secondary eval on `dev_vi_oss_round{k}.json` (supplementary analysis)
+- ⏳ `scripts/bird/phase5_evaluate/` — scripts to implement (mirror Spider phase5_evaluate/)
+  — 01_quality_check.py: bt_sim + LLR on OSS dev vs GPT R5
+  — 02_nl2sql_eval.py: EA on OSS-translated dev (zero-shot Qwen2.5-Coder-7B-Instruct)
+  — 03_nl2sql_compare.py: TOST hybrid EA vs GPT R5 EA
 
 ---
 
 ## Infrastructure
 
 - ⏳ Set up `.env` with actual OpenAI API key
-- ⏳ Test GPU environment: bitsandbytes + transformers loadable in venv?
+- ⏳ Test GPU environment: bitsandbytes + transformers loadable in venv
 - ✅ Compute setup: local GPU (locked)
