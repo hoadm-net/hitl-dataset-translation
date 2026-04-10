@@ -1,0 +1,1 @@
+../spider/test_gold.sql
