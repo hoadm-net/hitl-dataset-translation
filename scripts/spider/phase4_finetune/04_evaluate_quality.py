@@ -17,8 +17,8 @@ LLR = 1 - retained/total, where:
 Output: data/spider/oss/quality_report.json
 
 Usage:
-  python scripts/spider/phase4_finetune/04_evaluate.py
-  python scripts/spider/phase4_finetune/04_evaluate.py --epsilon 0.02
+  python scripts/spider/phase4_finetune/04_evaluate_quality.py
+  python scripts/spider/phase4_finetune/04_evaluate_quality.py --epsilon 0.02
 """
 
 import argparse

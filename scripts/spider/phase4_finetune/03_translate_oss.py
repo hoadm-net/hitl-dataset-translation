@@ -12,9 +12,9 @@ Input breakdown:
   Dev:                  1,034 items
 
 Usage:
-  python scripts/spider/phase4_finetune/03_evaluate.py
-  python scripts/spider/phase4_finetune/03_evaluate.py --batch-size 8
-  python scripts/spider/phase4_finetune/03_evaluate.py --dry-run
+  python scripts/spider/phase4_finetune/03_translate_oss.py
+  python scripts/spider/phase4_finetune/03_translate_oss.py --batch-size 8
+  python scripts/spider/phase4_finetune/03_translate_oss.py --dry-run
 """
 
 import argparse
@@ -213,7 +213,7 @@ def main():
     print(f"\n─── OSS Translation complete ───")
     print(f"  Train: {len(oss_train)} items → {OUT_TRAIN_PATH}")
     print(f"  Dev:   {len(oss_dev)} items → {OUT_DEV_PATH}")
-    print(f"  Next step: python scripts/spider/phase4_finetune/04_evaluate.py")
+    print(f"  Next step: python scripts/spider/phase4_finetune/04_evaluate_quality.py")
 
 
 if __name__ == "__main__":
