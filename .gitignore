@@ -25,6 +25,8 @@ data/spider/databases/
 data/spider/test_database/
 data/spider/spider_data/
 data/spider/__MACOSX/
+data/vispider/database
+data/vispider/test_database
 data/bird/train/train_databases.zip
 data/bird/dev/dev_databases.zip
 data/bird/train/train_databases/
