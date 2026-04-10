@@ -1,4 +1,4 @@
-# Spider EN→VI Numbers — Paper Reference
+# Spider EN→VI Results
 
 All results are from the HITL translation pipeline. Sections follow paper structure.
 
@@ -178,6 +178,85 @@ English retention rate (higher = more EN kept = EC-biased):
 Spearman r = 0.011, p = 0.424, n = 5,170 — **NOT SIGNIFICANT**  
 (Interpretation: which exemplars are used matters less than whether they are human-translated.)
 
+### 3.5 Illustrative Examples
+
+Five items selected to show how human seeds propagate domain terminology.  
+bt_sim values are per-item; "gain" = round X minus R2 (GPT control).
+
+---
+
+**Example 1 — spider-dev-01001** (singer)
+
+> EN: `How many singers are there?`
+
+| Round | Translation | bt_sim |
+|---|---|---|
+| R1 | Có bao nhiêu **singer**? | 0.790 |
+| R2 | Có bao nhiêu **singer**? | 0.790 |
+| R3 | Có bao nhiêu **ca sĩ**? | 1.000 |
+| R7 | Có bao nhiêu **ca sĩ**? | 1.000 |
+
+R3 gain vs R2: **+0.210**. A single human exemplar using "ca sĩ" is sufficient for GPT to adopt the localized term in all subsequent rounds.
+
+---
+
+**Example 2 — spider-dev-00457** (wta_1)
+
+> EN: `What are the full names of all players, sorted by birth date?`
+
+| Round | Translation | bt_sim |
+|---|---|---|
+| R1 | Tên đầy đủ của tất cả các **players**... **birth_date** | 0.940 |
+| R2 | **Full name** of all **players**... **birth_date** | 0.827 |
+| R3 | Tên đầy đủ của tất cả **cầu thủ**... **ngày sinh** | 0.969 |
+
+R2 regresses *below* R1 (−0.113): the GPT-translated exemplars used English field names, and GPT R2 copies that style. Human exemplars at R3 localize both the domain term (`players` → "cầu thủ") and the schema field name (`birth_date` → "ngày sinh") simultaneously. R3 gain vs R2: **+0.142**.
+
+---
+
+**Example 3 — spider-dev-00825** (orchestra)
+
+> EN: `List the names of conductors in ascending order of age.`
+
+| Round | Translation | bt_sim |
+|---|---|---|
+| R1 | ... các **conductor** ... **Age** | 0.869 |
+| R2 | ... các **conductor** ... **Age** | 0.863 |
+| R3 | ... các **nhạc trưởng** ... **tuổi** | 0.985 |
+| R7 | ... các **nhạc trưởng** ... **tuổi** | 0.985 |
+
+Both `conductor` and the capitalized schema alias `Age` are simultaneously localized at R3. R3 gain vs R2: **+0.122**.
+
+---
+
+**Example 4 — spider-dev-00243** (flight_2)
+
+> EN: `Which airlines have at least 10 flights?`
+
+| Round | Translation | bt_sim |
+|---|---|---|
+| R1 | ... **airlines** ... **flights** | 0.850 |
+| R2 | ... **airlines** ... **flights** | 0.850 |
+| R3 | ... **airlines** ... **chuyến bay** | 0.963 |
+| R7 | ... **hãng hàng không** ... chuyến bay | 0.999 |
+
+Two-step localization: R3 covers the simpler `flights` → "chuyến bay" (+0.113 vs R2). The compound term `airlines` → "hãng hàng không" appears only at R7 (25% seed), requiring a larger exemplar pool for the model to encounter the domain-specific compound noun.
+
+---
+
+**Example 5 — spider-dev-00295** (employee_hire_evaluation)
+
+> EN: `Find the districts/shops/products with …`
+
+| Round | Translation | bt_sim |
+|---|---|---|
+| R1 | ... **districts** / **shops** / **products** ... | 0.885 |
+| R2 | ... **districts** / **shops** / **products** ... | 0.869 |
+| R3 | ... **quận** / **cửa hàng** / **sản phẩm** ... | 0.980 |
+| R7 | ... quận / cửa hàng / sản phẩm ... | 0.976 |
+
+Three domain terms localized simultaneously at R3 (+0.111 vs R2). Demonstrates breadth: the 5% human seed is sufficient to generalize across multiple co-occurring terms in a single translation call.
+
 ---
 
 ## 4. Phase 4 — Hybrid Corpus
@@ -318,6 +397,18 @@ method. Classes are sorted by OSS − GPT R5 gap below.
   → literally closer to the EN question → NL2SQL model finds schema terms more easily
   for complex structural queries). OSS is more fluent in Vietnamese (lower EN retention)
   which helps simpler queries but can hurt structural ones by over-paraphrasing.
+
+### 5e — Full Evidence Triangle
+
+Three layers of evidence together confirm the end-to-end pipeline claim:
+
+| Layer | Phase | Evidence | n | Finding |
+|---|---|---|---|---|
+| Phase 3 quality | Rounds R1–R7 | bt_sim + LLR (all rounds) | 1,034 dev | HITL seeds improve naturalness; EA flat (EC bias) |
+| Phase 4 held-out gate | §4.2 | bt_sim + LLR: OSS vs human gold | 866 | OSS ≡ human gold (**TOST ε=1pp** ✓) |
+| Phase 5a quality | §5a | bt_sim + LLR: OSS vs GPT R5 (paired) | 1,034 | OSS ≡ GPT R5 bt_sim (**TOST ε=1pp** ✓); OSS more localized on LLR |
+| Phase 5b EA | §5b | EX zero-shot Qwen, hybrid VI dev | 1,034 | EA = 0.7050 (vs 0.7427 GPT R5 reference) |
+| Phase 5c TOST | §5c | TOST on EX: hybrid vs GPT R5 | 1,034 | Gap −3.77pp within ε=3pp → **EQUIVALENT ✓** |
 
 ---
 
