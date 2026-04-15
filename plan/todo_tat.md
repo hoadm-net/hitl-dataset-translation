@@ -10,6 +10,7 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 > - Keep translator pipeline architecture aligned with Spider/BIRD
 > - Use Qwen2.5-7B-Instruct for translation stages
 > - Compare two downstream QA backbones: Qwen2.5-7B-Instruct vs Qwen2.5-Math-7B-Instruct
+> - **Question-only translation**: keep table headers/cells and paragraphs in English
 
 ---
 
@@ -24,8 +25,9 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 
 ## Phase 1 — Data Preparation  ⏳
 
-- ⏳ Build unified extracted format:
-  - `id`, `table`, `paragraphs/text`, `question_en`, `answer`, `answer_type`
+- ⏳ Build unified extracted format (question-level records):
+  - `id`, `doc_uid`, `question_uid`, `question`, `answer`, `answer_type`, `answer_from`, `scale`
+  - keep `table` and `paragraphs` as English context for annotation and downstream QA
   - Optional reasoning supervision fields if available
 - ⏳ Define complexity tags (qa_class) for stratified sampling:
   - table lookup / text lookup / multi-hop / arithmetic / comparison
@@ -33,19 +35,22 @@ Status: ✅ done  •  ⏳ not started  •  🔄 in progress  •  ❓ needs de
 - ⏳ Produce seed subsets L1..L5 and remaining split
 
 Planned artifacts:
-- `data/tatqa/extracted/train.json`, `dev.json` (and `test.json` if used)
-- `data/tatqa/seeds/L{1..5}_greedy.json`
-- `data/tatqa/seeds/remaining.json`
+- `data/tat_qa/extracted/train.json`, `dev.json` (and `test.json` if used)
+- `data/tat_qa/extracted/seeds/L{1..5}_greedy.json`
+- `data/tat_qa/extracted/seeds/remaining.json`
 
 ---
 
 ## Phase 2 — Manual Annotation  ⏳
 
-- ⏳ Label setup for bilingual translation:
-  - question (required)
-  - supporting text chunks (if translated)
-  - table headers/cells policy (translate or preserve)
+- ⏳ Label setup for question-only translation:
+  - translate `question` to `question_vi_edit`
+  - keep `table` and `paragraphs` in English as context only
+- ⏳ Prepare Label Studio import package from L5 seed
+  - script: `scripts/tat_qa/phase2_manual/00_prepare_label_studio_import.py`
 - ⏳ Collect L5 human translations
+- ⏳ Parse Label Studio export into pipeline format
+  - script: `scripts/tat_qa/phase2_manual/01_parse_label_studio.py`
 - ⏳ Run quality analysis:
   - e5_sim / bt_sim
   - lexical naturalization metric adapted for finance/math terms
@@ -53,9 +58,10 @@ Planned artifacts:
 - ⏳ Derive nested L1..L5 translated subsets
 
 Planned artifacts:
-- `data/tatqa/manual/L5_vi.json`
-- `data/tatqa/manual/L{1..5}_greedy_vi.json`
-- `data/tatqa/manual/quality_report.json`
+- `data/tat_qa/manual/label_studio_import_l5.json`
+- `data/tat_qa/manual/L5_vi.json`
+- `data/tat_qa/manual/L{1..5}_greedy_vi.json`
+- `data/tat_qa/manual/quality_report.json`
 
 ---
 
@@ -73,10 +79,10 @@ Planned artifacts:
 - ⏳ Find saturation point k* and operating point
 
 Planned artifacts:
-- `data/tatqa/gpt/dev_rounds/round_{1..7}/translations.json`
-- `data/tatqa/gpt/analysis/backtrans_report.json`
-- `data/tatqa/gpt/analysis/llr_report.json`
-- `data/tatqa/gpt/analysis/saturation_report.json`
+- `data/tat_qa/gpt/dev_rounds/round_{1..7}/translations.json`
+- `data/tat_qa/gpt/analysis/backtrans_report.json`
+- `data/tat_qa/gpt/analysis/llr_report.json`
+- `data/tat_qa/gpt/analysis/saturation_report.json`
 
 ---
 
@@ -89,11 +95,11 @@ Planned artifacts:
 - ⏳ Evaluate against held-out human gold
 
 Planned artifacts:
-- `data/tatqa/gpt/gpt_train_25pct.json`
-- `data/tatqa/merged/finetune_corpus.json`
-- `data/tatqa/oss/oss_train_remaining.json`
-- `data/tatqa/oss/oss_dev.json`
-- `data/tatqa/oss/quality_report.json`
+- `data/tat_qa/gpt/gpt_train_25pct.json`
+- `data/tat_qa/merged/finetune_corpus.json`
+- `data/tat_qa/oss/oss_train_remaining.json`
+- `data/tat_qa/oss/oss_dev.json`
+- `data/tat_qa/oss/quality_report.json`
 
 ---
 
@@ -111,9 +117,9 @@ Planned metrics (to lock in Phase 0):
 - Equivalence tests with pre-specified epsilon
 
 Planned artifacts:
-- `data/tatqa/phase5/qa_eval_instruct.json`
-- `data/tatqa/phase5/qa_eval_math.json`
-- `data/tatqa/phase5/qa_compare.json`
+- `data/tat_qa/phase5/qa_eval_instruct.json`
+- `data/tat_qa/phase5/qa_eval_math.json`
+- `data/tat_qa/phase5/qa_compare.json`
 
 ---
 

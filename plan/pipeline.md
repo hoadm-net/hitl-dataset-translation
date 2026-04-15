@@ -173,3 +173,23 @@ Evaluates OSS hybrid translations on NL2SQL task (zero-shot Qwen2.5-Coder-7B-Ins
 | `phase5/nl2sql_vi_report.json` | EA on OSS-translated dev (zero-shot Qwen) |
 | `phase5/nl2sql_compare.json` | TOST comparison: hybrid EA vs GPT R5 EA |
 
+---
+
+## TAT-QA — Transfer Validation Track (Question-Only)
+
+Purpose: validate that the HITL translation pattern transfers beyond NL2SQL to
+table+text QA in a narrow domain (finance) without requiring full manual corpus creation.
+
+Locked setting:
+- Translate `question` only (`question_vi`)
+- Keep `table` and `paragraphs` in English
+- Preserve Phase 1–5 structure and control logic used in Spider/BIRD
+
+Initial scripts:
+
+| Script | Input → Output |
+|---|---|
+| `scripts/tat_qa/phase2_manual/00_prepare_label_studio_import.py` | `data/tat_qa/tatqa_dataset_train.json` → `data/tat_qa/extracted/seeds/L{1..5}_greedy.json`, `data/tat_qa/manual/label_studio_import_l5.json` |
+
+Planned continuation mirrors Spider/BIRD phase layout in `plan/todo_tat.md`.
+

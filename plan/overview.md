@@ -87,6 +87,16 @@ Note: fine-tuning on VI corpus is out of scope — Phase 3 already showed zero-s
 (wraps `intfloat/multilingual-e5-large` for cross-lingual similarity),
 `schema_loader`, `filter_level`.
 
+### D8 — TAT-QA transfer setting: translate question only
+TAT-QA is used as **cross-task transfer validation** (not a replacement benchmark for Spider/BIRD).
+To stay aligned with the core HITL hypothesis and avoid task-specific confounds:
+- Translate only `question` into Vietnamese
+- Keep `table` and `paragraphs` in English
+- Evaluate whether models can bridge VI question to EN evidence/table context
+
+This mirrors the same language-alignment challenge as NL2SQL (question vs schema),
+while testing portability to a narrow domain where full manual corpus creation is expensive.
+
 ---
 
 ## Out of Scope

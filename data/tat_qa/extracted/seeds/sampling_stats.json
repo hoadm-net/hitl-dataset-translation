@@ -1,0 +1,106 @@
+{
+  "input": "data/tat_qa/tatqa_dataset_train.json",
+  "train_questions": 13215,
+  "seed_sizes": {
+    "L1": 661,
+    "L2": 1322,
+    "L3": 1983,
+    "L4": 2643,
+    "L5": 3304,
+    "remaining": 9911
+  },
+  "integrity_checks": {
+    "nested_levels": true,
+    "l5_remaining_overlap": 0,
+    "full_coverage": true
+  },
+  "stratify_fields": [
+    "answer_type",
+    "answer_from",
+    "scale"
+  ],
+  "qa_class_top20": [
+    [
+      "span|text|none",
+      2717
+    ],
+    [
+      "arithmetic|table|percent",
+      1544
+    ],
+    [
+      "arithmetic|table|million",
+      936
+    ],
+    [
+      "span|table|none",
+      924
+    ],
+    [
+      "arithmetic|table-text|thousand",
+      688
+    ],
+    [
+      "arithmetic|table|none",
+      654
+    ],
+    [
+      "arithmetic|table|thousand",
+      633
+    ],
+    [
+      "multi-span|table-text|none",
+      583
+    ],
+    [
+      "span|table-text|thousand",
+      574
+    ],
+    [
+      "span|table-text|none",
+      525
+    ],
+    [
+      "arithmetic|table-text|percent",
+      467
+    ],
+    [
+      "multi-span|table|none",
+      417
+    ],
+    [
+      "arithmetic|table-text|million",
+      398
+    ],
+    [
+      "span|table-text|million",
+      358
+    ],
+    [
+      "span|table|million",
+      292
+    ],
+    [
+      "span|table|thousand",
+      219
+    ],
+    [
+      "multi-span|table-text|thousand",
+      219
+    ],
+    [
+      "count|table-text|none",
+      213
+    ],
+    [
+      "multi-span|text|none",
+      208
+    ],
+    [
+      "multi-span|table|thousand",
+      134
+    ]
+  ],
+  "question_only_translation": true,
+  "include_hints": false
+}
