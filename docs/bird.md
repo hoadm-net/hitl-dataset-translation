@@ -197,13 +197,129 @@ data/bird/
 │   ├── train_tables.json       # Schema definitions for 69 training databases
 │   ├── train_gold.sql          # Gold SQL queries (one per line)
 │   └── train_databases.zip     # SQLite databases for training
-└── dev/
-    ├── dev.json                # 1,534 development samples (with difficulty + question_id)
-    ├── dev_tables.json         # Schema definitions for 11 dev databases
-    ├── dev_tied_append.json    # Additional dev samples for tie-breaking evaluation
-    ├── dev.sql                 # Gold SQL queries for dev set
-    └── dev_databases.zip       # SQLite databases for development
+├── dev/
+│   ├── dev.json                # 1,534 development samples (with difficulty + question_id)
+│   ├── dev_tables.json         # Schema definitions for 11 dev databases
+│   ├── dev_tied_append.json    # Additional dev samples for tie-breaking evaluation
+│   ├── dev.sql                 # Gold SQL queries for dev set
+│   └── dev_databases.zip       # SQLite databases for development
+├── extracted/                  # ✅ Phase 1 outputs
+│   ├── train.json              # 9,428 items with metadata enrichment
+│   ├── dev.json                # 1,534 items with metadata enrichment
+│   └── seeds/
+│       ├── L{1..5}_greedy.json        # Nested seed pools (5%-25%)
+│       ├── L{1..5}_random_{42,123,456}.json  # Random baselines
+│       └── remaining.json      # 7,071 items (75% of train)
+└── manual/                     # ✅ Phase 2 outputs
+    ├── project-11-at-2026-04-21-06-47-2a9b7cc5.json  # Label Studio export
+    ├── L5_vi.json              # 2,357 Vietnamese translations (canonical seed)
+    ├── L{1..5}_greedy_vi.json  # Nested Vietnamese subsets
+    ├── annotations_with_scores.json  # With quality metrics
+    ├── quality_report.json     # Quality analysis (structured)
+    ├── analysis_summary.txt    # Quality analysis (readable)
+    └── PHASE2_COMPLETE.md      # Phase 2 summary
 ```
+
+---
+
+## HITL Pipeline Progress
+
+### Phase 1 — Data Preparation ✅ COMPLETE
+
+Extracted and partitioned BIRD train/dev into stratified seed pools.
+
+**Key outputs:**
+- `extracted/train.json` (9,428 items) with metadata (`sql_class`, `hardness`, `sql_patterns`)
+- `extracted/seeds/L5_greedy.json` (2,357 items, 25% pool for human annotation)
+- `extracted/seeds/remaining.json` (7,071 items, 75% for GPT translation)
+- Nested subsets L1-L5 with verified nesting guarantee
+
+**Statistics:**
+- sql_class coverage @ L1: 10/10 ✅
+- Database coverage @ L5: 69/69 ✅
+- Evidence field: 93.7% non-empty in L5_greedy (149 empty items are valid)
+
+**Documentation:** [scripts/bird/phase1_prepare/README.md](../scripts/bird/phase1_prepare/README.md)
+
+---
+
+### Phase 2 — Manual Annotation ✅ COMPLETE
+
+Human translation of L5_greedy (2,357 items) via Label Studio, translating both `question` and `evidence` fields.
+
+**Key outputs:**
+- `manual/L5_vi.json` (2,357 Vietnamese translations, canonical seed)
+- `manual/L{1..5}_greedy_vi.json` (nested Vietnamese subsets for Phase 3)
+- `manual/annotations_with_scores.json` (with quality metrics)
+- Quality reports (JSON + text)
+
+**Quality metrics:**
+- e5_sim (combined): **0.9096** mean (70.3% ≥ 0.90)
+- bt_e5_sim (combined): **0.9292** mean (81.2% ≥ 0.90)
+- Evidence quality: **0.9445** mean (higher than question quality)
+- Status: ✅ **RESEARCH USE APPROVED**
+
+**Key findings:**
+- Evidence translations have higher quality than questions (0.9445 vs 0.9113)
+- Empty evidence handling works correctly (149 items)
+- GPU-optimized embeddings computation (FP16, batch 128) → 3-4x speedup
+
+**Documentation:** [scripts/bird/phase2_manual/README.md](../scripts/bird/phase2_manual/README.md)
+
+---
+
+### Phase 3 — GPT Translation ⏳ PLANNED
+
+Translate BIRD dev set (1,534 items) using BKD-Select few-shot learning across 7 rounds (R1-R7).
+
+**Key differences from Spider:**
+1. **Dual-field translation:** Both `question` and `evidence` must be translated together
+2. **Evidence-aware BKD-Select:** Similarity computed over (question + evidence) concatenation
+3. **Terminological consistency:** Few-shot examples show paired translations to ensure consistent terminology
+
+**Planned rounds:**
+- R1: Zero-shot
+- R2: GPT-translated L1 (control)
+- R3-R7: Human L1-L5 seeds as few-shot exemplars (k=3)
+
+**Target outputs:**
+- `gpt/dev_rounds/round_{1..7}/translations.json`
+- Evaluation: EX (execution accuracy) per round
+- Analysis: Back-translation, lexical localization ratio (LLR), saturation curve
+
+**Status:** Implementation planned (scripts are currently stubs)
+
+---
+
+### Phase 4 — Hybrid Corpus + OSS Fine-tune ⏳ PLANNED
+
+Build hybrid corpus (15% human L3 + 25% GPT) to fine-tune open-source translator, then translate remaining 60% of train.
+
+**Planned workflow:**
+1. GPT-translate 25% of non-L5 train (from remaining 7,071) → ~2,165 items
+2. Merge with L3_greedy_vi (1,414) → 3,579 item corpus
+3. Fine-tune Qwen2.5 with LoRA
+4. OSS-translate remaining train + full dev
+5. Quality evaluation vs held-out human gold (L5 \ L3)
+
+**Status:** Not started (blocked by Phase 3)
+
+---
+
+### Phase 5 — Downstream Evaluation ⏳ PLANNED
+
+Evaluate translated datasets on Text-to-SQL task using BIRD evaluation framework.
+
+**Primary metric:** EX (Execution Accuracy)  
+**Secondary metric:** VES (Valid Efficiency Score)
+
+**Planned comparisons:**
+- Baseline: English questions
+- GPT Round 5 translations (k*=L3, 15%)
+- Hybrid corpus translations (OSS model)
+- Analysis: Quality-performance correlation
+
+**Status:** Not started (blocked by Phase 4)
 
 ---
 

@@ -1,0 +1,7 @@
+Database: {database}
+Question EN: {english_question}
+Evidence EN: {english_evidence}
+SQL: {sql_query}
+
+Question VI: {vietnamese_question}
+Evidence VI: {vietnamese_evidence}

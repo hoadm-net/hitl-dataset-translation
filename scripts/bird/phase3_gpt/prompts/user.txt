@@ -1,0 +1,10 @@
+{examples_section}NOW TRANSLATE:
+
+Database: {database}
+Question EN: {english_question}
+Evidence EN: {english_evidence}
+SQL: {sql_query}
+
+Vietnamese translations (only the translations, no explanation):
+Question VI:
+Evidence VI:
