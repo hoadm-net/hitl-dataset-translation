@@ -1,0 +1,75 @@
+========================================================================
+Phase 2 — BIRD: Human Translation Quality Analysis
+========================================================================
+
+  Total annotations : 2357
+  Back-translation  : yes
+
+── (1a) Cross-lingual semantic alignment — QUESTION ──
+  Mean : 0.9113   p50=0.9147   [p25=0.8979 – p75=0.9287]
+  Range: 0.7939 – 0.9718
+  ≥ 0.90 :  72.0%   ≥ 0.85 :  97.9%
+
+── (1b) Cross-lingual semantic alignment — EVIDENCE ──
+  Mean : 0.9445   p50=0.9439   [p25=0.9292 – p75=0.9569]
+  Range: 0.8179 – 1.0
+  ≥ 0.90 :  96.4%   ≥ 0.85 :  99.9%
+
+── (1c) Combined e5_sim = min(question, evidence) ──
+  Mean : 0.9096   p50=0.913   [p25=0.897 – p75=0.9263]
+  Range: 0.7939 – 0.9718
+  ≥ 0.90 :  70.3%   ≥ 0.85 :  97.8%
+  Distribution:
+    >=0.90         1658  ( 70.3%)  ████████████████████████████
+    0.85-0.90       647  ( 27.5%)  ██████████
+    0.75-0.85        52  (  2.2%)  
+    <0.75             0  (  0.0%)  
+
+  Length-stratified (question only, controls for short-sentence bias):
+    long (≥15 words)                     n=1044  mean=0.912
+    medium (9–14 words)                  n=1077  mean=0.9111
+    short (≤8 words)                     n= 236  mean=0.9097
+
+── (2a) Back-translation fidelity — QUESTION ──
+  Mean : 0.942   p50=0.948   [p25=0.9199 – p75=0.9724]
+  ≥ 0.90 :  85.3%   ≥ 0.85 :  97.6%
+
+── (2b) Back-translation fidelity — EVIDENCE ──
+  Mean : 0.952   p50=0.9552   [p25=0.9341 – p75=0.9739]
+  ≥ 0.90 :  94.1%   ≥ 0.85 :  99.2%
+
+── (2c) Combined bt_e5_sim = min(question, evidence) ──
+  Mean : 0.9292   p50=0.9361   [p25=0.9089 – p75=0.9548]
+  ≥ 0.90 :  81.2%   ≥ 0.85 :  96.9%
+
+── (3) Translation length ratio ──
+  Question: mean=1.239  (normal range: 99.2%)
+  Evidence: mean=1.207  (normal range: 99.0%)  [n_non_empty=2208]
+
+── (4) By sql_class ──
+  Class                      n       Q       E  Combined    bt_Q    bt_E   bt_Comb
+  AGG_ONLY                 213  0.9025  0.9418    0.9017  0.9458  0.9484    0.9301
+  GROUP_BY                 153  0.8985  0.9398    0.8977  0.9350  0.9471    0.9229
+  GROUP_HAVING              27  0.9081  0.9449    0.9074  0.9357  0.9509    0.9275
+  JOIN                    1329  0.9156  0.9472    0.9134  0.9433  0.9546    0.9312
+  JOIN_ORDER               219  0.9049  0.9382    0.9034  0.9382  0.9462    0.9244
+  NESTED                   189  0.9028  0.9393    0.9021  0.9360  0.9475    0.9227
+  ORDER_LIMIT               60  0.9052  0.9305    0.9029  0.9399  0.9366    0.9201
+  SELECT_WHERE             159  0.9217  0.9504    0.9195  0.9474  0.9583    0.9345
+  SET_OP                     6  0.9094  0.9597    0.9094  0.9474  0.9555    0.9354
+  SIMPLE                     2  0.9053  0.9285    0.9053  0.9269  0.9509    0.9269
+
+── (5) By difficulty ──
+  Difficulty       n       Q       E  Combined
+  challenging     21  0.9121  0.9578    0.9121
+  moderate      2173  0.9106  0.9440    0.9088
+  simple         163  0.9213  0.9497    0.9190
+
+── (6) Quality Verdict ──
+  Research use: ✅ APPROVED
+  Criteria:
+    [✓] A_e5_combined_mean_ge_0.88
+    [✓] B_bt_combined_mean_ge_0.92
+    [✓] C_no_catastrophic_below_0.70
+
+========================================================================
