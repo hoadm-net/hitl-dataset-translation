@@ -1,0 +1,7240 @@
+[
+  {
+    "id": "spider-dev-00001",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00002",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00003",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00004",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00005",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00006",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00007",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00008",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00009",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00010",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00011",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00012",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00013",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00014",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00015",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00016",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00017",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00018",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00019",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00020",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00021",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00022",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00023",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00024",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00025",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00026",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00027",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00028",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00029",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00030",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00031",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00032",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00033",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00034",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00035",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00036",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00037",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00038",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00039",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00040",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00041",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00042",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00043",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00044",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00045",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00046",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00047",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00048",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00049",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00050",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00051",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00052",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00053",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00054",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00055",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00056",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00057",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00058",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00059",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00060",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00061",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00062",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00063",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00064",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00065",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00066",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00067",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00068",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00069",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00070",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00071",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00072",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00073",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00074",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00075",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00076",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00077",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00078",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00079",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00080",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00081",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00082",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00083",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00084",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00085",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00086",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00087",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00088",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00089",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00090",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00091",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00092",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00093",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00094",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00095",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00096",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00097",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00098",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00099",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00100",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00101",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00102",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00103",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00104",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00105",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00106",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00107",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00108",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00109",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00110",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00111",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00112",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00113",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00114",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00115",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00116",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00117",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00118",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00119",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00120",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00121",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00122",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00123",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00124",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00125",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00126",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00127",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00128",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00129",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00130",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00131",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00132",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00133",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00134",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00135",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00136",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00137",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00138",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00139",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00140",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00141",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00142",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00143",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00144",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00145",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00146",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00147",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00148",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00149",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00150",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00151",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00152",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00153",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00154",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00155",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00156",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00157",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00158",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00159",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00160",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00161",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00162",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00163",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00164",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00165",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00166",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00167",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00168",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00169",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00170",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00171",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00172",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00173",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00174",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00175",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00176",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00177",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00178",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00179",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00180",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00181",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00182",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00183",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00184",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00185",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00186",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00187",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00188",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00189",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00190",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00191",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00192",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00193",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00194",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00195",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00196",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00197",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00198",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00199",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00200",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00201",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00202",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00203",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00204",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00205",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00206",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00207",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00208",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00209",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00210",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00211",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00212",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00213",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00214",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00215",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00216",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00217",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00218",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00219",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00220",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00221",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00222",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00223",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00224",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00225",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00226",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00227",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00228",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00229",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00230",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00231",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00232",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00233",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00234",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00235",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00236",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00237",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00238",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00239",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00240",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00241",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00242",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00243",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00244",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00245",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00246",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00247",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00248",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00249",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00250",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00251",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00252",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00253",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00254",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00255",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00256",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00257",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00258",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00259",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00260",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00261",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00262",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00263",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00264",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00265",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00266",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00267",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00268",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00269",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00270",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00271",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00272",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00273",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00274",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00275",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00276",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00277",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00278",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00279",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00280",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00281",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00282",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00283",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00284",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00285",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00286",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00287",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00288",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00289",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00290",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00291",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00292",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00293",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00294",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00295",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00296",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00297",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00298",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00299",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00300",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00301",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00302",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00303",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00304",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00305",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00306",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00307",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00308",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00309",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00310",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00311",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00312",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00313",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00314",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00315",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00316",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00317",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00318",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00319",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00320",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00321",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00322",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00323",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00324",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00325",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00326",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00327",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00328",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00329",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00330",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00331",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00332",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00333",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00334",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00335",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00336",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00337",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00338",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00339",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00340",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00341",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00342",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00343",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00344",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00345",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00346",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00347",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00348",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00349",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00350",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00351",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00352",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00353",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00354",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00355",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00356",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00357",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00358",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00359",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00360",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00361",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00362",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00363",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00364",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00365",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00366",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00367",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00368",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00369",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00370",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00371",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00372",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00373",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00374",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00375",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00376",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00377",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00378",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00379",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00380",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00381",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00382",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00383",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00384",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00385",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00386",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00387",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00388",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00389",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00390",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00391",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00392",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00393",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00394",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00395",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00396",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00397",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00398",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00399",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00400",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00401",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00402",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00403",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00404",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00405",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00406",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00407",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00408",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00409",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00410",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00411",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00412",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00413",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00414",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00415",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00416",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00417",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00418",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00419",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00420",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00421",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00422",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00423",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00424",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00425",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00426",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00427",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00428",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00429",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00430",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00431",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00432",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00433",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00434",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00435",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00436",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00437",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00438",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00439",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00440",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00441",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00442",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00443",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00444",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00445",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00446",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00447",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00448",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00449",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00450",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00451",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00452",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00453",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00454",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00455",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00456",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00457",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00458",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00459",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00460",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00461",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00462",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00463",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00464",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00465",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00466",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00467",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00468",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00469",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00470",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00471",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00472",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00473",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00474",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00475",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00476",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00477",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00478",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00479",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00480",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00481",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00482",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00483",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00484",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00485",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00486",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00487",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00488",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00489",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00490",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00491",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00492",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00493",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00494",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00495",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00496",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00497",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00498",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00499",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00500",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00501",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00502",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00503",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00504",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00505",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00506",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00507",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00508",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00509",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00510",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00511",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00512",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00513",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00514",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00515",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00516",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00517",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00518",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00519",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00520",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00521",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00522",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00523",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00524",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00525",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00526",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00527",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00528",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00529",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00530",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00531",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00532",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00533",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00534",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00535",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00536",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00537",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00538",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00539",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00540",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00541",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00542",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00543",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00544",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00545",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00546",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00547",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00548",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00549",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00550",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00551",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00552",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00553",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00554",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00555",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00556",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00557",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00558",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00559",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00560",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00561",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00562",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00563",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00564",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00565",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00566",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00567",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00568",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00569",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00570",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00571",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00572",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00573",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00574",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00575",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00576",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00577",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00578",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00579",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00580",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00581",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00582",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00583",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00584",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00585",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00586",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00587",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00588",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00589",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00590",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00591",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00592",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00593",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00594",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00595",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00596",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00597",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00598",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00599",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00600",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00601",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00602",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00603",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00604",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00605",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00606",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00607",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00608",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00609",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00610",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00611",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00612",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00613",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00614",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00615",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00616",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00617",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00618",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00619",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00620",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00621",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00622",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00623",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00624",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00625",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00626",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00627",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00628",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00629",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00630",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00631",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00632",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00633",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00634",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00635",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00636",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00637",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00638",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00639",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00640",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00641",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00642",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00643",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00644",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00645",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00646",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00647",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00648",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00649",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00650",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00651",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00652",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00653",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00654",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00655",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00656",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00657",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00658",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00659",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00660",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00661",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00662",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00663",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00664",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00665",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00666",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00667",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00668",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00669",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00670",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00671",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00672",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00673",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00674",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00675",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00676",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00677",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00678",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00679",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00680",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00681",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00682",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00683",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00684",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00685",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00686",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00687",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00688",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00689",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00690",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00691",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00692",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00693",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00694",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00695",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00696",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00697",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00698",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00699",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00700",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00701",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00702",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00703",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00704",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00705",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00706",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00707",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00708",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00709",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00710",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00711",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00712",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00713",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00714",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00715",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00716",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00717",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00718",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00719",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00720",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00721",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00722",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00723",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00724",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00725",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00726",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00727",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00728",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00729",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00730",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00731",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00732",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00733",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00734",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00735",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00736",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00737",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00738",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00739",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00740",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00741",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00742",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00743",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00744",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00745",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00746",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00747",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00748",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00749",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00750",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00751",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00752",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00753",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00754",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00755",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00756",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00757",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00758",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00759",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00760",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00761",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00762",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN_ORDER"
+  },
+  {
+    "id": "spider-dev-00763",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00764",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00765",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00766",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00767",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00768",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00769",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00770",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00771",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00772",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00773",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00774",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00775",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00776",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00777",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00778",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00779",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00780",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00781",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00782",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00783",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00784",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00785",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00786",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00787",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00788",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00789",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00790",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00791",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00792",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00793",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00794",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00795",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00796",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00797",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00798",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00799",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00800",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00801",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00802",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00803",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00804",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00805",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00806",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00807",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00808",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00809",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00810",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00811",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00812",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00813",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00814",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00815",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00816",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00817",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00818",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00819",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00820",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00821",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00822",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00823",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00824",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00825",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00826",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00827",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00828",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00829",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00830",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00831",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00832",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00833",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00834",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00835",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00836",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00837",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00838",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00839",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00840",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00841",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00842",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00843",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00844",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00845",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00846",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00847",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00848",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00849",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00850",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00851",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00852",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00853",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00854",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00855",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00856",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00857",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00858",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00859",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00860",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00861",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00862",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00863",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00864",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00865",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00866",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00867",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00868",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00869",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00870",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00871",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00872",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00873",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00874",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00875",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00876",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00877",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00878",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00879",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00880",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00881",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00882",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00883",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00884",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00885",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00886",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00887",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00888",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00889",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00890",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00891",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00892",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00893",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00894",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00895",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00896",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00897",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00898",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00899",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00900",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00901",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00902",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00903",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00904",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00905",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00906",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00907",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00908",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00909",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00910",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00911",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00912",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00913",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00914",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00915",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00916",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00917",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00918",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00919",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00920",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00921",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00922",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00923",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00924",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00925",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00926",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00927",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00928",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00929",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00930",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-00931",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00932",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00933",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00934",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00935",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00936",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00937",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00938",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00939",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00940",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00941",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00942",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-00943",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00944",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-00945",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00946",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00947",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00948",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00949",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00950",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00951",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00952",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00953",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00954",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00955",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00956",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00957",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00958",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00959",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00960",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-00961",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00962",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00963",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00964",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00965",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00966",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00967",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00968",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00969",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00970",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00971",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00972",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00973",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00974",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00975",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00976",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00977",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00978",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-00979",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00980",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00981",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00982",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00983",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00984",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-00985",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00986",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-00987",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00988",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00989",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00990",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00991",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00992",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00993",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00994",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-00995",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00996",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00997",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00998",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-00999",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-01000",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-01001",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-01002",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-01003",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-01004",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-01005",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-01006",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SIMPLE"
+  },
+  {
+    "id": "spider-dev-01007",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-01008",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-01009",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-01010",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SELECT_WHERE"
+  },
+  {
+    "id": "spider-dev-01011",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-01012",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "ORDER_LIMIT"
+  },
+  {
+    "id": "spider-dev-01013",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-01014",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-01015",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-01016",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-01017",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-01018",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-01019",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-01020",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-01021",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-01022",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-01023",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-01024",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_HAVING"
+  },
+  {
+    "id": "spider-dev-01025",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-01026",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-01027",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-01028",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "NESTED"
+  },
+  {
+    "id": "spider-dev-01029",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-01030",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  },
+  {
+    "id": "spider-dev-01031",
+    "run": "madlad",
+    "ea": 1,
+    "exec_error": false,
+    "sql_class": "AGG_ONLY"
+  },
+  {
+    "id": "spider-dev-01032",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "JOIN"
+  },
+  {
+    "id": "spider-dev-01033",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": true,
+    "sql_class": "GROUP_BY"
+  },
+  {
+    "id": "spider-dev-01034",
+    "run": "madlad",
+    "ea": 0,
+    "exec_error": false,
+    "sql_class": "SET_OP"
+  }
+]

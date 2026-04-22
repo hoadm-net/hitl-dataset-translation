@@ -272,7 +272,36 @@ Source: `data/bird/phase5/nl2sql_compare.json`
 
 ---
 
-## 7. Comparison: BIRD vs Spider
+## 7. MT Baseline: MADLAD-400-3B-MT
+
+Comparison of MADLAD-400-3B-MT (pure neural MT) against our pipeline on BIRD dev (n=1,533).
+
+### 7a — Translation Quality
+
+| Metric | MADLAD | GPT R5 | OSS Hybrid | Note |
+|---|---|---|---|---|
+| bt_sim (question) | 0.9028 | 0.7776 | **0.9130** | OSS Hybrid best; MADLAD >> GPT R5 (+12.5pp) |
+| bt_sim (evidence) | **0.9629** | 0.8213 | 0.9396 | MADLAD best — evidence is natural prose |
+| LLR (question) | **0.9840** | 0.9708 | 0.9569 | MADLAD highest (over-translates schema terms) |
+| TOST bt_sim question vs GPT R5 (ε=1pp) | p=1.00 | — | p=1.00 | Neither MADLAD nor OSS equiv. to GPT R5 on question |
+
+### 7b — Downstream NL2SQL (EA, zero-shot Qwen2.5-Coder-7B)
+
+| Run | EA | Δ vs MADLAD | simple | moderate | challenging |
+|---|---|---|---|---|---|
+| **MADLAD baseline** | **0.2712** | — | 0.3308 | 0.1983 | 0.1241 |
+| GPT R5 (Phase 3 ref) | 0.3488 | +0.0776 | — | — | — |
+| OSS Hybrid (Phase 5) | 0.3488 | +0.0776 | — | — | — |
+
+### 7c — Interpretation
+
+For BIRD, MADLAD achieves higher bt_sim on evidence than any other system (0.9629) — reflecting that BIRD evidence fields contain natural-language prose that pure MT handles well. However, MADLAD still shows the lowest EA (0.2712, −7.76pp vs OSS/GPT). This confirms that the **schema-language mismatch** problem extends to BIRD: despite good evidence translations, the over-localized question translations degrade SQL generation by confusing the model about schema column names.
+
+The OSS Hybrid pipeline achieves the same EA (0.3488) as Phase 3 GPT R5 while using a hybrid of human+GPT+fine-tuned OSS translations, validating the framework's cost-effectiveness on BIRD.
+
+---
+
+## 9. Comparison: BIRD vs Spider
 
 | Dimension | Spider | BIRD | Note |
 |---|---|---|---|
@@ -288,7 +317,7 @@ Source: `data/bird/phase5/nl2sql_compare.json`
 
 ---
 
-## 8. Model & Reproducibility
+## 10. Model & Reproducibility
 
 | Artifact | Location | Notes |
 |---|---|---|

@@ -1,0 +1,80 @@
+{
+  "dataset": "bird",
+  "run": "madlad",
+  "n": 1534,
+  "ea_overall": {
+    "mean": 0.2712,
+    "ci_lower": 0.251,
+    "ci_upper": 0.2947
+  },
+  "phase3_r5_ea": 0.3488,
+  "ea_by_difficulty": {
+    "challenging": {
+      "mean": 0.1241,
+      "ci_lower": 0.0759,
+      "ci_upper": 0.1793
+    },
+    "moderate": {
+      "mean": 0.1983,
+      "ci_lower": 0.1638,
+      "ci_upper": 0.2349
+    },
+    "simple": {
+      "mean": 0.3308,
+      "ci_lower": 0.3027,
+      "ci_upper": 0.3611
+    }
+  },
+  "ea_by_sql_class": {
+    "AGG_ONLY": {
+      "mean": 0.5,
+      "ci_lower": 0.42,
+      "ci_upper": 0.58
+    },
+    "GROUP_BY": {
+      "mean": 0.2237,
+      "ci_lower": 0.1316,
+      "ci_upper": 0.3158
+    },
+    "GROUP_HAVING": {
+      "mean": 0.0909,
+      "ci_lower": 0.0,
+      "ci_upper": 0.2727
+    },
+    "JOIN": {
+      "mean": 0.2384,
+      "ci_lower": 0.2112,
+      "ci_upper": 0.2669
+    },
+    "JOIN_ORDER": {
+      "mean": 0.2313,
+      "ci_lower": 0.1688,
+      "ci_upper": 0.3
+    },
+    "NESTED": {
+      "mean": 0.2195,
+      "ci_lower": 0.1463,
+      "ci_upper": 0.2927
+    },
+    "ORDER_LIMIT": {
+      "mean": 0.3265,
+      "ci_lower": 0.2041,
+      "ci_upper": 0.4694
+    },
+    "SELECT_WHERE": {
+      "mean": 0.3445,
+      "ci_lower": 0.2605,
+      "ci_upper": 0.437
+    },
+    "SET_OP": {
+      "mean": 0.3333,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0
+    }
+  },
+  "ves_overall": {
+    "mean": 0.2639,
+    "ci_lower": 0.2438,
+    "ci_upper": 0.2868
+  }
+}

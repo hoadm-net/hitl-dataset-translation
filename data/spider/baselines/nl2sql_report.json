@@ -1,0 +1,63 @@
+{
+  "dataset": "spider",
+  "run": "madlad",
+  "n": 1034,
+  "ea_overall": {
+    "mean": 0.6248,
+    "ci_lower": 0.5957,
+    "ci_upper": 0.6528
+  },
+  "phase3_r5_ea": 0.7427,
+  "ea_by_sql_class": {
+    "AGG_ONLY": {
+      "mean": 0.8125,
+      "ci_lower": 0.75,
+      "ci_upper": 0.8693
+    },
+    "GROUP_BY": {
+      "mean": 0.6134,
+      "ci_lower": 0.5412,
+      "ci_upper": 0.6804
+    },
+    "GROUP_HAVING": {
+      "mean": 0.6338,
+      "ci_lower": 0.5211,
+      "ci_upper": 0.7465
+    },
+    "JOIN": {
+      "mean": 0.4702,
+      "ci_lower": 0.3907,
+      "ci_upper": 0.5497
+    },
+    "JOIN_ORDER": {
+      "mean": 0.4516,
+      "ci_lower": 0.2581,
+      "ci_upper": 0.6452
+    },
+    "NESTED": {
+      "mean": 0.6076,
+      "ci_lower": 0.4937,
+      "ci_upper": 0.7215
+    },
+    "ORDER_LIMIT": {
+      "mean": 0.7579,
+      "ci_lower": 0.6737,
+      "ci_upper": 0.8421
+    },
+    "SELECT_WHERE": {
+      "mean": 0.6167,
+      "ci_lower": 0.5333,
+      "ci_upper": 0.7
+    },
+    "SET_OP": {
+      "mean": 0.3375,
+      "ci_lower": 0.2375,
+      "ci_upper": 0.4375
+    },
+    "SIMPLE": {
+      "mean": 0.8919,
+      "ci_lower": 0.7838,
+      "ci_upper": 0.973
+    }
+  }
+}

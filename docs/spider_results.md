@@ -422,7 +422,35 @@ Three layers of evidence together confirm the end-to-end pipeline claim:
 
 ---
 
-## 7. Model & Reproducibility
+## 7. MT Baseline: MADLAD-400-3B-MT
+
+Comparison of MADLAD-400-3B-MT (pure neural MT) against our pipeline on Spider dev (n=1,034).
+
+### 7a — Translation Quality
+
+| Metric | MADLAD | GPT R5 | OSS Hybrid | Note |
+|---|---|---|---|---|
+| bt_sim (question) | 0.9011 | 0.9172 | 0.9090 | MADLAD lowest (over-translates schema terms) |
+| LLR (question) | **0.9871** | 0.9254 | 0.9744 | MADLAD highest — translates everything incl. schema |
+| TOST bt_sim vs GPT R5 (ε=1pp) | p=1.00 | — | p≈0 | MADLAD NOT equivalent to GPT R5 |
+
+### 7b — Downstream NL2SQL (EA, zero-shot Qwen2.5-Coder-7B)
+
+| Run | EA | Δ vs MADLAD | SQL class breakdown |
+|---|---|---|---|
+| **MADLAD baseline** | **0.6248** | — | AGG/JOIN/ORDER/SIMPLE/NESTED |
+| GPT R5 (Phase 3 ref) | 0.7427 | +0.1179 | — |
+| OSS Hybrid (Phase 5) | 0.7050 | +0.0802 | — |
+
+### 7c — Interpretation
+
+MADLAD achieves the highest LLR (0.9871) — it is the most "natural" in the sense that it localizes the most vocabulary. However, this over-translation is precisely why it hurts downstream NL2SQL: it translates schema-matching terms (e.g. `singer` → `ca sĩ`, `country` → `quốc gia`) that must remain in English for SQL generation to match the English-language schema. The EA drop of −11.79pp vs GPT R5 and −8.02pp vs OSS Hybrid directly quantifies the cost of this schema-language mismatch when using naive MT.
+
+Our HITL pipeline (OSS Hybrid) achieves comparable or better naturalness relative to GPT R5 while maintaining EA at 0.705 — substantiating the framework's core contribution.
+
+---
+
+## 8. Model & Reproducibility
 
 | Artifact | Location | Notes |
 |---|---|---|
