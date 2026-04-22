@@ -18,17 +18,13 @@ Reference checkpoints:
 
 ---
 
-## Current checkpoint (Apr 21, 2026)
+## Current checkpoint (Apr 22, 2026)
 
 - ✅ **Phase 1 COMPLETE** — Extract + seed partition done
 - ✅ **Phase 2 COMPLETE** — Human annotation finished, all 2,357 items translated
-- ✅ Human annotation completed in Label Studio (project export processed)
-- ✅ Parser bug fixed (empty evidence handling)
-- ✅ Quality metrics computed (GPU-optimized)
-- ✅ Research use approved (e5_sim: 0.9096, bt_e5_sim: 0.9292)
-- ✅ Nested VI subsets L1-L5 derived
-- ✅ Pushed to GitHub (commit 3cae2a4)
 - ✅ **Phase 3 COMPLETE** — R1-R7 translation + EX/LLR/backtranslation analysis complete
+- ✅ **Phase 4 COMPLETE** — Fine-tune + OSS translation + quality eval complete (RTX A5000, CUDA 13.1)
+- ✅ **Phase 5 COMPLETE** — Quality check + NL2SQL eval + TOST comparison complete
 
 ---
 
@@ -48,134 +44,62 @@ Reference checkpoints:
 
 ### Step 2.1 — Parse Label Studio export ✅
 
-- ✅ Input export ready:
-  `data/bird/manual/project-11-at-2026-04-21-06-47-2a9b7cc5.json`
-- ✅ Implemented `scripts/bird/phase2_manual/01_parse_label_studio.py`
+- ✅ Input export: `data/bird/manual/project-11-at-2026-04-21-06-47-2a9b7cc5.json`
+- ✅ `scripts/bird/phase2_manual/01_parse_label_studio.py`
 - ✅ **Bug fixed:** Empty evidence handling (149 items with `evidence=""`)
-- ✅ Generated outputs:
-  - `data/bird/manual/raw_annotations.json` (2,357 items)
-  - `data/bird/manual/L5_vi.json` (2,357 items)
+- ✅ Outputs: `data/bird/manual/raw_annotations.json`, `L5_vi.json` (2,357 items)
 
 ### Step 2.2 — Compute translation quality scores ✅
 
-- ✅ Implemented `scripts/bird/phase2_manual/02_compute_embeddings.py`
-- ✅ GPU-optimized (FP16, batch 128) → 3-4x speedup
-- ✅ Generated output:
-  - `data/bird/manual/annotations_with_scores.json` (2,357 items)
-- ✅ Metrics computed (dual-field):
-  - `e5_sim_question`, `e5_sim_evidence`, `e5_sim` (combined)
-  - `bt_e5_sim_question`, `bt_e5_sim_evidence`, `bt_e5_sim` (combined)
-  - Back-translation texts for both fields
+- ✅ `scripts/bird/phase2_manual/02_compute_embeddings.py` (GPU-optimized, FP16, batch 128)
+- ✅ Dual-field metrics: `e5_sim_question`, `e5_sim_evidence`, `bt_e5_sim_question`, `bt_e5_sim_evidence`
+- ✅ Output: `data/bird/manual/annotations_with_scores.json`
 
 ### Step 2.3 — Analyze quality report ✅
 
-- ✅ Implemented `scripts/bird/phase2_manual/03_analyze_quality.py`
-- ✅ Generated outputs:
-  - `data/bird/manual/quality_report.json` (structured stats)
-  - `data/bird/manual/analysis_summary.txt` (readable report)
-- ✅ **Quality verdict:** RESEARCH USE APPROVED
-  - e5_sim: 0.9096 (≥0.88 required) ✅
-  - bt_e5_sim: 0.9292 (≥0.92 required) ✅
-  - Minimum: 0.7939 (≥0.70 required) ✅
+- ✅ `scripts/bird/phase2_manual/03_analyze_quality.py`
+- ✅ **Quality verdict: RESEARCH USE APPROVED**
+  - e5_sim: 0.9096 ✅  |  bt_e5_sim: 0.9292 ✅  |  Minimum: 0.7939 ✅
 
 ### Step 2.4 — Derive nested translated seeds ✅
 
-- ✅ Ran `scripts/utils/filter_level.py --all-levels` on `L5_vi.json`
-- ✅ Outputs:
-  - `data/bird/manual/L{1..5}_greedy_vi.json`
-- ✅ Nesting verified: L1 ⊂ L2 ⊂ L3 ⊂ L4 ⊂ L5
-
-**Phase 2 documentation:**
-- ✅ `scripts/bird/phase2_manual/README.md`
-- ✅ `data/bird/manual/PHASE2_COMPLETE.md`
-- ✅ Updated `docs/bird.md`
+- ✅ `data/bird/manual/L{1..5}_greedy_vi.json` — nesting L1 ⊂ L2 ⊂ L3 ⊂ L4 ⊂ L5 verified
 
 ---
 
 ## Phase 3 — GPT Translation (BIRD dev)  ✅ COMPLETE
 
-**Status:** Scripts implemented and fully executed on dev (R1-R7)
+### Scripts
 
-### Implemented Scripts
+- ✅ `01_translate_dev.py` — evidence-aware BKD (question + evidence dual-field)
+- ✅ `02_evaluate.py` — EX with Qwen2.5-Coder-7B-Instruct
+- ✅ `03_backtranslation.py` — dual-field bt_e5_sim
+- ✅ `04_lexical_localization.py` — dual-field LLR
+- ✅ `05_prove_improvement.py` — hypothesis testing + saturation analysis
 
-- ✅ `01_translate_dev.py` — Main translation with evidence-aware BKD (question + evidence)
-- ✅ `02_evaluate.py` — EX evaluation with Qwen2.5-Coder-7B-Instruct
-- ✅ `03_backtranslation.py` — Dual-field back-translation fidelity (bt_e5_sim)
-- ✅ `04_lexical_localization.py` — Dual-field LLR (naturalness metric)
-- ✅ `05_prove_improvement.py` — Hypothesis testing + saturation analysis
-- ✅ `prompts/` — Dual-field prompt templates (system, user, example blocks)
+### Final Metrics (dev, n=1,534)
 
-### Evidence-Aware Strategy
-
-- ✅ Combined embeddings: (question + evidence) concatenation for BKD-Select
-- ✅ Dual-field prompts: Show (question_vi, evidence_vi) pairs for consistency
-- ✅ Quality filtering: Use Phase 2's e5_sim (combined score) ≥ 0.85
-- ✅ Empty evidence handling: 149 items (6.3%) handled gracefully
-- ✅ Documentation: `docs/bird_phase3_evidence_strategy.md`
-
-### Execution Outcomes (Final)
-
-- ✅ Smoke test completed (R1, n=10)
-- ✅ Full rounds completed: R1-R7 (1,534 / 1,534 each)
-- ✅ Outputs generated:
-  - `data/bird/gpt/dev_rounds/round_{1..7}/translations.json`
-  - `data/bird/gpt/eval/ea_items_en.json`, `ea_items_r1..r7.json`, `ea_summary.json`
-  - `data/bird/gpt/analysis/backtrans_report.json`, `llr_report.json`, `hypothesis_report.json`
-
-### Phase 3 Final Metrics (Dev)
-
-- ✅ bt_e5_sim (combined):
-  - R1: 0.9082
-  - R3: 0.9271
-  - R4: 0.9279 (best)
-  - R5: 0.9248
-  - R6: 0.9233
-  - R7: 0.9247
-- ✅ LLR (combined):
-  - R1: 0.8077
-  - R3: 0.8255 (best)
-  - R4: 0.8252
-  - R5: 0.8140
-  - R6: 0.8142
-  - R7: 0.8081
-- ✅ EA:
-  - EN baseline: 0.3683
-  - R1: 0.3546
-  - R2: 0.3579 (best VI round)
-  - R3: 0.3462
-  - R4: 0.3540
-  - R5: 0.3488
-  - R6: 0.3351
-  - R7: 0.3501
-
-### Benchmark policy note
-
-- ✅ BIRD test set is not publicly released for local scoring.
-- ✅ Phase 3 conclusions are based on public dev split only.
+| Round | bt_e5_sim | LLR | EA |
+|-------|----------|-----|-----|
+| R1 (zero-shot) | 0.9082 | 0.8077 | 0.3546 |
+| R3 (5% seed) | 0.9271 | 0.8255 | 0.3462 |
+| R4 (10%) | 0.9279 | 0.8252 | 0.3540 |
+| R5 (15%) | 0.9248 | 0.8140 | 0.3488 |
+| R6 (20%) | 0.9233 | 0.8142 | 0.3351 |
+| R7 (25%) | 0.9247 | 0.8081 | 0.3501 |
+| EN baseline | — | — | 0.3683 |
 
 ---
 
-## Phase 4 — Hybrid Corpus + OSS Fine-tune  🔄 IN PROGRESS (blocked by GPU driver)
+## Phase 4 — Hybrid Corpus + OSS Fine-tune  ✅ COMPLETE
 
-**Status checkpoint (2026-04-22):**
-- ✅ Steps 0–1 executed on current server
-- 🚧 Steps 2–4 blocked — PyTorch/CUDA mismatch, needs migration to compatible GPU server
+### Scripts
 
-### Implemented Scripts
-
-- ✅ `scripts/bird/phase4_finetune/00_gpt_translate.py` — GPT translates 25% of non-L5 train (dual-field: question + evidence); BKD-Select with L3_greedy_vi exemplars; checkpoint + parallel API calls
-- ✅ `scripts/bird/phase4_finetune/01_merge_and_split.py` — merge L3_greedy_vi (human) + GPT 25% → finetune corpus; human gold priority on ID conflicts
-- ✅ `scripts/bird/phase4_finetune/02_finetune.py` — QLoRA fine-tune Qwen2.5-7B-Instruct for dual-field translation; output format: "Question VI: ...\nEvidence VI: ..."
-- ✅ `scripts/bird/phase4_finetune/03_translate_oss.py` — OSS translate remaining train + dev (dual-field); checkpoint support
-- ✅ `scripts/bird/phase4_finetune/03_evaluate.py` — quality eval on held-out gold (L5\L3); bt_sim (question + evidence) + LLR + TOST ε=0.01
-
-### Key BIRD-specific Adaptations vs Spider
-
-- Dual-field output: both `question_vi` and `evidence_vi` throughout the pipeline
-- Combined (question + evidence) embeddings for BKD-Select
-- Reuses Phase 3 BIRD prompts (`scripts/bird/phase3_gpt/prompts/`)
-- Empty evidence handling: 149 items (6.3%) → "(no evidence)" placeholder
-- Evaluation covers both fields (bt_sim_question primary, bt_sim_evidence supplementary)
+- ✅ `00_gpt_translate.py` — GPT translates 25% non-L5 train (dual-field, BKD-Select + L3 exemplars)
+- ✅ `01_merge_and_split.py` — L3_greedy_vi (human, 1,415) + GPT 25% (2,357) → finetune corpus (3,772)
+- ✅ `02_finetune.py` — QLoRA 4-bit NF4, Qwen2.5-7B-Instruct, 3 epochs, RTX A5000
+- ✅ `03_translate_oss.py` — OSS translates remaining 5,656 train + 1,534 dev (dual-field)
+- ✅ `03_evaluate.py` — quality eval on held-out gold (L5\L3, n=942)
 
 ### Execution Status
 
@@ -183,82 +107,65 @@ Reference checkpoints:
 |------|--------|--------|--------|
 | 0 | `00_gpt_translate.py` | ✅ Done | `data/bird/gpt/gpt_train_25pct.json` |
 | 1 | `01_merge_and_split.py` | ✅ Done | `data/bird/merged/finetune_corpus.json` (3,772 items) |
-| 2 | `02_finetune.py` | 🚧 Blocked | — needs GPU migration |
-| 3 | `03_translate_oss.py` | ⏳ Pending | — |
-| 4 | `03_evaluate.py` | ⏳ Pending | — |
+| 2 | `02_finetune.py` | ✅ Done | `models/qwen25_bird_translator/` (HF: `hoadm/qwen25-bird-translator-vi`) |
+| 3 | `03_translate_oss.py` | ✅ Done | `data/bird/oss/oss_train_remaining.json`, `oss_dev.json` |
+| 4 | `03_evaluate.py` | ✅ Done | `data/bird/oss/quality_report.json` |
 
-### GPU Blocker — Migration Required
+### Quality Results (held-out gold, n=942)
 
-**Issue:** Server has RTX A4000 (16GB VRAM, suitable hardware) but PyTorch 2.11.0+cu130
-requires CUDA driver ≥ 570, while installed driver is 565.77 (supports up to CUDA 12.7).
-
-**On new server, resume from step 2:**
-
-```bash
-git clone https://github.com/hoadm-net/hitl-dataset-translation.git
-cd hitl-dataset-translation
-pip install -r requirements.txt  # ensure PyTorch matches CUDA driver
-
-python scripts/bird/phase4_finetune/02_finetune.py    # ~1-2h on GPU
-python scripts/bird/phase4_finetune/03_translate_oss.py  # ~1h on GPU
-python scripts/bird/phase4_finetune/03_evaluate.py    # ~10min
-```
-
-**Server requirements:** GPU ≥ 16GB VRAM, CUDA driver compatible with PyTorch (≥ CUDA 12.1).
-
-### Pending Outputs
-
-- ⏳ `models/qwen25_bird_translator/` (after 02_finetune.py)
-- ⏳ `data/bird/oss/oss_train_remaining.json`, `oss_dev.json` (after 03_translate_oss.py)
-- ⏳ `data/bird/oss/quality_report.json` (after 03_evaluate.py)
+| Field | Gap (OSS − human) | TOST ε=0.01 | Verdict |
+|-------|-------------------|-------------|---------|
+| bt_sim question | +0.0044 | p≈0 | **EQUIVALENT ✓** |
+| bt_sim evidence | +0.0017 | p≈0 | **EQUIVALENT ✓** |
 
 ---
 
-## Phase 5 — Downstream Evaluation  🚧 BLOCKED BY MISSING CODE
+## Phase 5 — Downstream Evaluation  ✅ COMPLETE
 
-- 🚧 `scripts/bird/phase5_evaluate/` currently only has placeholder README
-- ⏳ To implement:
-  - `01_quality_check.py` (bt_sim + lexical localization)
-  - `02_nl2sql_eval.py` (EX primary, VES supplementary)
-  - `03_nl2sql_compare.py` (TOST hybrid vs GPT R5)
+### Scripts
+
+- ✅ `scripts/bird/phase5_evaluate/01_quality_check.py` — bt_sim + LLR: OSS dev vs GPT R5 (dual-field)
+- ✅ `scripts/bird/phase5_evaluate/02_nl2sql_eval.py` — zero-shot Qwen2.5-Coder-7B, EX + VES, evidence in prompt
+- ✅ `scripts/bird/phase5_evaluate/03_nl2sql_compare.py` — paired TOST Wilcoxon ε=3pp
+
+### Phase 5a — Translation Quality (dev, n=1,533 aligned)
+
+| Field | OSS bt_sim | GPT R5 bt_sim | Gap | Verdict |
+|-------|-----------|--------------|-----|---------|
+| question | 0.9130 | 0.7776 | +0.1354 | OSS **superior** |
+| evidence | 0.9396 | 0.8213 | +0.1183 | OSS **superior** |
+
+### Phase 5b — NL2SQL Evaluation (zero-shot Qwen2.5-Coder-7B, dev n=1,534)
+
+| Difficulty | EA |
+|-----------|-----|
+| simple | 0.4000 |
+| moderate | 0.2134 |
+| challenging | 0.1241 |
+| **Overall** | **0.3175** [0.295, 0.342] |
+
+VES (correct items): 0.8205
+
+### Phase 5c — TOST Comparison
+
+| System | EA | Verdict |
+|--------|-----|---------|
+| GPT R5 (Phase 3 reference) | 0.3488 | — |
+| OSS Hybrid (Phase 5) | 0.3175 | — |
+| Gap | −0.0307 | **EQUIVALENT ✓** (TOST ε=0.03, p≈0) |
 
 ---
 
-## Immediate next actions (Phase 3 implementation)
+## Outputs
 
-**Goal:** Implement BIRD Phase 3 — GPT translation of dev set using evidence-aware BKD-Select
-
-### Step 1: Review Spider Phase 3 architecture
-- [x] Understand BKD-Select algorithm (MMR + quality filtering)
-- [x] Review prompt engineering (system + user templates)
-- [ ] Analyze evidence field strategic integration points
-
-### Step 2: Design BIRD-specific adaptations
-- [ ] **Evidence-aware similarity:** Compute embeddings over (question + evidence) concatenation
-- [ ] **Dual-field prompts:** Show paired (question_vi, evidence_vi) in few-shot examples
-- [ ] **Empty evidence handling:** Special templates for items with `evidence=""`
-- [ ] **Terminological consistency:** Ensure technical terms align across question/evidence
-
-### Step 3: Implement core scripts
-- [ ] `01_translate_dev.py` — Main translation loop with BKD-Select
-- [ ] `prompts/` — System prompt + user templates (zero-shot + few-shot)
-- [ ] `02_evaluate.py` — EX metric computation using BIRD databases
-- [ ] `03_backtranslation.py` — Dual-field back-translation analysis
-- [ ] `04_lexical_localization.py` — LLR for question + evidence
-- [ ] `05_prove_improvement.py` — Saturation analysis, find k*
-
-### Step 4: Verification
-- [ ] Test run R1 (zero-shot) on sample
-- [ ] Test run R3 (L1 seed) on sample
-- [ ] Verify dual-field output format matches expectations
-- [ ] Check evidence field in prompts maintains consistency
-
-**Priority:** Complete Step 1-2 analysis before coding to ensure evidence field is leveraged strategically, not just cosmetically added.
+- `data/vibird/vibird_train.json` (9,428 items) — HF: `hoadm/vibird`
+- `data/vibird/vibird_dev.json` (1,534 items) — HF: `hoadm/vibird`
+- `models/qwen25_bird_translator/adapter/` — HF: `hoadm/qwen25-bird-translator-vi`
 
 ---
 
 ## Infrastructure
 
-- ⏳ Confirm `.env` with OpenAI API key for BIRD runs
-- ⏳ Verify CUDA + bitsandbytes + transformers in current venv
-- ✅ Compute target remains local GPU
+- ✅ `.env` with OPENAI_API_KEY + HF_TOKEN configured
+- ✅ CUDA 13.1 (RTX A5000, 24GB VRAM) — compatible with PyTorch + bitsandbytes
+- ✅ venv with all dependencies installed

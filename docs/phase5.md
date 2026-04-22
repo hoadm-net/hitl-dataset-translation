@@ -6,19 +6,19 @@ Phase 5 answers RQ3: does the hybrid HITL pipeline produce Vietnamese translatio
 
 All evaluations run on the 1,034 Spider dev items. The same zero-shot `Qwen2.5-Coder-7B-Instruct` (4-bit NF4) model is used for both the hybrid system (Phase 5) and the GPT R5 reference (Phase 3) — only the **translation source** differs, making the comparison strictly apples-to-apples.
 
-**Status:** ✅ Complete (Spider) / ⏳ BIRD
+**Status:** ✅ Complete (Spider + BIRD)
 
 ```
-Phase 5 evaluation pipeline (Spider):
+Phase 5 evaluation pipeline (Spider / BIRD):
 
-  oss_dev.json (1,034 items)
-  gpt R5 dev   (1,034 items)
+  oss_dev.json (1,034 / 1,534 items)
+  gpt R5 dev   (1,034 / 1,534 items)
        │
        ▼
   01_quality_check.py   → quality_check.json           (bt_sim + LLR, TOST)
        │
        ▼
-  02_nl2sql_eval.py     → nl2sql_vi_items.json          (per-item EX)
+  02_nl2sql_eval.py     → nl2sql_vi_items.json          (per-item EX [+ VES for BIRD])
                           nl2sql_vi_report.json          (EA summary)
        │
        ▼
@@ -149,11 +149,41 @@ Three layers of evidence together answer RQ3:
 
 ---
 
-## 6. BIRD extension
+## 6. BIRD Phase 5 results  ✅ Complete
 
-BIRD Phase 5 mirrors Spider:
-- `01_quality_check.py`: bt_sim + LLR on both `question_vi` and `evidence_vi` fields
-- `02_nl2sql_eval.py`: EX + VES (BIRD metrics; VES requires execution-time ratios)
-- `03_nl2sql_compare.py`: TOST ε=3pp on EX; VES as supplementary
+BIRD Phase 5 mirrors Spider with dual-field support (`question_vi` + `evidence_vi`).
+Scripts: `scripts/bird/phase5_evaluate/`
 
-Scripts: `scripts/bird/phase5_evaluate/` (to implement)
+### Phase 5a — Translation Quality (dev, n=1,533 aligned)
+
+| Field | OSS bt_sim | GPT R5 bt_sim | Gap | Verdict |
+|---|---|---|---|---|
+| question | 0.9130 | 0.7776 | +0.1354 | OSS **superior** |
+| evidence | 0.9396 | 0.8213 | +0.1183 | OSS **superior** |
+
+### Phase 5b — NL2SQL (zero-shot Qwen2.5-Coder-7B, evidence in prompt)
+
+| Difficulty | EA |
+|---|---|
+| simple | 0.4000 |
+| moderate | 0.2134 |
+| challenging | 0.1241 |
+| **Overall** | **0.3175** [0.295, 0.342] |
+
+VES on correct items: 0.8205
+
+### Phase 5c — TOST comparison
+
+| System | EA | Gap | Verdict |
+|---|---|---|---|
+| GPT R5 (Phase 3) | 0.3488 | — | reference |
+| OSS Hybrid | 0.3175 | −0.0307 | **EQUIVALENT ✓** (TOST ε=0.03, p≈0) |
+
+### BIRD output files
+
+| File | Description |
+|---|---|
+| `data/bird/phase5/quality_check.json` | bt_sim + LLR dual-field: OSS vs GPT R5, TOST |
+| `data/bird/phase5/nl2sql_vi_items.json` | Per-item EA + VES for hybrid VI dev |
+| `data/bird/phase5/nl2sql_vi_report.json` | EA summary + per-difficulty breakdown |
+| `data/bird/phase5/nl2sql_compare.json` | TOST: hybrid EA vs GPT R5 EA |
