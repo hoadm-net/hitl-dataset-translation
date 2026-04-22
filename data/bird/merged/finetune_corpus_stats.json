@@ -1,0 +1,23 @@
+{
+  "total": 3772,
+  "by_phase": {
+    "4-gpt": 2357,
+    "2-human": 1415
+  },
+  "by_class": {
+    "AGG_ONLY": 354,
+    "JOIN": 2078,
+    "JOIN_ORDER": 339,
+    "GROUP_BY": 271,
+    "SELECT_WHERE": 270,
+    "ORDER_LIMIT": 101,
+    "GROUP_HAVING": 38,
+    "NESTED": 303,
+    "SIMPLE": 2,
+    "SET_OP": 16
+  },
+  "id_overlap": 0,
+  "mean_similarity": 0.951,
+  "flagged": 0,
+  "n_empty_evidence": 220
+}
