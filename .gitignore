@@ -47,3 +47,9 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+data/bird/oss/*_ckpt.json
+data/spider/oss/*_ckpt.json
+data/bird/dev/__MACOSX/
+data/bird/dev/dev_20240627/
+/tmp/spider_data.zip
+data/spider/database/
