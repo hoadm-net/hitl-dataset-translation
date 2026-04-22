@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -71,8 +72,8 @@ QWEN_MODEL       = "Qwen/Qwen2.5-Coder-7B-Instruct"
 FLOAT_TOL        = 1e-3
 EXEC_TIMEOUT     = 30
 EQUIV_MARGIN     = 0.03
-BATCH_SIZE       = 8
-SQL_WORKERS      = 16
+DEFAULT_BATCH_SIZE = int(os.getenv("EA_BATCH_SIZE", "16"))
+DEFAULT_SQL_WORKERS = int(os.getenv("EA_SQL_WORKERS", "16"))
 
 # ── Schema formatter ───────────────────────────────────────────────────────
 
@@ -276,6 +277,8 @@ def evaluate_rounds(
     rounds: list[int | str],
     en_baseline: bool = False,
     force: bool = False,
+    batch_size: int = DEFAULT_BATCH_SIZE,
+    sql_workers: int = DEFAULT_SQL_WORKERS,
 ) -> None:
     """Run EX evaluation on specified rounds + optionally English baseline."""
     schemas = _load_schemas(TABLES_JSON)
@@ -299,8 +302,12 @@ def evaluate_rounds(
     }
     print(f"[eval] Dev set: {len(dev_items)} items")
 
+    batch_size = max(1, int(batch_size))
+    sql_workers = max(1, int(sql_workers))
+
     # Load Qwen
     tokenizer, model = _load_qwen()
+    print(f"[eval] Runtime config: batch_size={batch_size}, sql_workers={sql_workers}")
 
     all_results = []
 
@@ -321,7 +328,7 @@ def evaluate_rounds(
                 batch_inputs.append((input_text, schema))
                 item_order.append(item_id)
 
-                if len(batch_inputs) >= BATCH_SIZE:
+                if len(batch_inputs) >= batch_size:
                     preds = _generate_sql_batch(tokenizer, model, batch_inputs)
                     for iid, pred in zip(item_order, preds):
                         tasks_en.append({
@@ -345,7 +352,7 @@ def evaluate_rounds(
                         "db_path": db_dir / f"{dev_items[iid]['db_id']}" / f"{dev_items[iid]['db_id']}.sqlite",
                     })
 
-            with ThreadPoolExecutor(max_workers=SQL_WORKERS) as pool:
+            with ThreadPoolExecutor(max_workers=sql_workers) as pool:
                 results_en = list(tqdm(
                     pool.map(_exec_item, tasks_en),
                     total=len(tasks_en), desc="exec_en"
@@ -389,7 +396,7 @@ def evaluate_rounds(
             batch_inputs.append((input_text, schema))
             item_order.append(item_id)
 
-            if len(batch_inputs) >= BATCH_SIZE:
+            if len(batch_inputs) >= batch_size:
                 preds = _generate_sql_batch(tokenizer, model, batch_inputs)
                 for iid, pred in zip(item_order, preds):
                     tasks_vi.append({
@@ -413,7 +420,7 @@ def evaluate_rounds(
                     "db_path": db_dir / f"{dev_items[iid]['db_id']}" / f"{dev_items[iid]['db_id']}.sqlite",
                 })
 
-        with ThreadPoolExecutor(max_workers=SQL_WORKERS) as pool:
+        with ThreadPoolExecutor(max_workers=sql_workers) as pool:
             results_vi = list(tqdm(
                 pool.map(_exec_item, tasks_vi),
                 total=len(tasks_vi), desc=f"exec_r{k}"
@@ -487,7 +494,10 @@ def evaluate_rounds(
                     matched_rk.append(id_to_rk[iid])
             
             if len(matched_r1) > 10:
-                diff = np.array(matched_rk) - np.array(matched_r1)
+                # Convert bool labels to numeric before arithmetic for Wilcoxon.
+                rk_arr = np.array(matched_rk, dtype=np.int32)
+                r1_arr = np.array(matched_r1, dtype=np.int32)
+                diff = rk_arr - r1_arr
                 stat, pval = wilcoxon(diff, alternative='two-sided')
                 tests[rnd] = {
                     "n_matched": len(matched_r1),
@@ -521,12 +531,22 @@ def main():
         "--force", action="store_true",
         help="Overwrite cached ea_items_*.json files",
     )
+    parser.add_argument(
+        "--batch-size", type=int, default=DEFAULT_BATCH_SIZE,
+        help=f"Generation batch size (default: {DEFAULT_BATCH_SIZE}, or EA_BATCH_SIZE env)",
+    )
+    parser.add_argument(
+        "--sql-workers", type=int, default=DEFAULT_SQL_WORKERS,
+        help=f"Parallel SQL workers (default: {DEFAULT_SQL_WORKERS}, or EA_SQL_WORKERS env)",
+    )
     args = parser.parse_args()
 
     evaluate_rounds(
         rounds=args.rounds,
         en_baseline=args.en_baseline,
         force=args.force,
+        batch_size=args.batch_size,
+        sql_workers=args.sql_workers,
     )
 
 

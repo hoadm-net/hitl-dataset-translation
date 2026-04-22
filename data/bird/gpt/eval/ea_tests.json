@@ -1,0 +1,38 @@
+{
+  "r2": {
+    "n_matched": 1534,
+    "mean_diff": 0.0033,
+    "wilcoxon_stat": 6478.0,
+    "p_value": 0.6953314519715932
+  },
+  "r3": {
+    "n_matched": 1534,
+    "mean_diff": -0.0085,
+    "wilcoxon_stat": 6468.0,
+    "p_value": 0.31442990410120764
+  },
+  "r4": {
+    "n_matched": 1534,
+    "mean_diff": -0.0007,
+    "wilcoxon_stat": 6006.0,
+    "p_value": 0.9359812146459984
+  },
+  "r5": {
+    "n_matched": 1534,
+    "mean_diff": -0.0059,
+    "wilcoxon_stat": 6966.0,
+    "p_value": 0.491297124215893
+  },
+  "r6": {
+    "n_matched": 1534,
+    "mean_diff": -0.0196,
+    "wilcoxon_stat": 4945.5,
+    "p_value": 0.016309171877754974
+  },
+  "r7": {
+    "n_matched": 1534,
+    "mean_diff": -0.0046,
+    "wilcoxon_stat": 5925.0,
+    "p_value": 0.5763932240188653
+  }
+}

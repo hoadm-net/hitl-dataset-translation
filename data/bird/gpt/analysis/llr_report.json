@@ -1,0 +1,202 @@
+{
+  "1": {
+    "n": 1534,
+    "llr_question": {
+      "mean": 0.9461,
+      "median": 1.0,
+      "std": 0.2055
+    },
+    "llr_evidence": {
+      "mean": 0.6693,
+      "median": 1.0,
+      "std": 0.4548
+    },
+    "llr_combined": {
+      "mean": 0.8077,
+      "median": 1.0,
+      "std": 0.262
+    }
+  },
+  "3": {
+    "n": 1534,
+    "llr_question": {
+      "mean": 0.9441,
+      "median": 1.0,
+      "std": 0.2098
+    },
+    "llr_evidence": {
+      "mean": 0.7068,
+      "median": 1.0,
+      "std": 0.4331
+    },
+    "llr_combined": {
+      "mean": 0.8255,
+      "median": 1.0,
+      "std": 0.2545
+    }
+  },
+  "4": {
+    "n": 1534,
+    "llr_question": {
+      "mean": 0.9466,
+      "median": 1.0,
+      "std": 0.2054
+    },
+    "llr_evidence": {
+      "mean": 0.7038,
+      "median": 1.0,
+      "std": 0.4331
+    },
+    "llr_combined": {
+      "mean": 0.8252,
+      "median": 1.0,
+      "std": 0.2542
+    }
+  },
+  "5": {
+    "n": 1534,
+    "llr_question": {
+      "mean": 0.9394,
+      "median": 1.0,
+      "std": 0.2215
+    },
+    "llr_evidence": {
+      "mean": 0.6887,
+      "median": 1.0,
+      "std": 0.4414
+    },
+    "llr_combined": {
+      "mean": 0.814,
+      "median": 1.0,
+      "std": 0.2677
+    }
+  },
+  "6": {
+    "n": 1534,
+    "llr_question": {
+      "mean": 0.942,
+      "median": 1.0,
+      "std": 0.217
+    },
+    "llr_evidence": {
+      "mean": 0.6864,
+      "median": 1.0,
+      "std": 0.4443
+    },
+    "llr_combined": {
+      "mean": 0.8142,
+      "median": 1.0,
+      "std": 0.2614
+    }
+  },
+  "7": {
+    "n": 1534,
+    "llr_question": {
+      "mean": 0.9338,
+      "median": 1.0,
+      "std": 0.2291
+    },
+    "llr_evidence": {
+      "mean": 0.6824,
+      "median": 1.0,
+      "std": 0.4487
+    },
+    "llr_combined": {
+      "mean": 0.8081,
+      "median": 1.0,
+      "std": 0.2703
+    }
+  },
+  "statistical_tests": {
+    "r1_vs_r3": {
+      "n_matched": 1534,
+      "question": {
+        "mean_diff": -0.002,
+        "wilcoxon_stat": 2704.0,
+        "p_value": 0.7971177081343435
+      },
+      "evidence": {
+        "mean_diff": 0.0376,
+        "wilcoxon_stat": 8363.5,
+        "p_value": 4.901676574259067e-06
+      },
+      "combined": {
+        "mean_diff": 0.0178,
+        "wilcoxon_stat": 18024.0,
+        "p_value": 0.0004269742886026049
+      }
+    },
+    "r1_vs_r4": {
+      "n_matched": 1534,
+      "question": {
+        "mean_diff": 0.0005,
+        "wilcoxon_stat": 2138.0,
+        "p_value": 0.8527128880544439
+      },
+      "evidence": {
+        "mean_diff": 0.0346,
+        "wilcoxon_stat": 10368.0,
+        "p_value": 9.040397901608774e-05
+      },
+      "combined": {
+        "mean_diff": 0.0175,
+        "wilcoxon_stat": 17345.0,
+        "p_value": 0.00027853768584334526
+      }
+    },
+    "r1_vs_r5": {
+      "n_matched": 1534,
+      "question": {
+        "mean_diff": -0.0068,
+        "wilcoxon_stat": 1614.5,
+        "p_value": 0.194504506265625
+      },
+      "evidence": {
+        "mean_diff": 0.0194,
+        "wilcoxon_stat": 9831.0,
+        "p_value": 0.020552988602309023
+      },
+      "combined": {
+        "mean_diff": 0.0063,
+        "wilcoxon_stat": 18149.5,
+        "p_value": 0.15009931230722182
+      }
+    },
+    "r1_vs_r6": {
+      "n_matched": 1534,
+      "question": {
+        "mean_diff": -0.0041,
+        "wilcoxon_stat": 1807.0,
+        "p_value": 0.4122252035334941
+      },
+      "evidence": {
+        "mean_diff": 0.0171,
+        "wilcoxon_stat": 8474.5,
+        "p_value": 0.02146326987391924
+      },
+      "combined": {
+        "mean_diff": 0.0065,
+        "wilcoxon_stat": 16727.0,
+        "p_value": 0.1220438225737569
+      }
+    },
+    "r1_vs_r7": {
+      "n_matched": 1534,
+      "question": {
+        "mean_diff": -0.0123,
+        "wilcoxon_stat": 1693.5,
+        "p_value": 0.024663700483780013
+      },
+      "evidence": {
+        "mean_diff": 0.0132,
+        "wilcoxon_stat": 8451.5,
+        "p_value": 0.05778232931492803
+      },
+      "combined": {
+        "mean_diff": 0.0004,
+        "wilcoxon_stat": 18669.0,
+        "p_value": 0.7314448250904964
+      }
+    }
+  }
+}

@@ -28,7 +28,7 @@ Reference checkpoints:
 - ✅ Research use approved (e5_sim: 0.9096, bt_e5_sim: 0.9292)
 - ✅ Nested VI subsets L1-L5 derived
 - ✅ Pushed to GitHub (commit 3cae2a4)
-- ⏳ Ready for Phase 3 — GPT translation implementation
+- ✅ **Phase 3 COMPLETE** — R1-R7 translation + EX/LLR/backtranslation analysis complete
 
 ---
 
@@ -92,9 +92,9 @@ Reference checkpoints:
 
 ---
 
-## Phase 3 — GPT Translation (BIRD dev)  ✅ IMPLEMENTED
+## Phase 3 — GPT Translation (BIRD dev)  ✅ COMPLETE
 
-**Status:** All scripts implemented with evidence-aware BKD-Select, ready for execution
+**Status:** Scripts implemented and fully executed on dev (R1-R7)
 
 ### Implemented Scripts
 
@@ -113,17 +113,45 @@ Reference checkpoints:
 - ✅ Empty evidence handling: 149 items (6.3%) handled gracefully
 - ✅ Documentation: `docs/bird_phase3_evidence_strategy.md`
 
-### Planned Execution
+### Execution Outcomes (Final)
 
-- ⏳ Smoke test: R1 (n=10) → validate pipeline
-- ⏳ Full rounds:
-  - R1 zero-shot
-  - R2 GPT-control (GPT-translated L1)
-  - R3..R7 with human `L1..L5_greedy_vi`
-- ⏳ Expected outputs:
+- ✅ Smoke test completed (R1, n=10)
+- ✅ Full rounds completed: R1-R7 (1,534 / 1,534 each)
+- ✅ Outputs generated:
   - `data/bird/gpt/dev_rounds/round_{1..7}/translations.json`
-  - `data/bird/gpt/eval/ea_summary.json`
-  - `data/bird/gpt/analysis/` (backtrans, llr, hypothesis reports)
+  - `data/bird/gpt/eval/ea_items_en.json`, `ea_items_r1..r7.json`, `ea_summary.json`
+  - `data/bird/gpt/analysis/backtrans_report.json`, `llr_report.json`, `hypothesis_report.json`
+
+### Phase 3 Final Metrics (Dev)
+
+- ✅ bt_e5_sim (combined):
+  - R1: 0.9082
+  - R3: 0.9271
+  - R4: 0.9279 (best)
+  - R5: 0.9248
+  - R6: 0.9233
+  - R7: 0.9247
+- ✅ LLR (combined):
+  - R1: 0.8077
+  - R3: 0.8255 (best)
+  - R4: 0.8252
+  - R5: 0.8140
+  - R6: 0.8142
+  - R7: 0.8081
+- ✅ EA:
+  - EN baseline: 0.3683
+  - R1: 0.3546
+  - R2: 0.3579 (best VI round)
+  - R3: 0.3462
+  - R4: 0.3540
+  - R5: 0.3488
+  - R6: 0.3351
+  - R7: 0.3501
+
+### Benchmark policy note
+
+- ✅ BIRD test set is not publicly released for local scoring.
+- ✅ Phase 3 conclusions are based on public dev split only.
 
 ---
 

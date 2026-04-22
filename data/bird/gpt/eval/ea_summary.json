@@ -1,0 +1,98 @@
+{
+  "en": {
+    "ea": 0.3683,
+    "n": 1534,
+    "by_sql_class": {
+      "": 0.3683
+    },
+    "by_difficulty": {
+      "simple": 0.4595,
+      "moderate": 0.2392,
+      "challenging": 0.2
+    }
+  },
+  "r1": {
+    "ea": 0.3546,
+    "n": 1534,
+    "by_sql_class": {
+      "": 0.3546
+    },
+    "by_difficulty": {
+      "simple": 0.4292,
+      "moderate": 0.2608,
+      "challenging": 0.1793
+    }
+  },
+  "r2": {
+    "ea": 0.3579,
+    "n": 1534,
+    "by_sql_class": {
+      "": 0.3579
+    },
+    "by_difficulty": {
+      "simple": 0.4368,
+      "moderate": 0.2586,
+      "challenging": 0.1724
+    }
+  },
+  "r3": {
+    "ea": 0.3462,
+    "n": 1534,
+    "by_sql_class": {
+      "": 0.3462
+    },
+    "by_difficulty": {
+      "simple": 0.4238,
+      "moderate": 0.25,
+      "challenging": 0.1586
+    }
+  },
+  "r4": {
+    "ea": 0.354,
+    "n": 1534,
+    "by_sql_class": {
+      "": 0.354
+    },
+    "by_difficulty": {
+      "simple": 0.4368,
+      "moderate": 0.25,
+      "challenging": 0.1586
+    }
+  },
+  "r5": {
+    "ea": 0.3488,
+    "n": 1534,
+    "by_sql_class": {
+      "": 0.3488
+    },
+    "by_difficulty": {
+      "simple": 0.4292,
+      "moderate": 0.2414,
+      "challenging": 0.1793
+    }
+  },
+  "r6": {
+    "ea": 0.3351,
+    "n": 1534,
+    "by_sql_class": {
+      "": 0.3351
+    },
+    "by_difficulty": {
+      "simple": 0.4119,
+      "moderate": 0.2349,
+      "challenging": 0.1655
+    }
+  },
+  "r7": {
+    "ea": 0.3501,
+    "n": 1534,
+    "by_sql_class": {
+      "": 0.3501
+    },
+    "by_difficulty": {
+      "simple": 0.4292,
+      "moderate": 0.2435,
+      "challenging": 0.1862
+    }
+  }
+}

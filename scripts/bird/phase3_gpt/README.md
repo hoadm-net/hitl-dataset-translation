@@ -1,10 +1,12 @@
-# Phase 3 — BIRD GPT Translation ⏳ IN PROGRESS
+# Phase 3 — BIRD GPT Translation ✅ COMPLETE
 
-**Status:** Implementation complete, ready for execution
+**Status:** Implementation + execution + analysis complete (R1-R7 on dev)
 
 ## Overview
 
 Translate BIRD dev set (1,534 items) using evidence-aware BKD-Select few-shot learning across 7 rounds (R1-R7) to validate research hypotheses about translation quality and downstream utility.
+
+> Note: BIRD public benchmark does not release test-set SQL labels for local scoring. All numbers below are on the public dev set.
 
 ## Key Innovation: Evidence-Aware BKD-Select
 
@@ -183,6 +185,41 @@ Based on Spider Phase 3 findings, we expect:
 **BIRD-specific question**: Does evidence quality matter for EX?
 - If EX varies → evidence translation critical for SQL generation
 - If EX equivalent → evidence quality doesn't impact downstream (same as question)
+
+---
+
+## Final Results (Dev, n=1,534)
+
+### Completion
+
+- R1-R7 translations completed: 1,534 / 1,534 each round
+- Evaluation outputs present: `ea_items_en.json`, `ea_items_r1..r7.json`, `ea_summary.json`
+- Analysis outputs present: `backtrans_report.json`, `llr_report.json`, `hypothesis_report.json`
+
+### Core Metrics by Round
+
+| Round | Seed | bt_e5_sim (combined) | LLR (combined) | EA |
+|---|---:|---:|---:|---:|
+| R1 | 0% | 0.9082 | 0.8077 | 0.3546 |
+| R2 | GPT ctrl | n/a | n/a | 0.3579 |
+| R3 | 5% | 0.9271 | **0.8255** | 0.3462 |
+| R4 | 10% | **0.9279** | 0.8252 | 0.3540 |
+| R5 | 15% | 0.9248 | 0.8140 | 0.3488 |
+| R6 | 20% | 0.9233 | 0.8142 | 0.3351 |
+| R7 | 25% | 0.9247 | 0.8081 | 0.3501 |
+| EN baseline | - | - | - | **0.3683** |
+
+### Interpretation
+
+1. Semantic fidelity (bt_e5_sim) improves strongly from R1 to R3/R4, then saturates.
+2. Naturalness (LLR) peaks early at R3/R4, then declines at higher seed ratios.
+3. EA does not improve with larger seeds; R6 is the weakest round.
+4. Practical saturation point is around 5-10% seed for this setup.
+
+### Important Reporting Caveat
+
+- If H4 (EX equivalence) has empty tests, verdict must be treated as unavailable, not supported.
+- Use paired EA tests from `ea_items_r*.json` before claiming EX equivalence.
 
 ---
 

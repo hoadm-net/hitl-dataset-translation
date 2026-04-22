@@ -38,6 +38,7 @@ models/
 # Results and outputs
 results/
 logs/
+*.npz
 
 # OS
 .DS_Store

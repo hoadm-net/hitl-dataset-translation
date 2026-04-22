@@ -40,7 +40,7 @@ from scipy import stats
 # ── Paths ──────────────────────────────────────────────────────────────────
 ROOT = Path(__file__).parent.parent.parent.parent
 ANALYSIS_DIR = ROOT / "data/bird/gpt/analysis"
-EVAL_DIR = ANALYSIS_DIR
+EVAL_DIR = ROOT / "data/bird/gpt/eval"
 
 EQUIV_MARGIN = 0.03  # TOST equivalence margin (3 percentage points)
 ROUNDS = [1, 3, 4, 5, 6, 7]
@@ -113,7 +113,7 @@ def tost_equivalence(x, y, margin=EQUIV_MARGIN):
     p_upper = stats.t.cdf(t_upper, df=n-1)
     p_lower = 1 - stats.t.cdf(t_lower, df=n-1)
     
-    equivalent = (p_upper < 0.05) and (p_lower < 0.05)
+    equivalent = bool((p_upper < 0.05) and (p_lower < 0.05))
     p_tost = max(p_upper, p_lower)
     
     return equivalent, float(p_tost)
@@ -286,7 +286,10 @@ def main():
     report["h4_ex_equivalence"] = {
         "hypothesis": "All rounds are equivalent for downstream EX within ±3 p.p.",
         "tests": h4_results,
-        "verdict": "SUPPORTED" if all(r["equivalent"] for r in h4_results.values()) else "PARTIAL",
+        "verdict": (
+            "NOT AVAILABLE" if not h4_results
+            else ("SUPPORTED" if all(r["equivalent"] for r in h4_results.values()) else "PARTIAL")
+        ),
     }
 
     # ── Save report ────────────────────────────────────────────────────────

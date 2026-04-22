@@ -1,0 +1,397 @@
+{
+  "h1_semantic_fidelity": {
+    "hypothesis": "Few-shot improves back-translation similarity over zero-shot",
+    "tests": {
+      "r1_vs_r3": {
+        "question": {
+          "mean_diff": 0.0012,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "evidence": {
+          "mean_diff": 0.0221,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "combined": {
+          "mean_diff": 0.0189,
+          "p_value": 1.0,
+          "significant": false
+        }
+      },
+      "r1_vs_r4": {
+        "question": {
+          "mean_diff": 0.0008,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "evidence": {
+          "mean_diff": 0.0227,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "combined": {
+          "mean_diff": 0.0197,
+          "p_value": 1.0,
+          "significant": false
+        }
+      },
+      "r1_vs_r5": {
+        "question": {
+          "mean_diff": 0.0006,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "evidence": {
+          "mean_diff": 0.0205,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "combined": {
+          "mean_diff": 0.0166,
+          "p_value": 1.0,
+          "significant": false
+        }
+      },
+      "r1_vs_r6": {
+        "question": {
+          "mean_diff": 0.0004,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "evidence": {
+          "mean_diff": 0.019,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "combined": {
+          "mean_diff": 0.0151,
+          "p_value": 1.0,
+          "significant": false
+        }
+      },
+      "r1_vs_r7": {
+        "question": {
+          "mean_diff": 0.0012,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "evidence": {
+          "mean_diff": 0.0192,
+          "p_value": 1.0,
+          "significant": false
+        },
+        "combined": {
+          "mean_diff": 0.0165,
+          "p_value": 1.0,
+          "significant": false
+        }
+      }
+    },
+    "verdict": "NOT SUPPORTED"
+  },
+  "h2_naturalness": {
+    "hypothesis": "Few-shot improves lexical localization over zero-shot",
+    "tests": {
+      "r1_vs_r3": {
+        "question": {
+          "mean_diff": -0.002,
+          "p_value": 0.7971177081343435,
+          "significant": false
+        },
+        "evidence": {
+          "mean_diff": 0.0376,
+          "p_value": 4.901676574259067e-06,
+          "significant": true
+        },
+        "combined": {
+          "mean_diff": 0.0178,
+          "p_value": 0.0004269742886026049,
+          "significant": true
+        }
+      },
+      "r1_vs_r4": {
+        "question": {
+          "mean_diff": 0.0005,
+          "p_value": 0.8527128880544439,
+          "significant": false
+        },
+        "evidence": {
+          "mean_diff": 0.0346,
+          "p_value": 9.040397901608774e-05,
+          "significant": true
+        },
+        "combined": {
+          "mean_diff": 0.0175,
+          "p_value": 0.00027853768584334526,
+          "significant": true
+        }
+      },
+      "r1_vs_r5": {
+        "question": {
+          "mean_diff": -0.0068,
+          "p_value": 0.194504506265625,
+          "significant": false
+        },
+        "evidence": {
+          "mean_diff": 0.0194,
+          "p_value": 0.020552988602309023,
+          "significant": true
+        },
+        "combined": {
+          "mean_diff": 0.0063,
+          "p_value": 0.15009931230722182,
+          "significant": false
+        }
+      },
+      "r1_vs_r6": {
+        "question": {
+          "mean_diff": -0.0041,
+          "p_value": 0.4122252035334941,
+          "significant": false
+        },
+        "evidence": {
+          "mean_diff": 0.0171,
+          "p_value": 0.02146326987391924,
+          "significant": true
+        },
+        "combined": {
+          "mean_diff": 0.0065,
+          "p_value": 0.1220438225737569,
+          "significant": false
+        }
+      },
+      "r1_vs_r7": {
+        "question": {
+          "mean_diff": -0.0123,
+          "p_value": 0.024663700483780013,
+          "significant": true
+        },
+        "evidence": {
+          "mean_diff": 0.0132,
+          "p_value": 0.05778232931492803,
+          "significant": false
+        },
+        "combined": {
+          "mean_diff": 0.0004,
+          "p_value": 0.7314448250904964,
+          "significant": false
+        }
+      }
+    },
+    "verdict": "SUPPORTED"
+  },
+  "h3_saturation": {
+    "hypothesis": "Quality metrics saturate at optimal k*",
+    "saturation_points": {
+      "bt_e5_sim": {
+        "k_star_question": 5,
+        "k_star_evidence": 5,
+        "k_star_combined": 5,
+        "curve_question": [
+          [
+            0,
+            0.9405
+          ],
+          [
+            5,
+            0.9417
+          ],
+          [
+            10,
+            0.9413
+          ],
+          [
+            15,
+            0.9411
+          ],
+          [
+            20,
+            0.9409
+          ],
+          [
+            25,
+            0.9417
+          ]
+        ],
+        "curve_evidence": [
+          [
+            0,
+            0.9311
+          ],
+          [
+            5,
+            0.9532
+          ],
+          [
+            10,
+            0.9538
+          ],
+          [
+            15,
+            0.9516
+          ],
+          [
+            20,
+            0.9501
+          ],
+          [
+            25,
+            0.9503
+          ]
+        ],
+        "curve_combined": [
+          [
+            0,
+            0.9082
+          ],
+          [
+            5,
+            0.9271
+          ],
+          [
+            10,
+            0.9279
+          ],
+          [
+            15,
+            0.9248
+          ],
+          [
+            20,
+            0.9233
+          ],
+          [
+            25,
+            0.9247
+          ]
+        ]
+      },
+      "llr": {
+        "k_star_question": 0,
+        "k_star_evidence": 5,
+        "k_star_combined": 5,
+        "curve_question": [
+          [
+            0,
+            0.9461
+          ],
+          [
+            5,
+            0.9441
+          ],
+          [
+            10,
+            0.9466
+          ],
+          [
+            15,
+            0.9394
+          ],
+          [
+            20,
+            0.942
+          ],
+          [
+            25,
+            0.9338
+          ]
+        ],
+        "curve_evidence": [
+          [
+            0,
+            0.6693
+          ],
+          [
+            5,
+            0.7068
+          ],
+          [
+            10,
+            0.7038
+          ],
+          [
+            15,
+            0.6887
+          ],
+          [
+            20,
+            0.6864
+          ],
+          [
+            25,
+            0.6824
+          ]
+        ],
+        "curve_combined": [
+          [
+            0,
+            0.8077
+          ],
+          [
+            5,
+            0.8255
+          ],
+          [
+            10,
+            0.8252
+          ],
+          [
+            15,
+            0.814
+          ],
+          [
+            20,
+            0.8142
+          ],
+          [
+            25,
+            0.8081
+          ]
+        ]
+      }
+    },
+    "verdict": "ANALYSIS COMPLETE"
+  },
+  "h4_ex_equivalence": {
+    "hypothesis": "All rounds are equivalent for downstream EX within ±3 p.p.",
+    "tests": {
+      "r1_vs_r3": {
+        "n_matched": 1534,
+        "mean_diff": -0.0085,
+        "equivalent": true,
+        "p_tost": 0.0054,
+        "margin": 0.03
+      },
+      "r1_vs_r4": {
+        "n_matched": 1534,
+        "mean_diff": -0.0007,
+        "equivalent": true,
+        "p_tost": 0.0002,
+        "margin": 0.03
+      },
+      "r1_vs_r5": {
+        "n_matched": 1534,
+        "mean_diff": -0.0059,
+        "equivalent": true,
+        "p_tost": 0.0024,
+        "margin": 0.03
+      },
+      "r1_vs_r6": {
+        "n_matched": 1534,
+        "mean_diff": -0.0196,
+        "equivalent": false,
+        "p_tost": 0.0996,
+        "margin": 0.03
+      },
+      "r1_vs_r7": {
+        "n_matched": 1534,
+        "mean_diff": -0.0046,
+        "equivalent": true,
+        "p_tost": 0.0009,
+        "margin": 0.03
+      }
+    },
+    "verdict": "PARTIAL"
+  }
+}
