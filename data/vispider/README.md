@@ -82,14 +82,6 @@ Phase 5 downstream NL2SQL evaluation (zero-shot `Qwen2.5-Coder-7B-Instruct`):
 If you use ViSpider in your work, please cite both this dataset and the original Spider benchmark:
 
 ```bibtex
-@dataset{dinh2026vispider,
-  author    = {Hòa Đinh},
-  title     = {{ViSpider}: Vietnamese Translation of the Spider Text-to-SQL Benchmark},
-  year      = {2026},
-  publisher = {Hugging Face},
-  url       = {https://huggingface.co/datasets/hoadm/vispider}
-}
-
 @inproceedings{yu2018spider,
   title     = {Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task},
   author    = {Yu, Tao and Zhang, Rui and Yang, Kai and Yasunaga, Michihiro and Wang, Dongxu and Li, Zifan and Ma, James and Li, Irene and Yao, Qingning and Roman, Shanelle and Zhang, Zilin and Radev, Dragomir},

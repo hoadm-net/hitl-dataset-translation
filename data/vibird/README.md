@@ -91,14 +91,6 @@ ViBIRD was produced by the HITL (Human-in-the-Loop) pipeline, extended for BIRD'
 If you use ViBIRD in your work, please cite both this dataset and the original BIRD benchmark:
 
 ```bibtex
-@dataset{dinh2026vibird,
-  author    = {Hòa Đinh},
-  title     = {{ViBIRD}: Vietnamese Translation of the BIRD Text-to-SQL Benchmark},
-  year      = {2026},
-  publisher = {Hugging Face},
-  url       = {https://huggingface.co/datasets/hoadm/vibird}
-}
-
 @article{li2024bird,
   title     = {Can LLM Already Serve as a Database Interface? A Big Bench for Large-Scale Database Grounded Text-to-SQLs},
   author    = {Li, Jinyang and Hui, Binyuan and Qu, Ge and Yang, Jiaxi and Li, Binhua and Li, Bowen and Wang, Bailin and Qin, Bowen and Geng, Ruiying and Huo, Nan and others},
