@@ -27,7 +27,7 @@ translation, then fine-tune an open-source model to cover the remaining data.
 | RQ2 | What is the minimum seed ratio to bootstrap quality? |
 | RQ3 | Can a hybrid pipeline (15% human + 25% GPT + 60% OSS) match full-GPT quality at lower cost? |
 
-See [`plan/overview.md`](plan/overview.md) for full design rationale and [`docs/research_questions.md`](docs/research_questions.md) for experimental design and findings.
+See [`docs/overview.md`](docs/overview.md) for full design rationale and [`docs/research_questions.md`](docs/research_questions.md) for experimental design and findings.
 
 ## Pipeline
 
@@ -39,7 +39,7 @@ See [`plan/overview.md`](plan/overview.md) for full design rationale and [`docs/
 | Phase 4 | Fine-tune Qwen2.5-7B-Instruct (LoRA) on hybrid corpus; OSS model translates remaining data |
 | Phase 5 | Downstream NL2SQL evaluation comparing hybrid pipeline against full-GPT baseline |
 
-See [`plan/pipeline.md`](plan/pipeline.md) for full phase-by-phase plan and [`plan/todo.md`](plan/todo.md) for implementation checklist.
+See [`docs/pipeline.md`](docs/pipeline.md) for full phase-by-phase plan.
 
 ## Datasets
 
