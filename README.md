@@ -4,8 +4,7 @@ A Human-in-the-Loop (HITL) pipeline for translating English Text-to-SQL benchmar
 into Vietnamese, using a small human-annotated seed as few-shot context to guide
 LLM-based translation, then fine-tuning an open-source model to reduce API dependency.
 
-Primary datasets: **Spider** (EMNLP 2018) and **BIRD** (NeurIPS 2023).
-Cross-task generalization is validated on **TAT-QA** (ACL 2021).
+Target datasets: **Spider** (EMNLP 2018), **BIRD** (NeurIPS 2023), and **TAT-QA** (ACL 2021, cross-task generalization).
 
 ## Motivation
 
@@ -36,9 +35,9 @@ See [`plan/overview.md`](plan/overview.md) for full design rationale and [`docs/
 |---|---|
 | Phase 1 | Data extraction, SQL taxonomy classification, stratified seed sampling |
 | Phase 2 | Human annotation of the L5 seed via Label Studio |
-| Phase 3 | GPT few-shot translation across increasing seed ratios R1–R7; saturation analysis |
-| Phase 4 | Fine-tune Qwen2.5-7B-Instruct (LoRA) on hybrid corpus; OSS translates remaining data |
-| Phase 5 | Downstream NL2SQL evaluation comparing hybrid pipeline vs full-GPT baseline |
+| Phase 3 | GPT few-shot translation across increasing seed ratios; saturation analysis to identify optimal seed size |
+| Phase 4 | Fine-tune Qwen2.5-7B-Instruct (LoRA) on hybrid corpus; OSS model translates remaining data |
+| Phase 5 | Downstream NL2SQL evaluation comparing hybrid pipeline against full-GPT baseline |
 
 See [`plan/pipeline.md`](plan/pipeline.md) for full phase-by-phase plan and [`plan/todo.md`](plan/todo.md) for implementation checklist.
 
@@ -48,7 +47,7 @@ See [`plan/pipeline.md`](plan/pipeline.md) for full phase-by-phase plan and [`pl
 |---|---|---|
 | [Spider](https://yale-lily.github.io/spider) | Yu et al., EMNLP 2018 | Primary benchmark (question only) → [hoadm/vispider](https://huggingface.co/datasets/hoadm/vispider) |
 | [BIRD](https://bird-bench.github.io/) | Li et al., NeurIPS 2023 | Replication benchmark (question + evidence dual-field) → [hoadm/vibird](https://huggingface.co/datasets/hoadm/vibird) |
-| [TAT-QA](https://github.com/NExTCrawl/TAT-QA) | Zhu et al., ACL 2021 | Cross-task generalization (question only, table/paragraph kept in English) |
+| [TAT-QA](https://github.com/NExTCrawl/TAT-QA) | Zhu et al., ACL 2021 | Cross-task generalization (question only; table and paragraphs kept in English) |
 
 See [`docs/spider.md`](docs/spider.md) and [`docs/bird.md`](docs/bird.md) for full dataset documentation.
 
