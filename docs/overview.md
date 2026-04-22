@@ -73,8 +73,8 @@ Cost-optimal pipeline: annotate 15% (L3, 1,299 items) → GPT translates 25% (2,
 
 L5_vi \ L3_vi (866 items, human gold) serves as held-out validation — not used in fine-tune.
 
-### D6 — Downstream NL2SQL eval: Qwen2.5-Coder-7B-Instruct zero-shot (Spider only)
-Phase 5 uses **zero-shot** Qwen2.5-Coder-7B-Instruct (4-bit NF4) as NL2SQL judge — identical setup to Phase 3 — so both runs are directly comparable:
+### D6 — Downstream NL2SQL eval: Qwen2.5-Coder-7B-Instruct zero-shot
+Phase 5 uses **zero-shot** Qwen2.5-Coder-7B-Instruct (4-bit NF4) as NL2SQL judge — identical setup to Phase 3 — so both runs are directly comparable (Spider numbers below; BIRD follows the same design):
 - Run A (hybrid): zero-shot on OSS-translated dev (L3+GPT25+OSS) → EX=0.7050
 - Run B (GPT R5): zero-shot on Phase 3 GPT-only dev (already in ea_items.json) → EX=0.7427
 - TOST ε=0.03: gap=−3.77pp, p≈0 → **EQUIVALENT ✓** → cost claim validated

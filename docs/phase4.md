@@ -9,7 +9,7 @@ Phase 4 extends the translation corpus to 100% of the training set using a two-s
 3. **OSS translator covers the remaining 60%** of training and the full dev set.
 4. **Quality evaluation** on held-out gold (L5 \ L3) validates that OSS translations are equivalent to human gold.
 
-**Status:** ✅ Complete (Spider) / ⏳ BIRD
+**Status:** ✅ Complete (Spider + BIRD)
 
 ---
 
@@ -209,5 +209,6 @@ Spider results (n=866): bt_sim OSS=0.9089 vs gold=0.9009 (+0.0080), TOST ε=0.01
 
 BIRD Phase 4 mirrors Spider with one addition: both `question` and `evidence` are translated together in the same model call. The prompt includes `Evidence: {evidence_en}` in the input and expects `Evidence (VI): {evidence_vi}` in the output.
 
-Scripts: `scripts/bird/phase4_finetune/` (to implement)  
-Model: `models/qwen25_bird_translator/` (separate from Spider model)
+Scripts: `scripts/bird/phase4_finetune/` — fully implemented and executed.  
+Model: `models/qwen25_bird_translator/` — HF Hub: `hoadm/qwen25-bird-translator-vi`.  
+See [`docs/bird_results.md`](bird_results.md) §4 for BIRD Phase 4 results (held-out gold TOST, both fields EQUIVALENT ✓).

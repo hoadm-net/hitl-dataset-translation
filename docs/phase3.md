@@ -4,7 +4,7 @@
 
 Phase 3 translates the **held-out dev set** (1,034 items) at each of 7 rounds using GPT-5.4-nano. Each round uses a different seed pool size as few-shot context, producing the evidence for Research Questions 1 and 2 (RQ1/RQ2).
 
-**Status:** ✅ Complete (Spider) / ⏳ Pending (BIRD)
+**Status:** ✅ Complete (Spider + BIRD)
 
 ---
 
@@ -341,7 +341,7 @@ To justify using GPT few-shot translation to extend the training corpus in Phase
 | `data/spider/gpt/analysis/llr_summary.txt` | Human-readable LLR summary |
 | `data/spider/gpt/eval/ec_summary.json` | Execution consistency (supplementary stability check only) |
 
-See [docs/phase3_spider_results.md](phase3_spider_results.md) for annotated translation examples illustrating human seed effects.
+See [`docs/spider_results.md`](spider_results.md) §3.5 for annotated translation examples illustrating human seed effects.
 
 ---
 
@@ -352,4 +352,4 @@ BIRD Phase 3 follows the same pipeline with two differences:
 1. The prompt `example_block.txt` adds `Evidence` and `Evidence (VI)` fields alongside the question–SQL pair.
 2. Both `question` and `evidence` are jointly embedded (concatenated) for BKD similarity computation.
 
-Script: `scripts/bird/phase3_gpt/01_translate_dev.py` (to be implemented).
+Scripts: `scripts/bird/phase3_gpt/` — fully implemented and executed (R1–R7). See [`docs/bird_results.md`](bird_results.md) §3 for BIRD Phase 3 results.

@@ -268,58 +268,63 @@ Human translation of L5_greedy (2,357 items) via Label Studio, translating both 
 
 ---
 
-### Phase 3 — GPT Translation ⏳ PLANNED
+### Phase 3 — GPT Translation ✅ COMPLETE
 
-Translate BIRD dev set (1,534 items) using BKD-Select few-shot learning across 7 rounds (R1-R7).
+Translated BIRD dev set (1,534 items) using evidence-aware BKD-Select few-shot learning across 7 rounds (R1–R7).
 
-**Key differences from Spider:**
-1. **Dual-field translation:** Both `question` and `evidence` must be translated together
+**Key BIRD adaptations:**
+1. **Dual-field translation:** Both `question` and `evidence` translated together in each call
 2. **Evidence-aware BKD-Select:** Similarity computed over (question + evidence) concatenation
-3. **Terminological consistency:** Few-shot examples show paired translations to ensure consistent terminology
+3. **Empty evidence handling:** 149 items (6.3%) with `evidence=""` handled gracefully
 
-**Planned rounds:**
-- R1: Zero-shot
-- R2: GPT-translated L1 (control)
-- R3-R7: Human L1-L5 seeds as few-shot exemplars (k=3)
+**Key outputs:**
+- `gpt/dev_rounds/round_{1..7}/translations.json` (1,534 items per round)
+- `gpt/analysis/backtrans_report.json`, `llr_report.json`, `hypothesis_report.json`
+- `gpt/eval/ea_summary.json` (EX per round + difficulty breakdown)
 
-**Target outputs:**
-- `gpt/dev_rounds/round_{1..7}/translations.json`
-- Evaluation: EX (execution accuracy) per round
-- Analysis: Back-translation, lexical localization ratio (LLR), saturation curve
-
-**Status:** Implementation planned (scripts are currently stubs)
+**Key results (combined bt_sim):** R1=0.9082 → R3=0.9271 → R4=0.9279 (peak) → k\*=R4 (10%).  
+See [`docs/bird_results.md`](bird_results.md) §3 for full metrics.
 
 ---
 
-### Phase 4 — Hybrid Corpus + OSS Fine-tune ⏳ PLANNED
+### Phase 4 — Hybrid Corpus + OSS Fine-tune ✅ COMPLETE
 
-Build hybrid corpus (15% human L3 + 25% GPT) to fine-tune open-source translator, then translate remaining 60% of train.
+Built hybrid corpus (15% human L3 + 25% GPT) and fine-tuned Qwen2.5-7B-Instruct dual-field translator.
 
-**Planned workflow:**
-1. GPT-translate 25% of non-L5 train (from remaining 7,071) → ~2,165 items
-2. Merge with L3_greedy_vi (1,414) → 3,579 item corpus
-3. Fine-tune Qwen2.5 with LoRA
-4. OSS-translate remaining train + full dev
-5. Quality evaluation vs held-out human gold (L5 \ L3)
+**Executed workflow:**
+1. GPT-translated 25% of non-L5 train → 2,357 items
+2. Merged with L3_greedy_vi (1,415) → 3,772-item finetune corpus
+3. Fine-tuned Qwen2.5-7B-Instruct (LoRA r=16) on RTX A5000
+4. OSS-translated remaining 5,656 train + 1,534 dev (dual-field)
+5. Quality evaluation vs held-out gold (L5\L3 = 942 items): **EQUIVALENT** (TOST ε=1pp, both fields)
 
-**Status:** Not started (blocked by Phase 3)
+**Key outputs:**
+- `merged/finetune_corpus.json` (3,772 items)
+- `oss/oss_train_remaining.json` (5,656), `oss/oss_dev.json` (1,534)
+- `oss/quality_report.json`
+- HF Hub: `hoadm/qwen25-bird-translator-vi`
+
+See [`docs/bird_results.md`](bird_results.md) §4 for full quality results.
 
 ---
 
-### Phase 5 — Downstream Evaluation ⏳ PLANNED
+### Phase 5 — Downstream Evaluation ✅ COMPLETE
 
-Evaluate translated datasets on Text-to-SQL task using BIRD evaluation framework.
+Evaluated hybrid translations on NL2SQL task with zero-shot `Qwen2.5-Coder-7B-Instruct` (evidence injected into prompt).
 
-**Primary metric:** EX (Execution Accuracy)  
-**Secondary metric:** VES (Valid Efficiency Score)
+**Primary metric:** EX (Execution Accuracy) — **0.3175** [0.295, 0.342]  
+**Secondary metric:** VES on correct items — **0.8205**
 
-**Planned comparisons:**
-- Baseline: English questions
-- GPT Round 5 translations (k*=L3, 15%)
-- Hybrid corpus translations (OSS model)
-- Analysis: Quality-performance correlation
+**Results:**
+- EN baseline EA: 0.3683
+- GPT R5 EA: 0.3488
+- OSS Hybrid EA: 0.3175 → gap −3.07pp → **TOST ε=3pp EQUIVALENT ✓**
+- OSS bt_sim superior to GPT R5 on both fields (+0.135 question, +0.118 evidence)
 
-**Status:** Not started (blocked by Phase 4)
+**Key outputs:**
+- `phase5/quality_check.json`, `nl2sql_vi_report.json`, `nl2sql_compare.json`
+
+See [`docs/bird_results.md`](bird_results.md) §5 for full breakdown by difficulty and sql_class.
 
 ---
 

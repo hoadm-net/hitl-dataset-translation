@@ -4,7 +4,7 @@
 
 Phase 2 produces the human-translated seed pool (`L5_vi.json`) that drives all of Phase 3 GPT translation. Human translators work from the L5 seed extracted in Phase 1. Quality assurance is analysis-only — no translations are filtered out.
 
-**Status:** ✅ Complete (Spider) / ⏳ Pending (BIRD)
+**Status:** ✅ Complete (Spider + BIRD)
 
 ---
 
