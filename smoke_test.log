@@ -1,18 +1,0 @@
-[quality] Loaded 2357 combined similarity scores from Phase 2 annotations.
-[main] Dev set: 1534 items
-[main] Limited to 10 items (--n 10)
-
-============================================================
-Round 1 — seed: zero-shot
-============================================================
-round_1:   0%|          | 0/10 [00:00<?, ?item/s]Loading similarity model: intfloat/multilingual-e5-large
-
-Loading weights:   0%|          | 0/391 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 391/391 [00:00<00:00, 5504.59it/s]
-[1mXLMRobertaModel LOAD REPORT[0m from: intfloat/multilingual-e5-large
-Key                     | Status     |  | 
-------------------------+------------+--+-
-embeddings.position_ids | UNEXPECTED |  | 
-
-Notes:
-- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-round_1:  10%|█         | 1/10 [00:07<01:09,  7.69s/item]round_1:  20%|██        | 2/10 [00:10<00:40,  5.02s/item]round_1:  30%|███       | 3/10 [00:12<00:23,  3.29s/item]round_1:  40%|████      | 4/10 [00:14<00:17,  2.84s/item]round_1:  50%|█████     | 5/10 [00:15<00:12,  2.43s/item]round_1:  60%|██████    | 6/10 [00:16<00:07,  1.95s/item]round_1:  70%|███████   | 7/10 [00:17<00:04,  1.65s/item]round_1:  80%|████████  | 8/10 [00:19<00:03,  1.54s/item]round_1:  90%|█████████ | 9/10 [00:20<00:01,  1.42s/item]
