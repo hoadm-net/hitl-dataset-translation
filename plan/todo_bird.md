@@ -155,9 +155,11 @@ Reference checkpoints:
 
 ---
 
-## Phase 4 — Hybrid Corpus + OSS Fine-tune  ✅ IMPLEMENTED
+## Phase 4 — Hybrid Corpus + OSS Fine-tune  🔄 IN PROGRESS (blocked by GPU driver)
 
-**Status:** All scripts implemented and dry-run verified. Ready for execution.
+**Status checkpoint (2026-04-22):**
+- ✅ Steps 0–1 executed on current server
+- 🚧 Steps 2–4 blocked — PyTorch/CUDA mismatch, needs migration to compatible GPU server
 
 ### Implemented Scripts
 
@@ -175,24 +177,37 @@ Reference checkpoints:
 - Empty evidence handling: 149 items (6.3%) → "(no evidence)" placeholder
 - Evaluation covers both fields (bt_sim_question primary, bt_sim_evidence supplementary)
 
-### Dry-run Verified
+### Execution Status
 
-- ✅ `00_gpt_translate.py --dry-run`: 2,357 items sampled, embeddings cached, exemplar mean quality=0.9263
+| Step | Script | Status | Output |
+|------|--------|--------|--------|
+| 0 | `00_gpt_translate.py` | ✅ Done | `data/bird/gpt/gpt_train_25pct.json` |
+| 1 | `01_merge_and_split.py` | ✅ Done | `data/bird/merged/finetune_corpus.json` (3,772 items) |
+| 2 | `02_finetune.py` | 🚧 Blocked | — needs GPU migration |
+| 3 | `03_translate_oss.py` | ⏳ Pending | — |
+| 4 | `03_evaluate.py` | ⏳ Pending | — |
 
-### Planned Execution Order
+### GPU Blocker — Migration Required
+
+**Issue:** Server has RTX A4000 (16GB VRAM, suitable hardware) but PyTorch 2.11.0+cu130
+requires CUDA driver ≥ 570, while installed driver is 565.77 (supports up to CUDA 12.7).
+
+**On new server, resume from step 2:**
 
 ```bash
-python scripts/bird/phase4_finetune/00_gpt_translate.py          # ~2h GPT API
-python scripts/bird/phase4_finetune/01_merge_and_split.py        # instant
-python scripts/bird/phase4_finetune/02_finetune.py               # ~1-2h GPU
-python scripts/bird/phase4_finetune/03_translate_oss.py          # ~1h GPU
-python scripts/bird/phase4_finetune/03_evaluate.py               # ~10min
+git clone https://github.com/hoadm-net/hitl-dataset-translation.git
+cd hitl-dataset-translation
+pip install -r requirements.txt  # ensure PyTorch matches CUDA driver
+
+python scripts/bird/phase4_finetune/02_finetune.py    # ~1-2h on GPU
+python scripts/bird/phase4_finetune/03_translate_oss.py  # ~1h on GPU
+python scripts/bird/phase4_finetune/03_evaluate.py    # ~10min
 ```
 
-### Planned Outputs
+**Server requirements:** GPU ≥ 16GB VRAM, CUDA driver compatible with PyTorch (≥ CUDA 12.1).
 
-- ⏳ `data/bird/gpt/gpt_train_25pct.json` (after 00_gpt_translate.py)
-- ⏳ `data/bird/merged/finetune_corpus.json` (after 01_merge_and_split.py)
+### Pending Outputs
+
 - ⏳ `models/qwen25_bird_translator/` (after 02_finetune.py)
 - ⏳ `data/bird/oss/oss_train_remaining.json`, `oss_dev.json` (after 03_translate_oss.py)
 - ⏳ `data/bird/oss/quality_report.json` (after 03_evaluate.py)
