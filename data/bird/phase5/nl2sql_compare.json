@@ -1,0 +1,52 @@
+{
+  "run_a": {
+    "label": "vi_hybrid_oss",
+    "description": "Zero-shot Qwen2.5-Coder-7B on hybrid OSS VI dev (L3+GPT25+OSS)",
+    "n": 1534,
+    "ea": {
+      "mean": 0.3177,
+      "ci_lower": 0.2948,
+      "ci_upper": 0.3412
+    },
+    "per_difficulty": {
+      "challenging": {
+        "n": 145,
+        "ea": 0.1241
+      },
+      "moderate": {
+        "n": 464,
+        "ea": 0.2134
+      },
+      "simple": {
+        "n": 925,
+        "ea": 0.4
+      }
+    }
+  },
+  "run_b": {
+    "label": "gpt_r5_zeroshot",
+    "description": "Zero-shot Qwen2.5-Coder-7B on Phase 3 GPT-R5 VI dev (15% human seed)",
+    "n": 1534,
+    "ea": {
+      "mean": 0.3483,
+      "ci_lower": 0.3249,
+      "ci_upper": 0.3731
+    }
+  },
+  "comparison": {
+    "n_aligned": 1533,
+    "gap_a_minus_b": -0.0307,
+    "tost": {
+      "margin": 0.03,
+      "p_tost": 0.0,
+      "p_lower": 0.0,
+      "p_upper": 0.0,
+      "equivalent_at_05": true
+    }
+  },
+  "verdict": "EQUIVALENT ✓",
+  "phase3_summary": {
+    "gpt_r5_ea_reference": 0.3488,
+    "note": "Both systems use zero-shot Qwen2.5-Coder-7B; only translation source differs."
+  }
+}

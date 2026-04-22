@@ -1,0 +1,73 @@
+{
+  "n": 1534,
+  "ea": {
+    "mean": 0.3175,
+    "ci_lower": 0.2947,
+    "ci_upper": 0.3423
+  },
+  "ves_mean": 0.8205,
+  "exec_errors": 429,
+  "per_difficulty": {
+    "challenging": {
+      "n": 145,
+      "ea": 0.1241,
+      "ves": 0.7444
+    },
+    "moderate": {
+      "n": 464,
+      "ea": 0.2134,
+      "ves": 0.7872
+    },
+    "simple": {
+      "n": 925,
+      "ea": 0.4,
+      "ves": 0.8331
+    }
+  },
+  "per_sql_class": {
+    "AGG_ONLY": {
+      "n": 150,
+      "ea": 0.5867
+    },
+    "GROUP_BY": {
+      "n": 76,
+      "ea": 0.1842
+    },
+    "GROUP_HAVING": {
+      "n": 11,
+      "ea": 0.2727
+    },
+    "JOIN": {
+      "n": 843,
+      "ea": 0.2883
+    },
+    "JOIN_ORDER": {
+      "n": 160,
+      "ea": 0.275
+    },
+    "NESTED": {
+      "n": 123,
+      "ea": 0.2195
+    },
+    "ORDER_LIMIT": {
+      "n": 49,
+      "ea": 0.3265
+    },
+    "SELECT_WHERE": {
+      "n": 119,
+      "ea": 0.4286
+    },
+    "SET_OP": {
+      "n": 3,
+      "ea": 0.3333
+    }
+  },
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "mode": "zero-shot (no fine-tuning), BIRD evidence included in prompt",
+  "input": "oss_dev.json (hybrid L3+GPT25+OSS VI translations)",
+  "phase3_gpt_r5_reference": {
+    "ea": 0.3488,
+    "mode": "zero-shot, GPT-only translations with 15% human seed",
+    "note": "from data/bird/gpt/eval/ea_summary.json round=r5"
+  }
+}
