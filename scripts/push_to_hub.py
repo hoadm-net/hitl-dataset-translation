@@ -1,10 +1,21 @@
 """
-Push fine-tuned translation model to Hugging Face Hub.
+Push fine-tuned translation models to Hugging Face Hub.
 
 Usage:
-    python scripts/push_to_hub.py                  # upload adapter only (665 MB)
-    python scripts/push_to_hub.py --merged          # upload merged model (15 GB)
-    python scripts/push_to_hub.py --private false   # make repo public
+    # Spider adapter (default)
+    python scripts/push_to_hub.py
+
+    # BIRD adapter
+    python scripts/push_to_hub.py --dataset bird
+
+    # Upload merged model instead of adapter
+    python scripts/push_to_hub.py --dataset bird --merged
+
+    # Custom repo / model dir
+    python scripts/push_to_hub.py --repo-id hoadm/my-repo --model-dir models/my_model
+
+    # Make public
+    python scripts/push_to_hub.py --dataset bird --private false
 """
 import argparse
 import os
@@ -13,6 +24,19 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from huggingface_hub import HfApi, create_repo
+
+DATASET_DEFAULTS = {
+    "spider": {
+        "model_root": "models/qwen25_spider_translator",
+        "repo_id":    "hoadm/qwen25-spider-translator-vi",
+        "desc":       "Spider VI question translator (Qwen2.5-7B-Instruct + LoRA)",
+    },
+    "bird": {
+        "model_root": "models/qwen25_bird_translator",
+        "repo_id":    "hoadm/qwen25-bird-translator-vi",
+        "desc":       "BIRD VI dual-field translator (Qwen2.5-7B-Instruct + LoRA, question + evidence)",
+    },
+}
 
 
 def main():
@@ -23,31 +47,40 @@ def main():
         sys.exit(1)
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--merged", action="store_true",
-                        help="Upload merged model (15 GB) instead of adapter (665 MB)")
-    parser.add_argument("--private", type=lambda x: x.lower() != "false", default=True,
+    parser.add_argument("--dataset",   choices=["spider", "bird"], default="spider",
+                        help="Which dataset model to upload (default: spider)")
+    parser.add_argument("--merged",    action="store_true",
+                        help="Upload merged model instead of LoRA adapter")
+    parser.add_argument("--private",   type=lambda x: x.lower() != "false", default=True,
                         help="Private repo (default: true). Pass --private false to make public.")
-    parser.add_argument("--repo-id", default="hoadm/qwen25-spider-translator-vi",
-                        help="HF repo id (default: hoadm/qwen25-spider-translator-vi)")
+    parser.add_argument("--repo-id",   default=None,
+                        help="Override HF repo id (default: per-dataset preset)")
+    parser.add_argument("--model-dir", default=None,
+                        help="Override model root directory")
     args = parser.parse_args()
 
     api = HfApi(token=token)
 
-    model_root = Path("models/qwen25_spider_translator")
+    preset     = DATASET_DEFAULTS[args.dataset]
+    model_root = Path(args.model_dir) if args.model_dir else Path(preset["model_root"])
+    repo_id    = args.repo_id or preset["repo_id"]
+    desc       = preset["desc"]
+
     if args.merged:
         upload_dir = model_root / "merged"
-        commit_msg = "Upload merged model (Qwen2.5-7B-Instruct + LoRA, VI NL-question translator)"
+        commit_msg = f"Upload merged model — {desc}"
     else:
         upload_dir = model_root / "adapter"
-        commit_msg = "Upload LoRA adapter (Qwen2.5-7B-Instruct, VI NL-question translator)"
+        commit_msg = f"Upload LoRA adapter — {desc}"
 
     if not upload_dir.exists():
         print(f"ERROR: {upload_dir} does not exist", file=sys.stderr)
         sys.exit(1)
 
-    repo_id = args.repo_id
+    size_gb = sum(f.stat().st_size for f in upload_dir.rglob("*") if f.is_file()) / 1e9
+    print(f"Dataset     : {args.dataset}")
     print(f"Target repo : {repo_id} (private={args.private})")
-    print(f"Upload dir  : {upload_dir}  ({sum(f.stat().st_size for f in upload_dir.rglob('*') if f.is_file()) / 1e9:.1f} GB)")
+    print(f"Upload dir  : {upload_dir}  ({size_gb:.1f} GB)")
 
     # Create repo if it doesn't exist
     try:
