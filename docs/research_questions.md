@@ -228,9 +228,9 @@ To contextualize the pipeline's value, we compare against MADLAD-400-3B-MT — a
 | Spider | bt_sim (question) | 0.9011 | 0.9172 | 0.9090 |
 | Spider | LLR (question) | **0.9871** | 0.9254 | 0.9744 |
 | Spider | EA (NL2SQL) | 0.6248 | 0.7427 | **0.7050** |
-| BIRD | bt_sim (question) | 0.9028 | 0.7776 | **0.9130** |
-| BIRD | bt_sim (evidence) | **0.9629** | 0.8213 | 0.9396 |
-| BIRD | LLR (question) | **0.9840** | 0.9708 | 0.9569 |
+| BIRD | bt_sim (question) | 0.9028 | 0.9411 | 0.9403 |
+| BIRD | bt_sim (evidence) | **0.9629** | 0.9512 | 0.9520 |
+| BIRD | LLR (question) | **0.9840** | 0.8233 | 0.9569 |
 | BIRD | EA (NL2SQL) | 0.2712 | 0.3488 | **0.3488** |
 
 ### Interpretation
@@ -240,5 +240,6 @@ To contextualize the pipeline's value, we compare against MADLAD-400-3B-MT — a
 1. MADLAD is an unrestricted neural MT model — it translates *everything* to Vietnamese, including schema-referenced terms (`singer` → `ca sĩ`, `country` → `quốc gia`, `salary` → `lương`).
 2. These schema terms must remain in English for downstream NL2SQL, because the database columns are English-named.
 3. The result is a translation that *sounds* natural (high LLR) but breaks SQL generation (low EA): −11.8pp on Spider, −7.8pp on BIRD.
+4. On BIRD, all three systems achieve similar bt_sim (~0.94 question, ~0.95 evidence), confirming that semantic fidelity is not the differentiator — it is the schema-language mismatch that drives EA differences.
 
 Our HITL pipeline explicitly manages this trade-off through human-in-the-loop seed quality control and controlled fine-tuning, yielding translations that are natural *where it matters* while preserving schema-critical terms, achieving EA parity with the full-GPT baseline at a fraction of the cost.

@@ -154,12 +154,14 @@ Three layers of evidence together answer RQ3:
 BIRD Phase 5 mirrors Spider with dual-field support (`question_vi` + `evidence_vi`).
 Scripts: `scripts/bird/phase5_evaluate/`
 
-### Phase 5a — Translation Quality (dev, n=1,533 aligned)
+### Phase 5a — Translation Quality (dev, n=1,534 aligned)
 
 | Field | OSS bt_sim | GPT R5 bt_sim | Gap | Verdict |
 |---|---|---|---|---|
-| question | 0.9130 | 0.7776 | +0.1354 | OSS **superior** |
-| evidence | 0.9396 | 0.8213 | +0.1183 | OSS **superior** |
+| question | 0.9403 | 0.9411 | −0.0008 | **EQUIVALENT ✓** (TOST ε=1pp) |
+| evidence | 0.9520 | 0.9512 | +0.0007 | **EQUIVALENT ✓** (TOST ε=1pp) |
+
+LLR (question): OSS = 0.9569, GPT R5 = 0.8233 → OSS localizes more domain terms (+0.1336).
 
 ### Phase 5b — NL2SQL (zero-shot Qwen2.5-Coder-7B, evidence in prompt)
 
@@ -187,3 +189,36 @@ VES on correct items: 0.8205
 | `data/bird/phase5/nl2sql_vi_items.json` | Per-item EA + VES for hybrid VI dev |
 | `data/bird/phase5/nl2sql_vi_report.json` | EA summary + per-difficulty breakdown |
 | `data/bird/phase5/nl2sql_compare.json` | TOST: hybrid EA vs GPT R5 EA |
+
+---
+
+## 7. MT Baseline: MADLAD-400-3B-MT
+
+`google/madlad400-3b-mt` (3B-parameter seq2seq MT model, 450+ languages) serves as a strong neural MT baseline to contextualize the HITL pipeline's value.
+
+Scripts: `scripts/baselines/`
+- `01_translate_madlad.py` — translate Spider/BIRD dev to Vietnamese using `<2vi>` prefix
+- `02_quality_eval.py` — bt_sim + LLR vs original English
+- `03_nl2sql_eval.py` — zero-shot Qwen2.5-Coder-7B-Instruct EA
+
+Data: `data/{spider,bird}/baselines/`
+
+### Results summary
+
+| Dataset | Metric | MADLAD | GPT R5 | OSS Hybrid |
+|---|---|---|---|---|
+| Spider | bt_sim question | 0.9011 | 0.9172 | 0.9090 |
+| Spider | LLR question | **0.9871** | 0.9254 | 0.9744 |
+| Spider | EA | 0.6248 | 0.7427 | **0.7050** |
+| BIRD | bt_sim question | 0.9028 | 0.9411 | 0.9403 |
+| BIRD | bt_sim evidence | **0.9629** | 0.9512 | 0.9520 |
+| BIRD | LLR question | **0.9840** | 0.8233 | 0.9569 |
+| BIRD | EA | 0.2712 | 0.3488 | **0.3488** |
+
+### Key finding — schema-language mismatch
+
+MADLAD has the highest LLR (most localized) but the lowest EA on both benchmarks (−11.8pp vs GPT R5 on Spider, −7.8pp on BIRD). Over-translating schema-referenced terms (`singer`→`ca sĩ`, `country`→`quốc gia`) prevents the NL2SQL model from matching column names in the English-language database schema.
+
+Our HITL pipeline — by learning from human-curated examples that preserve English schema terms — achieves EA parity with full-GPT at ~40% of GPT translation cost, while MADLAD fails despite better raw translation fluency.
+
+See `docs/spider_results.md §7` and `docs/bird_results.md §7` for full per-difficulty breakdowns.

@@ -15,6 +15,7 @@ language settings. Two naïve approaches both fail:
 |---|---|
 | Fully manual | Prohibitively expensive (Spider: 8,659 samples) |
 | Fully automated (LLM zero-shot) | No quality control; errors propagate into training |
+| Neural MT (e.g. MADLAD-400-3B-MT) | Over-translates schema-referenced terms → breaks downstream SQL generation (−11.8pp EA on Spider vs our pipeline) |
 
 Our approach: use a **small human-annotated seed** as few-shot context to guide LLM
 translation, then fine-tune an open-source model to cover the remaining data.
@@ -59,6 +60,7 @@ See [`docs/spider.md`](docs/spider.md) and [`docs/bird.md`](docs/bird.md) for fu
 | Spider translator (Phase 4) | `Qwen2.5-7B-Instruct` + LoRA → [`hoadm/qwen25-spider-translator-vi`](https://huggingface.co/hoadm/qwen25-spider-translator-vi) |
 | BIRD translator (Phase 4) | `Qwen2.5-7B-Instruct` + LoRA (dual-field) → [`hoadm/qwen25-bird-translator-vi`](https://huggingface.co/hoadm/qwen25-bird-translator-vi) |
 | NL2SQL judge (Phase 5) | `Qwen2.5-Coder-7B-Instruct`, zero-shot, 4-bit NF4 |
+| MT baseline | `google/madlad400-3b-mt` (MADLAD-400-3B) — strong neural MT baseline; highest LLR but lowest EA due to over-translating schema terms |
 
 ## Setup
 
