@@ -293,11 +293,18 @@ Comparison of MADLAD-400-3B-MT (pure neural MT) against our pipeline on BIRD dev
 | GPT R5 (Phase 3 ref) | 0.3488 | +0.0776 | — | — | — |
 | OSS Hybrid (Phase 5) | 0.3488 | +0.0776 | — | — | — |
 
-### 7c — Interpretation
+### 7c — Interpretation: Two failure modes, one balance
 
-For BIRD, MADLAD achieves higher bt_sim on evidence than OSS and GPT R5 (0.9629 vs ~0.95) — reflecting that BIRD evidence fields contain natural-language prose that pure MT handles well. All three systems are within ~0.02pp on question bt_sim (~0.94), confirming that semantic fidelity is not the differentiator. However, MADLAD still shows the lowest EA (0.2712, −7.76pp vs OSS/GPT) despite comparable bt_sim. This confirms that the **schema-language mismatch** problem extends to BIRD: MADLAD's over-localization (LLR=0.984) translates schema-relevant terms that should stay in English, degrading SQL generation.
+BIRD replicates the Spider finding with even sharper contrast, because the LLR gap between GPT R5 and OSS is larger (−13.4pp) and the EA gap between MADLAD and OSS/GPT R5 is −7.76pp.
 
-The OSS Hybrid pipeline achieves the same EA (0.3488) as Phase 3 GPT R5 while using a hybrid of human+GPT+fine-tuned OSS translations, validating the framework's cost-effectiveness on BIRD.
+**Failure mode 1 — Pure MT (MADLAD):** Maximum naturalness, minimum technical fidelity.
+MADLAD's LLR (0.9840) is the highest — it faithfully translates all domain vocabulary into Vietnamese, producing idiomatic output. Yet EA = 0.2712, the lowest of all three systems (−7.76pp vs OSS/GPT R5). On BIRD, MADLAD also achieves the best evidence bt_sim (0.9629), showing that its translations are semantically coherent — the problem is not meaning loss but schema-term over-translation, which prevents SQL column matching.
+
+**Failure mode 2 — LLM alone (GPT R5):** Good technical preservation, reduced naturalness.
+GPT R5's LLR (0.8233) is the lowest of all three — 13.4pp below OSS Hybrid and 16.1pp below MADLAD. GPT R5 keeps English domain terms intact (e.g. `free rate`, `charter school`, `ZIP code`) rather than translating them, which is beneficial for SQL generation but reduces Vietnamese naturalness significantly.
+
+**Our framework (OSS Hybrid) — the balance:**
+OSS Hybrid achieves LLR = 0.9569 (**97.2% of MADLAD's naturalness**, +13.4pp above GPT R5) while matching GPT R5's EA exactly (0.3488, TOST EQUIVALENT ✓). The semantic fidelity (bt_sim) is also equivalent to GPT R5 on both question and evidence fields. By learning from human-annotated examples that judiciously translate generic vocabulary while preserving schema-critical English terms, the OSS Hybrid pipeline reaches a balance that is unachievable by either pure MT or bare LLM translation.
 
 ---
 

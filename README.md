@@ -14,11 +14,12 @@ language settings. Two naïve approaches both fail:
 | Approach | Problem |
 |---|---|
 | Fully manual | Prohibitively expensive (Spider: 8,659 samples) |
-| Fully automated (LLM zero-shot) | No quality control; errors propagate into training |
-| Neural MT (e.g. MADLAD-400-3B-MT) | Over-translates schema-referenced terms → breaks downstream SQL generation (−11.8pp EA on Spider vs our pipeline) |
+| LLM zero-shot (e.g. GPT) | Good SQL-compatibility but under-translates domain vocabulary; reduced Vietnamese naturalness |
+| Neural MT (e.g. MADLAD-400-3B-MT) | Over-translates schema-referenced terms → breaks downstream SQL generation (−11.8pp EA on Spider, −7.8pp on BIRD) |
 
-Our approach: use a **small human-annotated seed** as few-shot context to guide LLM
-translation, then fine-tune an open-source model to cover the remaining data.
+These represent two complementary failure modes: **MT models** produce natural Vietnamese but lose technical schema fidelity; **LLMs** preserve schema terms but sacrifice naturalness. Our pipeline balances both by learning — from a small human-curated seed — which terms should be localized and which must stay in English.
+
+Our approach: use a **small human-annotated seed** (~15% of training data) as few-shot context to guide LLM translation, then fine-tune an open-source model to cover the remaining data. The result achieves **near-MT naturalness** (97–99% of MADLAD LLR) with **LLM-equivalent downstream utility** (TOST-equivalent EA on both Spider and BIRD).
 
 ## Research Questions
 

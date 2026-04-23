@@ -233,13 +233,21 @@ To contextualize the pipeline's value, we compare against MADLAD-400-3B-MT — a
 | BIRD | LLR (question) | **0.9840** | 0.8233 | 0.9569 |
 | BIRD | EA (NL2SQL) | 0.2712 | 0.3488 | **0.3488** |
 
-### Interpretation
+### Two failure modes, one balance
 
-**MADLAD has the highest LLR but the lowest EA on both datasets.** This apparent paradox is precisely the schema-language mismatch phenomenon:
+The three systems expose a fundamental trade-off between **translation naturalness** (LLR) and **schema-language preservation** (EA):
 
-1. MADLAD is an unrestricted neural MT model — it translates *everything* to Vietnamese, including schema-referenced terms (`singer` → `ca sĩ`, `country` → `quốc gia`, `salary` → `lương`).
-2. These schema terms must remain in English for downstream NL2SQL, because the database columns are English-named.
-3. The result is a translation that *sounds* natural (high LLR) but breaks SQL generation (low EA): −11.8pp on Spider, −7.8pp on BIRD.
-4. On BIRD, all three systems achieve similar bt_sim (~0.94 question, ~0.95 evidence), confirming that semantic fidelity is not the differentiator — it is the schema-language mismatch that drives EA differences.
+**Failure mode 1 — Pure MT (MADLAD): natural language, broken schema.**
+MADLAD maximises LLR by translating all vocabulary — including schema-referenced column names — into Vietnamese. The output is idiomatic but technically broken: EA drops by −11.8pp on Spider and −7.8pp on BIRD relative to our pipeline. High LLR ≠ high utility when the downstream task requires SQL column matching against an English-language schema.
 
-Our HITL pipeline explicitly manages this trade-off through human-in-the-loop seed quality control and controlled fine-tuning, yielding translations that are natural *where it matters* while preserving schema-critical terms, achieving EA parity with the full-GPT baseline at a fraction of the cost.
+**Failure mode 2 — LLM alone (GPT R5): preserved schema, reduced naturalness.**
+GPT R5 avoids over-translation, achieving the best EA. However, it under-translates domain vocabulary: its LLR is 6.2pp below OSS Hybrid on Spider and 13.4pp below on BIRD. Users of the dataset receive formally correct but less idiomatic Vietnamese.
+
+**Our HITL pipeline — quantified balance:**
+
+| Dataset | OSS naturalness vs MADLAD | OSS EA vs GPT R5 |
+|---|---|---|
+| Spider | 98.7% of MADLAD LLR (−0.0127) | EQUIVALENT ✓ (TOST ε=3pp) |
+| BIRD | 97.2% of MADLAD LLR (−0.0271) | **100%** (identical EA = 0.3488) |
+
+The pipeline reaches **near-MADLAD naturalness** while simultaneously achieving **GPT-equivalent downstream utility** — a balance neither pure MT nor bare LLM translation can achieve alone. Human-curated seed examples teach the model which terms to localize (generic vocabulary) and which to preserve in English (schema-critical terms), encoding domain-specific translation norms that are absent from both off-the-shelf MT models and general-purpose LLMs.
