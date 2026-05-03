@@ -1,0 +1,47 @@
+[
+  {
+    "method": "MT",
+    "description": "MADLAD-400-3B (machine translation)",
+    "EA": 0.2712,
+    "Back_Trans_Q": 0.7971307635307312,
+    "Back_Trans_E": 0.9469838634294724,
+    "LLR_Q": 0.984007257646449,
+    "Delta_EA_MT": "0.0000"
+  },
+  {
+    "method": "Zero-shot",
+    "description": "GPT R1 — zero-shot, no exemplars",
+    "EA": 0.3546,
+    "Back_Trans_Q": 0.9405,
+    "Back_Trans_E": 0.9311,
+    "LLR_Q": 0.9461,
+    "Delta_EA_MT": "+0.0834"
+  },
+  {
+    "method": "Few-shot (GPT)",
+    "description": "GPT R2 — GPT-translated exemplars",
+    "EA": 0.3579,
+    "Back_Trans_Q": "—",
+    "Back_Trans_E": "—",
+    "LLR_Q": "—",
+    "Delta_EA_MT": "+0.0867"
+  },
+  {
+    "method": "Few-shot (Hum)",
+    "description": "GPT R5 — 15% human seed (saturation)",
+    "EA": 0.3488,
+    "Back_Trans_Q": 0.9411,
+    "Back_Trans_E": 0.9516,
+    "LLR_Q": 0.9394,
+    "Delta_EA_MT": "+0.0776"
+  },
+  {
+    "method": "Hybrid (Ours)",
+    "description": "OSS Qwen2.5-7B fine-tuned on hybrid corpus",
+    "EA": 0.3175,
+    "Back_Trans_Q": 0.7989054322242737,
+    "Back_Trans_E": 0.9411530072052963,
+    "LLR_Q": 0.9569466044582686,
+    "Delta_EA_MT": "+0.0463"
+  }
+]
