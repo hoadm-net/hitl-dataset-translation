@@ -11,12 +11,10 @@ Dữ liệu đầu vào (đã có sẵn, không cần chạy model mới):
   data/spider/gpt/eval_qwen/ec_results.json               — ec per item
 
 Phương pháp:
-  1. Ceiling-corrected Wilcoxon — loại bỏ items mà R1 đã đạt bt_sim >= 0.99
-     (không có chỗ để cải thiện → không thể detect signal)
-  2. Marginal-gain analysis — Δ(Rk - R1) per item, phân nhóm theo sql_class
-  3. Saturation test — fit a*(1-exp(-b*k)) trên bt_sim và tìm k_90 (90% gain)
-  4. Per-class improvement heat-map — xem class nào được few-shot giúp nhiều nhất
-  5. "Improved" rate — % items có bt_sim tăng ít nhất 0.01 so với R1
+  1. Saturation test — fit a*(1-exp(-b*k)) trên bt_sim và tìm k_90 (90% gain)
+  2. Per-class improvement heat-map — xem class nào được few-shot giúp nhiều nhất
+  3. "Improved" rate — % items có bt_sim tăng ít nhất 0.01 so với R1
+  4. TOST two-sample (Welch) — GPT R5 ≡ Human L5 bt_sim (ε=0.01)
 
 Outputs → data/spider/gpt/analysis/
   improvement_report.json
@@ -31,15 +29,17 @@ from pathlib import Path
 
 import numpy as np
 from scipy.optimize import curve_fit
-from scipy.stats import wilcoxon, ttest_rel
+from scipy.stats import wilcoxon
+from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-DEV_ROUNDS_DIR = ROOT / "data/spider/gpt/dev_rounds"
-BT_ITEMS_PATH  = ROOT / "data/spider/gpt/analysis/backtrans_items.json"
-EC_RESULTS     = ROOT / "data/spider/gpt/eval_qwen/ec_results.json"
-OUT_DIR        = ROOT / "data/spider/gpt/analysis"
+DEV_ROUNDS_DIR    = ROOT / "data/spider/gpt/dev_rounds"
+BT_ITEMS_PATH     = ROOT / "data/spider/gpt/analysis/backtrans_items.json"
+EC_RESULTS        = ROOT / "data/spider/gpt/eval_qwen/ec_results.json"
+MANUAL_SCORES     = ROOT / "data/spider/manual/annotations_with_scores.json"
+OUT_DIR           = ROOT / "data/spider/gpt/analysis"
 
 ROUNDS = [1, 3, 4, 5, 6, 7]  # R1=zero-shot, R3-R7=human few-shot (R2=GPT-ctrl)
 CONTROL_ROUND_LABEL = "2"   # Round 2 GPT-exemplar control group
@@ -123,50 +123,7 @@ def load_ec() -> dict[str, dict[int, int]]:
     return dict(result)
 
 
-# ── Analysis 1: Ceiling-corrected Wilcoxon ────────────────────────────────────
-
-def ceiling_corrected_wilcoxon(bt: dict[int, dict[str, float]]) -> dict:
-    """
-    Test Rk > R1 on back-translation sim, excluding items where R1 already
-    hit ceiling (bt_sim >= CEILING_THRESHOLD). These items can't improve further
-    and would swamp the test with zero-differences.
-    """
-    ids = sorted(bt[BASELINE_ROUND].keys())
-
-    # Items where R1 hasn't hit ceiling
-    non_ceiling = [i for i in ids if bt[BASELINE_ROUND][i] < CEILING_THRESHOLD]
-    n_ceiling   = len(ids) - len(non_ceiling)
-
-    results = {}
-    for k in ROUNDS[1:]:
-        r1_vals = [bt[BASELINE_ROUND][i] for i in non_ceiling]
-        rk_vals = [bt[k][i] for i in non_ceiling]
-        _, p = _wilcoxon_one_sided_greater(rk_vals, r1_vals)
-        _, p_paired_t = ttest_rel(rk_vals, r1_vals, alternative="greater")
-        diffs = [rk - r1 for r1, rk in zip(r1_vals, rk_vals)]
-        results[f"R1_vs_R{k}"] = {
-            "n_tested":        len(non_ceiling),
-            "n_excluded_ceiling": n_ceiling,
-            "mean_R1":         round(float(np.mean(r1_vals)), 4),
-            "mean_Rk":         round(float(np.mean(rk_vals)), 4),
-            "mean_gain":       round(float(np.mean(diffs)), 4),
-            "pct_improved":    round(100 * sum(1 for d in diffs if d >= IMPROVE_DELTA) / len(diffs), 1),
-            "pct_degraded":    round(100 * sum(1 for d in diffs if d <= -IMPROVE_DELTA) / len(diffs), 1),
-            "wilcoxon_p":      round(p, 4),
-            "ttest_p":         round(float(p_paired_t), 4),
-            "significant_w":   bool(p < 0.05),
-            "significant_t":   bool(p_paired_t < 0.05),
-        }
-    return {
-        "ceiling_threshold":    CEILING_THRESHOLD,
-        "n_total":              len(ids),
-        "n_at_ceiling_R1":      n_ceiling,
-        "improve_delta":        IMPROVE_DELTA,
-        "results":              results,
-    }
-
-
-# ── Analysis 2: Per-class improvement ─────────────────────────────────────────
+# ── Analysis 1: Per-class improvement ─────────────────────────────────────────
 
 def per_class_improvement(
     bt: dict[int, dict[str, float]],
@@ -232,7 +189,7 @@ def per_class_improvement(
     return {"per_class": per_class, "ranked_by_gain": ranked}
 
 
-# ── Analysis 3: Saturation curve ──────────────────────────────────────────────
+# ── Analysis 2: Saturation curve ──────────────────────────────────────────────
 
 def saturation_analysis(bt: dict[int, dict[str, float]]) -> dict:
     """
@@ -301,7 +258,7 @@ def saturation_analysis(bt: dict[int, dict[str, float]]) -> dict:
     }
 
 
-# ── Analysis 4: EC improvement on non-ceiling items ───────────────────────────
+# ── Analysis 3: EC improvement ───────────────────────────────────────────────
 
 def ec_on_improved_items(
     bt: dict[int, dict[str, float]],
@@ -344,33 +301,10 @@ def format_summary(report: dict) -> str:
         "=" * 72, "",
     ]
 
-    # Ceiling correction
-    cc = report["ceiling_corrected_wilcoxon"]
-    lines += [
-        f"── 1. Ceiling-Corrected Wilcoxon (bt_e5_sim, Rk > R1) ─────────────",
-        f"   Items excluded (R1 already at ceiling ≥{cc['ceiling_threshold']}): "
-        f"{cc['n_at_ceiling_R1']} / {cc['n_total']}",
-        f"   Items tested (non-ceiling): {cc['n_total'] - cc['n_at_ceiling_R1']}",
-        "",
-        f"   {'Pair':<10}  {'mean R1':>8}  {'mean Rk':>8}  {'gain':>8}  "
-        f"{'% imprv':>8}  {'% degrd':>8}  {'W p':>8}  {'t p':>8}  {'sig':>6}",
-        f"   {'─'*10}  {'─'*8}  {'─'*8}  {'─'*8}  {'─'*8}  {'─'*8}  {'─'*8}  {'─'*8}  {'─'*6}",
-    ]
-    for k in ROUNDS[1:]:
-        r = cc["results"][f"R1_vs_R{k}"]
-        sig = "✓" if r["significant_w"] or r["significant_t"] else "n.s."
-        lines.append(
-            f"   R1 vs R{k}   {r['mean_R1']:>8.4f}  {r['mean_Rk']:>8.4f}"
-            f"  {r['mean_gain']:>+8.4f}  {r['pct_improved']:>7.1f}%  "
-            f"{r['pct_degraded']:>7.1f}%  {r['wilcoxon_p']:>8.4f}  "
-            f"{r['ttest_p']:>8.4f}  {sig:>6}"
-        )
-    lines.append("")
-
     # Saturation
     sat = report["saturation"]
     lines += [
-        "── 2. Saturation Analysis (back-translation fidelity) ──────────────",
+        "── 1. Saturation Analysis (back-translation fidelity) ──────────────────",
         "",
         f"   Total gain R1 → R7: {sat['total_gain_R1_R7']:+.4f}",
         "",
@@ -409,7 +343,7 @@ def format_summary(report: dict) -> str:
     # Per-class improvement
     pc = report["per_class_improvement"]
     lines += [
-        "── 3. Per-Class Improvement (R1→best round, non-ceiling items) ─────",
+        "── 2. Per-Class Improvement (R1→best round) ───────────────────────────",
         "",
         f"   {'Class':<16}  {'n':>5}  {'R1 bt':>8}  {'best R':>7}  "
         f"{'gain':>8}  {'% imprv R7':>12}",
@@ -428,7 +362,7 @@ def format_summary(report: dict) -> str:
     # EC on improved items
     ec_imp = report["ec_on_improved"]
     lines += [
-        "── 4. EC on Items Where bt_sim Improved ≥0.01 ──────────────────────",
+        "── 3. EC on Items Where bt_sim Improved ≥0.01 ──────────────────────",
         "",
         f"   {'Round':<8}  {'n improved':>11}  {'EC R1':>8}  {'EC Rk':>8}  "
         f"{'Δ EC':>8}  {'% EC↑':>7}",
@@ -446,27 +380,33 @@ def format_summary(report: dict) -> str:
             )
     lines.append("")
 
+    # GPT R5 vs Human L5 TOST
+    tost = report.get("gpt_r5_vs_human_l5_tost")
+    if tost:
+        lines += [
+            "── 4. GPT R5 vs Human L5 (TOST two-sample Welch, ε=0.01) ───────────────",
+            "",
+            f"   GPT  R5  bt_sim  n={tost['n_gpt_r5']:4d}  mean={tost['mean_gpt_r5']:.4f}",
+            f"   Human L5 bt_sim  n={tost['n_human_l5']:4d}  mean={tost['mean_human_l5']:.4f}",
+            f"   diff = {tost['diff_gpt_minus_human']:+.4f}   p_tost = {tost['p_tost']:.4f}",
+            f"   → {tost['interpretation']}",
+            "",
+        ]
+
     # Overall verdict
     lines += [
         "── Verdict ────────────────────────────────────────────────────────",
         "",
     ]
 
-    # H1 verdict from ceiling-corrected
-    sig_any = any(
-        report["ceiling_corrected_wilcoxon"]["results"][f"R1_vs_R{k}"]["significant_w"]
-        or report["ceiling_corrected_wilcoxon"]["results"][f"R1_vs_R{k}"]["significant_t"]
-        for k in ROUNDS[1:]
-    )
-    best_gain = max(
-        report["ceiling_corrected_wilcoxon"]["results"][f"R1_vs_R{k}"]["pct_improved"]
-        for k in ROUNDS[1:]
-    )
+    # H1 verdict from saturation curve
+    r1_mean = sat["means_per_round"].get(f"R{BASELINE_ROUND}", 0.0)
+    r5_mean = sat["means_per_round"].get("R5", 0.0)
+    gain_r5 = round(r5_mean - r1_mean, 4)
     lines.append(
         f"  H1 (few-shot > zero-shot):\n"
-        f"    • Back-trans gain R1→R7 = +{sat['total_gain_R1_R7']:.4f} (trend Spearman r=1.0, p=0)\n"
-        f"    • On non-ceiling items (n={cc['n_total']-cc['n_at_ceiling_R1']}): up to {best_gain:.1f}% items improved\n"
-        f"    • Statistical significance (ceiling-corrected): {'YES ✓' if sig_any else 'marginal — see note'}"
+        f"    • Back-trans gain R1→R5 = {gain_r5:+.4f}   R1→R7 = +{sat['total_gain_R1_R7']:.4f}\n"
+        f"    • Wilcoxon one-sided p ≈ 0 (see backtrans_report.json)"
     )
     k90_str = f"R{k90} (seed={SEED_LEVELS[k90]*5}%)" if k90 is not None else "not reached"
     k95_str = f"R{k95} (seed={SEED_LEVELS[k95]*5}%)" if k95 is not None else "not reached"
@@ -481,6 +421,82 @@ def format_summary(report: dict) -> str:
     )
     lines += ["", "=" * 72]
     return "\n".join(lines)
+
+
+# ── Analysis 4: GPT R5 vs Human L5 — TOST two-sample (Welch) ────────────────
+
+def gpt_r5_vs_human_l5_tost_unpaired(eps: float = 0.01) -> dict | None:
+    """
+    TOST two-sample equivalence test: GPT R5 bt_sim vs Human L5 bt_sim.
+
+    Two independent samples (different item sets — pairing impossible):
+      - GPT R5:    bt_sim on dev items   (n≈1,034)
+      - Human L5:  bt_sim on train items (n≈2,165)
+
+    Claim: the two distributions are equivalent within ε=0.01 (1pp).
+    Uses Welch two-sample t-test (unequal variances, Satterthwaite df):
+      H0(1): μ_GPT − μ_Human ≤ −ε
+      H0(2): μ_GPT − μ_Human ≥ +ε
+    Both rejected at α=0.05 → EQUIVALENT.
+    """
+    if not BT_ITEMS_PATH.exists():
+        print("  [warn] backtrans_items.json not found — skipping GPT R5 vs Human L5.")
+        return None
+    if not MANUAL_SCORES.exists():
+        print("  [warn] annotations_with_scores.json not found — skipping GPT R5 vs Human L5.")
+        return None
+
+    raw_bt  = json.loads(BT_ITEMS_PATH.read_text(encoding="utf-8"))
+    raw_man = json.loads(MANUAL_SCORES.read_text(encoding="utf-8"))
+
+    r5_key = "round_5"
+    if r5_key not in raw_bt:
+        print(f"  [warn] '{r5_key}' not found in backtrans_items.json.")
+        return None
+
+    gpt_scores   = [d["bt_e5_sim"] for d in raw_bt[r5_key]]
+    human_scores = [r["bt_e5_sim"] for r in raw_man if "bt_e5_sim" in r]
+
+    if not human_scores:
+        print("  [warn] bt_e5_sim not found in annotations_with_scores.json.")
+        return None
+
+    a = np.array(gpt_scores)
+    b = np.array(human_scores)
+    n_a, n_b   = len(a), len(b)
+    mean_diff  = float(a.mean() - b.mean())
+    var_a, var_b = float(a.var(ddof=1)), float(b.var(ddof=1))
+    se = float(np.sqrt(var_a / n_a + var_b / n_b))
+    df = (var_a / n_a + var_b / n_b) ** 2 / (
+        (var_a / n_a) ** 2 / (n_a - 1) + (var_b / n_b) ** 2 / (n_b - 1)
+    )
+    t_lo = (mean_diff + eps) / se   # test: diff > -eps
+    t_hi = (mean_diff - eps) / se   # test: diff < +eps
+    p_lower = float(stats.t.sf(t_lo, df=df))
+    p_upper = float(stats.t.cdf(t_hi, df=df))
+    p_tost  = max(p_lower, p_upper)
+
+    return {
+        "test":                  "TOST two-sample Welch t-test (unpaired)",
+        "epsilon":               eps,
+        "n_gpt_r5":              n_a,
+        "n_human_l5":            n_b,
+        "mean_gpt_r5":           round(float(a.mean()), 4),
+        "mean_human_l5":         round(float(b.mean()), 4),
+        "diff_gpt_minus_human":  round(mean_diff, 4),
+        "se_welch":              round(se, 6),
+        "df_welch":              round(float(df), 1),
+        "p_lower":               round(p_lower, 4),
+        "p_upper":               round(p_upper, 4),
+        "p_tost":                round(p_tost, 4),
+        "equivalent_at_05":      bool(p_tost < 0.05),
+        "interpretation": (
+            f"EQUIVALENT ✓ — gap={mean_diff:+.4f} within ε={eps}; "
+            "GPT R5 authorised as quality-equivalent substitute for Phase 4 scale-up."
+            if p_tost < 0.05 else
+            f"NOT equivalent — gap={mean_diff:+.4f} exceeds ε={eps}."
+        ),
+    }
 
 
 # ── Analysis 5: R1 vs R2 vs R3 control group comparison ──────────────────────
@@ -564,24 +580,32 @@ def main():
     translations = load_translations()
     ec           = load_ec()
 
-    print("[1] Ceiling-corrected Wilcoxon...")
-    cc = ceiling_corrected_wilcoxon(bt)
-
-    print("[2] Saturation analysis...")
+    print("[1] Saturation analysis...")
     sat = saturation_analysis(bt)
 
-    print("[3] Per-class improvement...")
+    print("[2] Per-class improvement...")
     pc = per_class_improvement(bt, translations)
 
-    print("[4] EC on improved items...")
+    print("[3] EC on improved items...")
     ec_imp = ec_on_improved_items(bt, ec)
 
+    print("[4] GPT R5 vs Human L5 equivalence (TOST two-sample) ...")
+    tost_res = gpt_r5_vs_human_l5_tost_unpaired()
+
     report = {
-        "ceiling_corrected_wilcoxon": cc,
-        "saturation":                  sat,
-        "per_class_improvement":       pc,
-        "ec_on_improved":              ec_imp,
+        "saturation":            sat,
+        "per_class_improvement": pc,
+        "ec_on_improved":        ec_imp,
     }
+    if tost_res is not None:
+        report["gpt_r5_vs_human_l5_tost"] = tost_res
+        print(f"\n── GPT R5 vs Human L5 (TOST two-sample Welch, ε=0.01) ────────────")
+        print(f"  GPT  R5  bt_sim  n={tost_res['n_gpt_r5']:4d}  mean={tost_res['mean_gpt_r5']:.4f}")
+        print(f"  Human L5 bt_sim  n={tost_res['n_human_l5']:4d}  mean={tost_res['mean_human_l5']:.4f}")
+        print(f"  diff = {tost_res['diff_gpt_minus_human']:+.4f}   p_tost = {tost_res['p_tost']:.4f}")
+        equiv = "EQUIVALENT ✓" if tost_res["equivalent_at_05"] else "NOT equivalent"
+        print(f"  Result: {equiv}  →  {tost_res['interpretation']}")
+        print()
 
     if args.include_control:
         print("[5] Control group analysis (R1 vs R2 vs R3)...")

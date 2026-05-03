@@ -13,8 +13,7 @@ five translation methods on the Spider dev set (n=1,034):
 
   Metrics collected:
     EA           — Execution Accuracy (NL2SQL judge: Qwen2.5-Coder-7B zero-shot)
-    EM           — Exact Match (not computed; marked "—")
-    F1           — Component-level F1 (not standard in this pipeline; marked "—")
+
     Embedding Sim — Direct cross-lingual e5_sim EN↔VI (loaded from
                     data/spider/paper/e5sim_by_method.json if produced by
                     02_compute_e5sim.py; otherwise "—")
@@ -48,7 +47,8 @@ NL2SQL_VI       = ROOT / "data/spider/phase5/nl2sql_vi_report.json"   # OSS EA
 BACKTRANS       = ROOT / "data/spider/gpt/analysis/backtrans_report.json"
 LLR_REPORT      = ROOT / "data/spider/gpt/analysis/llr_report.json"
 QUALITY_EVAL    = ROOT / "data/spider/baselines/quality_eval.json"    # MADLAD/R5/OSS bt_sim + LLR
-E5SIM_BY_METHOD = ROOT / "data/spider/paper/e5sim_by_method.json"     # from 02_compute_e5sim.py
+E5SIM_BY_METHOD  = ROOT / "data/spider/paper/e5sim_by_method.json"    # from 02_compute_e5sim.py
+BTSIM_BY_METHOD  = ROOT / "data/spider/paper/btsim_by_method.json"    # from 03_compute_btsim.py
 
 # ── Output paths ─────────────────────────────────────────────────────────────
 
@@ -95,20 +95,32 @@ def collect_ea(ea_summary: list[dict]) -> dict[str, float | str]:
     }
 
 
-def collect_btsim(backtrans: dict, quality_eval: dict) -> dict[str, float | str]:
-    """Return bt_sim means per method.
+def collect_btsim(backtrans: dict, btsim_path: Path) -> dict[str, float | str]:
+    """Return real back-translation fidelity per method.
 
     - R1, R2, R5: backtrans_report.json aggregate_by_round
-    - MADLAD, OSS: quality_eval.json question.bt_sim (same n=1034 basis)
+      (Phase 3 already computed VI→EN→e5_sim for GPT rounds)
+    - MADLAD, OSS: btsim_by_method.json (from 03_compute_btsim.py)
+      quality_eval.json "bt_sim" field is actually direct e5_sim, NOT back-translation.
     """
     by_round = backtrans.get("aggregate_by_round", {})
-    qe_bt = quality_eval.get("question", {}).get("bt_sim", {})
+
+    # Load MADLAD/OSS real bt_sim (show NA if 03_compute_btsim.py hasn't been run yet)
+    if btsim_path.exists():
+        btsim_data = load(btsim_path)
+        madlad_bt = btsim_data.get("madlad", {}).get("mean", NA)
+        oss_bt    = btsim_data.get("oss",    {}).get("mean", NA)
+    else:
+        print(f"[info] {btsim_path.name} not found — run 03_compute_btsim.py to fill MADLAD/OSS Back-Trans column.")
+        madlad_bt = NA
+        oss_bt    = NA
+
     return {
-        "madlad": qe_bt.get("madlad", {}).get("mean", NA),
+        "madlad": madlad_bt,
         "r1":     by_round.get("round_1", {}).get("bt_e5_sim_mean", NA),
         "r2":     by_round.get("round_2", {}).get("bt_e5_sim_mean", NA),
         "r5":     by_round.get("round_5", {}).get("bt_e5_sim_mean", NA),
-        "oss":    qe_bt.get("oss_hybrid", {}).get("mean", NA),
+        "oss":    oss_bt,
     }
 
 
@@ -183,8 +195,6 @@ def build_table(
             "method":       label,
             "description":  desc,
             "EA":           ea_val,
-            "EM":           NA,
-            "F1":           NA,
             "Emb_Sim":      e5.get(key, NA),
             "Back_Trans":   bt.get(key, NA),
             "LLR":          llr.get(key, NA),
@@ -199,7 +209,7 @@ def build_table(
 def write_csv(rows: list[dict], path: Path) -> None:
     import csv
     path.parent.mkdir(parents=True, exist_ok=True)
-    cols = ["method", "EA", "EM", "F1", "Emb_Sim", "Back_Trans", "LLR", "Delta_EA_MT"]
+    cols = ["method", "EA", "Emb_Sim", "Back_Trans", "LLR", "Delta_EA_MT"]
     with open(path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         writer.writeheader()
@@ -211,7 +221,7 @@ def write_csv(rows: list[dict], path: Path) -> None:
 def write_tex(rows: list[dict], path: Path) -> None:
     """Write booktabs LaTeX tabular suitable for direct inclusion in paper."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    col_spec = "l" + "r" * 7  # method + 7 metric columns
+    col_spec = "l" + "r" * 5  # method + 5 metric columns
 
     def cell(v: float | str, d: int = 4) -> str:
         return fmt(v, d) if isinstance(v, float) else v
@@ -219,7 +229,7 @@ def write_tex(rows: list[dict], path: Path) -> None:
     lines = [
         r"\begin{tabular}{" + col_spec + "}",
         r"\toprule",
-        r"\textbf{Method} & \textbf{EA} & \textbf{EM} & \textbf{F1} "
+        r"\textbf{Method} & \textbf{EA}"
         r"& \textbf{Emb. Sim} & \textbf{Back-Trans} & \textbf{LLR} "
         r"& \textbf{$\Delta$ EA vs MT} \\",
         r"\midrule",
@@ -228,8 +238,6 @@ def write_tex(rows: list[dict], path: Path) -> None:
         cells = [
             row["method"],
             cell(row["EA"]),
-            cell(row["EM"]),
-            cell(row["F1"]),
             cell(row["Emb_Sim"]),
             cell(row["Back_Trans"]),
             cell(row["LLR"]),
@@ -265,22 +273,20 @@ def main() -> None:
     oss_ea    = nl2sql_vi["ea"]["mean"]                   # 0.7050
     ea_rounds = collect_ea(ea_summary)
 
-    bt  = collect_btsim(backtrans, quality_eval)
+    bt  = collect_btsim(backtrans, BTSIM_BY_METHOD)
     llr = collect_llr(llr_report, quality_eval)
     e5  = collect_e5sim(E5SIM_BY_METHOD)
 
     rows = build_table(ea_rounds, madlad_ea, oss_ea, bt, llr, e5)
 
     print("\n── Spider Dev Metrics Table ─────────────────────────────────────")
-    header = f"{'Method':<18} {'EA':>8} {'EM':>6} {'F1':>6} {'EmbSim':>8} {'BtSim':>8} {'LLR':>8} {'ΔEA vs MT':>11}"
+    header = f"{'Method':<18} {'EA':>8} {'EmbSim':>8} {'BtSim':>8} {'LLR':>8} {'ΔEA vs MT':>11}"
     print(header)
     print("─" * len(header))
     for row in rows:
         print(
             f"{row['method']:<18}"
             f" {fmt(row['EA']):>8}"
-            f" {fmt(row['EM']):>6}"
-            f" {fmt(row['F1']):>6}"
             f" {fmt(row['Emb_Sim']):>8}"
             f" {fmt(row['Back_Trans']):>8}"
             f" {fmt(row['LLR']):>8}"

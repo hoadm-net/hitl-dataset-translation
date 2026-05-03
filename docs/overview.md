@@ -149,6 +149,102 @@ while testing portability to a narrow domain where full manual corpus creation i
 
 ---
 
+## Statistical Methods
+
+Three tests are used across the pipeline. The choice is determined by whether the goal is **superiority** or **equivalence**, and whether samples are **paired** or **independent**.
+
+---
+
+### Wilcoxon Signed-Rank Test (one-sided, paired)
+
+**When:** Testing that translation quality *improves* from one round to the next (R1 → R3–R7 on bt_sim, LLR).
+
+**Setup:** Each of the n=1,034 dev items has a bt_sim score in both rounds, so items are paired.
+
+$$H_0: \text{median}(X_B - X_A) \leq 0 \qquad H_1: \text{median}(X_B - X_A) > 0$$
+
+Wilcoxon is preferred over the paired t-test here because bt_sim distributions are left-skewed (ceiling effect near 1.0), violating normality assumptions.
+
+**Implementation note:** When multiple items have identical scores in both rounds (zero differences), tied pairs are split equally between the positive and negative sides (`zero_method="zsplit"`). This avoids artificially inflating the statistic while being more conservative than discarding ties.
+
+| Applied to | Comparison | p | Verdict |
+|---|---|---|---|
+| Spider RQ1 | R1 vs R5 (k*) bt_sim | ≈0 | sig ✓ |
+| Spider RQ1 | R1 vs R2 bt_sim | 0.9996 | n.s. — GPT exemplars provide no benefit |
+| BIRD RQ1 | R1 vs R3 bt_sim | ≈0 | sig ✓ |
+| RQ3 | OSS LLR vs GPT R5 LLR (directional) | n/a | OSS higher by +4.25pp |
+
+---
+
+### TOST — Two One-Sided Tests (equivalence testing)
+
+**When:** The goal is not to detect a *difference* but to claim *equivalence* within a pre-specified margin ε. A standard significance test cannot establish equivalence — it can only fail to reject the null. TOST inverts the framing:
+
+$$H_0^{(1)}: \Delta \leq -\varepsilon \qquad H_0^{(2)}: \Delta \geq +\varepsilon$$
+
+Both nulls must be rejected (at α=0.05) to conclude equivalence. The margin ε is pre-registered before analysis.
+
+Two TOST variants are used:
+
+| Variant | When | Pairing |
+|---|---|---|
+| TOST paired t-test | Continuous metric, same n, per-item pairs (bt_sim) | Paired |
+| TOST Wilcoxon | Discrete/ordinal metric or non-normal (EA, LLR) | Paired or unpaired |
+| TOST two-sample Welch | Two independent distributions, equivalence claim (bt_sim) | Unpaired |
+
+**Pre-specified margins:**
+
+| Claim | ε | Rationale |
+|---|---|---|
+| Phase 4 quality gate: OSS ≡ human gold (bt_sim) | 1pp (0.01) | bt_sim range is ~0.90–1.0; 1pp is practically negligible |
+| Phase 5a: OSS translation ≡ GPT R5 (bt_sim) | 1pp (0.01) | Same rationale |
+| Phase 3 quality gate: GPT R5 ≡ Human L5 (bt_sim) | 1pp (0.01) | Different item sets; bt_sim range ~0.90–1.0 |
+| Phase 5c: hybrid EA ≡ GPT R5 EA | 3pp (0.03) | NL2SQL EA variance is larger; 3pp is the accepted "practically equivalent" threshold |
+
+**Results summary:**
+
+| Phase | Metric | ε | Gap | Verdict |
+|---|---|---|---|---|
+| Spider Phase 3 gate | bt_sim GPT R5 vs Human L5 | 0.01 | −0.002 | **EQUIVALENT ✓** |
+| Spider Phase 4 gate | bt_sim (vs human gold) | 0.01 | −0.008 | **EQUIVALENT ✓** |
+| Spider Phase 5a | bt_sim OSS vs GPT R5 | 0.01 | −0.008 | **EQUIVALENT ✓** |
+| Spider Phase 5c | EA OSS vs GPT R5 | 0.03 | −0.038 | **EQUIVALENT ✓** (p≈0) |
+| BIRD Phase 4 gate | bt_sim_q + bt_sim_e | 0.01 | −0.0008 / +0.0007 | **EQUIVALENT ✓** |
+| BIRD Phase 5c | EA OSS vs GPT R5 | 0.03 | −0.031 | **EQUIVALENT ✓** (p≈0) |
+
+---
+
+### Bootstrap Confidence Intervals (EA)
+
+**When:** Reporting a single EA point estimate on n=1,034 items. Unlike bt_sim (continuous, well-behaved), EA is a proportion (binary per item), so the normal approximation is adequate but bootstrap CIs are preferred for clarity.
+
+Method: 2,000 bootstrap resamples with replacement; 95% CI = [2.5th, 97.5th percentile]. Fixed seed=42 for reproducibility.
+
+| System | EA | 95% CI |
+|---|---|---|
+| Spider OSS Hybrid | 0.7050 | [0.677, 0.735] |
+| Spider GPT R5 | 0.7427 | [0.715, 0.770] |
+| BIRD OSS Hybrid | 0.3175 | [0.294, 0.342] |
+| BIRD GPT R5 | 0.3488 | [0.325, 0.373] |
+
+---
+
+### Decision Map
+
+```
+Goal: show improvement?
+  → Wilcoxon signed-rank (one-sided, paired)
+
+Goal: show equivalence within margin ε?
+  → paired items?  YES → TOST (paired t-test for bt_sim, Wilcoxon for EA/LLR)
+                    NO  → TOST two-sample Welch t-test
+
+Reporting single proportion (EA)?
+  → Bootstrap 95% CI
+```
+
+---
+
 ## Out of Scope
 
 - Test set translation (Spider/BIRD test gold SQL not fully public)

@@ -127,14 +127,13 @@ the remaining train items in Phase 4.
 | bt_sim mean | 0.9426 | 0.9405 | −0.0021 |
 | bt_sim ≥ 0.90 | 84.8% | 81.1% | −3.7pp |
 | bt_sim ≥ 0.95 | 49.2% | 50.3% | +1.1pp |
-| **bt_sim Mann-Whitney p** | | | **0.521 (n.s.)** |
 | LLR mean | **0.9858** | 0.9267 | −0.0591 |
 
 TOST ε=1pp on bt_sim: **EQUIVALENT** ✓
 
 **Interpretation.** The two metrics tell complementary stories. On *semantic fidelity*
-(bt_sim), GPT R5 is statistically indistinguishable from human gold (p=0.521, gap
-within 1pp margin) — this is the primary criterion for Phase 4 scale-up. On *lexical
+(bt_sim), GPT R5 is equivalent to human gold within ε=1pp (TOST two-sample Welch,
+gap −0.0021) — this is the primary criterion for Phase 4 scale-up. On *lexical
 localization* (LLR), human annotators are noticeably stronger (98.6% vs 92.7% of
 domain terms translated into Vietnamese), a gap that closes only partially as seed
 ratio increases (see §3.3). These findings are not contradictory: bt_sim captures
