@@ -3,8 +3,8 @@
     "method": "MT",
     "description": "MADLAD-400-3B (machine translation)",
     "EA": 0.2712,
-    "Back_Trans_Q": 0.7971307635307312,
-    "Back_Trans_E": 0.9469838634294724,
+    "Back_Trans_Q": 0.9397144317626953,
+    "Back_Trans_E": 0.952103242297527,
     "LLR_Q": 0.984007257646449,
     "Delta_EA_MT": "0.0000"
   },
@@ -39,8 +39,8 @@
     "method": "Hybrid (Ours)",
     "description": "OSS Qwen2.5-7B fine-tuned on hybrid corpus",
     "EA": 0.3175,
-    "Back_Trans_Q": 0.7989054322242737,
-    "Back_Trans_E": 0.9411530072052963,
+    "Back_Trans_Q": 0.9402856826782227,
+    "Back_Trans_E": 0.8600405208290478,
     "LLR_Q": 0.9569466044582686,
     "Delta_EA_MT": "+0.0463"
   }

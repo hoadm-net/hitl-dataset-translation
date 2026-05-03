@@ -12,19 +12,24 @@ BIRD is dual-field: both question and evidence are translated. This script
 computes bt_sim for both fields:
   - question bt_sim : VI→EN back-trans + e5_sim vs original EN question
   - evidence bt_sim : VI→EN back-trans + e5_sim vs original EN evidence
-  - combined bt_sim : item-level mean(question_sim, evidence_sim)
+  - combined bt_sim : item-level min(question_sim, evidence_sim) to match Phase 3
 
-Items with empty evidence strings are excluded from the evidence average but
-still contribute to the question average.
+Items with empty evidence strings use 1.0 (perfect empty→empty match) for evidence,
+matching the convention in phase3_gpt/03_backtranslation.py.
+
+NOTE: The BIRD dev_embeddings_e5.npz cache stores question+evidence CONCATENATION
+embeddings (used for RAG exemplar retrieval), NOT question-only embeddings.
+Therefore this script does NOT use the cache. EN reference embeddings are computed
+fresh on-the-fly from original EN question/evidence text, identical to how Phase 3
+backtranslation.py works via utils/similarity.compute_similarities_batch.
 
 Method (identical to phase3_gpt/03_backtranslation.py):
   1. VI translation → back-translate to EN via Helsinki-NLP/opus-mt-vi-en
-  2. e5_sim(back_EN, original_EN) using intfloat/multilingual-e5-large
+  2. e5_sim(back_EN, original_EN) computed fresh using intfloat/multilingual-e5-large
 
 Inputs:
   data/bird/baselines/madlad_dev.json
   data/bird/oss/oss_dev.json
-  data/bird/extracted/dev_embeddings_e5.npz  (pre-computed EN question embeddings)
 
 Output:
   data/bird/paper/btsim_by_method.json
@@ -58,7 +63,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 # ── Paths ────────────────────────────────────────────────────────────────────
 
-EN_EMB_CACHE     = ROOT / "data/bird/extracted/dev_embeddings_e5.npz"
 BACKTRANS_REPORT = ROOT / "data/bird/gpt/analysis/backtrans_report.json"
 OUT_PATH         = ROOT / "data/bird/paper/btsim_by_method.json"
 
@@ -74,12 +78,6 @@ E5_BATCH    = 64
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
-
-def load_en_q_embeddings(cache: Path) -> dict[str, np.ndarray]:
-    """Load pre-computed EN question embeddings keyed by item id."""
-    data = np.load(cache, allow_pickle=False)
-    return {str(id_): emb for id_, emb in zip(data["ids"].tolist(), data["embeddings"])}
-
 
 def load_translations(path: Path) -> list[dict]:
     with open(path) as f:
@@ -107,98 +105,102 @@ def backtranslate(texts: list[str], tokenizer, model, device: str) -> list[str]:
     return results
 
 
+def encode_texts(texts: list[str], e5_model, prefix: str = "query: ") -> np.ndarray:
+    return e5_model.encode(
+        [prefix + t for t in texts],
+        batch_size=E5_BATCH,
+        show_progress_bar=True,
+        normalize_embeddings=True,
+    )
+
+
 # ── Core computation ──────────────────────────────────────────────────────────
 
 def compute_btsim(
     method: str,
     translations: list[dict],
-    en_q_embs: dict[str, np.ndarray],
     bt_tokenizer,
     bt_model,
     e5_model,
     device: str,
 ) -> dict:
-    """Compute per-item bt_sim for question and evidence fields."""
-    # Filter items that have a question embedding
-    items_ok = [it for it in translations if it["id"] in en_q_embs]
-    print(f"[{method}] {len(items_ok)} items with question embeddings")
+    """Compute per-item bt_sim for question and evidence fields.
 
-    ids     = [it["id"]          for it in items_ok]
-    vi_q    = [it["question_vi"] for it in items_ok]
-    vi_e    = [it.get("evidence_vi", "") for it in items_ok]
-    en_q    = [it["question"]    for it in items_ok]
-    en_e    = [it.get("evidence", "") for it in items_ok]
+    EN reference embeddings are computed fresh on-the-fly from the original
+    EN question/evidence text (identical to phase3_gpt/03_backtranslation.py).
 
-    en_q_mat = np.stack([en_q_embs[i] for i in ids])
+    IMPORTANT: Do NOT use dev_embeddings_e5.npz — that cache stores
+    question+evidence concatenation embeddings for RAG, not question-only.
+    Using it as an EN question reference would cause systematically low BtSim.
+    """
+    ids  = [it["id"]                     for it in translations]
+    vi_q = [it["question_vi"]            for it in translations]
+    vi_e = [it.get("evidence_vi", "")    for it in translations]
+    en_q = [it["question"]               for it in translations]
+    en_e = [it.get("evidence", "")       for it in translations]
+    print(f"[{method}] {len(ids)} items")
 
     # ── Question field ──────────────────────────────────────────────────────
-    print(f"[{method}] Back-translating question field ({len(vi_q)} items) …")
+    print(f"[{method}] Back-translating question field …")
     back_en_q = backtranslate(vi_q, bt_tokenizer, bt_model, device)
 
+    print(f"[{method}] Encoding original EN questions …")
+    orig_q_embs = encode_texts(en_q, e5_model)
     print(f"[{method}] Encoding back-translated EN questions …")
-    back_q_embs = e5_model.encode(
-        ["query: " + t for t in back_en_q],
-        batch_size=E5_BATCH,
-        show_progress_bar=True,
-        normalize_embeddings=True,
-    )
-    q_sims = (en_q_mat * back_q_embs).sum(axis=1)
+    back_q_embs = encode_texts(back_en_q, e5_model)
+    q_sims = (orig_q_embs * back_q_embs).sum(axis=1)
 
-    # ── Evidence field (skip empty strings) ────────────────────────────────
-    evid_mask = [i for i, e in enumerate(vi_e) if e.strip()]
-    print(f"[{method}] Evidence: {len(evid_mask)} non-empty items out of {len(vi_e)}")
+    # ── Evidence field ──────────────────────────────────────────────────────
+    # Match phase3: empty→empty = 1.0; one-sided empty = 0.0; otherwise compute
+    evid_mask = [i for i, e in enumerate(vi_e) if e.strip() and en_e[i].strip()]
+    print(f"[{method}] Evidence: {len(evid_mask)} non-empty pairs out of {len(vi_e)}")
 
-    e_sims_full = np.full(len(ids), np.nan, dtype=float)
+    # Default: 1.0 for empty→empty, 0.0 for mismatch
+    e_sims_arr = np.ones(len(ids), dtype=float)
+    for i in range(len(ids)):
+        vi_empty = not vi_e[i].strip()
+        en_empty = not en_e[i].strip()
+        if vi_empty and en_empty:
+            e_sims_arr[i] = 1.0
+        elif vi_empty or en_empty:
+            e_sims_arr[i] = 0.0
+
     if evid_mask:
-        vi_e_valid  = [vi_e[i]  for i in evid_mask]
-        en_e_valid  = [en_e[i]  for i in evid_mask]
+        vi_e_valid = [vi_e[i] for i in evid_mask]
+        en_e_valid = [en_e[i] for i in evid_mask]
 
         print(f"[{method}] Back-translating evidence field …")
         back_en_e = backtranslate(vi_e_valid, bt_tokenizer, bt_model, device)
 
         print(f"[{method}] Encoding original EN evidence …")
-        orig_e_embs = e5_model.encode(
-            ["query: " + t for t in en_e_valid],
-            batch_size=E5_BATCH,
-            show_progress_bar=True,
-            normalize_embeddings=True,
-        )
+        orig_e_embs = encode_texts(en_e_valid, e5_model)
         print(f"[{method}] Encoding back-translated EN evidence …")
-        back_e_embs = e5_model.encode(
-            ["query: " + t for t in back_en_e],
-            batch_size=E5_BATCH,
-            show_progress_bar=True,
-            normalize_embeddings=True,
-        )
+        back_e_embs = encode_texts(back_en_e, e5_model)
         e_sims_valid = (orig_e_embs * back_e_embs).sum(axis=1)
-        for idx, sim in zip(evid_mask, e_sims_valid):
-            e_sims_full[idx] = float(sim)
+        for pos, idx in enumerate(evid_mask):
+            e_sims_arr[idx] = float(e_sims_valid[pos])
 
-    # ── Combined (item-level mean of q + e) ────────────────────────────────
-    comb_sims = np.where(np.isnan(e_sims_full), q_sims, (q_sims + e_sims_full) / 2.0)
+    # ── Combined: min(q, e) matching phase3 convention ─────────────────────
+    comb_sims = np.minimum(q_sims, e_sims_arr)
 
     # Per-item results
-    item_results = []
-    for idx, id_ in enumerate(ids):
-        item_results.append({
-            "id":     id_,
-            "bt_sim_q": float(q_sims[idx]),
-            "bt_sim_e": None if np.isnan(e_sims_full[idx]) else float(e_sims_full[idx]),
-            "bt_sim_comb": float(comb_sims[idx]),
-        })
+    item_results = [
+        {
+            "id":          id_,
+            "bt_sim_q":    float(q_sims[i]),
+            "bt_sim_e":    float(e_sims_arr[i]),
+            "bt_sim_comb": float(comb_sims[i]),
+        }
+        for i, id_ in enumerate(ids)
+    ]
 
-    e_valid_arr = e_sims_full[~np.isnan(e_sims_full)]
     return {
         "method":    method,
         "n":         len(item_results),
-        # question
         "mean_q":    float(q_sims.mean()),
         "std_q":     float(q_sims.std()),
-        # evidence (non-empty only)
-        "n_e":       int(len(e_valid_arr)),
-        "mean_e":    float(e_valid_arr.mean()) if len(e_valid_arr) else None,
-        "std_e":     float(e_valid_arr.std())  if len(e_valid_arr) else None,
-        # combined (item-level mean)
+        "mean_e":    float(e_sims_arr.mean()),
+        "std_e":     float(e_sims_arr.std()),
         "mean_comb": float(comb_sims.mean()),
         "std_comb":  float(comb_sims.std()),
         "items":     item_results,
@@ -268,10 +270,6 @@ def main() -> None:
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"[device] {device}")
 
-    print("[load] Loading EN question embeddings cache …")
-    en_q_embs = load_en_q_embeddings(EN_EMB_CACHE)
-    print(f"       {len(en_q_embs)} EN items loaded.")
-
     bt_tokenizer, bt_model = load_bt_model(device)
 
     print(f"[load] Loading E5 model: {E5_MODEL} …")
@@ -286,11 +284,11 @@ def main() -> None:
 
         print(f"\n── {method} ──")
         translations = load_translations(path)
-        result = compute_btsim(method, translations, en_q_embs,
+        result = compute_btsim(method, translations,
                                 bt_tokenizer, bt_model, e5_model, device)
         results[method] = result
         print(f"       mean bt_sim Q={result['mean_q']:.4f}±{result['std_q']:.4f}"
-              f"  E={result.get('mean_e', 'N/A')}  Comb={result['mean_comb']:.4f}")
+              f"  E={result['mean_e']:.4f}  Comb={result['mean_comb']:.4f}")
 
         # Save incrementally (without items for compactness)
         _save(results, with_items=False)
