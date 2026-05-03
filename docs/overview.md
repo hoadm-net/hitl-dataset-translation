@@ -34,6 +34,56 @@ LLM translation, then fine-tune an open-source model to reduce API dependency.
 
 ---
 
+## Evaluation Metrics
+
+### bt_sim — Back-Translation Semantic Similarity
+
+A translation hypothesis $h$ is back-translated from Vietnamese → English using `Helsinki-NLP/opus-mt-vi-en`, producing $h'$. Similarity is measured against the original English question $q$ using `intfloat/multilingual-e5-large`:
+
+$$\text{bt\_sim}(h, q) = \cos\!\left(\text{E5}(h'),\; \text{E5}(q)\right)$$
+
+- **Range:** [0, 1]. Higher = more semantically faithful.
+- **Interpretation:** A model-agnostic proxy for meaning preservation. Does not require reference translations.
+- **Ceiling effect:** ~91% of Spider dev items reach bt_sim ≥ 0.95 at R1 (zero-shot). Ceiling-corrected Wilcoxon is used to isolate genuine gains on the remaining 9% of items.
+
+---
+
+### LLR — Lexical Localization Rate
+
+LLR measures how naturally a translation renders common database-domain English nouns into Vietnamese. It captures a failure mode specific to LLM translation of technical benchmarks: **code-switching**, where the model keeps English terms (e.g. "salary", "student") instead of translating them.
+
+**Formula:**
+
+$$\text{LLR} = 1 - \frac{\text{retained\_en\_terms}}{\text{total\_localizable\_terms}}$$
+
+where `total_localizable_terms` is the count of terms from a fixed vocabulary of 42 common domain nouns appearing in the English question, and `retained_en_terms` is the count of those same terms that still appear verbatim (case-insensitive) in the Vietnamese translation.
+
+- **LLR = 1.0:** all localizable terms were translated into Vietnamese.
+- **LLR = 0.0:** all localizable terms were kept as English.
+- **Computed on:** items that contain at least one localizable term (`n_valid`). Items with no localizable terms are excluded.
+
+**Localizable vocabulary (42 terms):**
+
+> `address`, `age`, `area`, `birth`, `budget`, `cities`, `city`, `countries`, `country`, `date`, `dates`, `department`, `description`, `email`, `first`, `gender`, `height`, `language`, `languages`, `last`, `name`, `names`, `phone`, `population`, `position`, `price`, `rank`, `salary`, `score`, `scores`, `sex`, `singer`, `singers`, `state`, `student`, `students`, `teacher`, `teachers`, `title`, `weight`, `year`, `years`
+
+**Rationale for this vocabulary:** These terms are (a) common in both Spider and BIRD schemas, (b) have established, unambiguous Vietnamese equivalents (`salary` → `lương`, `student` → `học sinh`, `city` → `thành phố`), and (c) are frequently code-switched by LLMs that learned from English-heavy corpora.
+
+**Hedging rate** (complementary signal): the fraction of items containing the pattern `EnglishWord (Vietnamese explanation)` — a GPT hallucination artifact where the model keeps the English term and adds a parenthetical gloss instead of fully localizing it. Lower is better.
+
+**Why LLR is the key differentiator in this study:**
+
+| Condition | LLR (Spider) | Interpretation |
+|---|---|---|
+| MADLAD (MT baseline) | 0.987 | Machine translation fully localizes domain vocabulary |
+| GPT R1 (zero-shot) | 0.872 | LLM retains ~13% of domain terms in English |
+| GPT R2 (GPT exemplars) | 0.694 | GPT exemplars use EN field names → LLM copies style → **degrades** |
+| GPT R5 (15% human) | 0.925 | Human exemplars propagate Vietnamese terminology |
+| OSS Hybrid | 0.974 | Fine-tuned on human pairs → near-MT naturalness |
+
+The R2 anomaly (LLR drops below R1 when GPT exemplars are used) is the strongest evidence that human annotation quality — not just few-shot format — drives localization. This finding directly motivates the HITL seed collection in Phase 2.
+
+---
+
 ## Core Design Decisions (Locked)
 
 ### D1 — Pool = L5 (25%), human-annotated
