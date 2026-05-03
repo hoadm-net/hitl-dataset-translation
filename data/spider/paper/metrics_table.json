@@ -1,0 +1,57 @@
+[
+  {
+    "method": "MT",
+    "description": "MADLAD-400-3B (machine translation)",
+    "EA": 0.6248,
+    "EM": "—",
+    "F1": "—",
+    "Emb_Sim": "—",
+    "Back_Trans": 0.9010645713750813,
+    "LLR": 0.9870983935742973,
+    "Delta_EA_MT": "0.0000"
+  },
+  {
+    "method": "Zero-shot",
+    "description": "GPT R1 — zero-shot, no exemplars",
+    "EA": 0.7573,
+    "EM": "—",
+    "F1": "—",
+    "Emb_Sim": "—",
+    "Back_Trans": 0.932,
+    "LLR": 0.872,
+    "Delta_EA_MT": "+0.1325"
+  },
+  {
+    "method": "Few-shot (GPT)",
+    "description": "GPT R2 — GPT-translated exemplars",
+    "EA": 0.766,
+    "EM": "—",
+    "F1": "—",
+    "Emb_Sim": "—",
+    "Back_Trans": 0.9276,
+    "LLR": 0.6944,
+    "Delta_EA_MT": "+0.1412"
+  },
+  {
+    "method": "Few-shot (Hum)",
+    "description": "GPT R5 — 15% human seed (k* saturation)",
+    "EA": 0.7427,
+    "EM": "—",
+    "F1": "—",
+    "Emb_Sim": "—",
+    "Back_Trans": 0.9405,
+    "LLR": 0.9254267068273092,
+    "Delta_EA_MT": "+0.1179"
+  },
+  {
+    "method": "Hybrid (Ours)",
+    "description": "OSS Qwen2.5-7B fine-tuned on hybrid corpus",
+    "EA": 0.705,
+    "EM": "—",
+    "F1": "—",
+    "Emb_Sim": "—",
+    "Back_Trans": 0.9090415093492954,
+    "LLR": 0.9744477911646586,
+    "Delta_EA_MT": "+0.0802"
+  }
+]
