@@ -1,0 +1,16 @@
+[load] Loading dev items …
+       1668 items
+[filter] --filter-by-oss: 1668 → 541 items (OSS with question_vi)
+[load] mt        : 1668/1668 with question_vi
+[load] zeroshot  : 1668/1668 with question_vi
+[load] gpt_r5    : 1667/1668 with question_vi
+[load] oss       : 541/1668 with question_vi
+
+[model] Loading Qwen/Qwen2.5-Math-7B-Instruct (4-bit NF4) …
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   1%|          | 2/339 [00:00<00:26, 12.95it/s]/venv/main/lib/python3.12/site-packages/bitsandbytes/backends/cuda/ops.py:213: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+  torch._check_is_size(blocksize)
+Loading weights:   5%|▌         | 18/339 [00:00<00:03, 80.80it/s]Loading weights:  16%|█▌        | 53/339 [00:00<00:01, 186.30it/s]Loading weights:  26%|██▌       | 88/339 [00:00<00:01, 245.04it/s]Loading weights:  35%|███▌      | 120/339 [00:00<00:00, 269.87it/s]Loading weights:  44%|████▍     | 150/339 [00:00<00:00, 272.81it/s]Loading weights:  55%|█████▍    | 185/339 [00:00<00:00, 294.14it/s]Loading weights:  65%|██████▍   | 220/339 [00:00<00:00, 304.71it/s]Loading weights:  74%|███████▍  | 251/339 [00:00<00:00, 303.86it/s]Loading weights:  83%|████████▎ | 282/339 [00:01<00:00, 292.40it/s]Loading weights:  94%|█████████▎| 317/339 [00:01<00:00, 305.22it/s]Loading weights: 100%|██████████| 339/339 [00:01<00:00, 268.74it/s]
+
+[eval] Condition: mt
+  mt:   0%|          | 0/541 [00:00<?, ?item/s]  mt:   0%|          | 1/541 [00:16<2:25:33, 16.17s/item]  mt:   1%|          | 5/541 [00:28<45:51,  5.13s/item]    mt:   2%|▏         | 9/541 [00:47<43:33,  4.91s/item]  mt:   2%|▏         | 13/541 [01:01<37:19,  4.24s/item]  mt:   3%|▎         | 17/541 [01:13<32:47,  3.75s/item]  mt:   4%|▍         | 21/541 [01:25<30:39,  3.54s/item]

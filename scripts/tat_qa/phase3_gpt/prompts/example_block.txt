@@ -1,0 +1,5 @@
+Answer type: {answer_type}
+Question EN: {english_question}
+
+Question VI: {vietnamese_question}
+

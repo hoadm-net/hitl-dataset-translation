@@ -71,7 +71,7 @@ def main() -> None:
         description="Filter a translated L5 file to any seed level Lk."
     )
     parser.add_argument(
-        "--dataset", required=True, choices=["spider", "bird"],
+        "--dataset", required=True, choices=["spider", "bird", "tat_qa"],
         help="Dataset name."
     )
     parser.add_argument(

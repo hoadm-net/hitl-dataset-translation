@@ -1,0 +1,7 @@
+[load] dev: 1668 items
+[model] Loading /workspace/hitl-dataset-translation/models/qwen25_tatqa_translator/merged …
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/339 [00:00<00:06, 54.64it/s]Loading weights:  12%|█▏        | 41/339 [00:00<00:01, 213.95it/s]Loading weights:  22%|██▏       | 76/339 [00:00<00:00, 270.15it/s]Loading weights:  31%|███       | 104/339 [00:00<00:00, 269.10it/s]Loading weights:  40%|███▉      | 135/339 [00:00<00:00, 282.84it/s]Loading weights:  51%|█████     | 172/339 [00:00<00:00, 308.54it/s]Loading weights:  61%|██████▏   | 208/339 [00:00<00:00, 322.96it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 438.91it/s]
+Some parameters are on the meta device because they were offloaded to the cpu.
+[model] Loaded. device=cuda:0
+oss_dev:   0%|          | 0/1668 [00:00<?, ?item/s]oss_dev:   0%|          | 1/1668 [00:07<3:30:38,  7.58s/item]oss_dev:   0%|          | 5/1668 [00:17<1:28:31,  3.19s/item]oss_dev:   1%|          | 9/1668 [00:26<1:15:38,  2.74s/item]

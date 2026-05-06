@@ -9,10 +9,12 @@ so that downstream quality + NL2SQL eval scripts can consume it directly.
 Output:
   data/spider/baselines/madlad_dev.json   (1,034 items)
   data/bird/baselines/madlad_dev.json     (1,534 items)
+  data/tat_qa/baselines/madlad_dev.json   (1,668 items)
 
 Usage:
   python scripts/baselines/01_translate_madlad.py --dataset spider
   python scripts/baselines/01_translate_madlad.py --dataset bird
+  python scripts/baselines/01_translate_madlad.py --dataset tat_qa
   python scripts/baselines/01_translate_madlad.py --dataset spider --batch-size 32
   python scripts/baselines/01_translate_madlad.py --dataset spider --dry-run
 """
@@ -47,6 +49,10 @@ def _paths(dataset: str) -> tuple[Path, Path, Path]:
         src  = ROOT / "data/spider/oss/oss_dev.json"
         out  = ROOT / "data/spider/baselines/madlad_dev.json"
         ckpt = ROOT / "data/spider/baselines/madlad_checkpoint.json"
+    elif dataset == "tat_qa":
+        src  = ROOT / "data/tat_qa/extracted/dev.json"
+        out  = ROOT / "data/tat_qa/baselines/madlad_dev.json"
+        ckpt = ROOT / "data/tat_qa/baselines/madlad_checkpoint.json"
     else:
         src  = ROOT / "data/bird/oss/oss_dev.json"
         out  = ROOT / "data/bird/baselines/madlad_dev.json"
@@ -56,12 +62,15 @@ def _paths(dataset: str) -> tuple[Path, Path, Path]:
 
 # ── Model ──────────────────────────────────────────────────────────────────────
 
-def load_model():
-    # Load float32 without dtype override — required for correct tied-weights
-    # handling in transformers 4.x (model is 11.8 GB, fits on A5000 24 GB).
-    print(f"[model] Loading {MODEL_NAME} (float32) …")
+def load_model(fp16: bool = False):
+    # Load float32 by default for correct tied-weights handling.
+    # Use --fp16 on GPUs with <12 GB VRAM (saves ~6 GB, negligible quality loss).
+    dtype = torch.float16 if fp16 else torch.float32
+    print(f"[model] Loading {MODEL_NAME} (dtype={dtype}) …")
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-    model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME, device_map="auto")
+    model = AutoModelForSeq2SeqLM.from_pretrained(
+        MODEL_NAME, torch_dtype=dtype, device_map="auto"
+    )
     model.eval()
     print(f"[model] Loaded. dtype={next(model.parameters()).dtype}  device={next(model.parameters()).device}")
     return tokenizer, model
@@ -75,10 +84,12 @@ def translate_batch(
     texts: list[str],
     max_new_tokens: int,
     batch_size: int,
+    desc: str = "translating",
 ) -> list[str]:
     """Translate a list of English texts to Vietnamese in mini-batches."""
     results: list[str] = []
-    for i in range(0, len(texts), batch_size):
+    batches = range(0, len(texts), batch_size)
+    for i in tqdm(batches, total=len(batches), unit="batch", desc=desc, leave=False):
         chunk = texts[i : i + batch_size]
         prefixed = [VI_PREFIX + t for t in chunk]
         inputs = tokenizer(
@@ -108,10 +119,12 @@ def translate_batch(
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dataset", choices=["spider", "bird"], required=True)
+    parser.add_argument("--dataset", choices=["spider", "bird", "tat_qa"], required=True)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--dry-run", action="store_true",
                         help="Translate first 10 items only (smoke test)")
+    parser.add_argument("--fp16", action="store_true",
+                        help="Load model in float16 (required for GPUs with <12 GB VRAM)")
     args = parser.parse_args()
 
     src_path, out_path, ckpt_path = _paths(args.dataset)
@@ -138,7 +151,7 @@ def main():
         _finalize(items, done_ids, out_path, args.dataset)
         return
 
-    tokenizer, model = load_model()
+    tokenizer, model = load_model(fp16=args.fp16)
 
     # ── Translate questions ────────────────────────────────────────────────────
     print(f"\n[translate] Translating {len(todo)} questions …")
@@ -147,6 +160,7 @@ def main():
         tokenizer, model, questions_en,
         max_new_tokens=MAX_NEW_Q,
         batch_size=args.batch_size,
+        desc="questions",
     )
 
     # ── Translate BIRD evidence ────────────────────────────────────────────────
@@ -162,6 +176,7 @@ def main():
                 tokenizer, model, non_empty_texts,
                 max_new_tokens=MAX_NEW_EV,
                 batch_size=args.batch_size,
+                desc="evidence",
             )
             for idx, vi in zip(non_empty_idx, translated_ev):
                 evidence_vi_map[idx] = vi

@@ -1,0 +1,103 @@
+====================================================================
+Phase 2 — TAT-QA: Human Translation Quality Analysis
+====================================================================
+
+  Total annotations : 3304
+  Back-translation  : yes
+
+── (1) Cross-lingual semantic alignment  (e5_sim) ──
+  Model: intfloat/multilingual-e5-large
+  Mean : 0.873   p50=0.8759   [p25=0.8563 – p75=0.8921]
+  Range: 0.6572 – 0.9761
+  ≥ 0.90 :  15.9%   ≥ 0.85 :  81.4%
+  Distribution:
+    >=0.90          525  ( 15.9%)  ██████
+    0.85-0.90      2164  ( 65.5%)  ██████████████████████████
+    0.75-0.85       605  ( 18.3%)  ███████
+    <0.75            10  (  0.3%)  
+
+  Length-stratified (controls for e5 short-sentence bias):
+    long (≥15 words)                     n= 897  mean=0.8798
+    medium (9–14 words)                  n=1861  mean=0.8732
+    short (≤8 words)                     n= 546  mean=0.8614
+
+── (2) Back-translation round-trip fidelity  (bt_e5_sim) ──
+  VI → EN (opus-mt-vi-en)  →  e5 sim(back_EN, original_EN)
+  Mean : 0.9121   p50=0.9135   [p25=0.8842 – p75=0.9431]
+  Range: 0.7157 – 1.0
+  ≥ 0.90 :  62.6%   ≥ 0.85 :  91.9%
+  Distribution:
+    >=0.90         2067  ( 62.6%)  █████████████████████████
+    0.85-0.90       970  ( 29.4%)  ███████████
+    0.75-0.85       263  (  8.0%)  ███
+    <0.75             4  (  0.1%)  
+
+── (3) Translation length ratio  (VI words / EN words) ──
+  Mean ratio : 1.525  (expected > 1.0; Vietnamese is more verbose)
+  In normal range 0.8–2.0 : 95.2% of sentences
+
+── (4) By qa_class ──
+  Class                                   n      e5      bt
+  arithmetic|table-text|million         100  0.8732  0.9104
+  arithmetic|table-text|none             25  0.8791  0.9088
+  arithmetic|table-text|percent         117  0.8842  0.9138
+  arithmetic|table-text|thousand        172  0.8781  0.9084
+  arithmetic|table|billion                1  0.8743  0.9485
+  arithmetic|table|million              234  0.8784  0.9191
+  arithmetic|table|none                 164  0.8831  0.9235
+  arithmetic|table|percent              386  0.8838  0.9130
+  arithmetic|table|thousand             158  0.8797  0.9120
+  arithmetic|text|billion                 1  0.8709  0.8858
+  arithmetic|text|million                11  0.8833  0.9255
+  arithmetic|text|none                    7  0.8858  0.9494
+  arithmetic|text|percent                 9  0.8742  0.9066
+  count|table-text|million                1  0.8925  0.9381
+  count|table-text|none                  53  0.8690  0.9132
+  count|table|none                       21  0.8685  0.9112
+  count|text|none                         1  0.8839  0.9484
+  multi-span|table-text|million           6  0.8805  0.9058
+  multi-span|table-text|none            146  0.8628  0.9035
+  multi-span|table-text|percent           1  0.8842  0.8999
+  multi-span|table-text|thousand         55  0.8778  0.9012
+  multi-span|table|million               10  0.8636  0.9106
+  multi-span|table|none                 104  0.8688  0.9069
+  multi-span|table|percent                2  0.8982  0.9513
+  multi-span|table|thousand              34  0.8759  0.9007
+  multi-span|text|none                   52  0.8806  0.9177
+  multi-span|text|thousand                1  0.8784  0.9302
+  span|table-text|million                90  0.8649  0.9043
+  span|table-text|none                  131  0.8622  0.9052
+  span|table-text|percent                 3  0.8979  0.9529
+  span|table-text|thousand              144  0.8709  0.9183
+  span|table|billion                      1  0.8939  0.9832
+  span|table|million                     73  0.8771  0.9220
+  span|table|none                       231  0.8671  0.9146
+  span|table|percent                      6  0.8882  0.9358
+  span|table|thousand                    55  0.8716  0.9169
+  span|text|billion                       1  0.8818  0.9246
+  span|text|million                      14  0.8773  0.9308
+  span|text|none                        679  0.8643  0.9084
+  span|text|percent                       2  0.8851  0.9494
+  span|text|thousand                      2  0.8617  0.8848
+
+── (5) By answer_type ──
+  Type                     n      e5      bt
+  arithmetic            1385  0.8807  0.9146
+  count                   76  0.8694  0.9134
+  multi-span             411  0.8702  0.9061
+  span                  1432  0.8666  0.9114
+
+── (6) By answer_from ──
+  Source              n      e5
+  table            1480  0.8775
+  table-text       1044  0.8717
+  text              780  0.8663
+
+── (7) Quality verdict ──
+  research_use_approved : True
+  note: Thresholds adapted for TAT-QA finance domain (lower e5 cross-lingual gap expected)
+    A_e5_mean_ge_0.85                              True
+    B_bt_mean_ge_0.90                              True
+    C_outliers_below_0.70_le_0.1pct                True  (1/3304 items)
+
+====================================================================

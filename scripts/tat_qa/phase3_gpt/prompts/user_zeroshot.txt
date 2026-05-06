@@ -1,0 +1,5 @@
+Answer type: {answer_type}
+Question EN: {english_question}
+
+Vietnamese translation (only the translation, no explanation):
+Question VI:
