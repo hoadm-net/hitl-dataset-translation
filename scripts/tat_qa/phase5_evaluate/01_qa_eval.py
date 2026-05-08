@@ -14,10 +14,15 @@ Conditions:
   gpt_r5   : GPT with L3 exemplars (round 5)
   oss      : Fine-tuned Qwen2.5-7B-Instruct (OSS Hybrid)
 
-Metrics:
-  EM (Exact Match) — normalized string equality
-  F1               — token-level overlap after normalization
-  Numeric EM       — exact float match (within 1e-4 relative tolerance)
+Metrics (official TAT-QA metric — tatqa_metric.py):
+  EM   — normalized exact match; for arithmetic/count: exact numeric match
+  F1   — token-level F1 with optimal multi-span alignment
+         (for arithmetic/count types, F1 is set equal to EM per official spec)
+
+  Scale handling: gold answers are normalized using the item's gold scale
+  (thousand/million/billion/percent). The model does not predict scale, so
+  predictions are parsed as numbers and compared against scale-normalized gold.
+  This is fair because all 4 conditions share the same gold scale.
 
 TOST equivalence test (ε = 0.02) on F1: oss vs gpt_r5.
 
@@ -40,14 +45,17 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import re
 import sys
-from collections import Counter
 from pathlib import Path
-from typing import Optional
 
 from tqdm import tqdm
+
+# Official TAT-QA metric (downloaded from https://github.com/NExTplusplus/TAT-QA)
+_EVAL_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(_EVAL_DIR))
+from tatqa_metric import get_metrics, extract_gold_answers, get_answer_str  # noqa: E402
+from tatqa_utils import to_number  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -64,17 +72,28 @@ OUT_DIR  = ROOT / "data/tat_qa/phase5"
 OUT_PATH = OUT_DIR / "results.json"
 CKPT_DIR = OUT_DIR / "qa_ckpts"
 
-QA_MODEL  = "Qwen/Qwen2.5-Math-7B-Instruct"
-BATCH_SIZE = 4
-MAX_NEW_TOKENS = 256
+QA_MODEL  = "Qwen/Qwen3-8B"
+BATCH_SIZE = 2          # reduced: thinking mode generates long sequences
+MAX_NEW_TOKENS = 2048   # enough for CoT + answer
 
+# Bilingual prompt (EN/VI questions, EN context) for 3 TAT-QA tasks:
+#   span, multi-span, arithmetic
+# thinking=True: model reasons internally, outputs final answer after </think>
 SYSTEM_PROMPT = (
     "You are a financial question answering assistant. "
-    "Given a table and paragraphs from a financial report, answer the question accurately. "
-    "For numeric answers, provide only the number. "
-    "For text answers, copy the exact span. "
-    "Answer in English."
+    "The context (table and paragraphs) is always in English. "
+    "The question may be in English or Vietnamese — always answer in English.\n\n"
+    "Answer rules based on question type:\n"
+    "\u2022 SPAN: Copy the exact phrase from the table or paragraphs. Do not paraphrase.\n"
+    "\u2022 MULTI-SPAN: List each answer separated by ' | ', e.g. 'Item A | Item B | Item C'.\n"
+    "\u2022 ARITHMETIC: Identify the relevant numbers, compute step by step "
+    "(difference, ratio, percentage change, etc.), "
+    "then output only the final number (e.g. -12.6 or 23.5).\n\n"
+    "End your response with the answer only — no label, no units unless the question asks for them."
 )
+
+# Module-level tokenizer reference set in main() after model loading
+_tokenizer: object = None
 
 TOST_EPSILON = 0.02
 
@@ -96,141 +115,94 @@ def _fmt_table(table: list[list]) -> str:
     return "\n".join(lines)
 
 
-def _fmt_paragraphs(paragraphs: list[dict]) -> str:
+def _fmt_paragraphs(paragraphs: list[dict], rel_orders: set[str] | None = None) -> str:
     if not paragraphs:
         return "(no paragraphs)"
     sorted_paras = sorted(paragraphs, key=lambda p: p.get("order", 0))
+    if rel_orders:
+        sorted_paras = [p for p in sorted_paras if str(p.get("order", "")) in rel_orders]
+    if not sorted_paras:
+        return "(no paragraphs)"
     return "\n\n".join(f"[P{i+1}] {p['text']}" for i, p in enumerate(sorted_paras))
 
 
 def _build_prompt(item: dict, question_vi: str) -> str:
     table_str = _fmt_table(item.get("table") or [])
-    paras_str = _fmt_paragraphs(item.get("paragraphs") or [])
+    rel_orders = set(item.get("rel_paragraphs") or [])
+    paras_str = _fmt_paragraphs(item.get("paragraphs") or [], rel_orders or None)
     user = (
         f"Table:\n{table_str}\n\n"
         f"Paragraphs:\n{paras_str}\n\n"
-        f"Question (Vietnamese): {question_vi}\n\n"
-        f"Answer:"
+        f"Question: {question_vi}\n\nAnswer:"
     )
-    return (
-        f"<|im_start|>system\n{SYSTEM_PROMPT}<|im_end|>\n"
-        f"<|im_start|>user\n{user}<|im_end|>\n"
-        f"<|im_start|>assistant\n"
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": user},
+    ]
+    return _tokenizer.apply_chat_template(  # type: ignore[union-attr]
+        messages,
+        tokenize=False,
+        add_generation_prompt=True,
+        enable_thinking=True,   # CoT helps arithmetic; answer extracted after </think>
     )
 
 
-# ── Answer normalization / metrics ────────────────────────────────────────────
+# ── Answer normalization / metrics (official TAT-QA) ─────────────────────────
 
-_SCALE_MAP = {
-    "million":  1e6,
-    "billions": 1e9,
-    "billion":  1e9,
-    "trillion": 1e12,
-    "thousand": 1e3,
-    "hundred":  1e2,
-    "percent":  1.0,  # already in percent — don't scale further
-}
-
-
-def _normalize_str(text: str) -> str:
-    """Strip punctuation/articles/whitespace for string comparison."""
-    text = str(text).lower().strip()
-    text = re.sub(r"[$,€£¥]", "", text)
-    text = re.sub(r"\s+", " ", text).strip()
-    # Remove leading "answer:" prefix from model output
-    text = re.sub(r"^(answer|the answer is|result)[:\s]+", "", text, flags=re.IGNORECASE).strip()
-    return text
-
-
-def _try_float(text: str) -> Optional[float]:
-    try:
-        return float(re.sub(r"[%,\s]", "", str(text)))
-    except (ValueError, TypeError):
-        return None
-
-
-def _normalize_answer_list(answers) -> list[str]:
-    """Normalise gold answer (can be list, float, or string) to a list of strings."""
-    if isinstance(answers, list):
-        return [_normalize_str(a) for a in answers]
-    return [_normalize_str(answers)]
-
-
-def _compute_f1(prediction: str, gold_strs: list[str]) -> float:
-    """Token-level F1 between prediction and the best-matching gold answer."""
-    pred_tokens = _normalize_str(prediction).split()
-    best_f1 = 0.0
-    for g in gold_strs:
-        gold_tokens = _normalize_str(g).split()
-        if not pred_tokens and not gold_tokens:
-            best_f1 = max(best_f1, 1.0)
-            continue
-        if not pred_tokens or not gold_tokens:
-            continue
-        common = Counter(pred_tokens) & Counter(gold_tokens)
-        num_common = sum(common.values())
-        if num_common == 0:
-            continue
-        precision = num_common / len(pred_tokens)
-        recall    = num_common / len(gold_tokens)
-        f1 = 2 * precision * recall / (precision + recall)
-        best_f1 = max(best_f1, f1)
-    return best_f1
-
-
-def _compute_em(prediction: str, gold_strs: list[str]) -> float:
-    pred_norm = _normalize_str(prediction)
-    return float(any(pred_norm == g for g in gold_strs))
-
-
-def _compute_numeric_em(prediction: str, gold_answers, scale: str) -> Optional[float]:
-    """EM for arithmetic answers: compare floats with 1e-4 relative tolerance."""
-    # Gold numeric value
-    gold_vals = []
-    if isinstance(gold_answers, (int, float)):
-        gold_vals.append(float(gold_answers))
-    elif isinstance(gold_answers, list):
-        for g in gold_answers:
-            v = _try_float(g)
-            if v is not None:
-                gold_vals.append(v)
-    if not gold_vals:
-        return None
-
-    pred_val = _try_float(prediction)
-    if pred_val is None:
-        return 0.0
-
-    for gv in gold_vals:
-        denom = abs(gv) if abs(gv) > 1e-9 else 1.0
-        if abs(pred_val - gv) / denom < 1e-4:
-            return 1.0
-        # Try if model output value needs scale applied
-        scale_factor = _SCALE_MAP.get(scale.lower(), None)
-        if scale_factor and scale_factor != 1.0:
-            scaled_pred = pred_val * scale_factor
-            scaled_gold = gv * scale_factor
-            d = abs(scaled_gold) if abs(scaled_gold) > 1e-9 else 1.0
-            if abs(scaled_pred - scaled_gold) / d < 1e-4:
-                return 1.0
-    return 0.0
+def _clean_pred(text: str) -> str:
+    """Remove common model preambles before scoring."""
+    text = text.strip()
+    text = re.sub(r"^(answer|the answer is|result)[:\s]+", "", text, flags=re.IGNORECASE)
+    return text.strip()
 
 
 def _score_item(prediction: str, item: dict) -> dict:
-    """Compute F1, EM, numeric_em for one item."""
-    gold = item["answer"]
-    answer_type = item["answer_type"]
-    scale = item.get("scale", "")
+    """
+    Score using official TAT-QA metric (tatqa_metric.py).
 
-    gold_strs = _normalize_answer_list(gold)
+    Scale handling: gold answers are normalized using the item's gold scale
+    (thousand/million/billion/percent). The generative model does not predict
+    scale, so predictions are parsed as numbers and matched against
+    scale-normalized gold. This is fair: all 4 conditions share the same gold.
 
-    em = _compute_em(prediction, gold_strs)
-    f1 = _compute_f1(prediction, gold_strs)
-    num_em = None
-    if answer_type == "arithmetic":
-        num_em = _compute_numeric_em(prediction, gold, scale)
+    For arithmetic/count types: F1 = EM per official spec.
+    """
+    pred = _clean_pred(prediction)
+    answer_type, gold_answers, gold_scale = extract_gold_answers(item)
 
-    return {"em": em, "f1": f1, "numeric_em": num_em}
+    if not pred or not gold_answers:
+        return {"em": 0.0, "f1": 0.0, "numeric_em": None}
+
+    # Build scale-normalized gold strings (official helper)
+    gold_strings = get_answer_str(gold_answers, gold_scale)
+
+    # Split multi-span predictions separated by ' | '
+    if " | " in pred:
+        pred_parts = [p.strip() for p in pred.split(" | ") if p.strip()]
+    else:
+        pred_parts = [pred]
+
+    # Build prediction strings:
+    #   - single numeric pred: apply gold scale so "1496.5" matches "1496.5 million"
+    #   - multi-span or text: no scale
+    if len(pred_parts) == 1:
+        pred_num = to_number(pred_parts[0])
+        if pred_num is not None and gold_scale:
+            pred_strings = get_answer_str(pred_parts, gold_scale)
+        else:
+            pred_strings = get_answer_str(pred_parts, "")
+    else:
+        pred_strings = get_answer_str(pred_parts, "")
+
+    em, f1 = get_metrics(pred_strings, gold_strings)
+
+    # Official spec: for arithmetic/count types, F1 == EM
+    if answer_type in ("arithmetic", "count"):
+        f1 = em
+
+    numeric_em = float(em) if answer_type == "arithmetic" else None
+
+    return {"em": float(em), "f1": float(f1), "numeric_em": numeric_em}
 
 
 # ── TOST test ─────────────────────────────────────────────────────────────────
@@ -262,18 +234,52 @@ def tost_test(a: list[float], b: list[float], epsilon: float) -> dict:
 
     equivalence_p = max(p_low, p_high)
     return {
-        "mean_diff":        mean_diff,
-        "stderr":           stderr,
-        "t_low":            t_low,
-        "t_high":           t_high,
-        "p_low":            p_low,
-        "p_high":           p_high,
-        "equivalence_p":    equivalence_p,
-        "equivalent_at_05": equivalence_p < 0.05,
+        "mean_diff":        float(mean_diff),
+        "stderr":           float(stderr),
+        "t_low":            float(t_low),
+        "t_high":           float(t_high),
+        "p_low":            float(p_low),
+        "p_high":           float(p_high),
+        "equivalence_p":    float(equivalence_p),
+        "equivalent_at_05": bool(equivalence_p < 0.05),
     }
 
 
 # ── Inference helpers ─────────────────────────────────────────────────────────
+
+def _extract_answer(pred: str) -> str:
+    """Extract the final answer from Qwen3 thinking-mode output.
+
+    Qwen3 with enable_thinking=True wraps its reasoning in <think>...</think>,
+    then outputs the final answer on the lines that follow.
+    We extract the text after </think> and take the first non-empty line.
+
+    Fallback: if </think> is absent (short responses), take the first line.
+    Multi-span separator ' | ' is preserved for _score_item to split.
+    """
+    pred = pred.strip()
+    # Primary: extract text after </think> block
+    think_end = pred.rfind("</think>")
+    if think_end != -1:
+        after = pred[think_end + len("</think>"):].strip()
+        lines = [l.strip() for l in after.split("\n") if l.strip()]
+        if lines:
+            answer = lines[0]
+            answer = re.sub(r'^(answer|the answer is|result)[:\s]+', '',
+                            answer, flags=re.IGNORECASE)
+            return answer.strip()
+    # Fallback: first non-empty line (no </think> tag)
+    lines = [l.strip() for l in pred.split("\n") if l.strip()]
+    if not lines:
+        return ""
+    # Skip lines that look like thinking fragments (long sentences)
+    for line in lines:
+        if len(line) < 200:   # answers are short; CoT lines are long
+            answer = re.sub(r'^(answer|the answer is|result)[:\s]+', '',
+                            line, flags=re.IGNORECASE)
+            return answer.strip()
+    return lines[-1].strip()
+
 
 def _batch_generate(model, tokenizer, prompts: list[str], max_new_tokens: int) -> list[str]:
     import torch
@@ -288,13 +294,14 @@ def _batch_generate(model, tokenizer, prompts: list[str], max_new_tokens: int) -
     input_ids      = inputs["input_ids"].to(model.device)
     attention_mask = inputs["attention_mask"].to(model.device)
 
-    with torch.no_grad():
+    with torch.inference_mode():
         outputs = model.generate(
             input_ids=input_ids,
             attention_mask=attention_mask,
             max_new_tokens=max_new_tokens,
             do_sample=False,
             pad_token_id=tokenizer.eos_token_id,
+            eos_token_id=tokenizer.convert_tokens_to_ids("<|im_end|>"),
         )
     gen_tokens = outputs[:, input_ids.shape[1]:]
     return tokenizer.batch_decode(gen_tokens, skip_special_tokens=True)
@@ -332,7 +339,7 @@ def _run_condition(
 
             predictions = _batch_generate(model, tokenizer, prompts, max_new_tokens)
             for item, pred in zip(batch, predictions):
-                pred_clean = pred.strip().split("\n")[0].strip()  # first line only
+                pred_clean = _extract_answer(pred)
                 scores = _score_item(pred_clean, item)
                 completed[item["id"]] = {
                     "id":        item["id"],
@@ -386,8 +393,10 @@ def main():
                         help="Conditions to evaluate (default: all 4)")
     parser.add_argument("--batch-size",     type=int, default=BATCH_SIZE)
     parser.add_argument("--max-new-tokens", type=int, default=MAX_NEW_TOKENS)
-    parser.add_argument("--dry-run",  action="store_true")
-    parser.add_argument("--force",    action="store_true", help="Ignore checkpoints")
+    parser.add_argument("--dry-run",   action="store_true")
+    parser.add_argument("--force",     action="store_true", help="Ignore checkpoints")
+    parser.add_argument("--max-items", type=int, default=None,
+                        help="Limit to first N items per condition (for quick testing)")
     parser.add_argument("--filter-by-oss", action="store_true",
                         help="Only evaluate items where OSS condition has a question_vi")
     args = parser.parse_args()
@@ -411,6 +420,11 @@ def main():
         answer_types = {item["id"]: item["answer_type"] for item in dev_items}
         print(f"[filter] --filter-by-oss: {before} → {len(dev_items)} items (OSS with question_vi)")
 
+    if args.max_items:
+        dev_items = dev_items[:args.max_items]
+        answer_types = {item["id"]: item["answer_type"] for item in dev_items}
+        print(f"[filter] --max-items {args.max_items}: using first {len(dev_items)} items")
+
     # ── Load translation conditions ──────────────────────────────────────────
     cond_data: dict[str, dict[str, dict]] = {}
     for cond in args.condition:
@@ -423,17 +437,21 @@ def main():
         vi_count = sum(1 for r in records if r.get("question_vi"))
         print(f"[load] {cond:10s}: {vi_count}/{len(records)} with question_vi")
 
+    # ── Load QA model ────────────────────────────────────────────────────────
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+    global _tokenizer
+
     if args.dry_run:
+        print(f"\n[dry-run] Loading tokenizer only: {QA_MODEL} …")
+        _tokenizer = AutoTokenizer.from_pretrained(QA_MODEL, trust_remote_code=True)
         item = dev_items[0]
         cond_records = next(iter(cond_data.values()))
         trans = cond_records.get(item["id"], {})
         print("\n─── Sample prompt ───")
-        print(_build_prompt(item, trans.get("question_vi", item["question"]))[:600])
+        print(_build_prompt(item, trans.get("question_vi", item["question"]))[:800])
         return
-
-    # ── Load QA model ────────────────────────────────────────────────────────
-    import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
     print(f"\n[model] Loading {QA_MODEL} (4-bit NF4) …")
     bnb_cfg = BitsAndBytesConfig(
@@ -446,6 +464,7 @@ def main():
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"  # required for decoder-only batch generation
+    _tokenizer = tokenizer  # expose to _build_prompt
     model = AutoModelForCausalLM.from_pretrained(
         QA_MODEL,
         quantization_config=bnb_cfg,
