@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -56,16 +55,6 @@ def _build_prompt(item: dict) -> str:
         f"<|im_start|>assistant\n"
     )
 
-
-def _parse_output(text: str) -> str:
-    """Extract question_vi from model output 'Question VI: ...'"""
-    for line in text.strip().split("\n"):
-        line = line.strip()
-        if re.match(r"^Question\s+VI\s*:", line, re.IGNORECASE):
-            return re.sub(r"^Question\s+VI\s*:\s*", "", line, flags=re.IGNORECASE).strip()
-    # Fallback: first non-empty line
-    non_empty = [l.strip() for l in text.strip().split("\n") if l.strip()]
-    return non_empty[0] if non_empty else text.strip()
 
 
 def _load_checkpoint(path: Path) -> dict[str, dict]:
@@ -146,25 +135,22 @@ def main():
                 padding=True,
                 truncation=True,
                 max_length=256,
-            )
-            input_ids      = inputs["input_ids"].to(model.device)
-            attention_mask = inputs["attention_mask"].to(model.device)
+            ).to(model.device)
 
-            with torch.no_grad():
+            with torch.inference_mode():
                 outputs = model.generate(
-                    input_ids=input_ids,
-                    attention_mask=attention_mask,
+                    **inputs,
                     max_new_tokens=args.max_new_tokens,
                     do_sample=False,
                     pad_token_id=tokenizer.eos_token_id,
+                    eos_token_id=tokenizer.convert_tokens_to_ids("<|im_end|>"),
                 )
 
             # Decode only newly generated tokens
-            gen_tokens = outputs[:, input_ids.shape[1]:]
-            decoded = tokenizer.batch_decode(gen_tokens, skip_special_tokens=True)
-
-            for item, raw_output in zip(batch, decoded):
-                question_vi = _parse_output(raw_output)
+            input_len = inputs["input_ids"].shape[1]
+            for item, out_ids in zip(batch, outputs):
+                gen_ids = out_ids[input_len:]
+                question_vi = tokenizer.decode(gen_ids, skip_special_tokens=True).strip()
                 record = {
                     "id":             item["id"],
                     "doc_uid":        item["doc_uid"],

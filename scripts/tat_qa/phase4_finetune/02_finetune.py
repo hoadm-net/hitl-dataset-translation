@@ -46,7 +46,7 @@ def _make_prompt(item: dict) -> tuple[str, str]:
         f"English question: {item['question']}\n\n"
         f"Translate to Vietnamese:"
     )
-    assistant = f"Question VI: {item['question_vi']}"
+    assistant = item["question_vi"]
     return user, assistant
 
 
