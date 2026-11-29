@@ -1,0 +1,24 @@
+{
+ "spider_vi": {
+  "missing": [],
+  "rows": 600
+ },
+ "spider_es": {
+  "missing": [
+   "madlad",
+   "r5_B",
+   "oss_qwen_B"
+  ]
+ },
+ "spider_tr": {
+  "missing": [
+   "madlad",
+   "r5_B",
+   "oss_qwen_B"
+  ]
+ },
+ "bird_vi": {
+  "missing": [],
+  "rows": 400
+ }
+}

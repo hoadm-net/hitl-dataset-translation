@@ -36,7 +36,12 @@ data/bird/dev/dev_databases/
 models/
 
 # Results and outputs
-results/
+results/*
+!results/revision/
+# regenerable in seconds from committed inputs
+results/revision/C5/*_items.jsonl
+results/revision/C20/mt_items_chrf.jsonl
+results/revision/C8/run.log
 logs/
 *.npz
 

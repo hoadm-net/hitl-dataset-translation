@@ -1,0 +1,142 @@
+{
+ "spider": {
+  "ea_gpt_r5_minus_mt": 0.118,
+  "delta": 0.05899419729206967,
+  "result": {
+   "n": 1034,
+   "mean_a": 0.705029,
+   "mean_b": 0.742747,
+   "diff": -0.037718,
+   "mcnemar": {
+    "n10_a_only": 51,
+    "n01_b_only": 90,
+    "p": 0.0013734307176854646,
+    "method": "chi2_cc"
+   },
+   "ci": {
+    "90": {
+     "newcombe": [
+      -0.056529,
+      -0.018925
+     ],
+     "bootstrap": [
+      -0.05706,
+      -0.019342
+     ],
+     "wald": [
+      -0.056534,
+      -0.018901
+     ]
+    },
+    "95": {
+     "newcombe": [
+      -0.060141,
+      -0.015321
+     ],
+     "bootstrap": [
+      -0.060928,
+      -0.015474
+     ],
+     "wald": [
+      -0.060145,
+      -0.01529
+     ]
+    }
+   }
+  },
+  "noninferior": {
+   "90": {
+    "newcombe": true,
+    "bootstrap": true,
+    "wald": true
+   },
+   "95": {
+    "newcombe": false,
+    "bootstrap": false,
+    "wald": false
+   }
+  },
+  "min_delta_passing": {
+   "90": {
+    "newcombe": 0.0565,
+    "bootstrap": 0.0571,
+    "wald": 0.0565
+   },
+   "95": {
+    "newcombe": 0.0601,
+    "bootstrap": 0.0609,
+    "wald": 0.0601
+   }
+  }
+ },
+ "bird": {
+  "ea_gpt_r5_minus_mt": 0.0776,
+  "delta": 0.038787483702737935,
+  "result": {
+   "n": 1534,
+   "mean_a": 0.317471,
+   "mean_b": 0.348761,
+   "diff": -0.031291,
+   "mcnemar": {
+    "n10_a_only": 66,
+    "n01_b_only": 114,
+    "p": 0.0004597504763876637,
+    "method": "chi2_cc"
+   },
+   "ci": {
+    "90": {
+     "newcombe": [
+      -0.045613,
+      -0.016962
+     ],
+     "bootstrap": [
+      -0.045632,
+      -0.017601
+     ],
+     "wald": [
+      -0.04563,
+      -0.016952
+     ]
+    },
+    "95": {
+     "newcombe": [
+      -0.048355,
+      -0.014217
+     ],
+     "bootstrap": [
+      -0.04824,
+      -0.014342
+     ],
+     "wald": [
+      -0.04838,
+      -0.014201
+     ]
+    }
+   }
+  },
+  "noninferior": {
+   "90": {
+    "newcombe": false,
+    "bootstrap": false,
+    "wald": false
+   },
+   "95": {
+    "newcombe": false,
+    "bootstrap": false,
+    "wald": false
+   }
+  },
+  "min_delta_passing": {
+   "90": {
+    "newcombe": 0.0456,
+    "bootstrap": 0.0456,
+    "wald": 0.0456
+   },
+   "95": {
+    "newcombe": 0.0484,
+    "bootstrap": 0.0482,
+    "wald": 0.0484
+   }
+  }
+ }
+}

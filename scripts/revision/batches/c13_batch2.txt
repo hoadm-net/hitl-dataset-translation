@@ -1,0 +1,30 @@
+--lang es --split dev --round 2
+--lang es --variant A --split dev --round 3
+--lang es --variant A --split dev --round 4
+--lang es --variant A --split dev --round 5
+--lang es --variant A --split dev --round 6
+--lang es --variant A --split dev --round 7
+--lang es --variant A --split train25 --round 5
+--lang es --variant A --split heldout --round 5
+--lang es --variant B --split dev --round 3
+--lang es --variant B --split dev --round 4
+--lang es --variant B --split dev --round 5
+--lang es --variant B --split dev --round 6
+--lang es --variant B --split dev --round 7
+--lang es --variant B --split train25 --round 5
+--lang es --variant B --split heldout --round 5
+--lang tr --split dev --round 2
+--lang tr --variant A --split dev --round 3
+--lang tr --variant A --split dev --round 4
+--lang tr --variant A --split dev --round 5
+--lang tr --variant A --split dev --round 6
+--lang tr --variant A --split dev --round 7
+--lang tr --variant A --split train25 --round 5
+--lang tr --variant A --split heldout --round 5
+--lang tr --variant B --split dev --round 3
+--lang tr --variant B --split dev --round 4
+--lang tr --variant B --split dev --round 5
+--lang tr --variant B --split dev --round 6
+--lang tr --variant B --split dev --round 7
+--lang tr --variant B --split train25 --round 5
+--lang tr --variant B --split heldout --round 5

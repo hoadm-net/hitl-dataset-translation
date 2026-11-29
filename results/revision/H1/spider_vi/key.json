@@ -1,0 +1,2402 @@
+{
+ "24c7a21a73": {
+  "key": "what is the average, minimum, and maximum age of all singers from france? || ",
+  "system": "madlad"
+ },
+ "c10f75d15b": {
+  "key": "what is the average, minimum, and maximum age of all singers from france? || ",
+  "system": "r1"
+ },
+ "c8c7fd18a4": {
+  "key": "what is the average, minimum, and maximum age of all singers from france? || ",
+  "system": "r5"
+ },
+ "05f4f98d13": {
+  "key": "what is the average, minimum, and maximum age of all singers from france? || ",
+  "system": "oss"
+ },
+ "19fa04f61c": {
+  "key": "give the mean gnp and total population of nations which are considered us territory. || ",
+  "system": "madlad"
+ },
+ "d90f9d8559": {
+  "key": "give the mean gnp and total population of nations which are considered us territory. || ",
+  "system": "r1"
+ },
+ "fc218325ef": {
+  "key": "give the mean gnp and total population of nations which are considered us territory. || ",
+  "system": "r5"
+ },
+ "41a8e75e52": {
+  "key": "give the mean gnp and total population of nations which are considered us territory. || ",
+  "system": "oss"
+ },
+ "c943ef1d8d": {
+  "key": "count the number of orchestras that have cd or dvd as their record format. || ",
+  "system": "madlad"
+ },
+ "172b7d9784": {
+  "key": "count the number of orchestras that have cd or dvd as their record format. || ",
+  "system": "r1"
+ },
+ "d2cbd7ac70": {
+  "key": "count the number of orchestras that have cd or dvd as their record format. || ",
+  "system": "r5"
+ },
+ "88275f560d": {
+  "key": "count the number of orchestras that have cd or dvd as their record format. || ",
+  "system": "oss"
+ },
+ "3c2def169b": {
+  "key": "what are the maximum and minimum share of performances whose type is not \"live final\". || ",
+  "system": "madlad"
+ },
+ "9ce85c6359": {
+  "key": "what are the maximum and minimum share of performances whose type is not \"live final\". || ",
+  "system": "r1"
+ },
+ "89a51fe289": {
+  "key": "what are the maximum and minimum share of performances whose type is not \"live final\". || ",
+  "system": "r5"
+ },
+ "bce34b423a": {
+  "key": "what are the maximum and minimum share of performances whose type is not \"live final\". || ",
+  "system": "oss"
+ },
+ "bef1c3fabe": {
+  "key": "count the number of high schoolers. || ",
+  "system": "madlad"
+ },
+ "dc62d64c0e": {
+  "key": "count the number of high schoolers. || ",
+  "system": "r1"
+ },
+ "5057d6a0c7": {
+  "key": "count the number of high schoolers. || ",
+  "system": "r5"
+ },
+ "20301e1467": {
+  "key": "count the number of high schoolers. || ",
+  "system": "oss"
+ },
+ "5b3da6b1b2": {
+  "key": "what is the maximum mpg of the cars that had 8 cylinders or that were produced before 1980 ? || ",
+  "system": "madlad"
+ },
+ "befcd110f0": {
+  "key": "what is the maximum mpg of the cars that had 8 cylinders or that were produced before 1980 ? || ",
+  "system": "r1"
+ },
+ "254bdacebc": {
+  "key": "what is the maximum mpg of the cars that had 8 cylinders or that were produced before 1980 ? || ",
+  "system": "r5"
+ },
+ "6952984d76": {
+  "key": "what is the maximum mpg of the cars that had 8 cylinders or that were produced before 1980 ? || ",
+  "system": "oss"
+ },
+ "1e0bef1be0": {
+  "key": "what is last date created of votes from the state 'ca'? || ",
+  "system": "madlad"
+ },
+ "c57acc1afc": {
+  "key": "what is last date created of votes from the state 'ca'? || ",
+  "system": "r1"
+ },
+ "5028a8d9be": {
+  "key": "what is last date created of votes from the state 'ca'? || ",
+  "system": "r5"
+ },
+ "9dcf1e5760": {
+  "key": "what is last date created of votes from the state 'ca'? || ",
+  "system": "oss"
+ },
+ "17eb9e1542": {
+  "key": "what are the average ages of losers and winners across matches? || ",
+  "system": "madlad"
+ },
+ "4106a9970e": {
+  "key": "what are the average ages of losers and winners across matches? || ",
+  "system": "r1"
+ },
+ "d98b32287e": {
+  "key": "what are the average ages of losers and winners across matches? || ",
+  "system": "r5"
+ },
+ "65b7a8f564": {
+  "key": "what are the average ages of losers and winners across matches? || ",
+  "system": "oss"
+ },
+ "de496b3b84": {
+  "key": "how many type of governments are in africa? || ",
+  "system": "madlad"
+ },
+ "575988bd2b": {
+  "key": "how many type of governments are in africa? || ",
+  "system": "r1"
+ },
+ "d9c2df0de7": {
+  "key": "how many type of governments are in africa? || ",
+  "system": "r5"
+ },
+ "206b38d141": {
+  "key": "how many type of governments are in africa? || ",
+  "system": "oss"
+ },
+ "8f746621c2": {
+  "key": "count the number of templates. || ",
+  "system": "madlad"
+ },
+ "5347d18fb8": {
+  "key": "count the number of templates. || ",
+  "system": "r1"
+ },
+ "7c2df20170": {
+  "key": "count the number of templates. || ",
+  "system": "r5"
+ },
+ "6340e60a19": {
+  "key": "count the number of templates. || ",
+  "system": "oss"
+ },
+ "639035eb05": {
+  "key": "how many tv channels use the english language? || ",
+  "system": "madlad"
+ },
+ "b8bad8956d": {
+  "key": "how many tv channels use the english language? || ",
+  "system": "r1"
+ },
+ "c0a68dc884": {
+  "key": "how many tv channels use the english language? || ",
+  "system": "r5"
+ },
+ "22b0ae5e8c": {
+  "key": "how many tv channels use the english language? || ",
+  "system": "oss"
+ },
+ "4e14a27980": {
+  "key": "how many airports do we have? || ",
+  "system": "madlad"
+ },
+ "3fefddf7b9": {
+  "key": "how many airports do we have? || ",
+  "system": "r1"
+ },
+ "9b2e81f0d2": {
+  "key": "how many airports do we have? || ",
+  "system": "r5"
+ },
+ "6489ac4667": {
+  "key": "how many airports do we have? || ",
+  "system": "oss"
+ },
+ "d623c8b506": {
+  "key": "find the number of distinct country codes of all players. || ",
+  "system": "madlad"
+ },
+ "5061cda620": {
+  "key": "find the number of distinct country codes of all players. || ",
+  "system": "r1"
+ },
+ "4b22b36ebf": {
+  "key": "find the number of distinct country codes of all players. || ",
+  "system": "r5"
+ },
+ "54db733756": {
+  "key": "find the number of distinct country codes of all players. || ",
+  "system": "oss"
+ },
+ "00d020287a": {
+  "key": "count the number of countries in asia. || ",
+  "system": "madlad"
+ },
+ "a17d5fe1a5": {
+  "key": "count the number of countries in asia. || ",
+  "system": "r1"
+ },
+ "4e9060ef0e": {
+  "key": "count the number of countries in asia. || ",
+  "system": "r5"
+ },
+ "89c8ed16f5": {
+  "key": "count the number of countries in asia. || ",
+  "system": "oss"
+ },
+ "a34947f7b2": {
+  "key": "return the average earnings across all poker players. || ",
+  "system": "madlad"
+ },
+ "58f914fc95": {
+  "key": "return the average earnings across all poker players. || ",
+  "system": "r1"
+ },
+ "138ff33161": {
+  "key": "return the average earnings across all poker players. || ",
+  "system": "r5"
+ },
+ "2996a58f30": {
+  "key": "return the average earnings across all poker players. || ",
+  "system": "oss"
+ },
+ "45b4d84409": {
+  "key": "what are different nationalities of people and the corresponding number of people from each nation? || ",
+  "system": "madlad"
+ },
+ "5e35da0f02": {
+  "key": "what are different nationalities of people and the corresponding number of people from each nation? || ",
+  "system": "r1"
+ },
+ "228a40028b": {
+  "key": "what are different nationalities of people and the corresponding number of people from each nation? || ",
+  "system": "r5"
+ },
+ "0fb05289b0": {
+  "key": "what are different nationalities of people and the corresponding number of people from each nation? || ",
+  "system": "oss"
+ },
+ "6e2e8c9d79": {
+  "key": "what is the name and id of the department with the most number of degrees ? || ",
+  "system": "madlad"
+ },
+ "d4e4fe9f7b": {
+  "key": "what is the name and id of the department with the most number of degrees ? || ",
+  "system": "r1"
+ },
+ "d340f68840": {
+  "key": "what is the name and id of the department with the most number of degrees ? || ",
+  "system": "r5"
+ },
+ "e0df26efdd": {
+  "key": "what is the name and id of the department with the most number of degrees ? || ",
+  "system": "oss"
+ },
+ "85b4cf0a8e": {
+  "key": "which owner has paid the largest amount of money in total for their dogs? show the owner id and zip code. || ",
+  "system": "madlad"
+ },
+ "a6b7eb84bd": {
+  "key": "which owner has paid the largest amount of money in total for their dogs? show the owner id and zip code. || ",
+  "system": "r1"
+ },
+ "8955ec7079": {
+  "key": "which owner has paid the largest amount of money in total for their dogs? show the owner id and zip code. || ",
+  "system": "r5"
+ },
+ "e5ab9339ad": {
+  "key": "which owner has paid the largest amount of money in total for their dogs? show the owner id and zip code. || ",
+  "system": "oss"
+ },
+ "e68e585cca": {
+  "key": "how many high schoolers are in each grade? || ",
+  "system": "madlad"
+ },
+ "5deb1b3b82": {
+  "key": "how many high schoolers are in each grade? || ",
+  "system": "r1"
+ },
+ "17ae2b3bb6": {
+  "key": "how many high schoolers are in each grade? || ",
+  "system": "r5"
+ },
+ "4e7b927965": {
+  "key": "how many high schoolers are in each grade? || ",
+  "system": "oss"
+ },
+ "53c2e3db91": {
+  "key": "for each language, list the number of tv channels that use it. || ",
+  "system": "madlad"
+ },
+ "ed5b8881fc": {
+  "key": "for each language, list the number of tv channels that use it. || ",
+  "system": "r1"
+ },
+ "e50a9716dc": {
+  "key": "for each language, list the number of tv channels that use it. || ",
+  "system": "r5"
+ },
+ "b53e6701e3": {
+  "key": "for each language, list the number of tv channels that use it. || ",
+  "system": "oss"
+ },
+ "9e33c56a31": {
+  "key": "how many friends does each student have? || ",
+  "system": "madlad"
+ },
+ "e7519e0311": {
+  "key": "how many friends does each student have? || ",
+  "system": "r1"
+ },
+ "e8dbd43a05": {
+  "key": "how many friends does each student have? || ",
+  "system": "r5"
+ },
+ "154737c4d9": {
+  "key": "how many friends does each student have? || ",
+  "system": "oss"
+ },
+ "3315bcc66b": {
+  "key": "what are the languages used by the least number of tv channels and how many channels use it? || ",
+  "system": "madlad"
+ },
+ "a5f143818b": {
+  "key": "what are the languages used by the least number of tv channels and how many channels use it? || ",
+  "system": "r1"
+ },
+ "109fc2417d": {
+  "key": "what are the languages used by the least number of tv channels and how many channels use it? || ",
+  "system": "r5"
+ },
+ "7716dceae8": {
+  "key": "what are the languages used by the least number of tv channels and how many channels use it? || ",
+  "system": "oss"
+ },
+ "4d3b6fcb08": {
+  "key": "which airline has most number of flights? || ",
+  "system": "madlad"
+ },
+ "0d7c68237b": {
+  "key": "which airline has most number of flights? || ",
+  "system": "r1"
+ },
+ "0cafb2c4ba": {
+  "key": "which airline has most number of flights? || ",
+  "system": "r5"
+ },
+ "dd625c5ddf": {
+  "key": "which airline has most number of flights? || ",
+  "system": "oss"
+ },
+ "ad1c28ee99": {
+  "key": "how many shops are there in each location? || ",
+  "system": "madlad"
+ },
+ "be9e600504": {
+  "key": "how many shops are there in each location? || ",
+  "system": "r1"
+ },
+ "0f34b81338": {
+  "key": "how many shops are there in each location? || ",
+  "system": "r5"
+ },
+ "5d58fc1eaf": {
+  "key": "how many shops are there in each location? || ",
+  "system": "oss"
+ },
+ "f228e6b0ad": {
+  "key": "show the date of the transcript which shows the least number of results, also list the id. || ",
+  "system": "madlad"
+ },
+ "3c49d1ce81": {
+  "key": "show the date of the transcript which shows the least number of results, also list the id. || ",
+  "system": "r1"
+ },
+ "ba94b64131": {
+  "key": "show the date of the transcript which shows the least number of results, also list the id. || ",
+  "system": "r5"
+ },
+ "7cdc85175d": {
+  "key": "show the date of the transcript which shows the least number of results, also list the id. || ",
+  "system": "oss"
+ },
+ "6cee7ab075": {
+  "key": "what is the date and id of the transcript with the least number of results? || ",
+  "system": "madlad"
+ },
+ "136230a08e": {
+  "key": "what is the date and id of the transcript with the least number of results? || ",
+  "system": "r1"
+ },
+ "f6cbb8ae5d": {
+  "key": "what is the date and id of the transcript with the least number of results? || ",
+  "system": "r5"
+ },
+ "8a3dbaa5de": {
+  "key": "what is the date and id of the transcript with the least number of results? || ",
+  "system": "oss"
+ },
+ "606de002a3": {
+  "key": "how many likes correspond to each student id? || ",
+  "system": "madlad"
+ },
+ "efa95d7962": {
+  "key": "how many likes correspond to each student id? || ",
+  "system": "r1"
+ },
+ "36be084ea8": {
+  "key": "how many likes correspond to each student id? || ",
+  "system": "r5"
+ },
+ "a5460873ff": {
+  "key": "how many likes correspond to each student id? || ",
+  "system": "oss"
+ },
+ "104ee049bc": {
+  "key": "find the total ranking points for each player and their first name. || ",
+  "system": "madlad"
+ },
+ "aac9aa284f": {
+  "key": "find the total ranking points for each player and their first name. || ",
+  "system": "r1"
+ },
+ "f0eff59258": {
+  "key": "find the total ranking points for each player and their first name. || ",
+  "system": "r5"
+ },
+ "67290506b3": {
+  "key": "find the total ranking points for each player and their first name. || ",
+  "system": "oss"
+ },
+ "be19a8afed": {
+  "key": "show the student ids and numbers of friends corresponding to each. || ",
+  "system": "madlad"
+ },
+ "6dca8c8f83": {
+  "key": "show the student ids and numbers of friends corresponding to each. || ",
+  "system": "r1"
+ },
+ "2dc4435a16": {
+  "key": "show the student ids and numbers of friends corresponding to each. || ",
+  "system": "r5"
+ },
+ "bb3d5a76ba": {
+  "key": "show the student ids and numbers of friends corresponding to each. || ",
+  "system": "oss"
+ },
+ "60a1949e76": {
+  "key": "give me the description of the treatment type whose total cost is the lowest. || ",
+  "system": "madlad"
+ },
+ "ef9f8d748d": {
+  "key": "give me the description of the treatment type whose total cost is the lowest. || ",
+  "system": "r1"
+ },
+ "ecbd35998d": {
+  "key": "give me the description of the treatment type whose total cost is the lowest. || ",
+  "system": "r5"
+ },
+ "ba2570755f": {
+  "key": "give me the description of the treatment type whose total cost is the lowest. || ",
+  "system": "oss"
+ },
+ "859144c2bd": {
+  "key": "show the names of conductors that have conducted more than one orchestras. || ",
+  "system": "madlad"
+ },
+ "799ea40b0f": {
+  "key": "show the names of conductors that have conducted more than one orchestras. || ",
+  "system": "r1"
+ },
+ "48c108222e": {
+  "key": "show the names of conductors that have conducted more than one orchestras. || ",
+  "system": "r5"
+ },
+ "c64935d0b0": {
+  "key": "show the names of conductors that have conducted more than one orchestras. || ",
+  "system": "oss"
+ },
+ "47c93b5139": {
+  "key": "show the names of students who have a grade higher than 5 and have at least 2 friends. || ",
+  "system": "madlad"
+ },
+ "99a987d9fd": {
+  "key": "show the names of students who have a grade higher than 5 and have at least 2 friends. || ",
+  "system": "r1"
+ },
+ "c3c84fb2cd": {
+  "key": "show the names of students who have a grade higher than 5 and have at least 2 friends. || ",
+  "system": "r5"
+ },
+ "21146825b6": {
+  "key": "show the names of students who have a grade higher than 5 and have at least 2 friends. || ",
+  "system": "oss"
+ },
+ "ff78e71d6c": {
+  "key": "which countries in europe have at least 3 car manufacturers? || ",
+  "system": "madlad"
+ },
+ "0c71ff2712": {
+  "key": "which countries in europe have at least 3 car manufacturers? || ",
+  "system": "r1"
+ },
+ "230275dae2": {
+  "key": "which countries in europe have at least 3 car manufacturers? || ",
+  "system": "r5"
+ },
+ "527f824161": {
+  "key": "which countries in europe have at least 3 car manufacturers? || ",
+  "system": "oss"
+ },
+ "340418f046": {
+  "key": "return the nationalities for which there are two or more people. || ",
+  "system": "madlad"
+ },
+ "4bb970e778": {
+  "key": "return the nationalities for which there are two or more people. || ",
+  "system": "r1"
+ },
+ "5d3561f3f8": {
+  "key": "return the nationalities for which there are two or more people. || ",
+  "system": "r5"
+ },
+ "cc77e45595": {
+  "key": "return the nationalities for which there are two or more people. || ",
+  "system": "oss"
+ },
+ "c213c6c05f": {
+  "key": "how many countries has more than 2 car makers ? || ",
+  "system": "madlad"
+ },
+ "db28b8f888": {
+  "key": "how many countries has more than 2 car makers ? || ",
+  "system": "r1"
+ },
+ "41b7418ae0": {
+  "key": "how many countries has more than 2 car makers ? || ",
+  "system": "r5"
+ },
+ "1858ab0692": {
+  "key": "how many countries has more than 2 car makers ? || ",
+  "system": "oss"
+ },
+ "3a5b9811bf": {
+  "key": "show the names of high schoolers who have at least 3 friends. || ",
+  "system": "madlad"
+ },
+ "48138c7162": {
+  "key": "show the names of high schoolers who have at least 3 friends. || ",
+  "system": "r1"
+ },
+ "f5de486f0f": {
+  "key": "show the names of high schoolers who have at least 3 friends. || ",
+  "system": "r5"
+ },
+ "c7d6913022": {
+  "key": "show the names of high schoolers who have at least 3 friends. || ",
+  "system": "oss"
+ },
+ "b894555a3b": {
+  "key": "which makers designed more than 3 car models? list full name and the id. || ",
+  "system": "madlad"
+ },
+ "40f2574843": {
+  "key": "which makers designed more than 3 car models? list full name and the id. || ",
+  "system": "r1"
+ },
+ "41442a0692": {
+  "key": "which makers designed more than 3 car models? list full name and the id. || ",
+  "system": "r5"
+ },
+ "133df92afb": {
+  "key": "which makers designed more than 3 car models? list full name and the id. || ",
+  "system": "oss"
+ },
+ "0588579b8d": {
+  "key": "what are the names of the teachers who teach at least two courses? || ",
+  "system": "madlad"
+ },
+ "15cda9a07f": {
+  "key": "what are the names of the teachers who teach at least two courses? || ",
+  "system": "r1"
+ },
+ "0042712553": {
+  "key": "what are the names of the teachers who teach at least two courses? || ",
+  "system": "r5"
+ },
+ "9f5b923269": {
+  "key": "what are the names of the teachers who teach at least two courses? || ",
+  "system": "oss"
+ },
+ "b440bc2618": {
+  "key": "what languages are only used by a single country with a republic government? || ",
+  "system": "madlad"
+ },
+ "8ba4b4feb9": {
+  "key": "what languages are only used by a single country with a republic government? || ",
+  "system": "r1"
+ },
+ "a4621b135e": {
+  "key": "what languages are only used by a single country with a republic government? || ",
+  "system": "r5"
+ },
+ "21a2b4de0f": {
+  "key": "what languages are only used by a single country with a republic government? || ",
+  "system": "oss"
+ },
+ "b72828df6b": {
+  "key": "show the date and id of the transcript with at least 2 course results. || ",
+  "system": "madlad"
+ },
+ "a3cad0fca6": {
+  "key": "show the date and id of the transcript with at least 2 course results. || ",
+  "system": "r1"
+ },
+ "2e20d45aef": {
+  "key": "show the date and id of the transcript with at least 2 course results. || ",
+  "system": "r5"
+ },
+ "dcf0ddb5b3": {
+  "key": "show the date and id of the transcript with at least 2 course results. || ",
+  "system": "oss"
+ },
+ "addbdb4413": {
+  "key": "what are the names and ids of all makers with more than 3 models? || ",
+  "system": "madlad"
+ },
+ "07871809dd": {
+  "key": "what are the names and ids of all makers with more than 3 models? || ",
+  "system": "r1"
+ },
+ "6cda2ca0e1": {
+  "key": "what are the names and ids of all makers with more than 3 models? || ",
+  "system": "r5"
+ },
+ "0c78f089ed": {
+  "key": "what are the names and ids of all makers with more than 3 models? || ",
+  "system": "oss"
+ },
+ "de0824e3de": {
+  "key": "what are the names and ids of every course with less than 2 sections? || ",
+  "system": "madlad"
+ },
+ "1a903ec200": {
+  "key": "what are the names and ids of every course with less than 2 sections? || ",
+  "system": "r1"
+ },
+ "77da4383b0": {
+  "key": "what are the names and ids of every course with less than 2 sections? || ",
+  "system": "r5"
+ },
+ "3cc45ac511": {
+  "key": "what are the names and ids of every course with less than 2 sections? || ",
+  "system": "oss"
+ },
+ "c3fe7fbae8": {
+  "key": "what are the names of the singers that have more than one songs? || ",
+  "system": "madlad"
+ },
+ "044aa9d2ce": {
+  "key": "what are the names of the singers that have more than one songs? || ",
+  "system": "r1"
+ },
+ "4dd1f0d265": {
+  "key": "what are the names of the singers that have more than one songs? || ",
+  "system": "r5"
+ },
+ "ed8bda1ebc": {
+  "key": "what are the names of the singers that have more than one songs? || ",
+  "system": "oss"
+ },
+ "a629bf7929": {
+  "key": "which airlines have less than 200 flights? || ",
+  "system": "madlad"
+ },
+ "d53bd22cbd": {
+  "key": "which airlines have less than 200 flights? || ",
+  "system": "r1"
+ },
+ "da2c64df52": {
+  "key": "which airlines have less than 200 flights? || ",
+  "system": "r5"
+ },
+ "487b9e94cd": {
+  "key": "which airlines have less than 200 flights? || ",
+  "system": "oss"
+ },
+ "46ccfb0c10": {
+  "key": "what are the names and id of courses having at most 2 sections? || ",
+  "system": "madlad"
+ },
+ "911b614fe3": {
+  "key": "what are the names and id of courses having at most 2 sections? || ",
+  "system": "r1"
+ },
+ "977426145a": {
+  "key": "what are the names and id of courses having at most 2 sections? || ",
+  "system": "r5"
+ },
+ "5399d7484d": {
+  "key": "what are the names and id of courses having at most 2 sections? || ",
+  "system": "oss"
+ },
+ "41e70d2eed": {
+  "key": "what is the number of makers of care in france? || ",
+  "system": "madlad"
+ },
+ "deb6d7e1ff": {
+  "key": "what is the number of makers of care in france? || ",
+  "system": "r1"
+ },
+ "dd96c082bc": {
+  "key": "what is the number of makers of care in france? || ",
+  "system": "r5"
+ },
+ "1f660371a5": {
+  "key": "what is the number of makers of care in france? || ",
+  "system": "oss"
+ },
+ "8b64e1082c": {
+  "key": "what is the accelerate of the car make amc hornet sportabout (sw)? || ",
+  "system": "madlad"
+ },
+ "5e0d31eadb": {
+  "key": "what is the accelerate of the car make amc hornet sportabout (sw)? || ",
+  "system": "r1"
+ },
+ "742d209d06": {
+  "key": "what is the accelerate of the car make amc hornet sportabout (sw)? || ",
+  "system": "r5"
+ },
+ "f9f2021654": {
+  "key": "what is the accelerate of the car make amc hornet sportabout (sw)? || ",
+  "system": "oss"
+ },
+ "20d1fd347d": {
+  "key": "what is the tv channel of tv series with episode \"a love of a lifetime\"? list the tv channel's series name. || ",
+  "system": "madlad"
+ },
+ "20e458895b": {
+  "key": "what is the tv channel of tv series with episode \"a love of a lifetime\"? list the tv channel's series name. || ",
+  "system": "r1"
+ },
+ "c0a4992ae8": {
+  "key": "what is the tv channel of tv series with episode \"a love of a lifetime\"? list the tv channel's series name. || ",
+  "system": "r5"
+ },
+ "c55f5564dd": {
+  "key": "what is the tv channel of tv series with episode \"a love of a lifetime\"? list the tv channel's series name. || ",
+  "system": "oss"
+ },
+ "8a3ee4cabe": {
+  "key": "how many car models were produced by the maker with full name american motor company? || ",
+  "system": "madlad"
+ },
+ "5bb2fa6c9f": {
+  "key": "how many car models were produced by the maker with full name american motor company? || ",
+  "system": "r1"
+ },
+ "cd4163c25d": {
+  "key": "how many car models were produced by the maker with full name american motor company? || ",
+  "system": "r5"
+ },
+ "6fd98dfc14": {
+  "key": "how many car models were produced by the maker with full name american motor company? || ",
+  "system": "oss"
+ },
+ "04a7fd8aae": {
+  "key": "how many 'united airlines' flights go to airport 'asy'? || ",
+  "system": "madlad"
+ },
+ "f3d00fefe4": {
+  "key": "how many 'united airlines' flights go to airport 'asy'? || ",
+  "system": "r1"
+ },
+ "266b0c8755": {
+  "key": "how many 'united airlines' flights go to airport 'asy'? || ",
+  "system": "r5"
+ },
+ "cc963f1679": {
+  "key": "how many 'united airlines' flights go to airport 'asy'? || ",
+  "system": "oss"
+ },
+ "92dd0026c7": {
+  "key": "what is the total ticket expense of the visitors whose membership level is 1? || ",
+  "system": "madlad"
+ },
+ "03821bba01": {
+  "key": "what is the total ticket expense of the visitors whose membership level is 1? || ",
+  "system": "r1"
+ },
+ "3110751336": {
+  "key": "what is the total ticket expense of the visitors whose membership level is 1? || ",
+  "system": "r5"
+ },
+ "694aa71ae7": {
+  "key": "what is the total ticket expense of the visitors whose membership level is 1? || ",
+  "system": "oss"
+ },
+ "45b01027a7": {
+  "key": "what is the official language used in the country the name of whose head of state is beatrix. || ",
+  "system": "madlad"
+ },
+ "a92d460f6c": {
+  "key": "what is the official language used in the country the name of whose head of state is beatrix. || ",
+  "system": "r1"
+ },
+ "d1cbe6b7a2": {
+  "key": "what is the official language used in the country the name of whose head of state is beatrix. || ",
+  "system": "r5"
+ },
+ "e2c14bcc93": {
+  "key": "what is the official language used in the country the name of whose head of state is beatrix. || ",
+  "system": "oss"
+ },
+ "1a96263488": {
+  "key": "show the names of all of the high schooler kyle's friends. || ",
+  "system": "madlad"
+ },
+ "e23fda2394": {
+  "key": "show the names of all of the high schooler kyle's friends. || ",
+  "system": "r1"
+ },
+ "4c80db4498": {
+  "key": "show the names of all of the high schooler kyle's friends. || ",
+  "system": "r5"
+ },
+ "c9f6fed3dd": {
+  "key": "show the names of all of the high schooler kyle's friends. || ",
+  "system": "oss"
+ },
+ "d06c91545f": {
+  "key": "what are the date and the operating professional's first name of each treatment? || ",
+  "system": "madlad"
+ },
+ "6b4cacc2f4": {
+  "key": "what are the date and the operating professional's first name of each treatment? || ",
+  "system": "r1"
+ },
+ "fec12f5171": {
+  "key": "what are the date and the operating professional's first name of each treatment? || ",
+  "system": "r5"
+ },
+ "1d800edac2": {
+  "key": "what are the date and the operating professional's first name of each treatment? || ",
+  "system": "oss"
+ },
+ "e53b4730fc": {
+  "key": "what is the feature type name of feature aircon? || ",
+  "system": "madlad"
+ },
+ "25de65f3ef": {
+  "key": "what is the feature type name of feature aircon? || ",
+  "system": "r1"
+ },
+ "5dd34ae5cc": {
+  "key": "what is the feature type name of feature aircon? || ",
+  "system": "r5"
+ },
+ "e367d208b4": {
+  "key": "what is the feature type name of feature aircon? || ",
+  "system": "oss"
+ },
+ "e3ab91a314": {
+  "key": "what are the different ids and names of the battles that lost any 'brig' type shipes? || ",
+  "system": "madlad"
+ },
+ "b3de279037": {
+  "key": "what are the different ids and names of the battles that lost any 'brig' type shipes? || ",
+  "system": "r1"
+ },
+ "fb73a4cc0f": {
+  "key": "what are the different ids and names of the battles that lost any 'brig' type shipes? || ",
+  "system": "r5"
+ },
+ "2233d38928": {
+  "key": "what are the different ids and names of the battles that lost any 'brig' type shipes? || ",
+  "system": "oss"
+ },
+ "5b0f6b8303": {
+  "key": "what are the names of conductors who have conducted orchestras founded after the year 2008? || ",
+  "system": "madlad"
+ },
+ "cf010149b9": {
+  "key": "what are the names of conductors who have conducted orchestras founded after the year 2008? || ",
+  "system": "r1"
+ },
+ "d159e45969": {
+  "key": "what are the names of conductors who have conducted orchestras founded after the year 2008? || ",
+  "system": "r5"
+ },
+ "0e3e981d4c": {
+  "key": "what are the names of conductors who have conducted orchestras founded after the year 2008? || ",
+  "system": "oss"
+ },
+ "876f13d229": {
+  "key": "what is the title of all the cartools that are on the tv channel with the series name \"sky radio\"? || ",
+  "system": "madlad"
+ },
+ "ec91c7664e": {
+  "key": "what is the title of all the cartools that are on the tv channel with the series name \"sky radio\"? || ",
+  "system": "r1"
+ },
+ "25ca67f50d": {
+  "key": "what is the title of all the cartools that are on the tv channel with the series name \"sky radio\"? || ",
+  "system": "r5"
+ },
+ "791333e4a0": {
+  "key": "what is the title of all the cartools that are on the tv channel with the series name \"sky radio\"? || ",
+  "system": "oss"
+ },
+ "ee1d25e23a": {
+  "key": "find the id of the pet owned by student whose last name is \u2018smith\u2019. || ",
+  "system": "madlad"
+ },
+ "f860bf6a70": {
+  "key": "find the id of the pet owned by student whose last name is \u2018smith\u2019. || ",
+  "system": "r1"
+ },
+ "3575adb48d": {
+  "key": "find the id of the pet owned by student whose last name is \u2018smith\u2019. || ",
+  "system": "r5"
+ },
+ "c7c7c9b3e8": {
+  "key": "find the id of the pet owned by student whose last name is \u2018smith\u2019. || ",
+  "system": "oss"
+ },
+ "73612b75cb": {
+  "key": "show distinct names of singers that have songs with sales more than 300000. || ",
+  "system": "madlad"
+ },
+ "7ecb412db0": {
+  "key": "show distinct names of singers that have songs with sales more than 300000. || ",
+  "system": "r1"
+ },
+ "37a0416706": {
+  "key": "show distinct names of singers that have songs with sales more than 300000. || ",
+  "system": "r5"
+ },
+ "a8c9f0298f": {
+  "key": "show distinct names of singers that have songs with sales more than 300000. || ",
+  "system": "oss"
+ },
+ "351e0a501d": {
+  "key": "what is the maximum horsepower and the make of the car models with 3 cylinders? || ",
+  "system": "madlad"
+ },
+ "0c34ead8ae": {
+  "key": "what is the maximum horsepower and the make of the car models with 3 cylinders? || ",
+  "system": "r1"
+ },
+ "b4c62c7c75": {
+  "key": "what is the maximum horsepower and the make of the car models with 3 cylinders? || ",
+  "system": "r5"
+ },
+ "499cf0404f": {
+  "key": "what is the maximum horsepower and the make of the car models with 3 cylinders? || ",
+  "system": "oss"
+ },
+ "8a6e074960": {
+  "key": "find the first name and country code of the player who did the most number of tours. || ",
+  "system": "madlad"
+ },
+ "30f5a08ca3": {
+  "key": "find the first name and country code of the player who did the most number of tours. || ",
+  "system": "r1"
+ },
+ "324fc6d2e3": {
+  "key": "find the first name and country code of the player who did the most number of tours. || ",
+  "system": "r5"
+ },
+ "c85726285b": {
+  "key": "find the first name and country code of the player who did the most number of tours. || ",
+  "system": "oss"
+ },
+ "0fce955328": {
+  "key": "return the money rank of the poker player with the greatest height. || ",
+  "system": "madlad"
+ },
+ "13518e848d": {
+  "key": "return the money rank of the poker player with the greatest height. || ",
+  "system": "r1"
+ },
+ "565957e91d": {
+  "key": "return the money rank of the poker player with the greatest height. || ",
+  "system": "r5"
+ },
+ "64e5793629": {
+  "key": "return the money rank of the poker player with the greatest height. || ",
+  "system": "oss"
+ },
+ "89a5a886c7": {
+  "key": "for all of the 4 cylinder cars, which model has the most horsepower? || ",
+  "system": "madlad"
+ },
+ "9d8a161456": {
+  "key": "for all of the 4 cylinder cars, which model has the most horsepower? || ",
+  "system": "r1"
+ },
+ "34a5154423": {
+  "key": "for all of the 4 cylinder cars, which model has the most horsepower? || ",
+  "system": "r5"
+ },
+ "dd3f8ef265": {
+  "key": "for all of the 4 cylinder cars, which model has the most horsepower? || ",
+  "system": "oss"
+ },
+ "f92bf437f4": {
+  "key": "find the city with the largest population that uses english. || ",
+  "system": "madlad"
+ },
+ "457b7cb242": {
+  "key": "find the city with the largest population that uses english. || ",
+  "system": "r1"
+ },
+ "5ccc97e9aa": {
+  "key": "find the city with the largest population that uses english. || ",
+  "system": "r5"
+ },
+ "d7a02ca1d0": {
+  "key": "find the city with the largest population that uses english. || ",
+  "system": "oss"
+ },
+ "5608409519": {
+  "key": "list the names of poker players ordered by the final tables made in ascending order. || ",
+  "system": "madlad"
+ },
+ "fc3da41f1b": {
+  "key": "list the names of poker players ordered by the final tables made in ascending order. || ",
+  "system": "r1"
+ },
+ "f4e9c6a77d": {
+  "key": "list the names of poker players ordered by the final tables made in ascending order. || ",
+  "system": "r5"
+ },
+ "61a70b6940": {
+  "key": "list the names of poker players ordered by the final tables made in ascending order. || ",
+  "system": "oss"
+ },
+ "fdb70d0388": {
+  "key": "find the first name, country code and birth date of the winner who has the highest rank points in all matches. || ",
+  "system": "madlad"
+ },
+ "1f7cfbd4e0": {
+  "key": "find the first name, country code and birth date of the winner who has the highest rank points in all matches. || ",
+  "system": "r1"
+ },
+ "04e2b0a80d": {
+  "key": "find the first name, country code and birth date of the winner who has the highest rank points in all matches. || ",
+  "system": "r5"
+ },
+ "e0882b0302": {
+  "key": "find the first name, country code and birth date of the winner who has the highest rank points in all matches. || ",
+  "system": "oss"
+ },
+ "bbd48898a6": {
+  "key": "what is the first name, country code, and birth date of the player with the most winner rank points across all matches? || ",
+  "system": "madlad"
+ },
+ "17e683eca6": {
+  "key": "what is the first name, country code, and birth date of the player with the most winner rank points across all matches? || ",
+  "system": "r1"
+ },
+ "73226eb5cb": {
+  "key": "what is the first name, country code, and birth date of the player with the most winner rank points across all matches? || ",
+  "system": "r5"
+ },
+ "5c83e8c8ab": {
+  "key": "what is the first name, country code, and birth date of the player with the most winner rank points across all matches? || ",
+  "system": "oss"
+ },
+ "3569d36b3a": {
+  "key": "for model volvo, how many cylinders does the car with the least accelerate have? || ",
+  "system": "madlad"
+ },
+ "6a75883ae4": {
+  "key": "for model volvo, how many cylinders does the car with the least accelerate have? || ",
+  "system": "r1"
+ },
+ "0726ea5530": {
+  "key": "for model volvo, how many cylinders does the car with the least accelerate have? || ",
+  "system": "r5"
+ },
+ "fe965bc5fa": {
+  "key": "for model volvo, how many cylinders does the car with the least accelerate have? || ",
+  "system": "oss"
+ },
+ "39078dcbc3": {
+  "key": "for the cars with 4 cylinders, which model has the largest horsepower? || ",
+  "system": "madlad"
+ },
+ "5b8a5c83b8": {
+  "key": "for the cars with 4 cylinders, which model has the largest horsepower? || ",
+  "system": "r1"
+ },
+ "39ea5ef2b9": {
+  "key": "for the cars with 4 cylinders, which model has the largest horsepower? || ",
+  "system": "r5"
+ },
+ "2ca6ad0e39": {
+  "key": "for the cars with 4 cylinders, which model has the largest horsepower? || ",
+  "system": "oss"
+ },
+ "387910ca56": {
+  "key": "which language is the most popular in aruba? || ",
+  "system": "madlad"
+ },
+ "0e002d8c8d": {
+  "key": "which language is the most popular in aruba? || ",
+  "system": "r1"
+ },
+ "9014f52c96": {
+  "key": "which language is the most popular in aruba? || ",
+  "system": "r5"
+ },
+ "4b8cb18322": {
+  "key": "which language is the most popular in aruba? || ",
+  "system": "oss"
+ },
+ "11e1c0ae07": {
+  "key": "what is the money rank of the tallest poker player? || ",
+  "system": "madlad"
+ },
+ "538efb7537": {
+  "key": "what is the money rank of the tallest poker player? || ",
+  "system": "r1"
+ },
+ "bcccf34308": {
+  "key": "what is the money rank of the tallest poker player? || ",
+  "system": "r5"
+ },
+ "32dd0b8b4c": {
+  "key": "what is the money rank of the tallest poker player? || ",
+  "system": "oss"
+ },
+ "ca384985b6": {
+  "key": "find the name and age of the visitor who bought the most tickets at once. || ",
+  "system": "madlad"
+ },
+ "e157ba8a0a": {
+  "key": "find the name and age of the visitor who bought the most tickets at once. || ",
+  "system": "r1"
+ },
+ "825198475d": {
+  "key": "find the name and age of the visitor who bought the most tickets at once. || ",
+  "system": "r5"
+ },
+ "95fa47ed0e": {
+  "key": "find the name and age of the visitor who bought the most tickets at once. || ",
+  "system": "oss"
+ },
+ "5b2659c5f0": {
+  "key": "return the names of poker players sorted by their earnings descending. || ",
+  "system": "madlad"
+ },
+ "67b307d53f": {
+  "key": "return the names of poker players sorted by their earnings descending. || ",
+  "system": "r1"
+ },
+ "9d4872bc77": {
+  "key": "return the names of poker players sorted by their earnings descending. || ",
+  "system": "r5"
+ },
+ "bce89bf31e": {
+  "key": "return the names of poker players sorted by their earnings descending. || ",
+  "system": "oss"
+ },
+ "5fc4a0f0c0": {
+  "key": "find the name of the employee who got the highest one time bonus. || ",
+  "system": "madlad"
+ },
+ "3c0ec14a8d": {
+  "key": "find the name of the employee who got the highest one time bonus. || ",
+  "system": "r1"
+ },
+ "84559b60f3": {
+  "key": "find the name of the employee who got the highest one time bonus. || ",
+  "system": "r5"
+ },
+ "f239bc51ae": {
+  "key": "find the name of the employee who got the highest one time bonus. || ",
+  "system": "oss"
+ },
+ "ea6eb7a1c7": {
+  "key": "what are the names of the dogs for which the owner has not spend more than 1000 for treatment ? || ",
+  "system": "madlad"
+ },
+ "4a2c91eac2": {
+  "key": "what are the names of the dogs for which the owner has not spend more than 1000 for treatment ? || ",
+  "system": "r1"
+ },
+ "93eb1181d1": {
+  "key": "what are the names of the dogs for which the owner has not spend more than 1000 for treatment ? || ",
+  "system": "r5"
+ },
+ "9ae1db09c4": {
+  "key": "what are the names of the dogs for which the owner has not spend more than 1000 for treatment ? || ",
+  "system": "oss"
+ },
+ "231db58ce5": {
+  "key": "list the name of singers that do not have any song. || ",
+  "system": "madlad"
+ },
+ "e3fd3a2539": {
+  "key": "list the name of singers that do not have any song. || ",
+  "system": "r1"
+ },
+ "1b61a24b58": {
+  "key": "list the name of singers that do not have any song. || ",
+  "system": "r5"
+ },
+ "ee92b4ca40": {
+  "key": "list the name of singers that do not have any song. || ",
+  "system": "oss"
+ },
+ "dd7a78020f": {
+  "key": "what is the sname of every sing that does not have any song? || ",
+  "system": "madlad"
+ },
+ "275fc93c5e": {
+  "key": "what is the sname of every sing that does not have any song? || ",
+  "system": "r1"
+ },
+ "cdf1f85ffd": {
+  "key": "what is the sname of every sing that does not have any song? || ",
+  "system": "r5"
+ },
+ "45480ba016": {
+  "key": "what is the sname of every sing that does not have any song? || ",
+  "system": "oss"
+ },
+ "7ed61ef8a9": {
+  "key": "which african countries have a smaller population than that of any country in asia? || ",
+  "system": "madlad"
+ },
+ "3e19592cda": {
+  "key": "which african countries have a smaller population than that of any country in asia? || ",
+  "system": "r1"
+ },
+ "20e507ff37": {
+  "key": "which african countries have a smaller population than that of any country in asia? || ",
+  "system": "r5"
+ },
+ "04439895e7": {
+  "key": "which african countries have a smaller population than that of any country in asia? || ",
+  "system": "oss"
+ },
+ "7791568e67": {
+  "key": "find the name of the shops that do not hire any employee. || ",
+  "system": "madlad"
+ },
+ "22d27831b1": {
+  "key": "find the name of the shops that do not hire any employee. || ",
+  "system": "r1"
+ },
+ "ec03d3a652": {
+  "key": "find the name of the shops that do not hire any employee. || ",
+  "system": "r5"
+ },
+ "1b7340d28e": {
+  "key": "find the name of the shops that do not hire any employee. || ",
+  "system": "oss"
+ },
+ "2f6b8ef201": {
+  "key": "find the minimum grade of students who have no friends. || ",
+  "system": "madlad"
+ },
+ "0cebff1f91": {
+  "key": "find the minimum grade of students who have no friends. || ",
+  "system": "r1"
+ },
+ "02268f2547": {
+  "key": "find the minimum grade of students who have no friends. || ",
+  "system": "r5"
+ },
+ "4c6f452f5d": {
+  "key": "find the minimum grade of students who have no friends. || ",
+  "system": "oss"
+ },
+ "b80bb28c25": {
+  "key": "find the number of cities in each district whose population is greater than the average population of cities? || ",
+  "system": "madlad"
+ },
+ "9ca3a61f5c": {
+  "key": "find the number of cities in each district whose population is greater than the average population of cities? || ",
+  "system": "r1"
+ },
+ "38c2f38b05": {
+  "key": "find the number of cities in each district whose population is greater than the average population of cities? || ",
+  "system": "r5"
+ },
+ "91b7a1133e": {
+  "key": "find the number of cities in each district whose population is greater than the average population of cities? || ",
+  "system": "oss"
+ },
+ "e034a0d575": {
+  "key": "which semesters do not have any student enrolled? list the semester name. || ",
+  "system": "madlad"
+ },
+ "9de693482e": {
+  "key": "which semesters do not have any student enrolled? list the semester name. || ",
+  "system": "r1"
+ },
+ "843865362e": {
+  "key": "which semesters do not have any student enrolled? list the semester name. || ",
+  "system": "r5"
+ },
+ "65eff6a8c5": {
+  "key": "which semesters do not have any student enrolled? list the semester name. || ",
+  "system": "oss"
+ },
+ "b208b2a9b7": {
+  "key": "find the major and age of students who do not have a cat pet. || ",
+  "system": "madlad"
+ },
+ "412477fe95": {
+  "key": "find the major and age of students who do not have a cat pet. || ",
+  "system": "r1"
+ },
+ "39fcc80cf4": {
+  "key": "find the major and age of students who do not have a cat pet. || ",
+  "system": "r5"
+ },
+ "378d9768dd": {
+  "key": "find the major and age of students who do not have a cat pet. || ",
+  "system": "oss"
+ },
+ "8ecce2659d": {
+  "key": "what is the name of the museum that had no visitor yet? || ",
+  "system": "madlad"
+ },
+ "02ad70d082": {
+  "key": "what is the name of the museum that had no visitor yet? || ",
+  "system": "r1"
+ },
+ "e75d00e87c": {
+  "key": "what is the name of the museum that had no visitor yet? || ",
+  "system": "r5"
+ },
+ "16bc7ad49a": {
+  "key": "what is the name of the museum that had no visitor yet? || ",
+  "system": "oss"
+ },
+ "13f95343d4": {
+  "key": "which dogs are of the rarest breed? show their names and treatment dates. || ",
+  "system": "madlad"
+ },
+ "5e4eb197c1": {
+  "key": "which dogs are of the rarest breed? show their names and treatment dates. || ",
+  "system": "r1"
+ },
+ "aaf2e6baf6": {
+  "key": "which dogs are of the rarest breed? show their names and treatment dates. || ",
+  "system": "r5"
+ },
+ "89945f0110": {
+  "key": "which dogs are of the rarest breed? show their names and treatment dates. || ",
+  "system": "oss"
+ },
+ "a6b4d758f3": {
+  "key": "find the first name and age of students who have a dog but do not have a cat as a pet. || ",
+  "system": "madlad"
+ },
+ "24f5794004": {
+  "key": "find the first name and age of students who have a dog but do not have a cat as a pet. || ",
+  "system": "r1"
+ },
+ "e9b6feb697": {
+  "key": "find the first name and age of students who have a dog but do not have a cat as a pet. || ",
+  "system": "r5"
+ },
+ "2fcf280f0e": {
+  "key": "find the first name and age of students who have a dog but do not have a cat as a pet. || ",
+  "system": "oss"
+ },
+ "0e35d8a5b8": {
+  "key": "find the number of concerts happened in the stadium with the highest capacity . || ",
+  "system": "madlad"
+ },
+ "652a35476e": {
+  "key": "find the number of concerts happened in the stadium with the highest capacity . || ",
+  "system": "r1"
+ },
+ "4ab53cc435": {
+  "key": "find the number of concerts happened in the stadium with the highest capacity . || ",
+  "system": "r5"
+ },
+ "52191f5248": {
+  "key": "find the number of concerts happened in the stadium with the highest capacity . || ",
+  "system": "oss"
+ },
+ "e28da53677": {
+  "key": "list the names of people that are not poker players. || ",
+  "system": "madlad"
+ },
+ "a57855d651": {
+  "key": "list the names of people that are not poker players. || ",
+  "system": "r1"
+ },
+ "f26622e01a": {
+  "key": "list the names of people that are not poker players. || ",
+  "system": "r5"
+ },
+ "a941a590a6": {
+  "key": "list the names of people that are not poker players. || ",
+  "system": "oss"
+ },
+ "c9d39010a6": {
+  "key": "find the package option of the tv channel that do not have any cartoon directed by ben jones. || ",
+  "system": "madlad"
+ },
+ "c87e7666af": {
+  "key": "find the package option of the tv channel that do not have any cartoon directed by ben jones. || ",
+  "system": "r1"
+ },
+ "617b912223": {
+  "key": "find the package option of the tv channel that do not have any cartoon directed by ben jones. || ",
+  "system": "r5"
+ },
+ "8814fa71e5": {
+  "key": "find the package option of the tv channel that do not have any cartoon directed by ben jones. || ",
+  "system": "oss"
+ },
+ "5fa30427da": {
+  "key": "what is the earliest date of a transcript release, and what details can you tell me? || ",
+  "system": "madlad"
+ },
+ "ddf15c54f7": {
+  "key": "what is the earliest date of a transcript release, and what details can you tell me? || ",
+  "system": "r1"
+ },
+ "baa78deafa": {
+  "key": "what is the earliest date of a transcript release, and what details can you tell me? || ",
+  "system": "r5"
+ },
+ "2da184f633": {
+  "key": "what is the earliest date of a transcript release, and what details can you tell me? || ",
+  "system": "oss"
+ },
+ "bbe39cc34f": {
+  "key": "return the money rank of the player with the greatest earnings. || ",
+  "system": "madlad"
+ },
+ "88be66844d": {
+  "key": "return the money rank of the player with the greatest earnings. || ",
+  "system": "r1"
+ },
+ "7b06228edb": {
+  "key": "return the money rank of the player with the greatest earnings. || ",
+  "system": "r5"
+ },
+ "dad2cd3055": {
+  "key": "return the money rank of the player with the greatest earnings. || ",
+  "system": "oss"
+ },
+ "ebae0b5c3e": {
+  "key": "find the type and weight of the youngest pet. || ",
+  "system": "madlad"
+ },
+ "1acd45ed5f": {
+  "key": "find the type and weight of the youngest pet. || ",
+  "system": "r1"
+ },
+ "9bea4b031a": {
+  "key": "find the type and weight of the youngest pet. || ",
+  "system": "r5"
+ },
+ "647f7ab9c1": {
+  "key": "find the type and weight of the youngest pet. || ",
+  "system": "oss"
+ },
+ "9d40367b63": {
+  "key": "what are the names and ranks of the three youngest winners across all matches? || ",
+  "system": "madlad"
+ },
+ "06f351021b": {
+  "key": "what are the names and ranks of the three youngest winners across all matches? || ",
+  "system": "r1"
+ },
+ "e9fdf7b469": {
+  "key": "what are the names and ranks of the three youngest winners across all matches? || ",
+  "system": "r5"
+ },
+ "e8cff22d20": {
+  "key": "what are the names and ranks of the three youngest winners across all matches? || ",
+  "system": "oss"
+ },
+ "df8134c10f": {
+  "key": "what are the name, population, and life expectancy of the largest asian country by land? || ",
+  "system": "madlad"
+ },
+ "1a238945cc": {
+  "key": "what are the name, population, and life expectancy of the largest asian country by land? || ",
+  "system": "r1"
+ },
+ "7d16b2e5f9": {
+  "key": "what are the name, population, and life expectancy of the largest asian country by land? || ",
+  "system": "r5"
+ },
+ "e874edec4d": {
+  "key": "what are the name, population, and life expectancy of the largest asian country by land? || ",
+  "system": "oss"
+ },
+ "95b915295c": {
+  "key": "what are names of countries with the top 3 largest population? || ",
+  "system": "madlad"
+ },
+ "1f9974403f": {
+  "key": "what are names of countries with the top 3 largest population? || ",
+  "system": "r1"
+ },
+ "25812a9bd3": {
+  "key": "what are names of countries with the top 3 largest population? || ",
+  "system": "r5"
+ },
+ "0962f5a5c9": {
+  "key": "what are names of countries with the top 3 largest population? || ",
+  "system": "oss"
+ },
+ "e4ea788e30": {
+  "key": "what are the names and birth dates of people, ordered by their names in alphabetical order? || ",
+  "system": "madlad"
+ },
+ "ea681402e2": {
+  "key": "what are the names and birth dates of people, ordered by their names in alphabetical order? || ",
+  "system": "r1"
+ },
+ "72bf4d4512": {
+  "key": "what are the names and birth dates of people, ordered by their names in alphabetical order? || ",
+  "system": "r5"
+ },
+ "3c22d98a9f": {
+  "key": "what are the names and birth dates of people, ordered by their names in alphabetical order? || ",
+  "system": "oss"
+ },
+ "f13968abe3": {
+  "key": "what are the earnings of poker players, ordered descending by value? || ",
+  "system": "madlad"
+ },
+ "ef24159a60": {
+  "key": "what are the earnings of poker players, ordered descending by value? || ",
+  "system": "r1"
+ },
+ "961f850a71": {
+  "key": "what are the earnings of poker players, ordered descending by value? || ",
+  "system": "r5"
+ },
+ "31ec394cee": {
+  "key": "what are the earnings of poker players, ordered descending by value? || ",
+  "system": "oss"
+ },
+ "48c14110c1": {
+  "key": "find the id and name of the museum that has the most staff members? || ",
+  "system": "madlad"
+ },
+ "53066da910": {
+  "key": "find the id and name of the museum that has the most staff members? || ",
+  "system": "r1"
+ },
+ "2e86414d69": {
+  "key": "find the id and name of the museum that has the most staff members? || ",
+  "system": "r5"
+ },
+ "d71217d081": {
+  "key": "find the id and name of the museum that has the most staff members? || ",
+  "system": "oss"
+ },
+ "10ced4e210": {
+  "key": "what are the names of the teachers ordered by ascending age? || ",
+  "system": "madlad"
+ },
+ "f2c5722fd6": {
+  "key": "what are the names of the teachers ordered by ascending age? || ",
+  "system": "r1"
+ },
+ "ee2bcdc1a9": {
+  "key": "what are the names of the teachers ordered by ascending age? || ",
+  "system": "r5"
+ },
+ "0c2e00c79e": {
+  "key": "what are the names of the teachers ordered by ascending age? || ",
+  "system": "oss"
+ },
+ "bd791bfd00": {
+  "key": "what is the horsepower of the car with the largest accelerate? || ",
+  "system": "madlad"
+ },
+ "4cd08a6ebc": {
+  "key": "what is the horsepower of the car with the largest accelerate? || ",
+  "system": "r1"
+ },
+ "d387fc459b": {
+  "key": "what is the horsepower of the car with the largest accelerate? || ",
+  "system": "r5"
+ },
+ "f3db4d8138": {
+  "key": "what is the horsepower of the car with the largest accelerate? || ",
+  "system": "oss"
+ },
+ "3d969b3cb9": {
+  "key": "what is the hometown of the youngest teacher? || ",
+  "system": "madlad"
+ },
+ "2a2a565124": {
+  "key": "what is the hometown of the youngest teacher? || ",
+  "system": "r1"
+ },
+ "efa4609254": {
+  "key": "what is the hometown of the youngest teacher? || ",
+  "system": "r5"
+ },
+ "9862350dbf": {
+  "key": "what is the hometown of the youngest teacher? || ",
+  "system": "oss"
+ },
+ "3549c53142": {
+  "key": "find the production code and channel of the most recently aired cartoon . || ",
+  "system": "madlad"
+ },
+ "79c516f52d": {
+  "key": "find the production code and channel of the most recently aired cartoon . || ",
+  "system": "r1"
+ },
+ "ad93f1544f": {
+  "key": "find the production code and channel of the most recently aired cartoon . || ",
+  "system": "r5"
+ },
+ "16332b761f": {
+  "key": "find the production code and channel of the most recently aired cartoon . || ",
+  "system": "oss"
+ },
+ "2c30c7ceb7": {
+  "key": "list the names of conductors in ascending order of age. || ",
+  "system": "madlad"
+ },
+ "8ba3d63c2c": {
+  "key": "list the names of conductors in ascending order of age. || ",
+  "system": "r1"
+ },
+ "c3ce314e01": {
+  "key": "list the names of conductors in ascending order of age. || ",
+  "system": "r5"
+ },
+ "0acc37d84b": {
+  "key": "list the names of conductors in ascending order of age. || ",
+  "system": "oss"
+ },
+ "a48a4b8f7d": {
+  "key": "list all the student details in reversed lexicographical order. || ",
+  "system": "madlad"
+ },
+ "87769e92f0": {
+  "key": "list all the student details in reversed lexicographical order. || ",
+  "system": "r1"
+ },
+ "74793d5a60": {
+  "key": "list all the student details in reversed lexicographical order. || ",
+  "system": "r5"
+ },
+ "d348ffae4c": {
+  "key": "list all the student details in reversed lexicographical order. || ",
+  "system": "oss"
+ },
+ "b62822d692": {
+  "key": "what are the names of all high schoolers in grade 10? || ",
+  "system": "madlad"
+ },
+ "1d4fe53e79": {
+  "key": "what are the names of all high schoolers in grade 10? || ",
+  "system": "r1"
+ },
+ "223363331a": {
+  "key": "what are the names of all high schoolers in grade 10? || ",
+  "system": "r5"
+ },
+ "04f7d9ddb8": {
+  "key": "what are the names of all high schoolers in grade 10? || ",
+  "system": "oss"
+ },
+ "03e0931298": {
+  "key": "what is the air date of tv series with episode \"a love of a lifetime\"? || ",
+  "system": "madlad"
+ },
+ "f65dbbe5d0": {
+  "key": "what is the air date of tv series with episode \"a love of a lifetime\"? || ",
+  "system": "r1"
+ },
+ "9c6b75942f": {
+  "key": "what is the air date of tv series with episode \"a love of a lifetime\"? || ",
+  "system": "r5"
+ },
+ "c81dfad71c": {
+  "key": "what is the air date of tv series with episode \"a love of a lifetime\"? || ",
+  "system": "oss"
+ },
+ "1d7b242307": {
+  "key": "return the first name, last name and email of the owners living in a state whose name contains the substring 'north'. || ",
+  "system": "madlad"
+ },
+ "aeddc851e0": {
+  "key": "return the first name, last name and email of the owners living in a state whose name contains the substring 'north'. || ",
+  "system": "r1"
+ },
+ "c801d9639d": {
+  "key": "return the first name, last name and email of the owners living in a state whose name contains the substring 'north'. || ",
+  "system": "r5"
+ },
+ "56d90b95c6": {
+  "key": "return the first name, last name and email of the owners living in a state whose name contains the substring 'north'. || ",
+  "system": "oss"
+ },
+ "0a691d3bfb": {
+  "key": "list all airline names and their abbreviations in \"usa\". || ",
+  "system": "madlad"
+ },
+ "899ee3424e": {
+  "key": "list all airline names and their abbreviations in \"usa\". || ",
+  "system": "r1"
+ },
+ "f6b5a22ade": {
+  "key": "list all airline names and their abbreviations in \"usa\". || ",
+  "system": "r5"
+ },
+ "f2effff0e1": {
+  "key": "list all airline names and their abbreviations in \"usa\". || ",
+  "system": "oss"
+ },
+ "5c89fd7bc1": {
+  "key": "what are the names of the countries that are in the continent of europe and have a population of 80000? || ",
+  "system": "madlad"
+ },
+ "c2f0491408": {
+  "key": "what are the names of the countries that are in the continent of europe and have a population of 80000? || ",
+  "system": "r1"
+ },
+ "afd36ea1d5": {
+  "key": "what are the names of the countries that are in the continent of europe and have a population of 80000? || ",
+  "system": "r5"
+ },
+ "67e8b0e87a": {
+  "key": "what are the names of the countries that are in the continent of europe and have a population of 80000? || ",
+  "system": "oss"
+ },
+ "def35a7362": {
+  "key": "find the role, street, city and state of the professionals living in a city that contains the substring 'west'. || ",
+  "system": "madlad"
+ },
+ "58123b680b": {
+  "key": "find the role, street, city and state of the professionals living in a city that contains the substring 'west'. || ",
+  "system": "r1"
+ },
+ "359867c001": {
+  "key": "find the role, street, city and state of the professionals living in a city that contains the substring 'west'. || ",
+  "system": "r5"
+ },
+ "ef814bde7e": {
+  "key": "find the role, street, city and state of the professionals living in a city that contains the substring 'west'. || ",
+  "system": "oss"
+ },
+ "6b852530ca": {
+  "key": "which owners live in the state whose name contains the substring 'north'? list his first name, last name and email. || ",
+  "system": "madlad"
+ },
+ "ce5e7a20f2": {
+  "key": "which owners live in the state whose name contains the substring 'north'? list his first name, last name and email. || ",
+  "system": "r1"
+ },
+ "334522cea3": {
+  "key": "which owners live in the state whose name contains the substring 'north'? list his first name, last name and email. || ",
+  "system": "r5"
+ },
+ "59639c2495": {
+  "key": "which owners live in the state whose name contains the substring 'north'? list his first name, last name and email. || ",
+  "system": "oss"
+ },
+ "a095dd361f": {
+  "key": "what are the cities whose population is between 160000 and 900000? || ",
+  "system": "madlad"
+ },
+ "31b5a19332": {
+  "key": "what are the cities whose population is between 160000 and 900000? || ",
+  "system": "r1"
+ },
+ "582323bf94": {
+  "key": "what are the cities whose population is between 160000 and 900000? || ",
+  "system": "r5"
+ },
+ "84f1a82e97": {
+  "key": "what are the cities whose population is between 160000 and 900000? || ",
+  "system": "oss"
+ },
+ "21b5d1b555": {
+  "key": "return the document id, template id, and description for the document with the name robbin cv. || ",
+  "system": "madlad"
+ },
+ "e88549f5e5": {
+  "key": "return the document id, template id, and description for the document with the name robbin cv. || ",
+  "system": "r1"
+ },
+ "05e0611366": {
+  "key": "return the document id, template id, and description for the document with the name robbin cv. || ",
+  "system": "r5"
+ },
+ "aedf002705": {
+  "key": "return the document id, template id, and description for the document with the name robbin cv. || ",
+  "system": "oss"
+ },
+ "c8558dae5a": {
+  "key": "what is the id and weight of every pet who is older than 1? || ",
+  "system": "madlad"
+ },
+ "8288fadafe": {
+  "key": "what is the id and weight of every pet who is older than 1? || ",
+  "system": "r1"
+ },
+ "d499424fa6": {
+  "key": "what is the id and weight of every pet who is older than 1? || ",
+  "system": "r5"
+ },
+ "ebd46f46af": {
+  "key": "what is the id and weight of every pet who is older than 1? || ",
+  "system": "oss"
+ },
+ "000126ada4": {
+  "key": "give the airport code and airport name corresonding to the city anthony. || ",
+  "system": "madlad"
+ },
+ "f391e5a198": {
+  "key": "give the airport code and airport name corresonding to the city anthony. || ",
+  "system": "r1"
+ },
+ "e6b1d31b03": {
+  "key": "give the airport code and airport name corresonding to the city anthony. || ",
+  "system": "r5"
+ },
+ "60478faee8": {
+  "key": "give the airport code and airport name corresonding to the city anthony. || ",
+  "system": "oss"
+ },
+ "f59c905b9f": {
+  "key": "what are the names of the teachers who are aged either 32 or 33? || ",
+  "system": "madlad"
+ },
+ "05825a2b24": {
+  "key": "what are the names of the teachers who are aged either 32 or 33? || ",
+  "system": "r1"
+ },
+ "d7f05ec9a0": {
+  "key": "what are the names of the teachers who are aged either 32 or 33? || ",
+  "system": "r5"
+ },
+ "8a03cbab7d": {
+  "key": "what are the names of the teachers who are aged either 32 or 33? || ",
+  "system": "oss"
+ },
+ "7b1b5b4c6c": {
+  "key": "what are the details for the paragraph that includes the text 'korea ' ? || ",
+  "system": "madlad"
+ },
+ "8c097a860f": {
+  "key": "what are the details for the paragraph that includes the text 'korea ' ? || ",
+  "system": "r1"
+ },
+ "5fbbde9084": {
+  "key": "what are the details for the paragraph that includes the text 'korea ' ? || ",
+  "system": "r5"
+ },
+ "4984d39de5": {
+  "key": "what are the details for the paragraph that includes the text 'korea ' ? || ",
+  "system": "oss"
+ },
+ "8d5fa5964a": {
+  "key": "what are the distinct battle names which are between bulgarian commander 'kaloyan' and latin commander 'baldwin i'? || ",
+  "system": "madlad"
+ },
+ "4c7fc8650a": {
+  "key": "what are the distinct battle names which are between bulgarian commander 'kaloyan' and latin commander 'baldwin i'? || ",
+  "system": "r1"
+ },
+ "8eefcb1e8a": {
+  "key": "what are the distinct battle names which are between bulgarian commander 'kaloyan' and latin commander 'baldwin i'? || ",
+  "system": "r5"
+ },
+ "3a754097e3": {
+  "key": "what are the distinct battle names which are between bulgarian commander 'kaloyan' and latin commander 'baldwin i'? || ",
+  "system": "oss"
+ },
+ "184751e963": {
+  "key": "what is the weekly rank for the episode \"a love of a lifetime\"? || ",
+  "system": "madlad"
+ },
+ "eccb7bce86": {
+  "key": "what is the weekly rank for the episode \"a love of a lifetime\"? || ",
+  "system": "r1"
+ },
+ "7ee40b5481": {
+  "key": "what is the weekly rank for the episode \"a love of a lifetime\"? || ",
+  "system": "r5"
+ },
+ "dffbf66202": {
+  "key": "what is the weekly rank for the episode \"a love of a lifetime\"? || ",
+  "system": "oss"
+ },
+ "1f2e26f90e": {
+  "key": "list the names of all winners who played in both 2013 and 2016. || ",
+  "system": "madlad"
+ },
+ "cd3c3caf58": {
+  "key": "list the names of all winners who played in both 2013 and 2016. || ",
+  "system": "r1"
+ },
+ "3b9bf7080d": {
+  "key": "list the names of all winners who played in both 2013 and 2016. || ",
+  "system": "r5"
+ },
+ "b599506eb4": {
+  "key": "list the names of all winners who played in both 2013 and 2016. || ",
+  "system": "oss"
+ },
+ "34fa4d6f6e": {
+  "key": "show the document id with paragraph text 'brazil' and 'ireland'. || ",
+  "system": "madlad"
+ },
+ "1ede118f0a": {
+  "key": "show the document id with paragraph text 'brazil' and 'ireland'. || ",
+  "system": "r1"
+ },
+ "8d1e23ea83": {
+  "key": "show the document id with paragraph text 'brazil' and 'ireland'. || ",
+  "system": "r5"
+ },
+ "b6199a0723": {
+  "key": "show the document id with paragraph text 'brazil' and 'ireland'. || ",
+  "system": "oss"
+ },
+ "8138189f97": {
+  "key": "what are the ids of students who both have friends and are liked? || ",
+  "system": "madlad"
+ },
+ "b6d24a6f63": {
+  "key": "what are the ids of students who both have friends and are liked? || ",
+  "system": "r1"
+ },
+ "d58875a06e": {
+  "key": "what are the ids of students who both have friends and are liked? || ",
+  "system": "r5"
+ },
+ "9b864cdccb": {
+  "key": "what are the ids of students who both have friends and are liked? || ",
+  "system": "oss"
+ },
+ "4993edfaf0": {
+  "key": "what are the names of all stadiums that did not have a concert in 2014? || ",
+  "system": "madlad"
+ },
+ "87194714fb": {
+  "key": "what are the names of all stadiums that did not have a concert in 2014? || ",
+  "system": "r1"
+ },
+ "841a089b1a": {
+  "key": "what are the names of all stadiums that did not have a concert in 2014? || ",
+  "system": "r5"
+ },
+ "ab4cb60630": {
+  "key": "what are the names of all stadiums that did not have a concert in 2014? || ",
+  "system": "oss"
+ },
+ "90c54693ae": {
+  "key": "what are the country code and first name of the players who won in both tourney wta championships and australian open? || ",
+  "system": "madlad"
+ },
+ "ed3978b989": {
+  "key": "what are the country code and first name of the players who won in both tourney wta championships and australian open? || ",
+  "system": "r1"
+ },
+ "dae2f2cf6f": {
+  "key": "what are the country code and first name of the players who won in both tourney wta championships and australian open? || ",
+  "system": "r5"
+ },
+ "1645d314fd": {
+  "key": "what are the country code and first name of the players who won in both tourney wta championships and australian open? || ",
+  "system": "oss"
+ },
+ "e9e75b336f": {
+  "key": "find the states where both owners and professionals live. || ",
+  "system": "madlad"
+ },
+ "9ae489f017": {
+  "key": "find the states where both owners and professionals live. || ",
+  "system": "r1"
+ },
+ "097d3d2a2f": {
+  "key": "find the states where both owners and professionals live. || ",
+  "system": "r5"
+ },
+ "f31166ba14": {
+  "key": "find the states where both owners and professionals live. || ",
+  "system": "oss"
+ },
+ "8c01261597": {
+  "key": "what is the series name and country of all tv channels that are playing cartoons directed by ben jones and cartoons directed by michael chang? || ",
+  "system": "madlad"
+ },
+ "b424570533": {
+  "key": "what is the series name and country of all tv channels that are playing cartoons directed by ben jones and cartoons directed by michael chang? || ",
+  "system": "r1"
+ },
+ "e1b1db50ae": {
+  "key": "what is the series name and country of all tv channels that are playing cartoons directed by ben jones and cartoons directed by michael chang? || ",
+  "system": "r5"
+ },
+ "4c87770b4b": {
+  "key": "what is the series name and country of all tv channels that are playing cartoons directed by ben jones and cartoons directed by michael chang? || ",
+  "system": "oss"
+ },
+ "6e69ce43ec": {
+  "key": "what are the names of nations where both english and french are official languages? || ",
+  "system": "madlad"
+ },
+ "f0fb969863": {
+  "key": "what are the names of nations where both english and french are official languages? || ",
+  "system": "r1"
+ },
+ "a8e9541ae9": {
+  "key": "what are the names of nations where both english and french are official languages? || ",
+  "system": "r5"
+ },
+ "a80a549675": {
+  "key": "what are the names of nations where both english and french are official languages? || ",
+  "system": "oss"
+ },
+ "d7c3977026": {
+  "key": "what are the names of the countries with no car makers? || ",
+  "system": "madlad"
+ },
+ "78eb7b4f3c": {
+  "key": "what are the names of the countries with no car makers? || ",
+  "system": "r1"
+ },
+ "8287057d61": {
+  "key": "what are the names of the countries with no car makers? || ",
+  "system": "r5"
+ },
+ "2b3c2f2f9a": {
+  "key": "what are the names of the countries with no car makers? || ",
+  "system": "oss"
+ },
+ "c200724a53": {
+  "key": "what are the last name of the students who live in north carolina but have not registered in any degree programs? || ",
+  "system": "madlad"
+ },
+ "e3e0d9668f": {
+  "key": "what are the last name of the students who live in north carolina but have not registered in any degree programs? || ",
+  "system": "r1"
+ },
+ "055b88cc00": {
+  "key": "what are the last name of the students who live in north carolina but have not registered in any degree programs? || ",
+  "system": "r5"
+ },
+ "75c14b8c0f": {
+  "key": "what are the last name of the students who live in north carolina but have not registered in any degree programs? || ",
+  "system": "oss"
+ },
+ "63960af03c": {
+  "key": "find the id of tv channels that do not play any cartoon directed by ben jones. || ",
+  "system": "madlad"
+ },
+ "f38f5cfec3": {
+  "key": "find the id of tv channels that do not play any cartoon directed by ben jones. || ",
+  "system": "r1"
+ },
+ "93f0febea2": {
+  "key": "find the id of tv channels that do not play any cartoon directed by ben jones. || ",
+  "system": "r5"
+ },
+ "62f6f5459b": {
+  "key": "find the id of tv channels that do not play any cartoon directed by ben jones. || ",
+  "system": "oss"
+ },
+ "24ea2a341a": {
+  "key": "which airlines have departing flights from both apg and cvo airports? || ",
+  "system": "madlad"
+ },
+ "3c902000a5": {
+  "key": "which airlines have departing flights from both apg and cvo airports? || ",
+  "system": "r1"
+ },
+ "aeea37efa6": {
+  "key": "which airlines have departing flights from both apg and cvo airports? || ",
+  "system": "r5"
+ },
+ "b8c0f68a51": {
+  "key": "which airlines have departing flights from both apg and cvo airports? || ",
+  "system": "oss"
+ },
+ "585bc079bd": {
+  "key": "show countries where a singer above age 40 and a singer below 30 are from. || ",
+  "system": "madlad"
+ },
+ "969cc47cb8": {
+  "key": "show countries where a singer above age 40 and a singer below 30 are from. || ",
+  "system": "r1"
+ },
+ "7a3fdadba3": {
+  "key": "show countries where a singer above age 40 and a singer below 30 are from. || ",
+  "system": "r5"
+ },
+ "fc6e8d2fd8": {
+  "key": "show countries where a singer above age 40 and a singer below 30 are from. || ",
+  "system": "oss"
+ },
+ "e521848c14": {
+  "key": "what are the id and names of the countries which have more than 3 car makers or produce the 'fiat' model? || ",
+  "system": "madlad"
+ },
+ "e9ae074d4f": {
+  "key": "what are the id and names of the countries which have more than 3 car makers or produce the 'fiat' model? || ",
+  "system": "r1"
+ },
+ "1c9b0a7907": {
+  "key": "what are the id and names of the countries which have more than 3 car makers or produce the 'fiat' model? || ",
+  "system": "r5"
+ },
+ "c7078b0627": {
+  "key": "what are the id and names of the countries which have more than 3 car makers or produce the 'fiat' model? || ",
+  "system": "oss"
+ },
+ "f3cd1a5b74": {
+  "key": "what are the codes of template types that are not used for any document? || ",
+  "system": "madlad"
+ },
+ "802a59178d": {
+  "key": "what are the codes of template types that are not used for any document? || ",
+  "system": "r1"
+ },
+ "ab81580d57": {
+  "key": "what are the codes of template types that are not used for any document? || ",
+  "system": "r5"
+ },
+ "a7e3b82d7e": {
+  "key": "what are the codes of template types that are not used for any document? || ",
+  "system": "oss"
+ },
+ "3aefe09a6d": {
+  "key": "what are the names and descriptions for all the sections? || ",
+  "system": "madlad"
+ },
+ "c0e6c41a56": {
+  "key": "what are the names and descriptions for all the sections? || ",
+  "system": "r1"
+ },
+ "3c09b4627f": {
+  "key": "what are the names and descriptions for all the sections? || ",
+  "system": "r5"
+ },
+ "8295280628": {
+  "key": "what are the names and descriptions for all the sections? || ",
+  "system": "oss"
+ },
+ "fdfc3cbe9d": {
+  "key": "give me all the information about hiring. || ",
+  "system": "madlad"
+ },
+ "e0a72c57a1": {
+  "key": "give me all the information about hiring. || ",
+  "system": "r1"
+ },
+ "b4d44713ff": {
+  "key": "give me all the information about hiring. || ",
+  "system": "r5"
+ },
+ "9627b2d095": {
+  "key": "give me all the information about hiring. || ",
+  "system": "oss"
+ },
+ "aebb755c7b": {
+  "key": "show the names and grades of each high schooler. || ",
+  "system": "madlad"
+ },
+ "f1ce0056e6": {
+  "key": "show the names and grades of each high schooler. || ",
+  "system": "r1"
+ },
+ "1fd491497a": {
+  "key": "show the names and grades of each high schooler. || ",
+  "system": "r5"
+ },
+ "38844b45bb": {
+  "key": "show the names and grades of each high schooler. || ",
+  "system": "oss"
+ },
+ "117c12f543": {
+  "key": "show all the grades of the high schoolers. || ",
+  "system": "madlad"
+ },
+ "96e7ac478e": {
+  "key": "show all the grades of the high schoolers. || ",
+  "system": "r1"
+ },
+ "6188a690ac": {
+  "key": "show all the grades of the high schoolers. || ",
+  "system": "r5"
+ },
+ "92dc9977d4": {
+  "key": "show all the grades of the high schoolers. || ",
+  "system": "oss"
+ },
+ "bbaf56bbbd": {
+  "key": "what are the names and grades for each high schooler? || ",
+  "system": "madlad"
+ },
+ "7dee5aef5d": {
+  "key": "what are the names and grades for each high schooler? || ",
+  "system": "r1"
+ },
+ "2f9d7e3aca": {
+  "key": "what are the names and grades for each high schooler? || ",
+  "system": "r5"
+ },
+ "4ed169d069": {
+  "key": "what are the names and grades for each high schooler? || ",
+  "system": "oss"
+ },
+ "122c681b9c": {
+  "key": "what are the email, cell phone and home phone of each professional? || ",
+  "system": "madlad"
+ },
+ "2e29ac4d05": {
+  "key": "what are the email, cell phone and home phone of each professional? || ",
+  "system": "r1"
+ },
+ "0abc5270d8": {
+  "key": "what are the email, cell phone and home phone of each professional? || ",
+  "system": "r5"
+ },
+ "b63cff0bc7": {
+  "key": "what are the email, cell phone and home phone of each professional? || ",
+  "system": "oss"
+ },
+ "586fd1068d": {
+  "key": "list the vote ids, phone numbers and states of all votes. || ",
+  "system": "madlad"
+ },
+ "9f476cb939": {
+  "key": "list the vote ids, phone numbers and states of all votes. || ",
+  "system": "r1"
+ },
+ "b12a33165f": {
+  "key": "list the vote ids, phone numbers and states of all votes. || ",
+  "system": "r5"
+ },
+ "87da1af995": {
+  "key": "list the vote ids, phone numbers and states of all votes. || ",
+  "system": "oss"
+ },
+ "c61d962c73": {
+  "key": "what are the distinct states and create time of all votes? || ",
+  "system": "madlad"
+ },
+ "c632277d1a": {
+  "key": "what are the distinct states and create time of all votes? || ",
+  "system": "r1"
+ },
+ "a7e20efe63": {
+  "key": "what are the distinct states and create time of all votes? || ",
+  "system": "r5"
+ },
+ "4fdc1f0b71": {
+  "key": "what are the distinct states and create time of all votes? || ",
+  "system": "oss"
+ },
+ "71554955f5": {
+  "key": "find the distinct breed type and size type combinations for dogs. || ",
+  "system": "madlad"
+ },
+ "c229c76dd0": {
+  "key": "find the distinct breed type and size type combinations for dogs. || ",
+  "system": "r1"
+ },
+ "f66cc24e54": {
+  "key": "find the distinct breed type and size type combinations for dogs. || ",
+  "system": "r5"
+ },
+ "f5a45b71db": {
+  "key": "find the distinct breed type and size type combinations for dogs. || ",
+  "system": "oss"
+ },
+ "b233d63029": {
+  "key": "list the name, date and result of each battle. || ",
+  "system": "madlad"
+ },
+ "5346fd49d7": {
+  "key": "list the name, date and result of each battle. || ",
+  "system": "r1"
+ },
+ "c2827d1578": {
+  "key": "list the name, date and result of each battle. || ",
+  "system": "r5"
+ },
+ "b7ef0115a9": {
+  "key": "list the name, date and result of each battle. || ",
+  "system": "oss"
+ },
+ "93acd99083": {
+  "key": "list the email, cell phone and home phone of all the professionals. || ",
+  "system": "madlad"
+ },
+ "68c91eaad3": {
+  "key": "list the email, cell phone and home phone of all the professionals. || ",
+  "system": "r1"
+ },
+ "11aa93d1f6": {
+  "key": "list the email, cell phone and home phone of all the professionals. || ",
+  "system": "r5"
+ },
+ "19e58f4d2c": {
+  "key": "list the email, cell phone and home phone of all the professionals. || ",
+  "system": "oss"
+ },
+ "31acd09daa": {
+  "key": "what are all the makers and models? || ",
+  "system": "madlad"
+ },
+ "46fbc026ef": {
+  "key": "what are all the makers and models? || ",
+  "system": "r1"
+ },
+ "86430c6290": {
+  "key": "what are all the makers and models? || ",
+  "system": "r5"
+ },
+ "0454f75be6": {
+  "key": "what are all the makers and models? || ",
+  "system": "oss"
+ },
+ "a77eaed9ee": {
+  "key": "list each charge type and its amount. || ",
+  "system": "madlad"
+ },
+ "8be1823599": {
+  "key": "list each charge type and its amount. || ",
+  "system": "r1"
+ },
+ "f7e8edb02c": {
+  "key": "list each charge type and its amount. || ",
+  "system": "r5"
+ },
+ "4ddb8011f7": {
+  "key": "list each charge type and its amount. || ",
+  "system": "oss"
+ },
+ "5e5fa5f5a7": {
+  "key": "list the final tables made and the best finishes of poker players. || ",
+  "system": "madlad"
+ },
+ "7717b707dd": {
+  "key": "list the final tables made and the best finishes of poker players. || ",
+  "system": "r1"
+ },
+ "4e2f0b41da": {
+  "key": "list the final tables made and the best finishes of poker players. || ",
+  "system": "r5"
+ },
+ "dff25dfb1d": {
+  "key": "list the final tables made and the best finishes of poker players. || ",
+  "system": "oss"
+ },
+ "9830069158": {
+  "key": "what are the different template type codes? || ",
+  "system": "madlad"
+ },
+ "bb97ac4438": {
+  "key": "what are the different template type codes? || ",
+  "system": "r1"
+ },
+ "e50bbfa1aa": {
+  "key": "what are the different template type codes? || ",
+  "system": "r5"
+ },
+ "2abb0f3470": {
+  "key": "what are the different template type codes? || ",
+  "system": "oss"
+ }
+}

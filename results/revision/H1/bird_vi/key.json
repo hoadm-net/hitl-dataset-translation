@@ -1,0 +1,1602 @@
+{
+ "2691b164b2": {
+  "key": "list down the uuid for legacy cards and the foreign language of these cards. || legacy card refers to format = 'legacy'; foreign language refers to language in foreign_data",
+  "system": "madlad"
+ },
+ "c1f6d6110c": {
+  "key": "list down the uuid for legacy cards and the foreign language of these cards. || legacy card refers to format = 'legacy'; foreign language refers to language in foreign_data",
+  "system": "r1"
+ },
+ "6c495c2cb4": {
+  "key": "list down the uuid for legacy cards and the foreign language of these cards. || legacy card refers to format = 'legacy'; foreign language refers to language in foreign_data",
+  "system": "r5"
+ },
+ "f9a3be2d78": {
+  "key": "list down the uuid for legacy cards and the foreign language of these cards. || legacy card refers to format = 'legacy'; foreign language refers to language in foreign_data",
+  "system": "oss"
+ },
+ "5e6e3d14a8": {
+  "key": "is molecule tr000 is carcinogenic or not? || label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic",
+  "system": "madlad"
+ },
+ "6443753e80": {
+  "key": "is molecule tr000 is carcinogenic or not? || label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic",
+  "system": "r1"
+ },
+ "041b869069": {
+  "key": "is molecule tr000 is carcinogenic or not? || label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic",
+  "system": "r5"
+ },
+ "a6c955580c": {
+  "key": "is molecule tr000 is carcinogenic or not? || label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic",
+  "system": "oss"
+ },
+ "d805ab5ec2": {
+  "key": "how many schools with an average score in math greater than 400 in the sat test are exclusively virtual? || exclusively virtual refers to virtual = 'f'",
+  "system": "madlad"
+ },
+ "c7cfe8791e": {
+  "key": "how many schools with an average score in math greater than 400 in the sat test are exclusively virtual? || exclusively virtual refers to virtual = 'f'",
+  "system": "r1"
+ },
+ "b3d21fafdd": {
+  "key": "how many schools with an average score in math greater than 400 in the sat test are exclusively virtual? || exclusively virtual refers to virtual = 'f'",
+  "system": "r5"
+ },
+ "8d2f944549": {
+  "key": "how many schools with an average score in math greater than 400 in the sat test are exclusively virtual? || exclusively virtual refers to virtual = 'f'",
+  "system": "oss"
+ },
+ "7a2facb755": {
+  "key": "how many adults who obtained the badge supporter? || supporter is the name of badge; adult refers to age between 19 and 65",
+  "system": "madlad"
+ },
+ "8bbff5e35b": {
+  "key": "how many adults who obtained the badge supporter? || supporter is the name of badge; adult refers to age between 19 and 65",
+  "system": "r1"
+ },
+ "fc3e5c7233": {
+  "key": "how many adults who obtained the badge supporter? || supporter is the name of badge; adult refers to age between 19 and 65",
+  "system": "r5"
+ },
+ "3ce03ce90c": {
+  "key": "how many adults who obtained the badge supporter? || supporter is the name of badge; adult refers to age between 19 and 65",
+  "system": "oss"
+ },
+ "910820cf09": {
+  "key": "how many cards are there in the base set of \"hauptset zehnte edition\"? || \"hauptset zehnte edition\" refers to translation = 'hauptset zehnte edition'; number of cards refers to basesetsize",
+  "system": "madlad"
+ },
+ "0e4e6c5835": {
+  "key": "how many cards are there in the base set of \"hauptset zehnte edition\"? || \"hauptset zehnte edition\" refers to translation = 'hauptset zehnte edition'; number of cards refers to basesetsize",
+  "system": "r1"
+ },
+ "926670dd39": {
+  "key": "how many cards are there in the base set of \"hauptset zehnte edition\"? || \"hauptset zehnte edition\" refers to translation = 'hauptset zehnte edition'; number of cards refers to basesetsize",
+  "system": "r5"
+ },
+ "3b2c4d3551": {
+  "key": "how many cards are there in the base set of \"hauptset zehnte edition\"? || \"hauptset zehnte edition\" refers to translation = 'hauptset zehnte edition'; number of cards refers to basesetsize",
+  "system": "oss"
+ },
+ "b786d4091e": {
+  "key": "how many posts does the user csgillespie own? || \"csgillespie\" is the displayname of user",
+  "system": "madlad"
+ },
+ "4bdbf5a004": {
+  "key": "how many posts does the user csgillespie own? || \"csgillespie\" is the displayname of user",
+  "system": "r1"
+ },
+ "cf4fedc319": {
+  "key": "how many posts does the user csgillespie own? || \"csgillespie\" is the displayname of user",
+  "system": "r5"
+ },
+ "e704c14299": {
+  "key": "how many posts does the user csgillespie own? || \"csgillespie\" is the displayname of user",
+  "system": "oss"
+ },
+ "145f7dd68f": {
+  "key": "calculate the percentage of cards in spanish. list them by name. || spanish refer to language; percentage refer to divide(sum(id where language = 'spanish'), count(id))*100",
+  "system": "madlad"
+ },
+ "86ec89d6cc": {
+  "key": "calculate the percentage of cards in spanish. list them by name. || spanish refer to language; percentage refer to divide(sum(id where language = 'spanish'), count(id))*100",
+  "system": "r1"
+ },
+ "84c8562c3a": {
+  "key": "calculate the percentage of cards in spanish. list them by name. || spanish refer to language; percentage refer to divide(sum(id where language = 'spanish'), count(id))*100",
+  "system": "r5"
+ },
+ "e632512e3b": {
+  "key": "calculate the percentage of cards in spanish. list them by name. || spanish refer to language; percentage refer to divide(sum(id where language = 'spanish'), count(id))*100",
+  "system": "oss"
+ },
+ "2959f995ee": {
+  "key": "provide the last edit date and last edit user id for the post \"detecting a given face in a database of facial images\". || title = 'detecting a given face in a database of facial images';",
+  "system": "madlad"
+ },
+ "c6c66847a8": {
+  "key": "provide the last edit date and last edit user id for the post \"detecting a given face in a database of facial images\". || title = 'detecting a given face in a database of facial images';",
+  "system": "r1"
+ },
+ "d7a475ccfd": {
+  "key": "provide the last edit date and last edit user id for the post \"detecting a given face in a database of facial images\". || title = 'detecting a given face in a database of facial images';",
+  "system": "r5"
+ },
+ "2831ad52ad": {
+  "key": "provide the last edit date and last edit user id for the post \"detecting a given face in a database of facial images\". || title = 'detecting a given face in a database of facial images';",
+  "system": "oss"
+ },
+ "d4d12711ca": {
+  "key": "what is the percentage of \"premium\" against the overall segment in country = \"svk\"? || ",
+  "system": "madlad"
+ },
+ "cc0ebccd93": {
+  "key": "what is the percentage of \"premium\" against the overall segment in country = \"svk\"? || ",
+  "system": "r1"
+ },
+ "ac7fe710dc": {
+  "key": "what is the percentage of \"premium\" against the overall segment in country = \"svk\"? || ",
+  "system": "r5"
+ },
+ "f0a5876cac": {
+  "key": "what is the percentage of \"premium\" against the overall segment in country = \"svk\"? || ",
+  "system": "oss"
+ },
+ "85ac767a56": {
+  "key": "how many 'classic' cards are eligible for loan? || when the account type = 'owner', it's eligible for loan",
+  "system": "madlad"
+ },
+ "acd9eaf44f": {
+  "key": "how many 'classic' cards are eligible for loan? || when the account type = 'owner', it's eligible for loan",
+  "system": "r1"
+ },
+ "0b747ea0e7": {
+  "key": "how many 'classic' cards are eligible for loan? || when the account type = 'owner', it's eligible for loan",
+  "system": "r5"
+ },
+ "7299e48f50": {
+  "key": "how many 'classic' cards are eligible for loan? || when the account type = 'owner', it's eligible for loan",
+  "system": "oss"
+ },
+ "53a22296ea": {
+  "key": "state the name of badge that the user whose display name is \"sharpie\" obtained. || \"sharpie\" is the displayname of user; user refers to userid",
+  "system": "madlad"
+ },
+ "f925204007": {
+  "key": "state the name of badge that the user whose display name is \"sharpie\" obtained. || \"sharpie\" is the displayname of user; user refers to userid",
+  "system": "r1"
+ },
+ "549d5f4d5b": {
+  "key": "state the name of badge that the user whose display name is \"sharpie\" obtained. || \"sharpie\" is the displayname of user; user refers to userid",
+  "system": "r5"
+ },
+ "1020330c11": {
+  "key": "state the name of badge that the user whose display name is \"sharpie\" obtained. || \"sharpie\" is the displayname of user; user refers to userid",
+  "system": "oss"
+ },
+ "ae7b87c3f2": {
+  "key": "calculate the average attribute value of all superheroes. || average attribute value of all superheroes refers to avg(attribute_value)",
+  "system": "madlad"
+ },
+ "459b3e3ca5": {
+  "key": "calculate the average attribute value of all superheroes. || average attribute value of all superheroes refers to avg(attribute_value)",
+  "system": "r1"
+ },
+ "e106a15a72": {
+  "key": "calculate the average attribute value of all superheroes. || average attribute value of all superheroes refers to avg(attribute_value)",
+  "system": "r5"
+ },
+ "3a911b0475": {
+  "key": "calculate the average attribute value of all superheroes. || average attribute value of all superheroes refers to avg(attribute_value)",
+  "system": "oss"
+ },
+ "64e1a1aaec": {
+  "key": "for the driver who set the fastest lap speed in race no.933, where does he come from? || fastest lap speed refers to max(fastestlapspeed);",
+  "system": "madlad"
+ },
+ "bf351ceca5": {
+  "key": "for the driver who set the fastest lap speed in race no.933, where does he come from? || fastest lap speed refers to max(fastestlapspeed);",
+  "system": "r1"
+ },
+ "6aa12a4203": {
+  "key": "for the driver who set the fastest lap speed in race no.933, where does he come from? || fastest lap speed refers to max(fastestlapspeed);",
+  "system": "r5"
+ },
+ "35a8dc4375": {
+  "key": "for the driver who set the fastest lap speed in race no.933, where does he come from? || fastest lap speed refers to max(fastestlapspeed);",
+  "system": "oss"
+ },
+ "e46f3c7c14": {
+  "key": "list the patient id, sex and birthday of patient with ldh beyond normal range. || ldh beyond normal range refers to ldh > '500';",
+  "system": "madlad"
+ },
+ "ecd32e824a": {
+  "key": "list the patient id, sex and birthday of patient with ldh beyond normal range. || ldh beyond normal range refers to ldh > '500';",
+  "system": "r1"
+ },
+ "6a252ae214": {
+  "key": "list the patient id, sex and birthday of patient with ldh beyond normal range. || ldh beyond normal range refers to ldh > '500';",
+  "system": "r5"
+ },
+ "87b49b274c": {
+  "key": "list the patient id, sex and birthday of patient with ldh beyond normal range. || ldh beyond normal range refers to ldh > '500';",
+  "system": "oss"
+ },
+ "686b82a6c6": {
+  "key": "how many players were born after 1990? || born after 1990 refers to strftime('%y', birthday) = '1990';",
+  "system": "madlad"
+ },
+ "3a68f4c9d3": {
+  "key": "how many players were born after 1990? || born after 1990 refers to strftime('%y', birthday) = '1990';",
+  "system": "r1"
+ },
+ "37ce95bdb5": {
+  "key": "how many players were born after 1990? || born after 1990 refers to strftime('%y', birthday) = '1990';",
+  "system": "r5"
+ },
+ "1e287458fc": {
+  "key": "how many players were born after 1990? || born after 1990 refers to strftime('%y', birthday) = '1990';",
+  "system": "oss"
+ },
+ "f123914e72": {
+  "key": "which client id consumed the most in september 2013? || september 2013 refers to yearmonth.date = '201309'",
+  "system": "madlad"
+ },
+ "62e00d2dd4": {
+  "key": "which client id consumed the most in september 2013? || september 2013 refers to yearmonth.date = '201309'",
+  "system": "r1"
+ },
+ "77a803dc71": {
+  "key": "which client id consumed the most in september 2013? || september 2013 refers to yearmonth.date = '201309'",
+  "system": "r5"
+ },
+ "b36811b584": {
+  "key": "which client id consumed the most in september 2013? || september 2013 refers to yearmonth.date = '201309'",
+  "system": "oss"
+ },
+ "68c25cc879": {
+  "key": "for the set which had 'ss2' as the code, what is its magic card market id? || magic card market id refers to mcmid",
+  "system": "madlad"
+ },
+ "8b8f7ebf3a": {
+  "key": "for the set which had 'ss2' as the code, what is its magic card market id? || magic card market id refers to mcmid",
+  "system": "r1"
+ },
+ "9df0493461": {
+  "key": "for the set which had 'ss2' as the code, what is its magic card market id? || magic card market id refers to mcmid",
+  "system": "r5"
+ },
+ "fbcfd1ce26": {
+  "key": "for the set which had 'ss2' as the code, what is its magic card market id? || magic card market id refers to mcmid",
+  "system": "oss"
+ },
+ "6e71ef4454": {
+  "key": "among the cards with a white border color, how many of them have unknown power? || unknown power refers to power = '*' or power is null",
+  "system": "madlad"
+ },
+ "05e7956808": {
+  "key": "among the cards with a white border color, how many of them have unknown power? || unknown power refers to power = '*' or power is null",
+  "system": "r1"
+ },
+ "b616016c56": {
+  "key": "among the cards with a white border color, how many of them have unknown power? || unknown power refers to power = '*' or power is null",
+  "system": "r5"
+ },
+ "910d27f008": {
+  "key": "among the cards with a white border color, how many of them have unknown power? || unknown power refers to power = '*' or power is null",
+  "system": "oss"
+ },
+ "322731123b": {
+  "key": "for the patients with an abnormal anti-sm, please list the ids of the three youngest ones. || abnormal anti-sm refers to sm not in ('negative', '0'); youngest refers to max(birthday);",
+  "system": "madlad"
+ },
+ "21d9a6325f": {
+  "key": "for the patients with an abnormal anti-sm, please list the ids of the three youngest ones. || abnormal anti-sm refers to sm not in ('negative', '0'); youngest refers to max(birthday);",
+  "system": "r1"
+ },
+ "04730b0660": {
+  "key": "for the patients with an abnormal anti-sm, please list the ids of the three youngest ones. || abnormal anti-sm refers to sm not in ('negative', '0'); youngest refers to max(birthday);",
+  "system": "r5"
+ },
+ "96f097fbcb": {
+  "key": "for the patients with an abnormal anti-sm, please list the ids of the three youngest ones. || abnormal anti-sm refers to sm not in ('negative', '0'); youngest refers to max(birthday);",
+  "system": "oss"
+ },
+ "439bc90c7f": {
+  "key": "how many japanese constructors have 0 points in 2 races? || 2 races refers to count(raceid) = 2; japanese refers to constructors.nationality = 'japanese';",
+  "system": "madlad"
+ },
+ "96f8d718b1": {
+  "key": "how many japanese constructors have 0 points in 2 races? || 2 races refers to count(raceid) = 2; japanese refers to constructors.nationality = 'japanese';",
+  "system": "r1"
+ },
+ "8b400bbeed": {
+  "key": "how many japanese constructors have 0 points in 2 races? || 2 races refers to count(raceid) = 2; japanese refers to constructors.nationality = 'japanese';",
+  "system": "r5"
+ },
+ "1e6a26107b": {
+  "key": "how many japanese constructors have 0 points in 2 races? || 2 races refers to count(raceid) = 2; japanese refers to constructors.nationality = 'japanese';",
+  "system": "oss"
+ },
+ "6f364103b8": {
+  "key": "what is the publisher name of the superhero id 38? || superhero id 38 refers to superhero.id = 38;",
+  "system": "madlad"
+ },
+ "e76ecae587": {
+  "key": "what is the publisher name of the superhero id 38? || superhero id 38 refers to superhero.id = 38;",
+  "system": "r1"
+ },
+ "d4eed0cf64": {
+  "key": "what is the publisher name of the superhero id 38? || superhero id 38 refers to superhero.id = 38;",
+  "system": "r5"
+ },
+ "65b62c55f0": {
+  "key": "what is the publisher name of the superhero id 38? || superhero id 38 refers to superhero.id = 38;",
+  "system": "oss"
+ },
+ "4ecd14a85f": {
+  "key": "please list the phone numbers of the schools with the top 3 sat excellence rate. || excellence rate = numge1500 / numtsttakr",
+  "system": "madlad"
+ },
+ "3712a59d28": {
+  "key": "please list the phone numbers of the schools with the top 3 sat excellence rate. || excellence rate = numge1500 / numtsttakr",
+  "system": "r1"
+ },
+ "f5d999fa5f": {
+  "key": "please list the phone numbers of the schools with the top 3 sat excellence rate. || excellence rate = numge1500 / numtsttakr",
+  "system": "r5"
+ },
+ "08cadfd1e6": {
+  "key": "please list the phone numbers of the schools with the top 3 sat excellence rate. || excellence rate = numge1500 / numtsttakr",
+  "system": "oss"
+ },
+ "8c2e3ce31e": {
+  "key": "for the post which got 1910 view counts, how many comments does it get? || ",
+  "system": "madlad"
+ },
+ "13a72c49fc": {
+  "key": "for the post which got 1910 view counts, how many comments does it get? || ",
+  "system": "r1"
+ },
+ "71138ed5db": {
+  "key": "for the post which got 1910 view counts, how many comments does it get? || ",
+  "system": "r5"
+ },
+ "ed795bb39e": {
+  "key": "for the post which got 1910 view counts, how many comments does it get? || ",
+  "system": "oss"
+ },
+ "acd7e1565d": {
+  "key": "provide the hero name and race of charles chandler. || hero name refers to superhero_name; charles chandler is the full name of superhero;",
+  "system": "madlad"
+ },
+ "7bb112b3ea": {
+  "key": "provide the hero name and race of charles chandler. || hero name refers to superhero_name; charles chandler is the full name of superhero;",
+  "system": "r1"
+ },
+ "252750060a": {
+  "key": "provide the hero name and race of charles chandler. || hero name refers to superhero_name; charles chandler is the full name of superhero;",
+  "system": "r5"
+ },
+ "c551f3882b": {
+  "key": "provide the hero name and race of charles chandler. || hero name refers to superhero_name; charles chandler is the full name of superhero;",
+  "system": "oss"
+ },
+ "4db9060813": {
+  "key": "how many players whose first names are adam and weigh more than 170? || team names refers to team_long_name; speed class refers to buildupplayspeedclass; buildupplayspeedclass = 'fast';",
+  "system": "madlad"
+ },
+ "528808fbe9": {
+  "key": "how many players whose first names are adam and weigh more than 170? || team names refers to team_long_name; speed class refers to buildupplayspeedclass; buildupplayspeedclass = 'fast';",
+  "system": "r1"
+ },
+ "cae5037856": {
+  "key": "how many players whose first names are adam and weigh more than 170? || team names refers to team_long_name; speed class refers to buildupplayspeedclass; buildupplayspeedclass = 'fast';",
+  "system": "r5"
+ },
+ "2818c67384": {
+  "key": "how many players whose first names are adam and weigh more than 170? || team names refers to team_long_name; speed class refers to buildupplayspeedclass; buildupplayspeedclass = 'fast';",
+  "system": "oss"
+ },
+ "fb133184fc": {
+  "key": "how many patients who underwent testing in 1997 had protein levels outside the normal range? || underwent testing in 1997 refers to year(date) = '1997'; protein levels within the normal range refers to tp > 6 and tp < 8.5",
+  "system": "madlad"
+ },
+ "19633fac43": {
+  "key": "how many patients who underwent testing in 1997 had protein levels outside the normal range? || underwent testing in 1997 refers to year(date) = '1997'; protein levels within the normal range refers to tp > 6 and tp < 8.5",
+  "system": "r1"
+ },
+ "b8c63f0415": {
+  "key": "how many patients who underwent testing in 1997 had protein levels outside the normal range? || underwent testing in 1997 refers to year(date) = '1997'; protein levels within the normal range refers to tp > 6 and tp < 8.5",
+  "system": "r5"
+ },
+ "b9d74a40ce": {
+  "key": "how many patients who underwent testing in 1997 had protein levels outside the normal range? || underwent testing in 1997 refers to year(date) = '1997'; protein levels within the normal range refers to tp > 6 and tp < 8.5",
+  "system": "oss"
+ },
+ "9fdd45dedd": {
+  "key": "what is the total number of superheroes without full name? || superheroes without full name refers to full_name is null",
+  "system": "madlad"
+ },
+ "a9e07f3f17": {
+  "key": "what is the total number of superheroes without full name? || superheroes without full name refers to full_name is null",
+  "system": "r1"
+ },
+ "644ac293b7": {
+  "key": "what is the total number of superheroes without full name? || superheroes without full name refers to full_name is null",
+  "system": "r5"
+ },
+ "a632b0a6b4": {
+  "key": "what is the total number of superheroes without full name? || superheroes without full name refers to full_name is null",
+  "system": "oss"
+ },
+ "2f78faf6f0": {
+  "key": "what is the power id of cryokinesis? || power id refers to superpower.id; cryokinesis refers to power_name = 'cryokinesis';",
+  "system": "madlad"
+ },
+ "3c0cdb4e21": {
+  "key": "what is the power id of cryokinesis? || power id refers to superpower.id; cryokinesis refers to power_name = 'cryokinesis';",
+  "system": "r1"
+ },
+ "2a5be6c0a8": {
+  "key": "what is the power id of cryokinesis? || power id refers to superpower.id; cryokinesis refers to power_name = 'cryokinesis';",
+  "system": "r5"
+ },
+ "5ab693754d": {
+  "key": "what is the power id of cryokinesis? || power id refers to superpower.id; cryokinesis refers to power_name = 'cryokinesis';",
+  "system": "oss"
+ },
+ "b8a39b5aad": {
+  "key": "how old is the most influential user? || how old describes age; the most influential refers to user where max(reputation);",
+  "system": "madlad"
+ },
+ "6a08b47c51": {
+  "key": "how old is the most influential user? || how old describes age; the most influential refers to user where max(reputation);",
+  "system": "r1"
+ },
+ "551c96cfd7": {
+  "key": "how old is the most influential user? || how old describes age; the most influential refers to user where max(reputation);",
+  "system": "r5"
+ },
+ "42925ff591": {
+  "key": "how old is the most influential user? || how old describes age; the most influential refers to user where max(reputation);",
+  "system": "oss"
+ },
+ "46d4f90ccd": {
+  "key": "what is the attacking work rate of the football playerr franco zennaro? || ",
+  "system": "madlad"
+ },
+ "745f977639": {
+  "key": "what is the attacking work rate of the football playerr franco zennaro? || ",
+  "system": "r1"
+ },
+ "a74d17cc40": {
+  "key": "what is the attacking work rate of the football playerr franco zennaro? || ",
+  "system": "r5"
+ },
+ "fa9d50a8a9": {
+  "key": "what is the attacking work rate of the football playerr franco zennaro? || ",
+  "system": "oss"
+ },
+ "d9b83d1893": {
+  "key": "what are the colors of cards from id 1-20? what are the format of these cards? || id 1-20 refers to id between 1 and 20;",
+  "system": "madlad"
+ },
+ "c92212d2ea": {
+  "key": "what are the colors of cards from id 1-20? what are the format of these cards? || id 1-20 refers to id between 1 and 20;",
+  "system": "r1"
+ },
+ "c11b384320": {
+  "key": "what are the colors of cards from id 1-20? what are the format of these cards? || id 1-20 refers to id between 1 and 20;",
+  "system": "r5"
+ },
+ "e5b553ce68": {
+  "key": "what are the colors of cards from id 1-20? what are the format of these cards? || id 1-20 refers to id between 1 and 20;",
+  "system": "oss"
+ },
+ "e8e6c27a02": {
+  "key": "is molecule tr151 carcinogenic? || label = '+' mean molecules are carcinogenic;",
+  "system": "madlad"
+ },
+ "1a0f13a278": {
+  "key": "is molecule tr151 carcinogenic? || label = '+' mean molecules are carcinogenic;",
+  "system": "r1"
+ },
+ "cf21e0a7f4": {
+  "key": "is molecule tr151 carcinogenic? || label = '+' mean molecules are carcinogenic;",
+  "system": "r5"
+ },
+ "9a36f7391c": {
+  "key": "is molecule tr151 carcinogenic? || label = '+' mean molecules are carcinogenic;",
+  "system": "oss"
+ },
+ "1303ff856e": {
+  "key": "to which artist does the card with the text \"das perfekte gegenmittel zu einer dichten formation\" belong? || ",
+  "system": "madlad"
+ },
+ "e5f9917c48": {
+  "key": "to which artist does the card with the text \"das perfekte gegenmittel zu einer dichten formation\" belong? || ",
+  "system": "r1"
+ },
+ "1c98e521e0": {
+  "key": "to which artist does the card with the text \"das perfekte gegenmittel zu einer dichten formation\" belong? || ",
+  "system": "r5"
+ },
+ "fb3bb67a12": {
+  "key": "to which artist does the card with the text \"das perfekte gegenmittel zu einer dichten formation\" belong? || ",
+  "system": "oss"
+ },
+ "1f72f399ff": {
+  "key": "what is the gender of the oldest client who opened his/her account in the highest average salary branch? || earlier birthdate refers to older age; a11 refers to average salary",
+  "system": "madlad"
+ },
+ "6000f36d00": {
+  "key": "what is the gender of the oldest client who opened his/her account in the highest average salary branch? || earlier birthdate refers to older age; a11 refers to average salary",
+  "system": "r1"
+ },
+ "716422bf57": {
+  "key": "what is the gender of the oldest client who opened his/her account in the highest average salary branch? || earlier birthdate refers to older age; a11 refers to average salary",
+  "system": "r5"
+ },
+ "2bcf85bf20": {
+  "key": "what is the gender of the oldest client who opened his/her account in the highest average salary branch? || earlier birthdate refers to older age; a11 refers to average salary",
+  "system": "oss"
+ },
+ "6290b20627": {
+  "key": "list out the dates that users who are located in rochester, ny obtained their badges? || \"rochester, ny\" is the location of user; user refers to userid",
+  "system": "madlad"
+ },
+ "70b7dfc673": {
+  "key": "list out the dates that users who are located in rochester, ny obtained their badges? || \"rochester, ny\" is the location of user; user refers to userid",
+  "system": "r1"
+ },
+ "452f05dbfa": {
+  "key": "list out the dates that users who are located in rochester, ny obtained their badges? || \"rochester, ny\" is the location of user; user refers to userid",
+  "system": "r5"
+ },
+ "a4943e20ad": {
+  "key": "list out the dates that users who are located in rochester, ny obtained their badges? || \"rochester, ny\" is the location of user; user refers to userid",
+  "system": "oss"
+ },
+ "77e49f073e": {
+  "key": "how many of the molecules are carcinogenic? || label = '+' mean molecules are carcinogenic;",
+  "system": "madlad"
+ },
+ "cabb590cec": {
+  "key": "how many of the molecules are carcinogenic? || label = '+' mean molecules are carcinogenic;",
+  "system": "r1"
+ },
+ "e10c321bff": {
+  "key": "how many of the molecules are carcinogenic? || label = '+' mean molecules are carcinogenic;",
+  "system": "r5"
+ },
+ "d8f4524860": {
+  "key": "how many of the molecules are carcinogenic? || label = '+' mean molecules are carcinogenic;",
+  "system": "oss"
+ },
+ "c2071c3ba4": {
+  "key": "mention the category of events which were held at mu 215. || held at mu 215 refers to location = 'mu 215'",
+  "system": "madlad"
+ },
+ "03776c20be": {
+  "key": "mention the category of events which were held at mu 215. || held at mu 215 refers to location = 'mu 215'",
+  "system": "r1"
+ },
+ "153503171b": {
+  "key": "mention the category of events which were held at mu 215. || held at mu 215 refers to location = 'mu 215'",
+  "system": "r5"
+ },
+ "0a2895602b": {
+  "key": "mention the category of events which were held at mu 215. || held at mu 215 refers to location = 'mu 215'",
+  "system": "oss"
+ },
+ "ebce3bcff9": {
+  "key": "how old is the youngest japanese driver? what is his name? || date of birth refers to drivers.dob; the larger the birthday value, the younger the person is, and vice versa; japanese refers to nationality = 'japanese'; age = year(current_timestamp) - year(dob);",
+  "system": "madlad"
+ },
+ "3f69c5a3bf": {
+  "key": "how old is the youngest japanese driver? what is his name? || date of birth refers to drivers.dob; the larger the birthday value, the younger the person is, and vice versa; japanese refers to nationality = 'japanese'; age = year(current_timestamp) - year(dob);",
+  "system": "r1"
+ },
+ "d104ba8a6c": {
+  "key": "how old is the youngest japanese driver? what is his name? || date of birth refers to drivers.dob; the larger the birthday value, the younger the person is, and vice versa; japanese refers to nationality = 'japanese'; age = year(current_timestamp) - year(dob);",
+  "system": "r5"
+ },
+ "d879575d29": {
+  "key": "how old is the youngest japanese driver? what is his name? || date of birth refers to drivers.dob; the larger the birthday value, the younger the person is, and vice versa; japanese refers to nationality = 'japanese'; age = year(current_timestamp) - year(dob);",
+  "system": "oss"
+ },
+ "e0fe7673f7": {
+  "key": "what is his number of the driver who finished 0:01:54 in the q3 of qualifying race no.903? || race number refers to raceid; finished 0:0m:ss in the q3 refers to q3 like 'm:ss%'",
+  "system": "madlad"
+ },
+ "af2f79c875": {
+  "key": "what is his number of the driver who finished 0:01:54 in the q3 of qualifying race no.903? || race number refers to raceid; finished 0:0m:ss in the q3 refers to q3 like 'm:ss%'",
+  "system": "r1"
+ },
+ "3363e59a5d": {
+  "key": "what is his number of the driver who finished 0:01:54 in the q3 of qualifying race no.903? || race number refers to raceid; finished 0:0m:ss in the q3 refers to q3 like 'm:ss%'",
+  "system": "r5"
+ },
+ "4a9947d6b4": {
+  "key": "what is his number of the driver who finished 0:01:54 in the q3 of qualifying race no.903? || race number refers to raceid; finished 0:0m:ss in the q3 refers to q3 like 'm:ss%'",
+  "system": "oss"
+ },
+ "7d15bb25a5": {
+  "key": "what is the major of garrett gerke and which department does it belong to? || major refers to major name;",
+  "system": "madlad"
+ },
+ "52b568a93e": {
+  "key": "what is the major of garrett gerke and which department does it belong to? || major refers to major name;",
+  "system": "r1"
+ },
+ "915663f8cf": {
+  "key": "what is the major of garrett gerke and which department does it belong to? || major refers to major name;",
+  "system": "r5"
+ },
+ "bd35667dae": {
+  "key": "what is the major of garrett gerke and which department does it belong to? || major refers to major name;",
+  "system": "oss"
+ },
+ "2bb2bb5c4b": {
+  "key": "what city and state did the president of the student_club grow up? || 'president' is a position of student club;",
+  "system": "madlad"
+ },
+ "f521f327fe": {
+  "key": "what city and state did the president of the student_club grow up? || 'president' is a position of student club;",
+  "system": "r1"
+ },
+ "cc155153d2": {
+  "key": "what city and state did the president of the student_club grow up? || 'president' is a position of student club;",
+  "system": "r5"
+ },
+ "ce6b28708b": {
+  "key": "what city and state did the president of the student_club grow up? || 'president' is a position of student club;",
+  "system": "oss"
+ },
+ "accdfc561e": {
+  "key": "please list the location coordinates of the us circuits. || location coordinates refers to (lat, lng); the us refers to country = 'usa';",
+  "system": "madlad"
+ },
+ "4ebc833221": {
+  "key": "please list the location coordinates of the us circuits. || location coordinates refers to (lat, lng); the us refers to country = 'usa';",
+  "system": "r1"
+ },
+ "4d02f7753a": {
+  "key": "please list the location coordinates of the us circuits. || location coordinates refers to (lat, lng); the us refers to country = 'usa';",
+  "system": "r5"
+ },
+ "72d8ba6961": {
+  "key": "please list the location coordinates of the us circuits. || location coordinates refers to (lat, lng); the us refers to country = 'usa';",
+  "system": "oss"
+ },
+ "192a358500": {
+  "key": "what is the carcinogenic label for bond tr001_2_4? || label = '+' mean molecules are carcinogenic",
+  "system": "madlad"
+ },
+ "0fc9f17dd4": {
+  "key": "what is the carcinogenic label for bond tr001_2_4? || label = '+' mean molecules are carcinogenic",
+  "system": "r1"
+ },
+ "c37c7c56ef": {
+  "key": "what is the carcinogenic label for bond tr001_2_4? || label = '+' mean molecules are carcinogenic",
+  "system": "r5"
+ },
+ "15a754a800": {
+  "key": "what is the carcinogenic label for bond tr001_2_4? || label = '+' mean molecules are carcinogenic",
+  "system": "oss"
+ },
+ "87706e24e5": {
+  "key": "how many gas stations in cze has premium gas? || ",
+  "system": "madlad"
+ },
+ "16ac164c40": {
+  "key": "how many gas stations in cze has premium gas? || ",
+  "system": "r1"
+ },
+ "207c0962ff": {
+  "key": "how many gas stations in cze has premium gas? || ",
+  "system": "r5"
+ },
+ "9f5e51c2dd": {
+  "key": "how many gas stations in cze has premium gas? || ",
+  "system": "oss"
+ },
+ "378b0ed7d4": {
+  "key": "what is the language of the card with the multiverse number 149934? || multiverse number 149934 refers to multiverseid = 149934;",
+  "system": "madlad"
+ },
+ "3fb7c4c8a8": {
+  "key": "what is the language of the card with the multiverse number 149934? || multiverse number 149934 refers to multiverseid = 149934;",
+  "system": "r1"
+ },
+ "60ced1042f": {
+  "key": "what is the language of the card with the multiverse number 149934? || multiverse number 149934 refers to multiverseid = 149934;",
+  "system": "r5"
+ },
+ "b4e6d42811": {
+  "key": "what is the language of the card with the multiverse number 149934? || multiverse number 149934 refers to multiverseid = 149934;",
+  "system": "oss"
+ },
+ "3c4da1a8d7": {
+  "key": "what was the longest time that lewis hamilton had spent at a pit stop? || longest time refes to max(duration);",
+  "system": "madlad"
+ },
+ "f4a2b0c13c": {
+  "key": "what was the longest time that lewis hamilton had spent at a pit stop? || longest time refes to max(duration);",
+  "system": "r1"
+ },
+ "6788d27cb2": {
+  "key": "what was the longest time that lewis hamilton had spent at a pit stop? || longest time refes to max(duration);",
+  "system": "r5"
+ },
+ "8edf82c2dd": {
+  "key": "what was the longest time that lewis hamilton had spent at a pit stop? || longest time refes to max(duration);",
+  "system": "oss"
+ },
+ "6a64c26dc5": {
+  "key": "list the comments commented by the user with a username of harvey motulsky. || comments refer to text; username of harvey motulsky refers to displayname = 'harvey motulsky';",
+  "system": "madlad"
+ },
+ "bb005e0e5a": {
+  "key": "list the comments commented by the user with a username of harvey motulsky. || comments refer to text; username of harvey motulsky refers to displayname = 'harvey motulsky';",
+  "system": "r1"
+ },
+ "e745c84940": {
+  "key": "list the comments commented by the user with a username of harvey motulsky. || comments refer to text; username of harvey motulsky refers to displayname = 'harvey motulsky';",
+  "system": "r5"
+ },
+ "c03a50b994": {
+  "key": "list the comments commented by the user with a username of harvey motulsky. || comments refer to text; username of harvey motulsky refers to displayname = 'harvey motulsky';",
+  "system": "oss"
+ },
+ "95bac616c1": {
+  "key": "please state the reference name of the oldest german driver. || oldest refers to min(year(dob)); reference names appear in drverref.",
+  "system": "madlad"
+ },
+ "01709cda2c": {
+  "key": "please state the reference name of the oldest german driver. || oldest refers to min(year(dob)); reference names appear in drverref.",
+  "system": "r1"
+ },
+ "82b00659e8": {
+  "key": "please state the reference name of the oldest german driver. || oldest refers to min(year(dob)); reference names appear in drverref.",
+  "system": "r5"
+ },
+ "edc4b9571a": {
+  "key": "please state the reference name of the oldest german driver. || oldest refers to min(year(dob)); reference names appear in drverref.",
+  "system": "oss"
+ },
+ "8ef96d31aa": {
+  "key": "how many members of business have the medium size of tee shirt? || members of economics refers to major_name = 'business'; t_shirt_size = 'medium'",
+  "system": "madlad"
+ },
+ "c99e45f318": {
+  "key": "how many members of business have the medium size of tee shirt? || members of economics refers to major_name = 'business'; t_shirt_size = 'medium'",
+  "system": "r1"
+ },
+ "0715053278": {
+  "key": "how many members of business have the medium size of tee shirt? || members of economics refers to major_name = 'business'; t_shirt_size = 'medium'",
+  "system": "r5"
+ },
+ "e9214a5646": {
+  "key": "how many members of business have the medium size of tee shirt? || members of economics refers to major_name = 'business'; t_shirt_size = 'medium'",
+  "system": "oss"
+ },
+ "51d70737b5": {
+  "key": "in comments with 0 score, how many of the posts have view count lower than 5? || view count lower than 5 refers to viewcount < 5;",
+  "system": "madlad"
+ },
+ "33a90e7310": {
+  "key": "in comments with 0 score, how many of the posts have view count lower than 5? || view count lower than 5 refers to viewcount < 5;",
+  "system": "r1"
+ },
+ "740cfd516f": {
+  "key": "in comments with 0 score, how many of the posts have view count lower than 5? || view count lower than 5 refers to viewcount < 5;",
+  "system": "r5"
+ },
+ "5a71899eef": {
+  "key": "in comments with 0 score, how many of the posts have view count lower than 5? || view count lower than 5 refers to viewcount < 5;",
+  "system": "oss"
+ },
+ "1869f7d38a": {
+  "key": "please provide the diagnosis of patients with alt glutamic pylvic transaminase beyond the normal range by ascending order of their date of birth. || alt glutamic pylvic transaminase beyond the normal range refers to gpt > 60; the larger the birthday value, the younger the person is, and vice versa;",
+  "system": "madlad"
+ },
+ "a57b536d79": {
+  "key": "please provide the diagnosis of patients with alt glutamic pylvic transaminase beyond the normal range by ascending order of their date of birth. || alt glutamic pylvic transaminase beyond the normal range refers to gpt > 60; the larger the birthday value, the younger the person is, and vice versa;",
+  "system": "r1"
+ },
+ "cfa43414b8": {
+  "key": "please provide the diagnosis of patients with alt glutamic pylvic transaminase beyond the normal range by ascending order of their date of birth. || alt glutamic pylvic transaminase beyond the normal range refers to gpt > 60; the larger the birthday value, the younger the person is, and vice versa;",
+  "system": "r5"
+ },
+ "0f8c18a45a": {
+  "key": "please provide the diagnosis of patients with alt glutamic pylvic transaminase beyond the normal range by ascending order of their date of birth. || alt glutamic pylvic transaminase beyond the normal range refers to gpt > 60; the larger the birthday value, the younger the person is, and vice versa;",
+  "system": "oss"
+ },
+ "9d1348aad5": {
+  "key": "what are the budget category of the events located at mu 215 and a guest speaker type with a 0 budget spent? || budget category refers to category; events located at refers to location; type = 'guest speaker'; 0 budget spent refers to spent = 0;",
+  "system": "madlad"
+ },
+ "b366e5fcb2": {
+  "key": "what are the budget category of the events located at mu 215 and a guest speaker type with a 0 budget spent? || budget category refers to category; events located at refers to location; type = 'guest speaker'; 0 budget spent refers to spent = 0;",
+  "system": "r1"
+ },
+ "1f18f66bfa": {
+  "key": "what are the budget category of the events located at mu 215 and a guest speaker type with a 0 budget spent? || budget category refers to category; events located at refers to location; type = 'guest speaker'; 0 budget spent refers to spent = 0;",
+  "system": "r5"
+ },
+ "b87fe0f96b": {
+  "key": "what are the budget category of the events located at mu 215 and a guest speaker type with a 0 budget spent? || budget category refers to category; events located at refers to location; type = 'guest speaker'; 0 budget spent refers to spent = 0;",
+  "system": "oss"
+ },
+ "761b966c23": {
+  "key": "what are the rulings for the card named and designed by kev walker? list them in descending order of dates. || rulings refers to text; card named and designed by kev walker refers to artist = 'kev walker'; descending order of dates refers to max(date);",
+  "system": "madlad"
+ },
+ "3e271c37bc": {
+  "key": "what are the rulings for the card named and designed by kev walker? list them in descending order of dates. || rulings refers to text; card named and designed by kev walker refers to artist = 'kev walker'; descending order of dates refers to max(date);",
+  "system": "r1"
+ },
+ "b49b4f45c5": {
+  "key": "what are the rulings for the card named and designed by kev walker? list them in descending order of dates. || rulings refers to text; card named and designed by kev walker refers to artist = 'kev walker'; descending order of dates refers to max(date);",
+  "system": "r5"
+ },
+ "1ffc592365": {
+  "key": "what are the rulings for the card named and designed by kev walker? list them in descending order of dates. || rulings refers to text; card named and designed by kev walker refers to artist = 'kev walker'; descending order of dates refers to max(date);",
+  "system": "oss"
+ },
+ "ba876eb106": {
+  "key": "state all the tags used by mark meckes in his posts that doesn't have comments. || used by mark meckes refers to displayname = 'mark meckes'; doen't have comments refers to commentcount = 0;",
+  "system": "madlad"
+ },
+ "6f3beeb58b": {
+  "key": "state all the tags used by mark meckes in his posts that doesn't have comments. || used by mark meckes refers to displayname = 'mark meckes'; doen't have comments refers to commentcount = 0;",
+  "system": "r1"
+ },
+ "e858a2dd65": {
+  "key": "state all the tags used by mark meckes in his posts that doesn't have comments. || used by mark meckes refers to displayname = 'mark meckes'; doen't have comments refers to commentcount = 0;",
+  "system": "r5"
+ },
+ "935434864a": {
+  "key": "state all the tags used by mark meckes in his posts that doesn't have comments. || used by mark meckes refers to displayname = 'mark meckes'; doen't have comments refers to commentcount = 0;",
+  "system": "oss"
+ },
+ "ca1d23ac81": {
+  "key": "calculate the total home team goal scored by players whose age are 30 years old and below. || age are 30 years old and below refers to subtract(datetime(current_timestamp,'localtime'), datetime(birthday) < 31)",
+  "system": "madlad"
+ },
+ "73fb1a1d27": {
+  "key": "calculate the total home team goal scored by players whose age are 30 years old and below. || age are 30 years old and below refers to subtract(datetime(current_timestamp,'localtime'), datetime(birthday) < 31)",
+  "system": "r1"
+ },
+ "48d8bc6b62": {
+  "key": "calculate the total home team goal scored by players whose age are 30 years old and below. || age are 30 years old and below refers to subtract(datetime(current_timestamp,'localtime'), datetime(birthday) < 31)",
+  "system": "r5"
+ },
+ "042124bff1": {
+  "key": "calculate the total home team goal scored by players whose age are 30 years old and below. || age are 30 years old and below refers to subtract(datetime(current_timestamp,'localtime'), datetime(birthday) < 31)",
+  "system": "oss"
+ },
+ "d10b0b1b41": {
+  "key": "how many of the account holders in south bohemia still do not own credit cards? || a3 contains the region names; south bohemia is one of region names.",
+  "system": "madlad"
+ },
+ "6bc284d264": {
+  "key": "how many of the account holders in south bohemia still do not own credit cards? || a3 contains the region names; south bohemia is one of region names.",
+  "system": "r1"
+ },
+ "ccc7b12228": {
+  "key": "how many of the account holders in south bohemia still do not own credit cards? || a3 contains the region names; south bohemia is one of region names.",
+  "system": "r5"
+ },
+ "bf2fdf1fb3": {
+  "key": "how many of the account holders in south bohemia still do not own credit cards? || a3 contains the region names; south bohemia is one of region names.",
+  "system": "oss"
+ },
+ "cf0d18a910": {
+  "key": "for accounts in 1993 with statement issued after transaction, list the account id, district name and district region. || records about district names could be found in a2; a3 contains the information about regions. 'poplatek po obratu' stands for issuance after transaction",
+  "system": "madlad"
+ },
+ "0fb4df5761": {
+  "key": "for accounts in 1993 with statement issued after transaction, list the account id, district name and district region. || records about district names could be found in a2; a3 contains the information about regions. 'poplatek po obratu' stands for issuance after transaction",
+  "system": "r1"
+ },
+ "b17ffaa4e1": {
+  "key": "for accounts in 1993 with statement issued after transaction, list the account id, district name and district region. || records about district names could be found in a2; a3 contains the information about regions. 'poplatek po obratu' stands for issuance after transaction",
+  "system": "r5"
+ },
+ "1f8320c7d5": {
+  "key": "for accounts in 1993 with statement issued after transaction, list the account id, district name and district region. || records about district names could be found in a2; a3 contains the information about regions. 'poplatek po obratu' stands for issuance after transaction",
+  "system": "oss"
+ },
+ "750e128446": {
+  "key": "tell the build up play passing class for \"fc lorient\" on 2010/2/22. || \"fc lorient\" refers to team_long_name = 'fc lorient'; on 2010/2/22 refers to date like '2010-02-22%';",
+  "system": "madlad"
+ },
+ "c1a9084c75": {
+  "key": "tell the build up play passing class for \"fc lorient\" on 2010/2/22. || \"fc lorient\" refers to team_long_name = 'fc lorient'; on 2010/2/22 refers to date like '2010-02-22%';",
+  "system": "r1"
+ },
+ "e69be9f7e8": {
+  "key": "tell the build up play passing class for \"fc lorient\" on 2010/2/22. || \"fc lorient\" refers to team_long_name = 'fc lorient'; on 2010/2/22 refers to date like '2010-02-22%';",
+  "system": "r5"
+ },
+ "47abc7e256": {
+  "key": "tell the build up play passing class for \"fc lorient\" on 2010/2/22. || \"fc lorient\" refers to team_long_name = 'fc lorient'; on 2010/2/22 refers to date like '2010-02-22%';",
+  "system": "oss"
+ },
+ "8649b2b7ec": {
+  "key": "please list the diseases of the patients born after 1985-1-1 and have a normal rhuematoid factor. || diseases refers to diagnosis; born after 1985/1/1 refers to year(birthday) > = 1985; normal rhuematoid factor refers to ra in('-', '+-');",
+  "system": "madlad"
+ },
+ "afdeee2ed7": {
+  "key": "please list the diseases of the patients born after 1985-1-1 and have a normal rhuematoid factor. || diseases refers to diagnosis; born after 1985/1/1 refers to year(birthday) > = 1985; normal rhuematoid factor refers to ra in('-', '+-');",
+  "system": "r1"
+ },
+ "79b3f01ca5": {
+  "key": "please list the diseases of the patients born after 1985-1-1 and have a normal rhuematoid factor. || diseases refers to diagnosis; born after 1985/1/1 refers to year(birthday) > = 1985; normal rhuematoid factor refers to ra in('-', '+-');",
+  "system": "r5"
+ },
+ "29b8740d4d": {
+  "key": "please list the diseases of the patients born after 1985-1-1 and have a normal rhuematoid factor. || diseases refers to diagnosis; born after 1985/1/1 refers to year(birthday) > = 1985; normal rhuematoid factor refers to ra in('-', '+-');",
+  "system": "oss"
+ },
+ "f108881fb0": {
+  "key": "what is the free rate for students between the ages of 5 and 17 at the school run by kacey gibson? || eligible free rates for students aged 5-17 = `free meal count (ages 5-17)` / `enrollment (ages 5-17)`",
+  "system": "madlad"
+ },
+ "af66ac3039": {
+  "key": "what is the free rate for students between the ages of 5 and 17 at the school run by kacey gibson? || eligible free rates for students aged 5-17 = `free meal count (ages 5-17)` / `enrollment (ages 5-17)`",
+  "system": "r1"
+ },
+ "a76bcab35b": {
+  "key": "what is the free rate for students between the ages of 5 and 17 at the school run by kacey gibson? || eligible free rates for students aged 5-17 = `free meal count (ages 5-17)` / `enrollment (ages 5-17)`",
+  "system": "r5"
+ },
+ "338b1cb95f": {
+  "key": "what is the free rate for students between the ages of 5 and 17 at the school run by kacey gibson? || eligible free rates for students aged 5-17 = `free meal count (ages 5-17)` / `enrollment (ages 5-17)`",
+  "system": "oss"
+ },
+ "0e04440be1": {
+  "key": "indicate the cost of posters for 'september speaker' event. || 'posters' is the expense description; 'september speaker' is an event name",
+  "system": "madlad"
+ },
+ "908a8868d6": {
+  "key": "indicate the cost of posters for 'september speaker' event. || 'posters' is the expense description; 'september speaker' is an event name",
+  "system": "r1"
+ },
+ "ad669ab2e1": {
+  "key": "indicate the cost of posters for 'september speaker' event. || 'posters' is the expense description; 'september speaker' is an event name",
+  "system": "r5"
+ },
+ "403e57f3f4": {
+  "key": "indicate the cost of posters for 'september speaker' event. || 'posters' is the expense description; 'september speaker' is an event name",
+  "system": "oss"
+ },
+ "e62bee0088": {
+  "key": "identify the total views on the post 'computer game datasets'. name the user who posted it last time. || total views refer to viewcount; name the user refers to displayname; post 'computer game datasets' refers to text = 'computer game datasets';",
+  "system": "madlad"
+ },
+ "4d01a2e5c6": {
+  "key": "identify the total views on the post 'computer game datasets'. name the user who posted it last time. || total views refer to viewcount; name the user refers to displayname; post 'computer game datasets' refers to text = 'computer game datasets';",
+  "system": "r1"
+ },
+ "83f21a634f": {
+  "key": "identify the total views on the post 'computer game datasets'. name the user who posted it last time. || total views refer to viewcount; name the user refers to displayname; post 'computer game datasets' refers to text = 'computer game datasets';",
+  "system": "r5"
+ },
+ "8576280f10": {
+  "key": "identify the total views on the post 'computer game datasets'. name the user who posted it last time. || total views refer to viewcount; name the user refers to displayname; post 'computer game datasets' refers to text = 'computer game datasets';",
+  "system": "oss"
+ },
+ "d328c1f630": {
+  "key": "among the patients followed at the outpatient clinic, how many of them have a normal level of alkaliphophatase? || followed at the outpatient clinic refers to admission = '-'; normal level of alkaliphophatase refers to alp < 300;",
+  "system": "madlad"
+ },
+ "df81099449": {
+  "key": "among the patients followed at the outpatient clinic, how many of them have a normal level of alkaliphophatase? || followed at the outpatient clinic refers to admission = '-'; normal level of alkaliphophatase refers to alp < 300;",
+  "system": "r1"
+ },
+ "3f1fdf2a15": {
+  "key": "among the patients followed at the outpatient clinic, how many of them have a normal level of alkaliphophatase? || followed at the outpatient clinic refers to admission = '-'; normal level of alkaliphophatase refers to alp < 300;",
+  "system": "r5"
+ },
+ "3cfe436ca2": {
+  "key": "among the patients followed at the outpatient clinic, how many of them have a normal level of alkaliphophatase? || followed at the outpatient clinic refers to admission = '-'; normal level of alkaliphophatase refers to alp < 300;",
+  "system": "oss"
+ },
+ "c106b9e280": {
+  "key": "which superheroes have blue eyes with brown hair? || which superheroes refers to superhero_name; blue eyes refers to color = 'blue' and color.id = eye_colour_id; brown hair refers to color = 'brown' and color.id = hair_colour_id;",
+  "system": "madlad"
+ },
+ "06008e190a": {
+  "key": "which superheroes have blue eyes with brown hair? || which superheroes refers to superhero_name; blue eyes refers to color = 'blue' and color.id = eye_colour_id; brown hair refers to color = 'brown' and color.id = hair_colour_id;",
+  "system": "r1"
+ },
+ "20b7a5f240": {
+  "key": "which superheroes have blue eyes with brown hair? || which superheroes refers to superhero_name; blue eyes refers to color = 'blue' and color.id = eye_colour_id; brown hair refers to color = 'brown' and color.id = hair_colour_id;",
+  "system": "r5"
+ },
+ "a6612565f8": {
+  "key": "which superheroes have blue eyes with brown hair? || which superheroes refers to superhero_name; blue eyes refers to color = 'blue' and color.id = eye_colour_id; brown hair refers to color = 'brown' and color.id = hair_colour_id;",
+  "system": "oss"
+ },
+ "1c2f297a08": {
+  "key": "calculate the total atoms with triple-bond molecules containing the element phosphorus or bromine. || triple bond refers to bond_type = '#'; phosphorus refers to element = 'p'; bromine refers to element = 'br'",
+  "system": "madlad"
+ },
+ "4b063a09de": {
+  "key": "calculate the total atoms with triple-bond molecules containing the element phosphorus or bromine. || triple bond refers to bond_type = '#'; phosphorus refers to element = 'p'; bromine refers to element = 'br'",
+  "system": "r1"
+ },
+ "27563c1cad": {
+  "key": "calculate the total atoms with triple-bond molecules containing the element phosphorus or bromine. || triple bond refers to bond_type = '#'; phosphorus refers to element = 'p'; bromine refers to element = 'br'",
+  "system": "r5"
+ },
+ "dc4da71f70": {
+  "key": "calculate the total atoms with triple-bond molecules containing the element phosphorus or bromine. || triple bond refers to bond_type = '#'; phosphorus refers to element = 'p'; bromine refers to element = 'br'",
+  "system": "oss"
+ },
+ "6994fbf1a0": {
+  "key": "after making a credit card withdrawal, how many account/s with monthly issuance has a negative balance? || negative balance means balance < 0; operation = 'vyber kartou' stands for credit card withdraw. frequency = 'poplatek mesicne' stands for monthly issurance",
+  "system": "madlad"
+ },
+ "c7f4f56116": {
+  "key": "after making a credit card withdrawal, how many account/s with monthly issuance has a negative balance? || negative balance means balance < 0; operation = 'vyber kartou' stands for credit card withdraw. frequency = 'poplatek mesicne' stands for monthly issurance",
+  "system": "r1"
+ },
+ "4064e3bc43": {
+  "key": "after making a credit card withdrawal, how many account/s with monthly issuance has a negative balance? || negative balance means balance < 0; operation = 'vyber kartou' stands for credit card withdraw. frequency = 'poplatek mesicne' stands for monthly issurance",
+  "system": "r5"
+ },
+ "b078a43953": {
+  "key": "after making a credit card withdrawal, how many account/s with monthly issuance has a negative balance? || negative balance means balance < 0; operation = 'vyber kartou' stands for credit card withdraw. frequency = 'poplatek mesicne' stands for monthly issurance",
+  "system": "oss"
+ },
+ "d16b73da2e": {
+  "key": "what is the percent (%) eligible free (k-12) in the school administered by an administrator whose first name is alusine. list the district code of the school. || percent (%) eligible free (k-12) = `free meal count (k-12)` / `enrollment (k-12)` * 100%",
+  "system": "madlad"
+ },
+ "ef50cc309b": {
+  "key": "what is the percent (%) eligible free (k-12) in the school administered by an administrator whose first name is alusine. list the district code of the school. || percent (%) eligible free (k-12) = `free meal count (k-12)` / `enrollment (k-12)` * 100%",
+  "system": "r1"
+ },
+ "e244257c6a": {
+  "key": "what is the percent (%) eligible free (k-12) in the school administered by an administrator whose first name is alusine. list the district code of the school. || percent (%) eligible free (k-12) = `free meal count (k-12)` / `enrollment (k-12)` * 100%",
+  "system": "r5"
+ },
+ "2b934da4e4": {
+  "key": "what is the percent (%) eligible free (k-12) in the school administered by an administrator whose first name is alusine. list the district code of the school. || percent (%) eligible free (k-12) = `free meal count (k-12)` / `enrollment (k-12)` * 100%",
+  "system": "oss"
+ },
+ "ec8a676212": {
+  "key": "what are the speed in which attacks are put together of the top 4 teams with the highest build up play speed? || speed in which attacks are put together refers to buildupplayspeed;highest build up play speed refers to max(buildupplayspeed)",
+  "system": "madlad"
+ },
+ "a83307fc81": {
+  "key": "what are the speed in which attacks are put together of the top 4 teams with the highest build up play speed? || speed in which attacks are put together refers to buildupplayspeed;highest build up play speed refers to max(buildupplayspeed)",
+  "system": "r1"
+ },
+ "616edac878": {
+  "key": "what are the speed in which attacks are put together of the top 4 teams with the highest build up play speed? || speed in which attacks are put together refers to buildupplayspeed;highest build up play speed refers to max(buildupplayspeed)",
+  "system": "r5"
+ },
+ "a391da67c6": {
+  "key": "what are the speed in which attacks are put together of the top 4 teams with the highest build up play speed? || speed in which attacks are put together refers to buildupplayspeed;highest build up play speed refers to max(buildupplayspeed)",
+  "system": "oss"
+ },
+ "ff29a1ae9f": {
+  "key": "name the card and artist with the most ruling information. also state if the card is a promotional printing. || with the most ruling information refers to max(count(rulings.uuid)); the card is the promotional printing refers to ispromo = 1;",
+  "system": "madlad"
+ },
+ "0c010dd89b": {
+  "key": "name the card and artist with the most ruling information. also state if the card is a promotional printing. || with the most ruling information refers to max(count(rulings.uuid)); the card is the promotional printing refers to ispromo = 1;",
+  "system": "r1"
+ },
+ "05d5afefce": {
+  "key": "name the card and artist with the most ruling information. also state if the card is a promotional printing. || with the most ruling information refers to max(count(rulings.uuid)); the card is the promotional printing refers to ispromo = 1;",
+  "system": "r5"
+ },
+ "975705c14b": {
+  "key": "name the card and artist with the most ruling information. also state if the card is a promotional printing. || with the most ruling information refers to max(count(rulings.uuid)); the card is the promotional printing refers to ispromo = 1;",
+  "system": "oss"
+ },
+ "defb8706e7": {
+  "key": "among all european grand prix races, what is the percentage of the races were hosted in germany? || european grand prix races refers to races.name = 'european grand prix';percentage = divide(count(races where country = germany and name = 'europearn grand prix'),count(races where name = 'europearn grand prix'))*100",
+  "system": "madlad"
+ },
+ "6be2e48f0b": {
+  "key": "among all european grand prix races, what is the percentage of the races were hosted in germany? || european grand prix races refers to races.name = 'european grand prix';percentage = divide(count(races where country = germany and name = 'europearn grand prix'),count(races where name = 'europearn grand prix'))*100",
+  "system": "r1"
+ },
+ "ec77fdb73f": {
+  "key": "among all european grand prix races, what is the percentage of the races were hosted in germany? || european grand prix races refers to races.name = 'european grand prix';percentage = divide(count(races where country = germany and name = 'europearn grand prix'),count(races where name = 'europearn grand prix'))*100",
+  "system": "r5"
+ },
+ "c223e5f19b": {
+  "key": "among all european grand prix races, what is the percentage of the races were hosted in germany? || european grand prix races refers to races.name = 'european grand prix';percentage = divide(count(races where country = germany and name = 'europearn grand prix'),count(races where name = 'europearn grand prix'))*100",
+  "system": "oss"
+ },
+ "a73e89c823": {
+  "key": "how many heroes have the highest attribute value in strength? || highest attribute value in strength refers to max(attribute_value) where attribute_name = 'strength';",
+  "system": "madlad"
+ },
+ "91a94991a7": {
+  "key": "how many heroes have the highest attribute value in strength? || highest attribute value in strength refers to max(attribute_value) where attribute_name = 'strength';",
+  "system": "r1"
+ },
+ "6700cad104": {
+  "key": "how many heroes have the highest attribute value in strength? || highest attribute value in strength refers to max(attribute_value) where attribute_name = 'strength';",
+  "system": "r5"
+ },
+ "2acff3c086": {
+  "key": "how many heroes have the highest attribute value in strength? || highest attribute value in strength refers to max(attribute_value) where attribute_name = 'strength';",
+  "system": "oss"
+ },
+ "52ec16ddc6": {
+  "key": "which molecule does the atom tr001_10 belong to? please state whether this molecule is carcinogenic or not. || tr001_10 is the atom id; label = '+' mean molecules are carcinogenic",
+  "system": "madlad"
+ },
+ "a97344cc56": {
+  "key": "which molecule does the atom tr001_10 belong to? please state whether this molecule is carcinogenic or not. || tr001_10 is the atom id; label = '+' mean molecules are carcinogenic",
+  "system": "r1"
+ },
+ "f715f29259": {
+  "key": "which molecule does the atom tr001_10 belong to? please state whether this molecule is carcinogenic or not. || tr001_10 is the atom id; label = '+' mean molecules are carcinogenic",
+  "system": "r5"
+ },
+ "35d724b11e": {
+  "key": "which molecule does the atom tr001_10 belong to? please state whether this molecule is carcinogenic or not. || tr001_10 is the atom id; label = '+' mean molecules are carcinogenic",
+  "system": "oss"
+ },
+ "cedac75182": {
+  "key": "which driver ranked the first in the canadian grand prix in 2007? please give his reference name. || reference name refers to driverref; canadian grand prix refers to races.name = 'canadian grand prix';",
+  "system": "madlad"
+ },
+ "14cacb3afd": {
+  "key": "which driver ranked the first in the canadian grand prix in 2007? please give his reference name. || reference name refers to driverref; canadian grand prix refers to races.name = 'canadian grand prix';",
+  "system": "r1"
+ },
+ "f5b2c3467f": {
+  "key": "which driver ranked the first in the canadian grand prix in 2007? please give his reference name. || reference name refers to driverref; canadian grand prix refers to races.name = 'canadian grand prix';",
+  "system": "r5"
+ },
+ "ae143f2ec5": {
+  "key": "which driver ranked the first in the canadian grand prix in 2007? please give his reference name. || reference name refers to driverref; canadian grand prix refers to races.name = 'canadian grand prix';",
+  "system": "oss"
+ },
+ "ddc75cc76a": {
+  "key": "please list the ids of the patients who had the examination done after 1997/1/1 and had a normal anti-scl70. || examination done after 1997/1/1 refers to `examination date` >  1997-01-01; normal anti-scl70 refers to sc170 in('negative','0');",
+  "system": "madlad"
+ },
+ "8b2a4b3fcb": {
+  "key": "please list the ids of the patients who had the examination done after 1997/1/1 and had a normal anti-scl70. || examination done after 1997/1/1 refers to `examination date` >  1997-01-01; normal anti-scl70 refers to sc170 in('negative','0');",
+  "system": "r1"
+ },
+ "17ca5da88a": {
+  "key": "please list the ids of the patients who had the examination done after 1997/1/1 and had a normal anti-scl70. || examination done after 1997/1/1 refers to `examination date` >  1997-01-01; normal anti-scl70 refers to sc170 in('negative','0');",
+  "system": "r5"
+ },
+ "11bb32a14f": {
+  "key": "please list the ids of the patients who had the examination done after 1997/1/1 and had a normal anti-scl70. || examination done after 1997/1/1 refers to `examination date` >  1997-01-01; normal anti-scl70 refers to sc170 in('negative','0');",
+  "system": "oss"
+ },
+ "d72752f58e": {
+  "key": "give the name of the league had the most matches end as draw in the 2016 season? || most matches end as draw refers to max(sum(home_team_goal = away_team_goal)); 2016 season refers to season = '2015/2016';",
+  "system": "madlad"
+ },
+ "f8360f5862": {
+  "key": "give the name of the league had the most matches end as draw in the 2016 season? || most matches end as draw refers to max(sum(home_team_goal = away_team_goal)); 2016 season refers to season = '2015/2016';",
+  "system": "r1"
+ },
+ "ee99271e47": {
+  "key": "give the name of the league had the most matches end as draw in the 2016 season? || most matches end as draw refers to max(sum(home_team_goal = away_team_goal)); 2016 season refers to season = '2015/2016';",
+  "system": "r5"
+ },
+ "7e24f591fc": {
+  "key": "give the name of the league had the most matches end as draw in the 2016 season? || most matches end as draw refers to max(sum(home_team_goal = away_team_goal)); 2016 season refers to season = '2015/2016';",
+  "system": "oss"
+ },
+ "65c42a1427": {
+  "key": "how many patients have a normal anti-ssb and are diagnosed with sle in the examination? || normal anti-ssb refers to ssb in('-', '+-'); '-' is expressed as 'negative' and '+-' is expressed as '0' in the database ; diagnosed with sle refers to diagnosis = 'sle'; should compute the number of distinct ones",
+  "system": "madlad"
+ },
+ "63c13d4299": {
+  "key": "how many patients have a normal anti-ssb and are diagnosed with sle in the examination? || normal anti-ssb refers to ssb in('-', '+-'); '-' is expressed as 'negative' and '+-' is expressed as '0' in the database ; diagnosed with sle refers to diagnosis = 'sle'; should compute the number of distinct ones",
+  "system": "r1"
+ },
+ "5049d30638": {
+  "key": "how many patients have a normal anti-ssb and are diagnosed with sle in the examination? || normal anti-ssb refers to ssb in('-', '+-'); '-' is expressed as 'negative' and '+-' is expressed as '0' in the database ; diagnosed with sle refers to diagnosis = 'sle'; should compute the number of distinct ones",
+  "system": "r5"
+ },
+ "7f33a6fb11": {
+  "key": "how many patients have a normal anti-ssb and are diagnosed with sle in the examination? || normal anti-ssb refers to ssb in('-', '+-'); '-' is expressed as 'negative' and '+-' is expressed as '0' in the database ; diagnosed with sle refers to diagnosis = 'sle'; should compute the number of distinct ones",
+  "system": "oss"
+ },
+ "63159455eb": {
+  "key": "among the artifact cards, which are black color and comes with foreign languague translation? || artifact card refers to originaltype = 'artifact'; black color refers to colors = 'b'; foreign language refers to language in foreign_data",
+  "system": "madlad"
+ },
+ "125fa38f51": {
+  "key": "among the artifact cards, which are black color and comes with foreign languague translation? || artifact card refers to originaltype = 'artifact'; black color refers to colors = 'b'; foreign language refers to language in foreign_data",
+  "system": "r1"
+ },
+ "7bf7e87546": {
+  "key": "among the artifact cards, which are black color and comes with foreign languague translation? || artifact card refers to originaltype = 'artifact'; black color refers to colors = 'b'; foreign language refers to language in foreign_data",
+  "system": "r5"
+ },
+ "8c76dd4368": {
+  "key": "among the artifact cards, which are black color and comes with foreign languague translation? || artifact card refers to originaltype = 'artifact'; black color refers to colors = 'b'; foreign language refers to language in foreign_data",
+  "system": "oss"
+ },
+ "9c1bd11f11": {
+  "key": "among the drivers that finished the race in the 2008 chinese grand prix, how many of them have participated in formula_1 races? || count(raceid) > 0 reveals that this driver participated in races; drivers who finished the race refers to time has value.",
+  "system": "madlad"
+ },
+ "3a5803f2a1": {
+  "key": "among the drivers that finished the race in the 2008 chinese grand prix, how many of them have participated in formula_1 races? || count(raceid) > 0 reveals that this driver participated in races; drivers who finished the race refers to time has value.",
+  "system": "r1"
+ },
+ "3305de8cc9": {
+  "key": "among the drivers that finished the race in the 2008 chinese grand prix, how many of them have participated in formula_1 races? || count(raceid) > 0 reveals that this driver participated in races; drivers who finished the race refers to time has value.",
+  "system": "r5"
+ },
+ "3777714004": {
+  "key": "among the drivers that finished the race in the 2008 chinese grand prix, how many of them have participated in formula_1 races? || count(raceid) > 0 reveals that this driver participated in races; drivers who finished the race refers to time has value.",
+  "system": "oss"
+ },
+ "8956a578ab": {
+  "key": "which year recorded the most consumption of gas paid in czk? || the first 4 strings of the date values in the yearmonth table can represent year.",
+  "system": "madlad"
+ },
+ "8f430d6a6e": {
+  "key": "which year recorded the most consumption of gas paid in czk? || the first 4 strings of the date values in the yearmonth table can represent year.",
+  "system": "r1"
+ },
+ "7a36a0fb21": {
+  "key": "which year recorded the most consumption of gas paid in czk? || the first 4 strings of the date values in the yearmonth table can represent year.",
+  "system": "r5"
+ },
+ "6956545e1c": {
+  "key": "which year recorded the most consumption of gas paid in czk? || the first 4 strings of the date values in the yearmonth table can represent year.",
+  "system": "oss"
+ },
+ "e7187702a3": {
+  "key": "please list the name of the districts with accounts that made withdrawal transactions. || a2 refers to district name; type = 'vydaj' stands for withdrawal transactions",
+  "system": "madlad"
+ },
+ "fd60e6e365": {
+  "key": "please list the name of the districts with accounts that made withdrawal transactions. || a2 refers to district name; type = 'vydaj' stands for withdrawal transactions",
+  "system": "r1"
+ },
+ "ab36f74b0d": {
+  "key": "please list the name of the districts with accounts that made withdrawal transactions. || a2 refers to district name; type = 'vydaj' stands for withdrawal transactions",
+  "system": "r5"
+ },
+ "045800a706": {
+  "key": "please list the name of the districts with accounts that made withdrawal transactions. || a2 refers to district name; type = 'vydaj' stands for withdrawal transactions",
+  "system": "oss"
+ },
+ "abaaadc58f": {
+  "key": "show the simplified chinese translation of the name of the set \"mirrodin\"? || simplified chinese translation refers to language = 'chinese simplified'; name of the set \"mirrodin\" refers to name = 'mirrodin'",
+  "system": "madlad"
+ },
+ "5b08b37009": {
+  "key": "show the simplified chinese translation of the name of the set \"mirrodin\"? || simplified chinese translation refers to language = 'chinese simplified'; name of the set \"mirrodin\" refers to name = 'mirrodin'",
+  "system": "r1"
+ },
+ "ecf8478432": {
+  "key": "show the simplified chinese translation of the name of the set \"mirrodin\"? || simplified chinese translation refers to language = 'chinese simplified'; name of the set \"mirrodin\" refers to name = 'mirrodin'",
+  "system": "r5"
+ },
+ "36762cf008": {
+  "key": "show the simplified chinese translation of the name of the set \"mirrodin\"? || simplified chinese translation refers to language = 'chinese simplified'; name of the set \"mirrodin\" refers to name = 'mirrodin'",
+  "system": "oss"
+ },
+ "b3ed6371d9": {
+  "key": "how many patients who were examined between 1987/7/6 and 1996/1/31 had a gpt level greater than 30 and an alb level less than 4? list them by their id. || examined between 1987/7/6 and 1996/1/31 refers to date between '1987-07-06' and '1996-01-31'; gpt level greater than 30 refers to gpt > 30; alb level less than 4 alb < 4",
+  "system": "madlad"
+ },
+ "4875a8e3c5": {
+  "key": "how many patients who were examined between 1987/7/6 and 1996/1/31 had a gpt level greater than 30 and an alb level less than 4? list them by their id. || examined between 1987/7/6 and 1996/1/31 refers to date between '1987-07-06' and '1996-01-31'; gpt level greater than 30 refers to gpt > 30; alb level less than 4 alb < 4",
+  "system": "r1"
+ },
+ "24fd296592": {
+  "key": "how many patients who were examined between 1987/7/6 and 1996/1/31 had a gpt level greater than 30 and an alb level less than 4? list them by their id. || examined between 1987/7/6 and 1996/1/31 refers to date between '1987-07-06' and '1996-01-31'; gpt level greater than 30 refers to gpt > 30; alb level less than 4 alb < 4",
+  "system": "r5"
+ },
+ "20f54ab136": {
+  "key": "how many patients who were examined between 1987/7/6 and 1996/1/31 had a gpt level greater than 30 and an alb level less than 4? list them by their id. || examined between 1987/7/6 and 1996/1/31 refers to date between '1987-07-06' and '1996-01-31'; gpt level greater than 30 refers to gpt > 30; alb level less than 4 alb < 4",
+  "system": "oss"
+ },
+ "6f4087994a": {
+  "key": "what is the anti-nucleus antibody concentration of the patient whose total bilirubin is the highest in the normal range? || anti-nucleus antibody concentration refers to ana; total bilirubin is the highest in the normal range refers to max(`t-bil` < 2.0);",
+  "system": "madlad"
+ },
+ "2f78e0adb0": {
+  "key": "what is the anti-nucleus antibody concentration of the patient whose total bilirubin is the highest in the normal range? || anti-nucleus antibody concentration refers to ana; total bilirubin is the highest in the normal range refers to max(`t-bil` < 2.0);",
+  "system": "r1"
+ },
+ "113088948f": {
+  "key": "what is the anti-nucleus antibody concentration of the patient whose total bilirubin is the highest in the normal range? || anti-nucleus antibody concentration refers to ana; total bilirubin is the highest in the normal range refers to max(`t-bil` < 2.0);",
+  "system": "r5"
+ },
+ "53018c8e61": {
+  "key": "what is the anti-nucleus antibody concentration of the patient whose total bilirubin is the highest in the normal range? || anti-nucleus antibody concentration refers to ana; total bilirubin is the highest in the normal range refers to max(`t-bil` < 2.0);",
+  "system": "oss"
+ },
+ "c75b4ad76c": {
+  "key": "what is the percentage of posts whose owners had a reputation of over 1000 in 2011? || percentage = divide(count(id where year(creationdate) = 2011 and reputation > 1000), count(id) ) * 100;",
+  "system": "madlad"
+ },
+ "0857caa2b4": {
+  "key": "what is the percentage of posts whose owners had a reputation of over 1000 in 2011? || percentage = divide(count(id where year(creationdate) = 2011 and reputation > 1000), count(id) ) * 100;",
+  "system": "r1"
+ },
+ "517516715e": {
+  "key": "what is the percentage of posts whose owners had a reputation of over 1000 in 2011? || percentage = divide(count(id where year(creationdate) = 2011 and reputation > 1000), count(id) ) * 100;",
+  "system": "r5"
+ },
+ "3bf5ba63c8": {
+  "key": "what is the percentage of posts whose owners had a reputation of over 1000 in 2011? || percentage = divide(count(id where year(creationdate) = 2011 and reputation > 1000), count(id) ) * 100;",
+  "system": "oss"
+ },
+ "dc5e65c3a3": {
+  "key": "what was the average monthly consumption of customers in sme for the year 2013? || average monthly consumption = avg(consumption) / 12; year 2013 can be presented as between 201301 and 201312; the first 4 strings of the date values in the yearmonth table can represent year.",
+  "system": "madlad"
+ },
+ "ab61065626": {
+  "key": "what was the average monthly consumption of customers in sme for the year 2013? || average monthly consumption = avg(consumption) / 12; year 2013 can be presented as between 201301 and 201312; the first 4 strings of the date values in the yearmonth table can represent year.",
+  "system": "r1"
+ },
+ "9dfbcd8f46": {
+  "key": "what was the average monthly consumption of customers in sme for the year 2013? || average monthly consumption = avg(consumption) / 12; year 2013 can be presented as between 201301 and 201312; the first 4 strings of the date values in the yearmonth table can represent year.",
+  "system": "r5"
+ },
+ "037f361a74": {
+  "key": "what was the average monthly consumption of customers in sme for the year 2013? || average monthly consumption = avg(consumption) / 12; year 2013 can be presented as between 201301 and 201312; the first 4 strings of the date values in the yearmonth table can represent year.",
+  "system": "oss"
+ },
+ "c3a4d06f72": {
+  "key": "among all superheroes created by george lucas, identify the percentage of female superheroes. || created by george lucas refers to publisher_name = 'george lucas'; percentage = multiply(divide(sum(gender = 'female' where publisher_name = 'george lucas'), count(publisher_name = 'george lucas')), 100.0); female refers to gender = 'female';",
+  "system": "madlad"
+ },
+ "66d9122d1b": {
+  "key": "among all superheroes created by george lucas, identify the percentage of female superheroes. || created by george lucas refers to publisher_name = 'george lucas'; percentage = multiply(divide(sum(gender = 'female' where publisher_name = 'george lucas'), count(publisher_name = 'george lucas')), 100.0); female refers to gender = 'female';",
+  "system": "r1"
+ },
+ "57871d6006": {
+  "key": "among all superheroes created by george lucas, identify the percentage of female superheroes. || created by george lucas refers to publisher_name = 'george lucas'; percentage = multiply(divide(sum(gender = 'female' where publisher_name = 'george lucas'), count(publisher_name = 'george lucas')), 100.0); female refers to gender = 'female';",
+  "system": "r5"
+ },
+ "b13dcac42d": {
+  "key": "among all superheroes created by george lucas, identify the percentage of female superheroes. || created by george lucas refers to publisher_name = 'george lucas'; percentage = multiply(divide(sum(gender = 'female' where publisher_name = 'george lucas'), count(publisher_name = 'george lucas')), 100.0); female refers to gender = 'female';",
+  "system": "oss"
+ },
+ "2c13883a2a": {
+  "key": "which element is the least numerous in non-carcinogenic molecules? || label = '-' means molecules are non-carcinogenic; least numerous refers to min(count(element));",
+  "system": "madlad"
+ },
+ "d5e9e54dd1": {
+  "key": "which element is the least numerous in non-carcinogenic molecules? || label = '-' means molecules are non-carcinogenic; least numerous refers to min(count(element));",
+  "system": "r1"
+ },
+ "fb0d992ac4": {
+  "key": "which element is the least numerous in non-carcinogenic molecules? || label = '-' means molecules are non-carcinogenic; least numerous refers to min(count(element));",
+  "system": "r5"
+ },
+ "aa88e68175": {
+  "key": "which element is the least numerous in non-carcinogenic molecules? || label = '-' means molecules are non-carcinogenic; least numerous refers to min(count(element));",
+  "system": "oss"
+ },
+ "b562c034bf": {
+  "key": "what is the percentage of superheroes who act in their own self-interest or make decisions based on their own moral code? indicate how many of the said superheroes were published by marvel comics. || published by marvel comics refers to publisher_name = 'marvel comics'; superheroes who act in their own self-interest or make decisions based on their own moral code refers to alignment = 'bad'; calculation = multiply(divide(sum(alignment = 'bad); count(id)), 100)",
+  "system": "madlad"
+ },
+ "f25ac37846": {
+  "key": "what is the percentage of superheroes who act in their own self-interest or make decisions based on their own moral code? indicate how many of the said superheroes were published by marvel comics. || published by marvel comics refers to publisher_name = 'marvel comics'; superheroes who act in their own self-interest or make decisions based on their own moral code refers to alignment = 'bad'; calculation = multiply(divide(sum(alignment = 'bad); count(id)), 100)",
+  "system": "r1"
+ },
+ "1e4c6f53ab": {
+  "key": "what is the percentage of superheroes who act in their own self-interest or make decisions based on their own moral code? indicate how many of the said superheroes were published by marvel comics. || published by marvel comics refers to publisher_name = 'marvel comics'; superheroes who act in their own self-interest or make decisions based on their own moral code refers to alignment = 'bad'; calculation = multiply(divide(sum(alignment = 'bad); count(id)), 100)",
+  "system": "r5"
+ },
+ "79807f3f06": {
+  "key": "what is the percentage of superheroes who act in their own self-interest or make decisions based on their own moral code? indicate how many of the said superheroes were published by marvel comics. || published by marvel comics refers to publisher_name = 'marvel comics'; superheroes who act in their own self-interest or make decisions based on their own moral code refers to alignment = 'bad'; calculation = multiply(divide(sum(alignment = 'bad); count(id)), 100)",
+  "system": "oss"
+ },
+ "71e8bb1cd0": {
+  "key": "list all carcinogenic molecules and their elements. || label = '+' mean molecules are carcinogenic; element = 'cl' means chlorine; element = 'c' means carbon; element = 'h' means hydrogen; element = 'o' means oxygen, element = 's' means sulfur; element = 'n' means nitrogen, element = 'p' means phosphorus, element = 'na' means sodium, element = 'br' means bromine, element = 'f' means fluorine; element = 'i' means iodine; element = 'sn' means tin; element = 'pb' means lead; element = 'te' means tellurium; element = 'ca' means calcium",
+  "system": "madlad"
+ },
+ "fdcbb9fab9": {
+  "key": "list all carcinogenic molecules and their elements. || label = '+' mean molecules are carcinogenic; element = 'cl' means chlorine; element = 'c' means carbon; element = 'h' means hydrogen; element = 'o' means oxygen, element = 's' means sulfur; element = 'n' means nitrogen, element = 'p' means phosphorus, element = 'na' means sodium, element = 'br' means bromine, element = 'f' means fluorine; element = 'i' means iodine; element = 'sn' means tin; element = 'pb' means lead; element = 'te' means tellurium; element = 'ca' means calcium",
+  "system": "r1"
+ },
+ "ba96b689bb": {
+  "key": "list all carcinogenic molecules and their elements. || label = '+' mean molecules are carcinogenic; element = 'cl' means chlorine; element = 'c' means carbon; element = 'h' means hydrogen; element = 'o' means oxygen, element = 's' means sulfur; element = 'n' means nitrogen, element = 'p' means phosphorus, element = 'na' means sodium, element = 'br' means bromine, element = 'f' means fluorine; element = 'i' means iodine; element = 'sn' means tin; element = 'pb' means lead; element = 'te' means tellurium; element = 'ca' means calcium",
+  "system": "r5"
+ },
+ "83210e04aa": {
+  "key": "list all carcinogenic molecules and their elements. || label = '+' mean molecules are carcinogenic; element = 'cl' means chlorine; element = 'c' means carbon; element = 'h' means hydrogen; element = 'o' means oxygen, element = 's' means sulfur; element = 'n' means nitrogen, element = 'p' means phosphorus, element = 'na' means sodium, element = 'br' means bromine, element = 'f' means fluorine; element = 'i' means iodine; element = 'sn' means tin; element = 'pb' means lead; element = 'te' means tellurium; element = 'ca' means calcium",
+  "system": "oss"
+ },
+ "e97b397da5": {
+  "key": "calculate the percentage of players who prefer left foot, who were born between 1987 and 1992. || players who prefer left foot refers to preferred_foot = 'left'; percentage of players who prefer left foot = divide(multiply((sum(preferred_foot = 'left'), 100)), count(player_fifa_api_id)); born between 1987 and 1992 refers to year(birthday) between '1987' and '1992';",
+  "system": "madlad"
+ },
+ "c9a1aa1035": {
+  "key": "calculate the percentage of players who prefer left foot, who were born between 1987 and 1992. || players who prefer left foot refers to preferred_foot = 'left'; percentage of players who prefer left foot = divide(multiply((sum(preferred_foot = 'left'), 100)), count(player_fifa_api_id)); born between 1987 and 1992 refers to year(birthday) between '1987' and '1992';",
+  "system": "r1"
+ },
+ "c7550bcd11": {
+  "key": "calculate the percentage of players who prefer left foot, who were born between 1987 and 1992. || players who prefer left foot refers to preferred_foot = 'left'; percentage of players who prefer left foot = divide(multiply((sum(preferred_foot = 'left'), 100)), count(player_fifa_api_id)); born between 1987 and 1992 refers to year(birthday) between '1987' and '1992';",
+  "system": "r5"
+ },
+ "90425ad1b3": {
+  "key": "calculate the percentage of players who prefer left foot, who were born between 1987 and 1992. || players who prefer left foot refers to preferred_foot = 'left'; percentage of players who prefer left foot = divide(multiply((sum(preferred_foot = 'left'), 100)), count(player_fifa_api_id)); born between 1987 and 1992 refers to year(birthday) between '1987' and '1992';",
+  "system": "oss"
+ },
+ "260114ca16": {
+  "key": "list down top 3 german drivers who has the shortest average pit stop duration and were born between 1980-1985. || full name of the driver refers to drivers.forename and drivers.surname; born between 1980-1985 refers to 1980< year(dob)>1985; average pitstop duration refers to divide(sum(duration),count(duration)); shortest average refers to min(avg(duration));",
+  "system": "madlad"
+ },
+ "cdc33336b0": {
+  "key": "list down top 3 german drivers who has the shortest average pit stop duration and were born between 1980-1985. || full name of the driver refers to drivers.forename and drivers.surname; born between 1980-1985 refers to 1980< year(dob)>1985; average pitstop duration refers to divide(sum(duration),count(duration)); shortest average refers to min(avg(duration));",
+  "system": "r1"
+ },
+ "9151d087af": {
+  "key": "list down top 3 german drivers who has the shortest average pit stop duration and were born between 1980-1985. || full name of the driver refers to drivers.forename and drivers.surname; born between 1980-1985 refers to 1980< year(dob)>1985; average pitstop duration refers to divide(sum(duration),count(duration)); shortest average refers to min(avg(duration));",
+  "system": "r5"
+ },
+ "2a91898e5d": {
+  "key": "list down top 3 german drivers who has the shortest average pit stop duration and were born between 1980-1985. || full name of the driver refers to drivers.forename and drivers.surname; born between 1980-1985 refers to 1980< year(dob)>1985; average pitstop duration refers to divide(sum(duration),count(duration)); shortest average refers to min(avg(duration));",
+  "system": "oss"
+ },
+ "62c2352ba9": {
+  "key": "calculate the percentage whereby hamilton was not at the 1st track of the the f1 circuit since 2010. || percentage = divide(count(raceid) where surname = 'hamilton' and position>1), (count(raceid) where surname = 'hamilton'); since 2010 refers to year >= 2010",
+  "system": "madlad"
+ },
+ "abbf632543": {
+  "key": "calculate the percentage whereby hamilton was not at the 1st track of the the f1 circuit since 2010. || percentage = divide(count(raceid) where surname = 'hamilton' and position>1), (count(raceid) where surname = 'hamilton'); since 2010 refers to year >= 2010",
+  "system": "r1"
+ },
+ "6c7c8b23e3": {
+  "key": "calculate the percentage whereby hamilton was not at the 1st track of the the f1 circuit since 2010. || percentage = divide(count(raceid) where surname = 'hamilton' and position>1), (count(raceid) where surname = 'hamilton'); since 2010 refers to year >= 2010",
+  "system": "r5"
+ },
+ "2b2ea1f3bd": {
+  "key": "calculate the percentage whereby hamilton was not at the 1st track of the the f1 circuit since 2010. || percentage = divide(count(raceid) where surname = 'hamilton' and position>1), (count(raceid) where surname = 'hamilton'); since 2010 refers to year >= 2010",
+  "system": "oss"
+ },
+ "79a04cf754": {
+  "key": "what was the growth rate of the total amount of loans across all accounts for a male client between 1996 and 1997? || growth rate = (sum of amount_1997 - sum of amount_1996) / (sum of amount_1996) * 100%; male refers to gender = 'm'",
+  "system": "madlad"
+ },
+ "7aa843177a": {
+  "key": "what was the growth rate of the total amount of loans across all accounts for a male client between 1996 and 1997? || growth rate = (sum of amount_1997 - sum of amount_1996) / (sum of amount_1996) * 100%; male refers to gender = 'm'",
+  "system": "r1"
+ },
+ "4ea301b7f1": {
+  "key": "what was the growth rate of the total amount of loans across all accounts for a male client between 1996 and 1997? || growth rate = (sum of amount_1997 - sum of amount_1996) / (sum of amount_1996) * 100%; male refers to gender = 'm'",
+  "system": "r5"
+ },
+ "570333c193": {
+  "key": "what was the growth rate of the total amount of loans across all accounts for a male client between 1996 and 1997? || growth rate = (sum of amount_1997 - sum of amount_1996) / (sum of amount_1996) * 100%; male refers to gender = 'm'",
+  "system": "oss"
+ },
+ "edfde2555b": {
+  "key": "for the patient who was born on 1959/2/18, what is the decrease rate for his/her total cholesterol from november to december in 1981? || born on 1959/2/18 refers to birthday = '1959-02-18'; calculation = subtract(sum(birthday = '1959-02-18' and date like '1981-11-%' then `t-cho`), sum(birthday = '1959-02-18' and date like '1981-12-%' then `t-cho`))",
+  "system": "madlad"
+ },
+ "85ed0fb79d": {
+  "key": "for the patient who was born on 1959/2/18, what is the decrease rate for his/her total cholesterol from november to december in 1981? || born on 1959/2/18 refers to birthday = '1959-02-18'; calculation = subtract(sum(birthday = '1959-02-18' and date like '1981-11-%' then `t-cho`), sum(birthday = '1959-02-18' and date like '1981-12-%' then `t-cho`))",
+  "system": "r1"
+ },
+ "08df6c1a9d": {
+  "key": "for the patient who was born on 1959/2/18, what is the decrease rate for his/her total cholesterol from november to december in 1981? || born on 1959/2/18 refers to birthday = '1959-02-18'; calculation = subtract(sum(birthday = '1959-02-18' and date like '1981-11-%' then `t-cho`), sum(birthday = '1959-02-18' and date like '1981-12-%' then `t-cho`))",
+  "system": "r5"
+ },
+ "5d7b2041b4": {
+  "key": "for the patient who was born on 1959/2/18, what is the decrease rate for his/her total cholesterol from november to december in 1981? || born on 1959/2/18 refers to birthday = '1959-02-18'; calculation = subtract(sum(birthday = '1959-02-18' and date like '1981-11-%' then `t-cho`), sum(birthday = '1959-02-18' and date like '1981-12-%' then `t-cho`))",
+  "system": "oss"
+ },
+ "028045e57a": {
+  "key": "for all the set of cards that has brazil portuguese translation, what is the percentage of them are only available online? || brazil portuguese translation refers to language = 'portuguese (brazil)'; only available online refers to isonlineonly = 1; percentage of online only brazil portuguese in all brazil portuguese cards refers to divide(sum(isonlineonly = 1), sum(language = 'portuguese (brazil)))*100",
+  "system": "madlad"
+ },
+ "120027fae8": {
+  "key": "for all the set of cards that has brazil portuguese translation, what is the percentage of them are only available online? || brazil portuguese translation refers to language = 'portuguese (brazil)'; only available online refers to isonlineonly = 1; percentage of online only brazil portuguese in all brazil portuguese cards refers to divide(sum(isonlineonly = 1), sum(language = 'portuguese (brazil)))*100",
+  "system": "r1"
+ },
+ "4cc7e8316f": {
+  "key": "for all the set of cards that has brazil portuguese translation, what is the percentage of them are only available online? || brazil portuguese translation refers to language = 'portuguese (brazil)'; only available online refers to isonlineonly = 1; percentage of online only brazil portuguese in all brazil portuguese cards refers to divide(sum(isonlineonly = 1), sum(language = 'portuguese (brazil)))*100",
+  "system": "r5"
+ },
+ "f5f1daadeb": {
+  "key": "for all the set of cards that has brazil portuguese translation, what is the percentage of them are only available online? || brazil portuguese translation refers to language = 'portuguese (brazil)'; only available online refers to isonlineonly = 1; percentage of online only brazil portuguese in all brazil portuguese cards refers to divide(sum(isonlineonly = 1), sum(language = 'portuguese (brazil)))*100",
+  "system": "oss"
+ },
+ "952a9f27e0": {
+  "key": "which publisher created more superheroes: dc or marvel comics? find the difference in the number of superheroes. || dc refers to publisher_name = 'dc comics'; marvel comics refers to publisher_name = 'marvel comics'; difference = subtract(sum(publisher_name = 'dc comics'), sum(publisher_name = 'marvel comics'));",
+  "system": "madlad"
+ },
+ "18edf32e97": {
+  "key": "which publisher created more superheroes: dc or marvel comics? find the difference in the number of superheroes. || dc refers to publisher_name = 'dc comics'; marvel comics refers to publisher_name = 'marvel comics'; difference = subtract(sum(publisher_name = 'dc comics'), sum(publisher_name = 'marvel comics'));",
+  "system": "r1"
+ },
+ "13e3c60fc2": {
+  "key": "which publisher created more superheroes: dc or marvel comics? find the difference in the number of superheroes. || dc refers to publisher_name = 'dc comics'; marvel comics refers to publisher_name = 'marvel comics'; difference = subtract(sum(publisher_name = 'dc comics'), sum(publisher_name = 'marvel comics'));",
+  "system": "r5"
+ },
+ "c42ce7c9ed": {
+  "key": "which publisher created more superheroes: dc or marvel comics? find the difference in the number of superheroes. || dc refers to publisher_name = 'dc comics'; marvel comics refers to publisher_name = 'marvel comics'; difference = subtract(sum(publisher_name = 'dc comics'), sum(publisher_name = 'marvel comics'));",
+  "system": "oss"
+ },
+ "f5b7b0813e": {
+  "key": "what elements are in the tr004_8_9 bond atoms? || tr004_8_9 bond atoms refers to bond_id = 'tr004_8_9';",
+  "system": "madlad"
+ },
+ "e517505dc0": {
+  "key": "what elements are in the tr004_8_9 bond atoms? || tr004_8_9 bond atoms refers to bond_id = 'tr004_8_9';",
+  "system": "r1"
+ },
+ "a19ce8f658": {
+  "key": "what elements are in the tr004_8_9 bond atoms? || tr004_8_9 bond atoms refers to bond_id = 'tr004_8_9';",
+  "system": "r5"
+ },
+ "758af6e4ea": {
+  "key": "what elements are in the tr004_8_9 bond atoms? || tr004_8_9 bond atoms refers to bond_id = 'tr004_8_9';",
+  "system": "oss"
+ },
+ "be4c4e18c9": {
+  "key": "how many percent of female heroes were published by marvel comics? || percent = multiply(divide(sum(gender = 'female' where publisher_name = 'marvel comics'), count(publisher_name = 'marvel comics')), 100); female heroes refers to gender = 'female'; marvel comics refers to publisher_name = 'marvel comics';",
+  "system": "madlad"
+ },
+ "84e439aadc": {
+  "key": "how many percent of female heroes were published by marvel comics? || percent = multiply(divide(sum(gender = 'female' where publisher_name = 'marvel comics'), count(publisher_name = 'marvel comics')), 100); female heroes refers to gender = 'female'; marvel comics refers to publisher_name = 'marvel comics';",
+  "system": "r1"
+ },
+ "55a086eb9d": {
+  "key": "how many percent of female heroes were published by marvel comics? || percent = multiply(divide(sum(gender = 'female' where publisher_name = 'marvel comics'), count(publisher_name = 'marvel comics')), 100); female heroes refers to gender = 'female'; marvel comics refers to publisher_name = 'marvel comics';",
+  "system": "r5"
+ },
+ "a7628325a9": {
+  "key": "how many percent of female heroes were published by marvel comics? || percent = multiply(divide(sum(gender = 'female' where publisher_name = 'marvel comics'), count(publisher_name = 'marvel comics')), 100); female heroes refers to gender = 'female'; marvel comics refers to publisher_name = 'marvel comics';",
+  "system": "oss"
+ },
+ "15748d3e22": {
+  "key": "among posts by harvey motulsky and noah snyder, which one has higher popularity? || has higher popularity means the post has higher view count ; calculation = max(sum(viewcount)) where displayname = 'harvey motulsky' or displayname = 'noah snyder';",
+  "system": "madlad"
+ },
+ "009bfe61a3": {
+  "key": "among posts by harvey motulsky and noah snyder, which one has higher popularity? || has higher popularity means the post has higher view count ; calculation = max(sum(viewcount)) where displayname = 'harvey motulsky' or displayname = 'noah snyder';",
+  "system": "r1"
+ },
+ "e603cce931": {
+  "key": "among posts by harvey motulsky and noah snyder, which one has higher popularity? || has higher popularity means the post has higher view count ; calculation = max(sum(viewcount)) where displayname = 'harvey motulsky' or displayname = 'noah snyder';",
+  "system": "r5"
+ },
+ "8481c5932f": {
+  "key": "among posts by harvey motulsky and noah snyder, which one has higher popularity? || has higher popularity means the post has higher view count ; calculation = max(sum(viewcount)) where displayname = 'harvey motulsky' or displayname = 'noah snyder';",
+  "system": "oss"
+ },
+ "4af7bd84bf": {
+  "key": "what percentage is landon donovan's overall rating higher than jordan bowery on 2013/7/12? || landon donovan's refers to player_name = 'landon donovan'; jordan bowery refers to player_name = 'jordan bowery'; percentage refers to divide(subtract(player_name = 'landon donovan' overall_rating; player_name = 'jordan bowery' overall_rating), player_name = 'landon donovan' overall_rating)*100",
+  "system": "madlad"
+ },
+ "450a3903fc": {
+  "key": "what percentage is landon donovan's overall rating higher than jordan bowery on 2013/7/12? || landon donovan's refers to player_name = 'landon donovan'; jordan bowery refers to player_name = 'jordan bowery'; percentage refers to divide(subtract(player_name = 'landon donovan' overall_rating; player_name = 'jordan bowery' overall_rating), player_name = 'landon donovan' overall_rating)*100",
+  "system": "r1"
+ },
+ "9a13fc18ce": {
+  "key": "what percentage is landon donovan's overall rating higher than jordan bowery on 2013/7/12? || landon donovan's refers to player_name = 'landon donovan'; jordan bowery refers to player_name = 'jordan bowery'; percentage refers to divide(subtract(player_name = 'landon donovan' overall_rating; player_name = 'jordan bowery' overall_rating), player_name = 'landon donovan' overall_rating)*100",
+  "system": "r5"
+ },
+ "5c02f55812": {
+  "key": "what percentage is landon donovan's overall rating higher than jordan bowery on 2013/7/12? || landon donovan's refers to player_name = 'landon donovan'; jordan bowery refers to player_name = 'jordan bowery'; percentage refers to divide(subtract(player_name = 'landon donovan' overall_rating; player_name = 'jordan bowery' overall_rating), player_name = 'landon donovan' overall_rating)*100",
+  "system": "oss"
+ }
+}

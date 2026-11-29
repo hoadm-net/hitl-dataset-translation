@@ -1,0 +1,28 @@
+# es/tr zero-shot dev
+--lang es --split dev --round 1
+--lang tr --split dev --round 1
+# E2 vi: random (3 seeds) and R-BM25 on the L3 pool
+--lang vi --split dev --round 5 --selector random --sel-seed 42
+--lang vi --split dev --round 5 --selector random --sel-seed 123
+--lang vi --split dev --round 5 --selector random --sel-seed 456
+--lang vi --split dev --round 5 --selector rbm25
+# E2 es/tr (both seed variants)
+--lang es --variant A --split dev --round 5 --selector random --sel-seed 42
+--lang es --variant A --split dev --round 5 --selector random --sel-seed 123
+--lang es --variant A --split dev --round 5 --selector random --sel-seed 456
+--lang es --variant A --split dev --round 5 --selector rbm25
+--lang es --variant B --split dev --round 5 --selector random --sel-seed 42
+--lang es --variant B --split dev --round 5 --selector random --sel-seed 123
+--lang es --variant B --split dev --round 5 --selector random --sel-seed 456
+--lang es --variant B --split dev --round 5 --selector rbm25
+--lang tr --variant A --split dev --round 5 --selector random --sel-seed 42
+--lang tr --variant A --split dev --round 5 --selector random --sel-seed 123
+--lang tr --variant A --split dev --round 5 --selector random --sel-seed 456
+--lang tr --variant A --split dev --round 5 --selector rbm25
+--lang tr --variant B --split dev --round 5 --selector random --sel-seed 42
+--lang tr --variant B --split dev --round 5 --selector random --sel-seed 123
+--lang tr --variant B --split dev --round 5 --selector random --sel-seed 456
+--lang tr --variant B --split dev --round 5 --selector rbm25
+# E6 vi held-out (L5\L3) with R5 QF-BKD; E5 vi zero-shot on ft40 ids
+--lang vi --split heldout --round 5
+--lang vi --split ft40 --round 1

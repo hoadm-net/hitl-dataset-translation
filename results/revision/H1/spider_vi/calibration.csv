@@ -1,0 +1,35 @@
+item,english_question,english_evidence,sql,translation,meaning_1to4,naturalness_1to4,schema_value_refs_ok_yes_no,error_labels,comment
+24c7a21a73,"What is the average, minimum, and maximum age of all singers from France?",,"SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'","Tuổi trung bình, tối thiểu và tối đa của tất cả các ca sĩ từ Pháp là bao nhiêu?",,,,,
+c10f75d15b,"What is the average, minimum, and maximum age of all singers from France?",,"SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'","Dữ liệu: Bảng: stadium (Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average)  
+Bảng: singer (Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male)  
+Bảng: concert (concert_ID, concert_Name, Theme, Stadium_ID, Year)  
+Bảng: singer_in_concert (concert_ID, Singer_ID)  
+
+Câu hỏi: Tuổi trung bình, nhỏ nhất và lớn nhất của tất cả các singer đến từ France là bao nhiêu?",,,,,
+c8c7fd18a4,"What is the average, minimum, and maximum age of all singers from France?",,"SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'","Tuổi trung bình, nhỏ nhất và lớn nhất của tất cả các ca sĩ đến từ France là bao nhiêu?",,,,,
+05f4f98d13,"What is the average, minimum, and maximum age of all singers from France?",,"SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'","Tuổi trung bình, nhỏ nhất và lớn nhất của tất cả các ca sĩ đến từ Pháp là bao nhiêu?",,,,,
+19fa04f61c,Give the mean GNP and total population of nations which are considered US territory.,,"SELECT avg(GNP) ,  sum(population) FROM country WHERE GovernmentForm  =  ""US Territory""",Cho GNP trung bình và tổng dân số của các quốc gia được coi là lãnh thổ của Hoa Kỳ.,,,,,
+d90f9d8559,Give the mean GNP and total population of nations which are considered US territory.,,"SELECT avg(GNP) ,  sum(population) FROM country WHERE GovernmentForm  =  ""US Territory""",Hãy cho biết GNP trung bình và tổng dân số của các quốc gia được xem là lãnh thổ thuộc US.,,,,,
+fc218325ef,Give the mean GNP and total population of nations which are considered US territory.,,"SELECT avg(GNP) ,  sum(population) FROM country WHERE GovernmentForm  =  ""US Territory""",Hãy cho biết GNP trung bình và tổng dân số của các quốc gia được coi là US Territory.,,,,,
+41a8e75e52,Give the mean GNP and total population of nations which are considered US territory.,,"SELECT avg(GNP) ,  sum(population) FROM country WHERE GovernmentForm  =  ""US Territory""",Hãy tính giá trị trung bình GNP và tổng dân số của các quốc gia được coi là thuộc địa phận Hoa Kỳ.,,,,,
+c943ef1d8d,Count the number of orchestras that have CD or DVD as their record format.,,"SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format  =  ""CD"" OR Major_Record_Format  =  ""DVD""",Đếm số dàn nhạc có CD hoặc DVD là định dạng ghi âm của họ.,,,,,
+172b7d9784,Count the number of orchestras that have CD or DVD as their record format.,,"SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format  =  ""CD"" OR Major_Record_Format  =  ""DVD""",Hãy đếm số lượng orchestras có Major_Record_Format là “CD” hoặc “DVD”.,,,,,
+d2cbd7ac70,Count the number of orchestras that have CD or DVD as their record format.,,"SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format  =  ""CD"" OR Major_Record_Format  =  ""DVD""",Đếm số lượng orchestra có Major_Record_Format là 'CD' hoặc 'DVD'.,,,,,
+88275f560d,Count the number of orchestras that have CD or DVD as their record format.,,"SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format  =  ""CD"" OR Major_Record_Format  =  ""DVD""",Đếm số lượng orchestra có Major_Record_Format là CD hoặc DVD.,,,,,
+3c2def169b,"What are the maximum and minimum share of performances whose type is not ""Live final"".",,"SELECT max(SHARE) ,  min(SHARE) FROM performance WHERE TYPE != ""Live final""","Điều gì là tỷ lệ tối đa và tối thiểu của các màn trình diễn không thuộc loại ""Live final"".",,,,,
+9ce85c6359,"What are the maximum and minimum share of performances whose type is not ""Live final"".",,"SELECT max(SHARE) ,  min(SHARE) FROM performance WHERE TYPE != ""Live final""","Cơ sở dữ liệu: Bảng: conductor (Conductor_ID, Name, Age, Nationality, Year_of_Work)  
+Bảng: orchestra (Orchestra_ID, Orchestra, Conductor_ID, Record_Company, Year_of_Founded, Major_Record_Format)  
+Bảng: performance (Performance_ID, Orchestra_ID, Type, Date, Official_ratings_(millions), Weekly_rank, Share)  
+Bảng: show (Show_ID, Performance_ID, If_first_show, Result, Attendance)
+
+Tiếng Anh: What are the maximum and minimum share of performances whose type is not ""Live final"".  
+SQL: SELECT max(SHARE) ,  min(SHARE) FROM performance WHERE TYPE != ""Live final""
+
+Tiếng Việt: Tỷ lệ (share) lớn nhất và nhỏ nhất của các performances có loại (type) không phải là ""Live final"" là bao nhiêu?  
+SQL: SELECT max(SHARE) ,  min(SHARE) FROM performance WHERE TYPE != ""Live final""",,,,,
+89a51fe289,"What are the maximum and minimum share of performances whose type is not ""Live final"".",,"SELECT max(SHARE) ,  min(SHARE) FROM performance WHERE TYPE != ""Live final""","Tỷ lệ Share tối đa và tối thiểu của các buổi biểu diễn có loại không phải ""Live final"" là bao nhiêu?",,,,,
+bce34b423a,"What are the maximum and minimum share of performances whose type is not ""Live final"".",,"SELECT max(SHARE) ,  min(SHARE) FROM performance WHERE TYPE != ""Live final""",Giá trị tối đa và tối thiểu của phần trăm các buổi biểu diễn có loại không phải 'Live final' là bao nhiêu?,,,,,
+bef1c3fabe,Count the number of high schoolers.,,SELECT count(*) FROM Highschooler,Đếm số học sinh trung học.,,,,,
+dc62d64c0e,Count the number of high schoolers.,,SELECT count(*) FROM Highschooler,Hãy đếm số lượng high schooler.,,,,,
+5057d6a0c7,Count the number of high schoolers.,,SELECT count(*) FROM Highschooler,Đếm tổng số lượng học sinh trung học.,,,,,
+20301e1467,Count the number of high schoolers.,,SELECT count(*) FROM Highschooler,Đếm số lượng học sinh.,,,,,

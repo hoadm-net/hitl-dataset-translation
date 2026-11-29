@@ -1,0 +1,26 @@
+{
+ "spider_es_A": {
+  "human": 1299,
+  "gpt": 2165
+ },
+ "spider_es_B": {
+  "human": 1299,
+  "gpt": 2165
+ },
+ "spider_tr_A": {
+  "human": 1286,
+  "gpt": 2165
+ },
+ "spider_tr_B": {
+  "human": 1286,
+  "gpt": 2165
+ },
+ "spider_vi_e5": {
+  "n": 3464,
+  "cleaned": 41
+ },
+ "bird_vi_e5": {
+  "n": 3772,
+  "cleaned": 0
+ }
+}

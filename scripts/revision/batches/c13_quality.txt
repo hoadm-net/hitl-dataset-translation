@@ -1,0 +1,4 @@
+--lang es --variant A --quality-only
+--lang es --variant B --quality-only
+--lang tr --variant A --quality-only
+--lang tr --variant B --quality-only
