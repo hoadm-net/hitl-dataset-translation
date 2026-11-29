@@ -45,9 +45,12 @@ setup_spider() {
         return
     fi
 
-    download \
-        "https://drive.google.com/uc?id=1403EGqzIDoHMdQF4c9Bkyl7dZLZ5Wt6J" \
-        "$TMP/spider.zip"
+    # Google Drive serves an HTML confirmation page to wget for large files → use gdown.
+    if [[ ! -f "$TMP/spider.zip" ]]; then
+        command -v gdown >/dev/null 2>&1 || pip install -q gdown
+        log "Downloading spider.zip (gdown) ..."
+        gdown -q 1403EGqzIDoHMdQF4c9Bkyl7dZLZ5Wt6J -O "$TMP/spider.zip"
+    fi
 
     log "Extracting Spider ..."
     unzip -q "$TMP/spider.zip" -d "$TMP/spider_extracted"

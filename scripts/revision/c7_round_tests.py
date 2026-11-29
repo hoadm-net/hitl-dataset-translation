@@ -56,10 +56,12 @@ def btsim_default() -> dict:
 
 
 def btsim_from_jsonl(path: Path) -> dict:
+    """path = a C19 btsim_*.jsonl file or the C19 directory (all files); vi dev rounds only."""
     out = defaultdict(lambda: defaultdict(dict))
-    for line in open(path, encoding="utf-8"):
+    files = sorted(path.glob("btsim_*.jsonl")) if path.is_dir() else [path]
+    for line in (l for f in files for l in open(f, encoding="utf-8")):
         r = json.loads(line)
-        if r["split"] != "dev" or not r["system"].startswith("r"):
+        if r["split"] != "dev" or r.get("lang", "vi") != "vi" or not r["system"].startswith("r") or "_sel-" in r["system"]:
             continue
         out[r["ds"]][f"bt_{r['field']}@{r['backtranslator']}"].setdefault(r["system"], {})[r["key"]] = r["bt"]
     return out
