@@ -1,0 +1,5 @@
+Database: {database}
+English: {english_question}
+SQL: {sql_query}
+
+Turkish translation (only the translation, no explanation):

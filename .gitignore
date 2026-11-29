@@ -53,3 +53,9 @@ data/bird/dev/__MACOSX/
 data/bird/dev/dev_20240627/
 /tmp/spider_data.zip
 data/spider/database/
+
+# revision: per-item resume logs (final translations.json are tracked)
+data/spider/multilingual/**/*.jsonl
+data/bird/revision/**/*.jsonl
+models/revision/
+revision_gpu_outputs.tgz
