@@ -75,7 +75,7 @@ pip install -r requirements.txt
 
 # 3. Configure API keys
 cp .env.example .env
-# Edit .env and set OPENAI_API_KEY and HF_TOKEN
+# Edit .env and set OPENROUTER_API_KEY and HF_TOKEN
 ```
 
 ## Requirements
