@@ -1,5 +1,5 @@
 """
-Phase 5c — BIRD: Hybrid vs Full-GPT NL2SQL TOST Comparison
+Phase 5c — BIRD: Hybrid vs Full-GPT NL2SQL paired comparison
 
 Compares downstream NL2SQL quality:
   Run A (hybrid):   OSS-translated dev from Phase 5b
@@ -7,7 +7,8 @@ Compares downstream NL2SQL quality:
   Run B (full-GPT): Phase 3 Round-5 zero-shot on GPT-R5-translated dev
                     (100% GPT translation with 15% human seed as exemplars)
 
-TOST equivalence test (ε = 3pp) on paired EX scores.
+Paired EX difference (A − B) with Newcombe/bootstrap/Wald CIs and McNemar;
+items aligned by EN question text (GPT files are 0-indexed, OSS files 1-indexed).
 VES comparison reported as supplementary.
 
 Inputs:
@@ -29,10 +30,10 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import wilcoxon
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
+from utils.paired_stats import align, paired_binary  # noqa: E402
 
 # ── Paths ────────────────────────────────────────────────────────────────────────
 PHASE5_ITEMS_PATH = ROOT / "data/bird/phase5/nl2sql_vi_items.json"
@@ -41,25 +42,25 @@ PHASE5_DIR        = ROOT / "data/bird/phase5"
 COMPARE_PATH      = PHASE5_DIR / "nl2sql_compare.json"
 
 PHASE3_R5_EA   = 0.3488
-EQUIV_MARGIN   = 0.03   # 3pp TOST margin
+OSS_DEV_PATH   = ROOT / "data/bird/oss/oss_dev.json"
+R5_TRANS_PATH  = ROOT / "data/bird/gpt/dev_rounds/round_5/translations.json"
 
 
 # ── Stats helpers ────────────────────────────────────────────────────────────────
 
-def _tost_wilcoxon(a_vec: list[int], b_vec: list[int], margin: float = EQUIV_MARGIN):
-    """TOST Wilcoxon signed-rank: returns (p_tost, p_lower, p_upper)."""
-    diff = np.array(b_vec, dtype=float) - np.array(a_vec, dtype=float)
-    try:
-        sl = diff + margin
-        _, p_lower = wilcoxon(sl, alternative="greater") if any(sl != 0) else (0.0, 0.0)
-    except Exception:
-        p_lower = 1.0
-    try:
-        su = diff - margin
-        _, p_upper = wilcoxon(su, alternative="less") if any(su != 0) else (0.0, 0.0)
-    except Exception:
-        p_upper = 1.0
-    return max(p_lower, p_upper), p_lower, p_upper
+def _qkey(r: dict) -> str:
+    return (r.get("question", "").strip() + " || " + (r.get("evidence") or "").strip()).lower()
+
+
+def _attach_questions(items: list[dict], src: list[dict]) -> list[dict]:
+    """Attach EN question/evidence from a translation file sharing the same id scheme."""
+    q = {r["id"]: r for r in src}
+    out = []
+    for r in items:
+        s = q.get(r["id"])
+        if s is not None:
+            out.append({**r, "question": s["question"], "evidence": s.get("evidence", "")})
+    return out
 
 
 def _bootstrap_ci(vec: list[float], n: int = 2000, seed: int = 42) -> dict:
@@ -92,11 +93,10 @@ def main():
     args = parser.parse_args()
 
     if args.dry_run:
-        print("[dry-run] Phase 5c — BIRD Hybrid vs Full-GPT TOST Comparison")
+        print("[dry-run] Phase 5c — BIRD Hybrid vs Full-GPT paired comparison")
         print(f"  Run A: {PHASE5_ITEMS_PATH}")
         print(f"  Run B: {PHASE3_R5_PATH}")
         print(f"  Output: {COMPARE_PATH}")
-        print(f"  TOST margin: ε={EQUIV_MARGIN} (3pp)")
         if not PHASE5_ITEMS_PATH.exists():
             print("[warn] Phase 5b items not yet generated — run 02_nl2sql_eval.py first")
         return
@@ -122,19 +122,21 @@ def main():
     ea_b_all    = float(np.mean([int(r["ea"]) for r in p3_items]))
     print(f"[B] GPT R5: {len(run_b_map)} items, EA={ea_b_all:.4f}")
 
-    # ── Align ───────────────────────────────────────────────────────────────────
-    common_ids = sorted(set(run_a_map) & set(run_b_map))
-    if len(common_ids) < 10:
-        raise ValueError(f"Too few aligned items: {len(common_ids)}")
-    print(f"[align] Aligned by ID: {len(common_ids)} pairs")
+    # ── Align by EN question text (GPT files are 0-indexed, OSS files 1-indexed) ──
+    a_q = _attach_questions(run_a_items, json.loads(OSS_DEV_PATH.read_text()))
+    b_q = _attach_questions(p3_items, json.loads(R5_TRANS_PATH.read_text()))
+    pairs = align(a_q, b_q, key=_qkey)
+    if len(pairs) < 10:
+        raise ValueError(f"Too few aligned items: {len(pairs)}")
+    print(f"[align] Aligned by question text: {len(pairs)} pairs")
 
-    a_vec = [run_a_map[i]["ea"]      for i in common_ids]
-    b_vec = [int(run_b_map[i]["ea"]) for i in common_ids]
+    a_vec = [int(x["ea"]) for x, _ in pairs]
+    b_vec = [int(y["ea"]) for _, y in pairs]
 
     # ── Stats ───────────────────────────────────────────────────────────────────
     ea_a = float(np.mean(a_vec))
     ea_b = float(np.mean(b_vec))
-    equiv_p, p_lo, p_hi = _tost_wilcoxon(a_vec, b_vec)
+    paired = paired_binary(a_vec, b_vec)   # diff = A - B
     ci_a = _bootstrap_ci(a_vec)
     ci_b = _bootstrap_ci(b_vec)
     per_diff_a = _per_difficulty_ea(run_a_items)
@@ -154,17 +156,10 @@ def main():
             "ea":          ci_b,
         },
         "comparison": {
-            "n_aligned":     len(common_ids),
-            "gap_a_minus_b": round(ea_a - ea_b, 4),
-            "tost": {
-                "margin":           EQUIV_MARGIN,
-                "p_tost":           round(equiv_p, 6),
-                "p_lower":          round(p_lo, 6),
-                "p_upper":          round(p_hi, 6),
-                "equivalent_at_05": bool(equiv_p < 0.05),
-            },
+            "n_aligned": len(pairs),
+            "alignment": "EN question + evidence text",
+            "paired_a_minus_b": paired,
         },
-        "verdict": "EQUIVALENT ✓" if equiv_p < 0.05 else "NOT equivalent",
         "phase3_summary": {
             "gpt_r5_ea_reference": PHASE3_R5_EA,
             "note": "Both systems use zero-shot Qwen2.5-Coder-7B; only translation source differs.",
@@ -174,16 +169,14 @@ def main():
     PHASE5_DIR.mkdir(parents=True, exist_ok=True)
     COMPARE_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2))
 
-    equiv_str = report["verdict"]
     print(f"""
-─── Phase 5c: Hybrid vs Full-GPT TOST — BIRD (n_aligned={len(common_ids)}) ───
+─── Phase 5c: Hybrid vs Full-GPT — BIRD (n_aligned={len(pairs)}) ───
 
   Run A (hybrid OSS):     EA={ea_a:.4f}  [{ci_a['ci_lower']:.4f}, {ci_a['ci_upper']:.4f}]
   Run B (GPT R5):         EA={ea_b:.4f}  [{ci_b['ci_lower']:.4f}, {ci_b['ci_upper']:.4f}]
   Gap (A − B):            {ea_a - ea_b:+.4f}
 
-  TOST ε={EQUIV_MARGIN}:
-    p_tost = {equiv_p:.6f} → {equiv_str}
+  Paired A − B: diff={paired['diff']:+.4f}  95% CI (Newcombe) {paired['ci']['95']['newcombe']}  90% {paired['ci']['90']['newcombe']}  McNemar p={paired['mcnemar']['p']:.4g}
 
   Per difficulty (Run A):""")
     for diff, v in per_diff_a.items():

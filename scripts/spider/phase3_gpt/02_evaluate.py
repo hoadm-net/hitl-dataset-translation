@@ -14,17 +14,16 @@ result set (order-insensitive, column-permutation-tolerant, 30s timeout).
 Evidence role in the Phase 3 triangle:
   bt_e5_sim  — proves semantic fidelity consistent and improves with human seeds
   LLR        — proves human seeds improve lexical naturalization
-  EA (this)  — proves all 7 VI rounds are equivalent for downstream NL2SQL
+  EA (this)  — downstream NL2SQL execution accuracy for R1–R7 (+ EN)
                (zero-shot translation already sufficient; naturalness is "free")
 
-Key finding: TOST equivalence tests (margin ε = 0.03) confirm R1–R7 are
-statistically equivalent. Human seeds do not improve or harm downstream
-utility — they improve naturalness at zero EA cost.
+Stats: paired differences Rk − R1 with Newcombe/bootstrap/Wald CIs (90/95%)
+and McNemar tests (scripts/utils/paired_stats.py).
 
 Outputs → data/spider/gpt/eval/
   ea_items.json     per-item × per-round: {id, round, ea, sql_pred}
   ea_summary.json   per-round EA mean + per-sql_class breakdown + EN baseline
-  ea_tests.json     TOST R1 vs Rk, bootstrap CIs, EN vs R1 gap
+  ea_tests.json     paired R1 vs Rk, bootstrap CIs, EN vs R1 gap
 
 Usage:
   python scripts/spider/phase3_gpt/02_evaluate.py                # all rounds
@@ -46,7 +45,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from scipy.stats import wilcoxon
 from tqdm import tqdm
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
@@ -57,6 +55,7 @@ torch.backends.cudnn.allow_tf32 = True
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
+from utils.paired_stats import paired_binary  # noqa: E402
 
 # ── Paths ──────────────────────────────────────────────────────────────────
 DEV_EXTRACTED    = ROOT / "data/spider/extracted/dev.json"
@@ -77,7 +76,6 @@ CONTROL_ROUND    = 2
 QWEN_MODEL       = "Qwen/Qwen2.5-Coder-7B-Instruct"
 FLOAT_TOL        = 1e-3
 EXEC_TIMEOUT     = 30   # seconds
-EQUIV_MARGIN     = 0.03  # TOST equivalence margin = 3 percentage points
 BATCH_SIZE       = 8    # GPU inference batch (fits in 16GB VRAM with 4-bit model)
 SQL_WORKERS      = 16   # parallel SQLite execution threads
 
@@ -272,33 +270,10 @@ def _exec_item(t: dict) -> dict:
 
 # ── Equivalence & flatness statistics ─────────────────────────────────────
 
-def _tost_wilcoxon(
-    a_vec: list[int], b_vec: list[int], margin: float = EQUIV_MARGIN
-) -> tuple[float, float, float]:
-    """TOST equivalence test on paired binary outcomes.
-
-    Tests H0: |median(diff)| >= margin  vs  H1: |median(diff)| < margin.
-    Returns (equiv_p, p_lower, p_upper).
-    Equivalent at α=0.05 iff equiv_p = max(p_lower, p_upper) < 0.05.
-    """
-    diff = np.array(b_vec, dtype=float) - np.array(a_vec, dtype=float)
-    try:
-        shifted_lower = diff + margin
-        _, p_lower = (
-            wilcoxon(shifted_lower, alternative="greater")
-            if any(shifted_lower != 0) else (0.0, 0.0)
-        )
-    except Exception:
-        p_lower = 1.0
-    try:
-        shifted_upper = diff - margin
-        _, p_upper = (
-            wilcoxon(shifted_upper, alternative="less")
-            if any(shifted_upper != 0) else (0.0, 0.0)
-        )
-    except Exception:
-        p_upper = 1.0
-    return max(p_lower, p_upper), p_lower, p_upper
+def _paired_ea(a_vec: list[int], b_vec: list[int]) -> dict:
+    """Paired comparison of binary EA vectors (b - a): CIs (Newcombe/bootstrap/Wald, 90/95) + McNemar.
+    Replaces the former TOST-Wilcoxon, which tested a median and always returned 'equivalent'."""
+    return paired_binary(b_vec, a_vec)
 
 
 def _bootstrap_mean_ci(vec: list[int], n: int = 2000, seed: int = 42) -> dict:
@@ -378,9 +353,8 @@ def _summarize(
     tests: dict[str, Any] = {}
     vi_labels = [f"r{k}" for k in rounds if f"r{k}" in ea_vectors]
 
-    # 1. TOST equivalence: each Rk vs R1 (within ±EQUIV_MARGIN)
+    # 1. Paired comparison: each Rk vs R1 (diff = Rk - R1)
     r1_vec = ea_vectors.get("r1", [])
-    all_equiv = []
     for k in rounds:
         if k == 1:
             continue
@@ -388,19 +362,7 @@ def _summarize(
         rk_vec = ea_vectors.get(label, [])
         if len(r1_vec) != len(rk_vec) or not r1_vec:
             continue
-        a, b = np.array(r1_vec), np.array(rk_vec)
-        equiv_p, p_lower, p_upper = _tost_wilcoxon(r1_vec, rk_vec)
-        equiv = bool(equiv_p < 0.05)
-        all_equiv.append(equiv)
-        tests[f"tost_r1_vs_{label}"] = {
-            "mean_diff":    round(float(b.mean() - a.mean()), 4),
-            "equiv_margin": EQUIV_MARGIN,
-            "p_lower":      round(p_lower, 6),
-            "p_upper":      round(p_upper, 6),
-            "equiv_p":      round(equiv_p, 6),
-            "equivalent":   equiv,
-        }
-    tests["all_rounds_equivalent"] = bool(all_equiv and all(all_equiv))
+        tests[f"paired_r1_vs_{label}"] = _paired_ea(r1_vec, rk_vec)
 
     # 3. Bootstrap 95% CI for each round's EA mean
     tests["bootstrap_ci"] = {
@@ -412,15 +374,7 @@ def _summarize(
     # 4. EN vs R1 comparison (cross-language gap at zero-shot)
     en_vec = ea_vectors.get("en", [])
     if en_vec and r1_vec and len(en_vec) == len(r1_vec):
-        a, b = np.array(en_vec), np.array(r1_vec)
-        equiv_p, _, _ = _tost_wilcoxon(en_vec, r1_vec)
-        tests["en_vs_r1"] = {
-            "en_ea":       round(float(a.mean()), 4),
-            "r1_ea":       round(float(b.mean()), 4),
-            "gap":         round(float(b.mean() - a.mean()), 4),
-            "tost_equiv_p": round(equiv_p, 6),
-            "equivalent":  bool(equiv_p < 0.05),
-        }
+        tests["en_vs_r1"] = _paired_ea(en_vec, r1_vec)
 
     return summaries, tests
 

@@ -1,7 +1,7 @@
 {
   "run_a": {
-    "label": "vi_hybrid_finetuned",
-    "description": "Qwen2.5-Coder-7B fine-tuned on L3+GPT25+OSS VI corpus (8,659 items)",
+    "label": "vi_hybrid_oss",
+    "description": "Zero-shot Qwen2.5-Coder-7B on hybrid OSS VI dev (L3+GPT25 fine-tuned translator)",
     "n": 1034,
     "ea": {
       "mean": 0.705,
@@ -63,17 +63,52 @@
   },
   "comparison": {
     "n_aligned": 1034,
-    "gap_a_minus_b": -0.0377,
-    "tost": {
-      "margin": 0.03,
-      "p_tost": 0.0,
-      "p_lower": 0.0,
-      "p_upper": 0.0,
-      "equivalent_at_05": true
+    "alignment": "id, checked against EN question text",
+    "paired_a_minus_b": {
+      "n": 1034,
+      "mean_a": 0.705029,
+      "mean_b": 0.742747,
+      "diff": -0.037718,
+      "mcnemar": {
+        "n10_a_only": 51,
+        "n01_b_only": 90,
+        "p": 0.0013734307176854646,
+        "method": "chi2_cc"
+      },
+      "ci": {
+        "90": {
+          "newcombe": [
+            -0.056529,
+            -0.018925
+          ],
+          "bootstrap": [
+            -0.05706,
+            -0.019342
+          ],
+          "wald": [
+            -0.056534,
+            -0.018901
+          ]
+        },
+        "95": {
+          "newcombe": [
+            -0.060141,
+            -0.015321
+          ],
+          "bootstrap": [
+            -0.059961,
+            -0.015474
+          ],
+          "wald": [
+            -0.060145,
+            -0.01529
+          ]
+        }
+      }
     }
   },
   "phase3_summary": {
     "gpt_r5_ea_reference": 0.7427,
-    "note": "Phase 3 used zero-shot Qwen on GPT-only dev; Phase 5b fine-tunes on full hybrid VI train corpus."
+    "note": "Both systems use zero-shot Qwen2.5-Coder-7B; only translation source differs."
   }
 }

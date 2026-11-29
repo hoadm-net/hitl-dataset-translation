@@ -4,9 +4,9 @@
     "description": "Zero-shot Qwen2.5-Coder-7B on hybrid OSS VI dev (L3+GPT25+OSS)",
     "n": 1534,
     "ea": {
-      "mean": 0.3177,
-      "ci_lower": 0.2948,
-      "ci_upper": 0.3412
+      "mean": 0.3175,
+      "ci_lower": 0.2947,
+      "ci_upper": 0.3423
     },
     "per_difficulty": {
       "challenging": {
@@ -28,23 +28,57 @@
     "description": "Zero-shot Qwen2.5-Coder-7B on Phase 3 GPT-R5 VI dev (15% human seed)",
     "n": 1534,
     "ea": {
-      "mean": 0.3483,
-      "ci_lower": 0.3249,
-      "ci_upper": 0.3731
+      "mean": 0.3488,
+      "ci_lower": 0.3259,
+      "ci_upper": 0.3716
     }
   },
   "comparison": {
-    "n_aligned": 1533,
-    "gap_a_minus_b": -0.0307,
-    "tost": {
-      "margin": 0.03,
-      "p_tost": 0.0,
-      "p_lower": 0.0,
-      "p_upper": 0.0,
-      "equivalent_at_05": true
+    "n_aligned": 1534,
+    "alignment": "EN question + evidence text",
+    "paired_a_minus_b": {
+      "n": 1534,
+      "mean_a": 0.317471,
+      "mean_b": 0.348761,
+      "diff": -0.031291,
+      "mcnemar": {
+        "n10_a_only": 66,
+        "n01_b_only": 114,
+        "p": 0.0004597504763876637,
+        "method": "chi2_cc"
+      },
+      "ci": {
+        "90": {
+          "newcombe": [
+            -0.045613,
+            -0.016962
+          ],
+          "bootstrap": [
+            -0.045632,
+            -0.017601
+          ],
+          "wald": [
+            -0.04563,
+            -0.016952
+          ]
+        },
+        "95": {
+          "newcombe": [
+            -0.048355,
+            -0.014217
+          ],
+          "bootstrap": [
+            -0.048256,
+            -0.014342
+          ],
+          "wald": [
+            -0.04838,
+            -0.014201
+          ]
+        }
+      }
     }
   },
-  "verdict": "EQUIVALENT ✓",
   "phase3_summary": {
     "gpt_r5_ea_reference": 0.3488,
     "note": "Both systems use zero-shot Qwen2.5-Coder-7B; only translation source differs."

@@ -1,19 +1,16 @@
 """
-Phase 5c — Spider: Hybrid vs Full-GPT NL2SQL TOST Comparison
+Phase 5c — Spider: Hybrid vs Full-GPT NL2SQL paired comparison
 
 Compares downstream NL2SQL quality:
-  Run A (hybrid):   fine-tuned model from Phase 5b on hybrid VI dev
+  Run A (hybrid):   zero-shot Qwen2.5-Coder-7B on hybrid OSS VI dev (Phase 5b)
                     (15% human L3 + 25% GPT25 + 60% OSS corpus)
   Run B (full-GPT): Phase 3 Round-5 zero-shot NL2SQL on GPT-R5-translated dev
                     (100% GPT translation, no human seeds)
 
-TOST equivalence test (ε = 3pp) on paired EX scores.
-
-Claim: HITL hybrid corpus strategy is statistically equivalent to
-full-GPT translation for downstream NL2SQL utility.
+Paired EX difference (A − B) with Newcombe/bootstrap/Wald CIs and McNemar.
 
 Inputs:
-  data/spider/phase5/nl2sql_vi_items.json   (from 02_nl2sql_finetune.py, run=vi_hybrid)
+  data/spider/phase5/nl2sql_vi_items.json   (from 02_nl2sql_eval.py, run=vi_hybrid)
   data/spider/gpt/eval/ea_items.json        (from Phase 3, round=r5)
 
 Output:
@@ -31,10 +28,10 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import wilcoxon
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
+from utils.paired_stats import align, paired_binary  # noqa: E402
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
 PHASE5_ITEMS_PATH  = ROOT / "data/spider/phase5/nl2sql_vi_items.json"
@@ -44,26 +41,11 @@ COMPARE_PATH       = PHASE5_DIR / "nl2sql_compare.json"
 
 # Phase 3 EA baseline constants (from ea_summary.json)
 PHASE3_R5_EA       = 0.7427
-EQUIV_MARGIN       = 0.03   # 3pp TOST margin
+OSS_DEV_PATH       = ROOT / "data/spider/oss/oss_dev.json"
+R5_TRANS_PATH      = ROOT / "data/spider/gpt/dev_rounds/round_5/translations.json"
 
 
 # ── Stats helpers ──────────────────────────────────────────────────────────────
-
-def _tost_wilcoxon(a_vec: list[int], b_vec: list[int], margin: float = EQUIV_MARGIN):
-    """TOST Wilcoxon signed-rank test.  Returns (equiv_p, p_lower, p_upper)."""
-    diff = np.array(b_vec, dtype=float) - np.array(a_vec, dtype=float)
-    try:
-        sl = diff + margin
-        _, p_lower = wilcoxon(sl, alternative="greater") if any(sl != 0) else (0.0, 0.0)
-    except Exception:
-        p_lower = 1.0
-    try:
-        su = diff - margin
-        _, p_upper = wilcoxon(su, alternative="less") if any(su != 0) else (0.0, 0.0)
-    except Exception:
-        p_upper = 1.0
-    return max(p_lower, p_upper), p_lower, p_upper
-
 
 def _bootstrap_ci(vec: list[int], n: int = 2000, seed: int = 42) -> dict:
     rng = np.random.default_rng(seed)
@@ -96,20 +78,19 @@ def main():
     args = parser.parse_args()
 
     if args.dry_run:
-        print("[dry-run] Phase 5c — Hybrid vs Full-GPT TOST Comparison")
+        print("[dry-run] Phase 5c — Hybrid vs Full-GPT paired comparison")
         print(f"  Run A source: {PHASE5_ITEMS_PATH}")
         print(f"  Run B source: {PHASE3_ITEMS_PATH}  (round='r5')")
         print(f"  Output:       {COMPARE_PATH}")
-        print(f"  TOST margin:  {EQUIV_MARGIN} (3pp)")
         if not PHASE5_ITEMS_PATH.exists():
-            print("[warn] Phase 5b items not yet generated — run 02_nl2sql_finetune.py first")
+            print("[warn] Phase 5b items not yet generated — run 02_nl2sql_eval.py first")
         return
 
-    # ── Load Run A (hybrid fine-tuned model) ──────────────────────────────────
+    # ── Load Run A (hybrid OSS, zero-shot NL2SQL) ──────────────────────────────────
     if not PHASE5_ITEMS_PATH.exists():
         raise FileNotFoundError(
             f"Phase 5b items not found: {PHASE5_ITEMS_PATH}\n"
-            "Run 02_nl2sql_finetune.py first."
+            "Run 02_nl2sql_eval.py first."
         )
     p5_items = json.loads(PHASE5_ITEMS_PATH.read_text())
     run_a_items = [r for r in p5_items if r["run"] == "vi_hybrid"]
@@ -128,19 +109,23 @@ def main():
     run_b_map = {r["id"]: r for r in run_b_items}
     print(f"[B] GPT R5 zero-shot: {len(run_b_map)} items, EA={float(np.mean([r['ea'] for r in run_b_items])):.4f}")
 
-    # ── Align ─────────────────────────────────────────────────────────────────
-    common_ids = sorted(set(run_a_map) & set(run_b_map))
-    if len(common_ids) < 10:
-        raise ValueError(f"Too few aligned items: {len(common_ids)}")
-    print(f"[align] Aligned by ID: {len(common_ids)} pairs")
+    # ── Align by id, verified by EN question text ─────────────────────────────
+    q_oss = {r["id"]: r["question"] for r in json.loads(OSS_DEV_PATH.read_text())}
+    q_r5  = {r["id"]: r["question"] for r in json.loads(R5_TRANS_PATH.read_text())}
+    a_q = [{**r, "question": q_oss[r["id"]]} for r in run_a_items if r["id"] in q_oss]
+    b_q = [{**r, "question": q_r5[r["id"]]} for r in run_b_items if r["id"] in q_r5]
+    pairs = align(a_q, b_q, key=lambda r: r["id"], check=lambda r: r["question"])
+    if len(pairs) < 10:
+        raise ValueError(f"Too few aligned items: {len(pairs)}")
+    print(f"[align] Aligned by ID (question-checked): {len(pairs)} pairs")
 
-    a_vec = [run_a_map[i]["ea"] for i in common_ids]
-    b_vec = [run_b_map[i]["ea"] for i in common_ids]
+    a_vec = [int(x["ea"]) for x, _ in pairs]
+    b_vec = [int(y["ea"]) for _, y in pairs]
 
     # ── Stats ─────────────────────────────────────────────────────────────────
     ea_a = float(np.mean(a_vec))
     ea_b = float(np.mean(b_vec))
-    equiv_p, p_lo, p_hi = _tost_wilcoxon(a_vec, b_vec)
+    paired = paired_binary(a_vec, b_vec)   # diff = A - B
     ci_a = _bootstrap_ci(a_vec)
     ci_b = _bootstrap_ci(b_vec)
 
@@ -149,8 +134,8 @@ def main():
 
     report = {
         "run_a": {
-            "label":       "vi_hybrid_finetuned",
-            "description": "Qwen2.5-Coder-7B fine-tuned on L3+GPT25+OSS VI corpus (8,659 items)",
+            "label":       "vi_hybrid_oss",
+            "description": "Zero-shot Qwen2.5-Coder-7B on hybrid OSS VI dev (L3+GPT25 fine-tuned translator)",
             "n":           len(run_a_items),
             "ea":          ci_a,
             "per_sql_class": per_class_a,
@@ -162,36 +147,27 @@ def main():
             "ea":          ci_b,
         },
         "comparison": {
-            "n_aligned":         len(common_ids),
-            "gap_a_minus_b":     round(ea_a - ea_b, 4),
-            "tost": {
-                "margin":          EQUIV_MARGIN,
-                "p_tost":          round(equiv_p, 6),
-                "p_lower":         round(p_lo, 6),
-                "p_upper":         round(p_hi, 6),
-                "equivalent_at_05": bool(equiv_p < 0.05),
-            },
+            "n_aligned": len(pairs),
+            "alignment": "id, checked against EN question text",
+            "paired_a_minus_b": paired,
         },
         "phase3_summary": {
             "gpt_r5_ea_reference": PHASE3_R5_EA,
-            "note": "Phase 3 used zero-shot Qwen on GPT-only dev; "
-                    "Phase 5b fine-tunes on full hybrid VI train corpus.",
+            "note": "Both systems use zero-shot Qwen2.5-Coder-7B; only translation source differs.",
         },
     }
 
     PHASE5_DIR.mkdir(parents=True, exist_ok=True)
     COMPARE_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2))
 
-    equiv_str = "EQUIVALENT ✓" if equiv_p < 0.05 else "NOT equivalent"
     print(f"""
-─── Phase 5c: Hybrid vs Full-GPT TOST (n_aligned={len(common_ids)}) ───
+─── Phase 5c: Hybrid vs Full-GPT (n_aligned={len(pairs)}) ───
 
-  Run A (hybrid fine-tuned):   EA={ea_a:.4f}  [{ci_a['ci_lower']:.4f}, {ci_a['ci_upper']:.4f}]
+  Run A (hybrid OSS):         EA={ea_a:.4f}  [{ci_a['ci_lower']:.4f}, {ci_a['ci_upper']:.4f}]
   Run B (GPT R5 zero-shot):    EA={ea_b:.4f}  [{ci_b['ci_lower']:.4f}, {ci_b['ci_upper']:.4f}]
   Gap (A − B):                 {ea_a - ea_b:+.4f}
 
-  TOST ε={EQUIV_MARGIN}:
-    p_tost = {equiv_p:.4f} → {equiv_str}
+  Paired A − B: diff={paired['diff']:+.4f}  95% CI (Newcombe) {paired['ci']['95']['newcombe']}  90% {paired['ci']['90']['newcombe']}  McNemar p={paired['mcnemar']['p']:.4g}
 
   Report → {COMPARE_PATH}
 """)

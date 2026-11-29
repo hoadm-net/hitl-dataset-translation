@@ -5,7 +5,7 @@
 # Runs all 3 Phase 5 scripts in sequence:
 #   5a  01_quality_check.py  — bt_sim + LLR on full dev corpus
 #   5b  02_nl2sql_eval.py    — zero-shot Qwen NL2SQL on hybrid VI dev (same setup as Phase 3)
-#   5c  03_nl2sql_compare.py — TOST: hybrid vi EA vs GPT R5 EA (apples-to-apples)
+#   5c  03_nl2sql_compare.py — paired CI + McNemar: hybrid vi EA vs GPT R5 EA
 #
 # After all scripts succeed, auto-commits results and pushes to origin/main.
 #

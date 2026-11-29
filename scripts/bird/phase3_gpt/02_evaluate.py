@@ -41,7 +41,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from scipy.stats import wilcoxon
 from tqdm import tqdm
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
@@ -51,6 +50,7 @@ torch.backends.cudnn.allow_tf32 = True
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
+from utils.paired_stats import paired_binary  # noqa: E402
 
 # ── Paths ──────────────────────────────────────────────────────────────────
 DEV_EXTRACTED    = ROOT / "data/bird/dev/dev.json"
@@ -71,7 +71,6 @@ CONTROL_ROUND    = 2
 QWEN_MODEL       = "Qwen/Qwen2.5-Coder-7B-Instruct"
 FLOAT_TOL        = 1e-3
 EXEC_TIMEOUT     = 30
-EQUIV_MARGIN     = 0.03
 DEFAULT_BATCH_SIZE = int(os.getenv("EA_BATCH_SIZE", "16"))
 DEFAULT_SQL_WORKERS = int(os.getenv("EA_SQL_WORKERS", "16"))
 
@@ -494,17 +493,8 @@ def evaluate_rounds(
                     matched_rk.append(id_to_rk[iid])
             
             if len(matched_r1) > 10:
-                # Convert bool labels to numeric before arithmetic for Wilcoxon.
-                rk_arr = np.array(matched_rk, dtype=np.int32)
-                r1_arr = np.array(matched_r1, dtype=np.int32)
-                diff = rk_arr - r1_arr
-                stat, pval = wilcoxon(diff, alternative='two-sided')
-                tests[rnd] = {
-                    "n_matched": len(matched_r1),
-                    "mean_diff": round(float(np.mean(diff)), 4),
-                    "wilcoxon_stat": float(stat),
-                    "p_value": float(pval),
-                }
+                # diff = Rk - R1; Newcombe/bootstrap/Wald CIs + McNemar
+                tests[rnd] = paired_binary([int(x) for x in matched_rk], [int(x) for x in matched_r1])
 
         tests_path = EVAL_DIR / "ea_tests.json"
         tests_path.write_text(json.dumps(tests, indent=2, ensure_ascii=False), encoding="utf-8")

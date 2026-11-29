@@ -10,11 +10,10 @@ Then evaluates Execution Accuracy (EX) on the full dev set (1,034 items):
   Run VI   : fine-tuned model on oss_dev.json (hybrid VI questions)
   Run EN   : same fine-tuned model on extracted/dev.json (EN questions, baseline)
 
-TOST equivalence test (ε = 3pp) on EX(VI) vs EX(EN) confirms the VI dataset
-enables NL2SQL training that is statistically equivalent to the English baseline.
+Paired comparison EX(VI) vs EX(EN): difference with Newcombe/bootstrap/Wald CIs and McNemar.
 
 Outputs → data/spider/phase5/
-  nl2sql_vi_report.json   summary EA + TOST results
+  nl2sql_vi_report.json   summary EA + paired comparison
   nl2sql_vi_items.json    per-item EA × {vi, en}
 
 Adapters → models/qwen25_spider_nl2sql/adapter/
@@ -37,11 +36,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import wilcoxon
 from tqdm import tqdm
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
+from utils.paired_stats import paired_binary  # noqa: E402
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
 L3_PATH   = ROOT / "data/spider/manual/L3_greedy_vi.json"
@@ -68,7 +67,6 @@ QWEN_MODEL   = "Qwen/Qwen2.5-Coder-7B-Instruct"
 BATCH_SIZE   = 8
 SQL_WORKERS  = 16
 EXEC_TIMEOUT = 30
-EQUIV_MARGIN = 0.03
 
 # ── System prompt ──────────────────────────────────────────────────────────────
 _SYSTEM_SQL = (
@@ -244,23 +242,6 @@ def _generate_sql_batch(
 
 
 # ── Statistics ─────────────────────────────────────────────────────────────────
-
-def _tost_wilcoxon(a_vec: list[int], b_vec: list[int], margin: float = EQUIV_MARGIN):
-    diff = np.array(b_vec, dtype=float) - np.array(a_vec, dtype=float)
-    try:
-        shifted_lower = diff + margin
-        _, p_lower = (wilcoxon(shifted_lower, alternative="greater")
-                      if any(shifted_lower != 0) else (0.0, 0.0))
-    except Exception:
-        p_lower = 1.0
-    try:
-        shifted_upper = diff - margin
-        _, p_upper = (wilcoxon(shifted_upper, alternative="less")
-                      if any(shifted_upper != 0) else (0.0, 0.0))
-    except Exception:
-        p_upper = 1.0
-    return max(p_lower, p_upper), p_lower, p_upper
-
 
 def _bootstrap_ci(vec: list[int], n: int = 2000, seed: int = 42) -> dict:
     rng = np.random.default_rng(seed)
@@ -594,14 +575,14 @@ def main():
     vi_ea  = float(np.mean(vi_ea_vec))
     en_ea  = float(np.mean(en_ea_vec))
 
-    # Align by id for TOST
+    # Align by id
     vi_map = {r["id"]: r["ea"] for r in vi_items}
     en_map = {r["id"]: r["ea"] for r in en_items}
     common_ids = sorted(set(vi_map) & set(en_map))
     vi_paired = [vi_map[i] for i in common_ids]
     en_paired = [en_map[i] for i in common_ids]
 
-    equiv_p, p_lo, p_hi = _tost_wilcoxon(en_paired, vi_paired)
+    paired = paired_binary(vi_paired, en_paired)  # diff = VI - EN
     vi_ci = _bootstrap_ci(vi_ea_vec)
     en_ci = _bootstrap_ci(en_ea_vec)
 
@@ -611,14 +592,7 @@ def main():
         "vi_hybrid_ea":  vi_ci,
         "en_baseline_ea": en_ci,
         "gap_vi_minus_en": round(vi_ea - en_ea, 4),
-        "tost": {
-            "n_paired":     len(common_ids),
-            "margin":       EQUIV_MARGIN,
-            "p_tost":       round(equiv_p, 6),
-            "p_lower":      round(p_lo, 6),
-            "p_upper":      round(p_hi, 6),
-            "equivalent_at_05": bool(equiv_p < 0.05),
-        },
+        "paired_vi_vs_en": paired,
         "phase3_gpt_r5_reference": {
             "ea": 0.7427,
             "note": "zero-shot NL2SQL on GPT-R5 VI dev (Phase 3 baseline)",
@@ -636,8 +610,7 @@ def main():
   EX(EN baseline): {en_ea:.4f}  [{en_ci['ci_lower']:.4f}, {en_ci['ci_upper']:.4f}]
   Gap (VI − EN): {vi_ea - en_ea:+.4f}
 
-  TOST ε={EQUIV_MARGIN} (n_paired={len(common_ids)}):
-    p_tost = {equiv_p:.4f} → {'EQUIVALENT ✓' if equiv_p < 0.05 else 'NOT equivalent'}
+  Paired VI − EN (n={paired['n']}): diff={paired['diff']:+.4f}  95% CI (Newcombe) {paired['ci']['95']['newcombe']}  McNemar p={paired['mcnemar']['p']:.4g}
 
   Phase 3 GPT R5 zero-shot reference: EA=0.7427
 

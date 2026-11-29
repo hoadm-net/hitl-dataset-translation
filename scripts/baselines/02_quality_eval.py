@@ -197,11 +197,18 @@ def main():
     oss    = json.loads(paths["oss"].read_text())
     gpt_r5 = json.loads(paths["gpt_r5"].read_text())
 
-    # Align by id
+    # Align by id for MADLAD/OSS (same scheme); GPT files may use a different id
+    # scheme (BIRD GPT rounds are 0-indexed) → re-key GPT by EN question text.
     oss_map   = {x["id"]: x for x in oss}
-    gpt_map   = {x["id"]: x for x in gpt_r5}
-    common_ids = [x["id"] for x in madlad if x["id"] in gpt_map and x["id"] in oss_map]
-    print(f"[data] Aligned: {len(common_ids)} / {len(madlad)}")
+    _gpt_by_q = {(x["question"].strip(), (x.get("evidence") or "").strip()): x for x in gpt_r5}
+    gpt_map   = {}
+    for i, o in oss_map.items():
+        g = _gpt_by_q.get((o["question"].strip(), (o.get("evidence") or "").strip()))
+        if g is not None:
+            gpt_map[i] = g
+    common_ids = [x["id"] for x in madlad if x["id"] in gpt_map and x["id"] in oss_map
+                  and x["question"].strip() == oss_map[x["id"]]["question"].strip()]
+    print(f"[data] Aligned (question-checked): {len(common_ids)} / {len(madlad)}")
 
     en_q    = [oss_map[i]["question"]    for i in common_ids]
     mad_q   = [next(x for x in madlad if x["id"] == i)["question_vi"] for i in common_ids]
