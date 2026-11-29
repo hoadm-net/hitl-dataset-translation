@@ -40,7 +40,6 @@ DEFAULT_MODEL  = "openai/gpt-5.4-nano"
 LOG_DIR        = ROOT / "logs" / "llm_calls"
 REQUEST_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "120"))
 LOG_PROMPTS    = os.getenv("LLM_LOG_PROMPTS", "0") == "1"
-RUN_TAG        = os.getenv("LLM_RUN_TAG", "")
 
 _client: OpenAI | None = None
 _client_lock = threading.Lock()
@@ -117,7 +116,7 @@ def responses_completion(
     model = _resolve_model(model)
     client = get_client()
     base = {
-        "ts": None, "run": RUN_TAG, "script": Path(sys.argv[0]).name if sys.argv else "",
+        "ts": None, "run": os.getenv("LLM_RUN_TAG", ""), "script": Path(sys.argv[0]).name if sys.argv else "",
         "model": model, "sys_sha": _sha(system_prompt), "user_sha": _sha(user_prompt),
     }
     if LOG_PROMPTS:
