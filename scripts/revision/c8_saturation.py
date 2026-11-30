@@ -25,7 +25,7 @@ from c7_round_tests import btsim_default, btsim_from_jsonl, llr_items  # noqa: E
 
 OUT = ROOT / "results/revision/C8"
 K = {"r1": 0, "r3": 5, "r4": 10, "r5": 15, "r6": 20, "r7": 25}
-N_BOOT = 1000
+N_BOOT = int(__import__("os").getenv("SAT_NBOOT", "1000"))
 
 
 def f(k, c, a, b):
