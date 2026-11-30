@@ -4,18 +4,12 @@
   "rows": 600
  },
  "spider_es": {
-  "missing": [
-   "madlad",
-   "r5_B",
-   "oss_qwen_B"
-  ]
+  "missing": [],
+  "rows": 600
  },
  "spider_tr": {
-  "missing": [
-   "madlad",
-   "r5_B",
-   "oss_qwen_B"
-  ]
+  "missing": [],
+  "rows": 600
  },
  "bird_vi": {
   "missing": [],
