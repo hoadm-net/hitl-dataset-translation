@@ -33,3 +33,17 @@ Unit tests: `tests/test_paired_stats.py`.
 | C20 chrF++ | `C20/mt_items_chrf.jsonl` | chrF++ vs human references (Spider dev vi/es/tr, held-out) |
 | H1 | `H1/` | blind human-evaluation package (vi Spider, vi BIRD ready; es/tr after GPU) |
 | corpora | `corpora_stats.json` | student corpora sizes and E5 cleaning counts |
+
+## Post-GPU (2026-12-01)
+| Item | File | Content |
+|---|---|---|
+| G6 | `G6/{spider_vi,spider_es,spider_tr,bird_vi}/`, `EA_qwen_summary.json` | Qwen2.5-Coder EA for every system under ONE protocol (phase-3 evaluator); prereg comparisons (`ea_analyze.py --evaluator qwen`) |
+| G7 | `G7/llama31_8b/` | Llama-3.1-8B NL2SQL evaluator (vi prereg; es/tr exploratory) |
+| G8 / C9b | `G8/Qwen2.5-7B-Instruct/`, `C9/tatqa_tests_qwen25_7b.json` | TAT-QA with a local backbone (Qwen2.5-Math replaced: it ignores the answer-only prompt) |
+| C16 | `C16/heldout_human_vs_gpt.json` | paired human vs GPT-R5 on held-out L5\L3 (BtSim opus/NLLB, e5_sim, LLR) — replaces Table 8 |
+| C19 | `C19/btsim_{opus,nllb}_{lang}.jsonl`, `C7/round_tests_c19.json`, `C8/saturation_c19.json` | BtSim with two back-translators; vi round tests and saturation |
+| C20 | `C20/mt_items_{comet22,cometkiwi}.jsonl` | COMET-22 vs human references; CometKiwi for BIRD |
+| C22 | `C22/e5sim_*.jsonl`, `C22/metric_agreement.json` | e5_sim per item; item/system-level agreement between BtSim, e5_sim, chrF++, COMET, LLR, EA |
+| C24 | `C24/saturation_ml.json` | saturation and k* for every language × seed variant |
+| C25a | `C25/auto_error.json` | exploratory DB-value-loss / schema-retention proxies vs EA |
+Note: original OSS/MADLAD EA (phase-5/baseline scripts) used a different evaluation protocol from the phase-3 rounds (BIRD order rule, evidence format); G6 re-scores all systems with one protocol.
