@@ -76,10 +76,14 @@ class Fmt:
             return self.ft._format_chatml(self.system, user, target)
         msgs = [{"role": "system", "content": self.system}, {"role": "user", "content": user},
                 {"role": "assistant", "content": target}]
-        return self.tok.apply_chat_template(msgs, tokenize=False)
+        text = self.tok.apply_chat_template(msgs, tokenize=False)
+        # TRL tokenizes the text with special tokens, adding BOS again → keep a single BOS (as at inference)
+        bos = self.tok.bos_token
+        return text[len(bos):] if bos and text.startswith(bos) else text
 
     def infer_text(self, item: dict) -> str:
-        user, _ = self.user_and_target(item)
+        # the user prompt does not depend on the target; _make_prompt (spider) requires the key
+        user, _ = self.user_and_target({"question_vi": "", **item})
         if self.base == "qwen":
             return (f"<|im_start|>system\n{self.system}<|im_end|>\n"
                     f"<|im_start|>user\n{user}<|im_end|>\n<|im_start|>assistant\n")
