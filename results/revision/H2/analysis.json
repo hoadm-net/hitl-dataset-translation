@@ -1,0 +1,703 @@
+{
+ "spider_vi": {
+  "raters": [
+   "llm_claude-sonnet-5.5",
+   "llm_gemini-4-carbon"
+  ],
+  "by_system": {
+   "llm_claude-sonnet-5.5": {
+    "oss": {
+     "meaning": 3.7333,
+     "naturalness": 3.26,
+     "refs_ok": 0.9533,
+     "over_translation": 0.02,
+     "schema_leakage": 0.3333,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.0067,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.0333,
+     "other": 0.0333
+    },
+    "madlad": {
+     "meaning": 3.44,
+     "naturalness": 3.4867,
+     "refs_ok": 0.8533,
+     "over_translation": 0.0267,
+     "schema_leakage": 0.0133,
+     "question_type_change": 0.0133,
+     "quantity_or_comparison_error": 0.02,
+     "missing_condition": 0.04,
+     "broken_match_value": 0.0467,
+     "other": 0.1467
+    },
+    "r5": {
+     "meaning": 3.62,
+     "naturalness": 2.78,
+     "refs_ok": 0.9733,
+     "over_translation": 0.0,
+     "schema_leakage": 0.7,
+     "question_type_change": 0.0067,
+     "quantity_or_comparison_error": 0.02,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.0,
+     "other": 0.04
+    },
+    "r1": {
+     "meaning": 3.5933,
+     "naturalness": 2.6067,
+     "refs_ok": 0.9667,
+     "over_translation": 0.0067,
+     "schema_leakage": 0.8067,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.0067,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.0067,
+     "other": 0.0533
+    }
+   },
+   "llm_gemini-4-carbon": {
+    "oss": {
+     "meaning": 3.74,
+     "naturalness": 3.0867,
+     "refs_ok": 0.9533,
+     "over_translation": 0.0333,
+     "schema_leakage": 0.3667,
+     "question_type_change": 0.0133,
+     "quantity_or_comparison_error": 0.0133,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.0067,
+     "other": 0.1533
+    },
+    "madlad": {
+     "meaning": 3.4733,
+     "naturalness": 3.34,
+     "refs_ok": 0.8733,
+     "over_translation": 0.0467,
+     "schema_leakage": 0.0067,
+     "question_type_change": 0.0333,
+     "quantity_or_comparison_error": 0.0333,
+     "missing_condition": 0.0067,
+     "broken_match_value": 0.02,
+     "other": 0.28
+    },
+    "r5": {
+     "meaning": 3.8267,
+     "naturalness": 2.5867,
+     "refs_ok": 0.9933,
+     "over_translation": 0.0,
+     "schema_leakage": 0.7133,
+     "question_type_change": 0.02,
+     "quantity_or_comparison_error": 0.02,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.0,
+     "other": 0.04
+    },
+    "r1": {
+     "meaning": 3.7733,
+     "naturalness": 2.4,
+     "refs_ok": 0.9733,
+     "over_translation": 0.0267,
+     "schema_leakage": 0.8067,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.0133,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.0067,
+     "other": 0.0867
+    }
+   }
+  },
+  "agreement": {
+   "llm_claude-sonnet-5.5~llm_gemini-4-carbon": {
+    "meaning": 0.537,
+    "naturalness": 0.7947,
+    "refs_ok": 0.6159,
+    "over_translation": 0.4902,
+    "schema_leakage": 0.9465,
+    "question_type_change": 0.1453,
+    "quantity_or_comparison_error": 0.6952,
+    "missing_condition": -0.005,
+    "broken_match_value": 0.5492,
+    "other": 0.4557
+   }
+  },
+  "meaning_source": "llm_judges",
+  "C26_metric_vs_meaning": {
+   "btsim_nllb": {
+    "spearman_vs_meaning": 0.2408,
+    "n": 600
+   },
+   "btsim_opus": {
+    "spearman_vs_meaning": 0.143,
+    "n": 600
+   },
+   "e5sim": {
+    "spearman_vs_meaning": 0.1462,
+    "n": 600
+   },
+   "comet22": {
+    "spearman_vs_meaning": 0.3266,
+    "n": 600
+   }
+  },
+  "C25b_logit": {
+   "labels_source": "llm_judges",
+   "n": 600,
+   "coef": {
+    "Intercept": 1.0036,
+    "over_translation": -0.1624,
+    "schema_leakage": -0.1785,
+    "question_type_change": -0.4859,
+    "quantity_or_comparison_error": -2.5005,
+    "missing_condition": -1.8623,
+    "broken_match_value": -2.016,
+    "other": -0.5885,
+    "refs_ok": 0.091
+   },
+   "p": {
+    "Intercept": 0.21103996123208102,
+    "over_translation": 0.8099242812138425,
+    "schema_leakage": 0.46461021256840906,
+    "question_type_change": 0.48235262562121817,
+    "quantity_or_comparison_error": 0.0017948617678065057,
+    "missing_condition": 0.1354749739398856,
+    "broken_match_value": 0.019010978176472654,
+    "other": 0.021438789002340333,
+    "refs_ok": 0.9057550815676431
+   },
+   "label_rate_on_ea_fail": {
+    "over_translation": 0.0508,
+    "schema_leakage": 0.4633,
+    "question_type_change": 0.0339,
+    "quantity_or_comparison_error": 0.0621,
+    "missing_condition": 0.0339,
+    "broken_match_value": 0.0565,
+    "other": 0.2316,
+    "refs_ok": 0.9096
+   }
+  }
+ },
+ "bird_vi": {
+  "raters": [
+   "llm_claude-sonnet-5.5",
+   "llm_gemini-4-carbon"
+  ],
+  "by_system": {
+   "llm_claude-sonnet-5.5": {
+    "r5": {
+     "meaning": 3.7,
+     "naturalness": 2.85,
+     "refs_ok": 0.99,
+     "over_translation": 0.01,
+     "schema_leakage": 0.64,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.0,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.01,
+     "other": 0.04
+    },
+    "r1": {
+     "meaning": 3.71,
+     "naturalness": 2.94,
+     "refs_ok": 0.98,
+     "over_translation": 0.0,
+     "schema_leakage": 0.67,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.01,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.0,
+     "other": 0.07
+    },
+    "oss": {
+     "meaning": 3.7,
+     "naturalness": 3.27,
+     "refs_ok": 0.99,
+     "over_translation": 0.01,
+     "schema_leakage": 0.21,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.01,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.01,
+     "other": 0.08
+    },
+    "madlad": {
+     "meaning": 3.09,
+     "naturalness": 2.93,
+     "refs_ok": 0.63,
+     "over_translation": 0.22,
+     "schema_leakage": 0.26,
+     "question_type_change": 0.04,
+     "quantity_or_comparison_error": 0.04,
+     "missing_condition": 0.06,
+     "broken_match_value": 0.23,
+     "other": 0.29
+    }
+   },
+   "llm_gemini-4-carbon": {
+    "r5": {
+     "meaning": 3.76,
+     "naturalness": 2.72,
+     "refs_ok": 0.99,
+     "over_translation": 0.01,
+     "schema_leakage": 0.79,
+     "question_type_change": 0.01,
+     "quantity_or_comparison_error": 0.02,
+     "missing_condition": 0.01,
+     "broken_match_value": 0.01,
+     "other": 0.11
+    },
+    "r1": {
+     "meaning": 3.76,
+     "naturalness": 2.83,
+     "refs_ok": 0.98,
+     "over_translation": 0.01,
+     "schema_leakage": 0.75,
+     "question_type_change": 0.01,
+     "quantity_or_comparison_error": 0.01,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.0,
+     "other": 0.16
+    },
+    "oss": {
+     "meaning": 3.75,
+     "naturalness": 3.25,
+     "refs_ok": 1.0,
+     "over_translation": 0.0,
+     "schema_leakage": 0.27,
+     "question_type_change": 0.02,
+     "quantity_or_comparison_error": 0.01,
+     "missing_condition": 0.01,
+     "broken_match_value": 0.0,
+     "other": 0.2
+    },
+    "madlad": {
+     "meaning": 3.14,
+     "naturalness": 2.69,
+     "refs_ok": 0.6,
+     "over_translation": 0.23,
+     "schema_leakage": 0.32,
+     "question_type_change": 0.08,
+     "quantity_or_comparison_error": 0.04,
+     "missing_condition": 0.04,
+     "broken_match_value": 0.18,
+     "other": 0.53
+    }
+   }
+  },
+  "agreement": {
+   "llm_claude-sonnet-5.5~llm_gemini-4-carbon": {
+    "meaning": 0.599,
+    "naturalness": 0.6822,
+    "refs_ok": 0.7874,
+    "over_translation": 0.7612,
+    "schema_leakage": 0.6952,
+    "question_type_change": 0.363,
+    "quantity_or_comparison_error": 0.4191,
+    "missing_condition": 0.324,
+    "broken_match_value": 0.7598,
+    "other": 0.437
+   }
+  },
+  "meaning_source": "llm_judges",
+  "C26_metric_vs_meaning": {
+   "btsim_nllb": {
+    "spearman_vs_meaning": 0.2013,
+    "n": 400
+   },
+   "btsim_opus": {
+    "spearman_vs_meaning": 0.0314,
+    "n": 400
+   },
+   "e5sim": {
+    "spearman_vs_meaning": 0.097,
+    "n": 400
+   }
+  },
+  "C25b_logit": {
+   "labels_source": "llm_judges",
+   "n": 400,
+   "coef": {
+    "Intercept": -0.3561,
+    "over_translation": 0.7119,
+    "schema_leakage": 0.2812,
+    "question_type_change": -17.3653,
+    "quantity_or_comparison_error": -16.1346,
+    "missing_condition": -0.2053,
+    "broken_match_value": -1.1662,
+    "other": -0.5161,
+    "refs_ok": -0.1939
+   },
+   "p": {
+    "Intercept": 0.6777679751666316,
+    "over_translation": 0.25317946426767857,
+    "schema_leakage": 0.2686828452878025,
+    "question_type_change": 0.993895129126488,
+    "quantity_or_comparison_error": 0.9917158704818826,
+    "missing_condition": 0.8195958526052333,
+    "broken_match_value": 0.12108170694319625,
+    "other": 0.07590103992138254,
+    "refs_ok": 0.8094913226395875
+   },
+   "label_rate_on_ea_fail": {
+    "over_translation": 0.0746,
+    "schema_leakage": 0.5448,
+    "question_type_change": 0.0485,
+    "quantity_or_comparison_error": 0.041,
+    "missing_condition": 0.0299,
+    "broken_match_value": 0.0821,
+    "other": 0.3097,
+    "refs_ok": 0.8993
+   }
+  }
+ },
+ "spider_es": {
+  "raters": [
+   "llm_claude-sonnet-5.5",
+   "llm_gemini-4-carbon"
+  ],
+  "by_system": {
+   "llm_claude-sonnet-5.5": {
+    "oss_qwen_B": {
+     "meaning": 3.7733,
+     "naturalness": 3.4867,
+     "refs_ok": 0.9333,
+     "over_translation": 0.0067,
+     "schema_leakage": 0.1733,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.0,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.0533,
+     "other": 0.0333
+    },
+    "madlad": {
+     "meaning": 3.7467,
+     "naturalness": 3.6867,
+     "refs_ok": 0.9,
+     "over_translation": 0.0267,
+     "schema_leakage": 0.0067,
+     "question_type_change": 0.0067,
+     "quantity_or_comparison_error": 0.02,
+     "missing_condition": 0.02,
+     "broken_match_value": 0.06,
+     "other": 0.04
+    },
+    "r5_B": {
+     "meaning": 3.5906,
+     "naturalness": 2.9597,
+     "refs_ok": 0.9799,
+     "over_translation": 0.0067,
+     "schema_leakage": 0.5369,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.0201,
+     "missing_condition": 0.0067,
+     "broken_match_value": 0.0,
+     "other": 0.0403
+    },
+    "r1": {
+     "meaning": 3.6133,
+     "naturalness": 2.78,
+     "refs_ok": 0.98,
+     "over_translation": 0.0267,
+     "schema_leakage": 0.6533,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.0,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.02,
+     "other": 0.02
+    }
+   },
+   "llm_gemini-4-carbon": {
+    "oss_qwen_B": {
+     "meaning": 3.8133,
+     "naturalness": 3.4267,
+     "refs_ok": 0.96,
+     "over_translation": 0.0267,
+     "schema_leakage": 0.2,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.0,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.0133,
+     "other": 0.1133
+    },
+    "madlad": {
+     "meaning": 3.7533,
+     "naturalness": 3.6333,
+     "refs_ok": 0.8867,
+     "over_translation": 0.0667,
+     "schema_leakage": 0.0133,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.0133,
+     "missing_condition": 0.02,
+     "broken_match_value": 0.0333,
+     "other": 0.1333
+    },
+    "r5_B": {
+     "meaning": 3.6667,
+     "naturalness": 2.8533,
+     "refs_ok": 0.98,
+     "over_translation": 0.0133,
+     "schema_leakage": 0.5533,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.0067,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.0133,
+     "other": 0.0733
+    },
+    "r1": {
+     "meaning": 3.7067,
+     "naturalness": 2.6867,
+     "refs_ok": 0.9867,
+     "over_translation": 0.0067,
+     "schema_leakage": 0.6667,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.0,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.0,
+     "other": 0.04
+    }
+   }
+  },
+  "agreement": {
+   "llm_claude-sonnet-5.5~llm_gemini-4-carbon": {
+    "meaning": 0.5607,
+    "naturalness": 0.849,
+    "refs_ok": 0.6616,
+    "over_translation": 0.4321,
+    "schema_leakage": 0.967,
+    "question_type_change": 0.0,
+    "quantity_or_comparison_error": 0.4407,
+    "missing_condition": 0.2821,
+    "broken_match_value": 0.3998,
+    "other": 0.3668
+   }
+  },
+  "meaning_source": "llm_judges",
+  "C26_metric_vs_meaning": {
+   "btsim_nllb": {
+    "spearman_vs_meaning": 0.1395,
+    "n": 600
+   },
+   "btsim_opus": {
+    "spearman_vs_meaning": 0.2226,
+    "n": 600
+   },
+   "e5sim": {
+    "spearman_vs_meaning": 0.0413,
+    "n": 600
+   },
+   "comet22": {
+    "spearman_vs_meaning": 0.4568,
+    "n": 600
+   }
+  },
+  "C25b_logit": {
+   "labels_source": "llm_judges",
+   "n": 600,
+   "coef": {
+    "Intercept": -0.2498,
+    "over_translation": -0.8196,
+    "schema_leakage": -0.4296,
+    "quantity_or_comparison_error": 0.977,
+    "missing_condition": -2.4699,
+    "broken_match_value": -0.0791,
+    "other": -0.2686,
+    "refs_ok": 1.3426
+   },
+   "p": {
+    "Intercept": 0.7476861469827021,
+    "over_translation": 0.1913381324899176,
+    "schema_leakage": 0.07615072166591949,
+    "quantity_or_comparison_error": 0.425346167497486,
+    "missing_condition": 0.06191015731055228,
+    "broken_match_value": 0.9093517896303405,
+    "other": 0.4024597828599591,
+    "refs_ok": 0.08020824239080504
+   },
+   "label_rate_on_ea_fail": {
+    "over_translation": 0.0813,
+    "schema_leakage": 0.3812,
+    "quantity_or_comparison_error": 0.0125,
+    "missing_condition": 0.0312,
+    "broken_match_value": 0.0813,
+    "other": 0.125,
+    "refs_ok": 0.9062
+   }
+  }
+ },
+ "spider_tr": {
+  "raters": [
+   "llm_claude-sonnet-5.5",
+   "llm_gemini-4-carbon"
+  ],
+  "by_system": {
+   "llm_claude-sonnet-5.5": {
+    "oss_qwen_B": {
+     "meaning": 3.3267,
+     "naturalness": 3.04,
+     "refs_ok": 0.8533,
+     "over_translation": 0.02,
+     "schema_leakage": 0.2933,
+     "question_type_change": 0.0333,
+     "quantity_or_comparison_error": 0.0333,
+     "missing_condition": 0.0333,
+     "broken_match_value": 0.0267,
+     "other": 0.16
+    },
+    "madlad": {
+     "meaning": 3.4533,
+     "naturalness": 3.4933,
+     "refs_ok": 0.82,
+     "over_translation": 0.06,
+     "schema_leakage": 0.0,
+     "question_type_change": 0.02,
+     "quantity_or_comparison_error": 0.02,
+     "missing_condition": 0.0467,
+     "broken_match_value": 0.08,
+     "other": 0.1067
+    },
+    "r5_B": {
+     "meaning": 3.5133,
+     "naturalness": 2.72,
+     "refs_ok": 0.9,
+     "over_translation": 0.0267,
+     "schema_leakage": 0.6533,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.0067,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.02,
+     "other": 0.0733
+    },
+    "r1": {
+     "meaning": 3.46,
+     "naturalness": 2.5867,
+     "refs_ok": 0.8933,
+     "over_translation": 0.0133,
+     "schema_leakage": 0.7267,
+     "question_type_change": 0.0067,
+     "quantity_or_comparison_error": 0.0,
+     "missing_condition": 0.0067,
+     "broken_match_value": 0.0267,
+     "other": 0.0267
+    }
+   },
+   "llm_gemini-4-carbon": {
+    "oss_qwen_B": {
+     "meaning": 3.3533,
+     "naturalness": 2.8467,
+     "refs_ok": 0.8333,
+     "over_translation": 0.0133,
+     "schema_leakage": 0.32,
+     "question_type_change": 0.0333,
+     "quantity_or_comparison_error": 0.02,
+     "missing_condition": 0.04,
+     "broken_match_value": 0.0267,
+     "other": 0.3533
+    },
+    "madlad": {
+     "meaning": 3.4267,
+     "naturalness": 3.38,
+     "refs_ok": 0.8467,
+     "over_translation": 0.0733,
+     "schema_leakage": 0.02,
+     "question_type_change": 0.0267,
+     "quantity_or_comparison_error": 0.0333,
+     "missing_condition": 0.0267,
+     "broken_match_value": 0.06,
+     "other": 0.3333
+    },
+    "r5_B": {
+     "meaning": 3.5467,
+     "naturalness": 2.56,
+     "refs_ok": 0.9733,
+     "over_translation": 0.0133,
+     "schema_leakage": 0.6733,
+     "question_type_change": 0.0,
+     "quantity_or_comparison_error": 0.02,
+     "missing_condition": 0.0067,
+     "broken_match_value": 0.0067,
+     "other": 0.12
+    },
+    "r1": {
+     "meaning": 3.5,
+     "naturalness": 2.4467,
+     "refs_ok": 0.96,
+     "over_translation": 0.0267,
+     "schema_leakage": 0.76,
+     "question_type_change": 0.02,
+     "quantity_or_comparison_error": 0.0067,
+     "missing_condition": 0.0,
+     "broken_match_value": 0.0133,
+     "other": 0.0867
+    }
+   }
+  },
+  "agreement": {
+   "llm_claude-sonnet-5.5~llm_gemini-4-carbon": {
+    "meaning": 0.6628,
+    "naturalness": 0.8182,
+    "refs_ok": 0.6073,
+    "over_translation": 0.5263,
+    "schema_leakage": 0.9423,
+    "question_type_change": 0.3705,
+    "quantity_or_comparison_error": 0.3705,
+    "missing_condition": 0.3203,
+    "broken_match_value": 0.6558,
+    "other": 0.4039
+   }
+  },
+  "meaning_source": "llm_judges",
+  "C26_metric_vs_meaning": {
+   "btsim_nllb": {
+    "spearman_vs_meaning": 0.2557,
+    "n": 600
+   },
+   "btsim_opus": {
+    "spearman_vs_meaning": 0.326,
+    "n": 600
+   },
+   "e5sim": {
+    "spearman_vs_meaning": 0.1446,
+    "n": 600
+   },
+   "comet22": {
+    "spearman_vs_meaning": 0.4816,
+    "n": 596
+   }
+  },
+  "C25b_logit": {
+   "labels_source": "llm_judges",
+   "n": 600,
+   "coef": {
+    "Intercept": -0.2977,
+    "over_translation": -0.7801,
+    "schema_leakage": -0.3292,
+    "question_type_change": -1.3062,
+    "quantity_or_comparison_error": -1.3268,
+    "missing_condition": -0.0996,
+    "broken_match_value": -0.736,
+    "other": -0.3349,
+    "refs_ok": 0.7819
+   },
+   "p": {
+    "Intercept": 0.5610432433142433,
+    "over_translation": 0.18411527703944752,
+    "schema_leakage": 0.1396617881837608,
+    "question_type_change": 0.031411612949379386,
+    "quantity_or_comparison_error": 0.03145446682460033,
+    "missing_condition": 0.8504876229827146,
+    "broken_match_value": 0.24479691314229735,
+    "other": 0.1259114933658038,
+    "refs_ok": 0.09661320188860857
+   },
+   "label_rate_on_ea_fail": {
+    "over_translation": 0.0837,
+    "schema_leakage": 0.4226,
+    "question_type_change": 0.0544,
+    "quantity_or_comparison_error": 0.0544,
+    "missing_condition": 0.046,
+    "broken_match_value": 0.0837,
+    "other": 0.3013,
+    "refs_ok": 0.8536
+   }
+  }
+ }
+}

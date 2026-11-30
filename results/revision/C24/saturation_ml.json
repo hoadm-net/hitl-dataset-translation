@@ -26,15 +26,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   4.63,
-   27.29
+   4.55,
+   25.86
   ],
   "k95_ci95": [
-   6.02,
-   35.5
+   5.92,
+   33.65
   ],
-  "n_boot_identifiable": 298,
-  "n_boot": 300,
+  "n_boot_identifiable": 995,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 15,
    "0.002": 15,
@@ -69,14 +69,14 @@
   },
   "k90_ci95": [
    0.5,
-   6.32
+   6.52
   ],
   "k95_ci95": [
    0.65,
-   8.22
+   8.48
   ],
-  "n_boot_identifiable": 246,
-  "n_boot": 300,
+  "n_boot_identifiable": 819,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -110,15 +110,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   4.0,
-   38.18
+   4.17,
+   35.32
   ],
   "k95_ci95": [
-   5.2,
-   49.68
+   5.42,
+   45.96
   ],
-  "n_boot_identifiable": 299,
-  "n_boot": 300,
+  "n_boot_identifiable": 995,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 15,
    "0.002": 15,
@@ -153,14 +153,14 @@
   },
   "k90_ci95": [
    0.5,
-   6.65
+   6.81
   ],
   "k95_ci95": [
    0.65,
-   8.65
+   8.86
   ],
-  "n_boot_identifiable": 237,
-  "n_boot": 300,
+  "n_boot_identifiable": 795,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -194,15 +194,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   0.59,
-   31.3
+   2.12,
+   33.94
   ],
   "k95_ci95": [
-   0.77,
-   40.72
+   2.76,
+   44.16
   ],
-  "n_boot_identifiable": 292,
-  "n_boot": 300,
+  "n_boot_identifiable": 981,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 10,
    "0.002": 10,
@@ -237,14 +237,14 @@
   },
   "k90_ci95": [
    0.53,
-   35.0
+   27.33
   ],
   "k95_ci95": [
-   0.69,
-   45.53
+   0.68,
+   35.56
   ],
-  "n_boot_identifiable": 286,
-  "n_boot": 300,
+  "n_boot_identifiable": 956,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 10,
    "0.002": 10,
@@ -278,15 +278,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   0.5,
-   67.19
+   0.49,
+   106.34
   ],
   "k95_ci95": [
-   0.65,
-   87.42
+   0.64,
+   138.35
   ],
-  "n_boot_identifiable": 212,
-  "n_boot": 300,
+  "n_boot_identifiable": 711,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -321,14 +321,14 @@
   },
   "k90_ci95": [
    0.52,
-   65.79
+   51.05
   ],
   "k95_ci95": [
-   0.68,
-   85.59
+   0.67,
+   66.41
   ],
-  "n_boot_identifiable": 286,
-  "n_boot": 300,
+  "n_boot_identifiable": 942,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 15,
    "0.002": 10,
@@ -362,15 +362,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   1.59,
-   23.73
+   2.48,
+   29.3
   ],
   "k95_ci95": [
-   2.07,
-   30.87
+   3.22,
+   38.12
   ],
-  "n_boot_identifiable": 296,
-  "n_boot": 300,
+  "n_boot_identifiable": 989,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 10,
    "0.002": 10,
@@ -404,15 +404,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   0.54,
-   28.24
+   0.53,
+   24.22
   ],
   "k95_ci95": [
-   0.7,
-   36.74
+   0.69,
+   31.51
   ],
-  "n_boot_identifiable": 290,
-  "n_boot": 300,
+  "n_boot_identifiable": 967,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 10,
    "0.002": 10,
@@ -446,15 +446,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   0.48,
-   53.49
+   0.49,
+   78.86
   ],
   "k95_ci95": [
    0.63,
-   69.59
+   102.6
   ],
-  "n_boot_identifiable": 203,
-  "n_boot": 300,
+  "n_boot_identifiable": 668,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -488,15 +488,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   0.51,
-   42.68
+   0.52,
+   57.06
   ],
   "k95_ci95": [
-   0.66,
-   55.53
+   0.68,
+   74.24
   ],
-  "n_boot_identifiable": 279,
-  "n_boot": 300,
+  "n_boot_identifiable": 938,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 15,
    "0.002": 15,
@@ -530,15 +530,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   0.55,
-   89.41
+   0.54,
+   91.25
   ],
   "k95_ci95": [
-   0.71,
-   116.33
+   0.7,
+   118.72
   ],
-  "n_boot_identifiable": 270,
-  "n_boot": 300,
+  "n_boot_identifiable": 890,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 10,
    "0.002": 10,
@@ -573,14 +573,14 @@
   },
   "k90_ci95": [
    0.51,
-   10.16
+   10.4
   ],
   "k95_ci95": [
-   0.67,
-   13.22
+   0.66,
+   13.54
   ],
-  "n_boot_identifiable": 223,
-  "n_boot": 300,
+  "n_boot_identifiable": 736,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -614,15 +614,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   0.49,
-   9.56
+   0.48,
+   7.65
   ],
   "k95_ci95": [
-   0.64,
-   12.44
+   0.63,
+   9.96
   ],
-  "n_boot_identifiable": 194,
-  "n_boot": 300,
+  "n_boot_identifiable": 626,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -656,15 +656,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   0.49,
-   11.23
+   0.5,
+   8.51
   ],
   "k95_ci95": [
    0.64,
-   14.61
+   11.07
   ],
-  "n_boot_identifiable": 158,
-  "n_boot": 300,
+  "n_boot_identifiable": 545,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -699,14 +699,14 @@
   },
   "k90_ci95": [
    0.54,
-   85.93
+   104.94
   ],
   "k95_ci95": [
-   0.71,
-   111.79
+   0.7,
+   136.53
   ],
-  "n_boot_identifiable": 267,
-  "n_boot": 300,
+  "n_boot_identifiable": 892,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 10,
    "0.002": 10,
@@ -741,14 +741,14 @@
   },
   "k90_ci95": [
    0.5,
-   14.51
+   15.71
   ],
   "k95_ci95": [
    0.65,
-   18.87
+   20.45
   ],
-  "n_boot_identifiable": 207,
-  "n_boot": 300,
+  "n_boot_identifiable": 703,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -783,14 +783,14 @@
   },
   "k90_ci95": [
    0.48,
-   5.28
+   6.39
   ],
   "k95_ci95": [
-   0.62,
-   6.86
+   0.63,
+   8.31
   ],
-  "n_boot_identifiable": 186,
-  "n_boot": 300,
+  "n_boot_identifiable": 615,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -825,14 +825,14 @@
   },
   "k90_ci95": [
    0.5,
-   8.37
+   9.58
   ],
   "k95_ci95": [
    0.65,
-   10.88
+   12.46
   ],
-  "n_boot_identifiable": 153,
-  "n_boot": 300,
+  "n_boot_identifiable": 524,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -866,15 +866,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   0.53,
-   89.16
+   0.54,
+   84.05
   ],
   "k95_ci95": [
-   0.7,
-   116.0
+   0.71,
+   109.36
   ],
-  "n_boot_identifiable": 42,
-  "n_boot": 300,
+  "n_boot_identifiable": 140,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -909,14 +909,14 @@
   },
   "k90_ci95": [
    0.49,
-   8.95
+   9.6
   ],
   "k95_ci95": [
    0.63,
-   11.65
+   12.49
   ],
-  "n_boot_identifiable": 263,
-  "n_boot": 300,
+  "n_boot_identifiable": 870,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 10,
    "0.002": 10,
@@ -950,15 +950,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   0.48,
-   23.47
+   0.49,
+   20.16
   ],
   "k95_ci95": [
-   0.62,
-   30.54
+   0.63,
+   26.22
   ],
-  "n_boot_identifiable": 159,
-  "n_boot": 300,
+  "n_boot_identifiable": 557,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 10,
    "0.002": 10,
@@ -993,14 +993,14 @@
   },
   "k90_ci95": [
    0.47,
-   4.21
+   4.17
   ],
   "k95_ci95": [
-   0.61,
-   5.48
+   0.62,
+   5.42
   ],
-  "n_boot_identifiable": 262,
-  "n_boot": 300,
+  "n_boot_identifiable": 850,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 10,
    "0.002": 5,
@@ -1034,15 +1034,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   0.64,
-   65.42
+   0.6,
+   62.98
   ],
   "k95_ci95": [
-   0.83,
-   85.11
+   0.78,
+   81.93
   ],
-  "n_boot_identifiable": 35,
-  "n_boot": 300,
+  "n_boot_identifiable": 131,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -1076,15 +1076,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   0.48,
-   8.12
+   0.49,
+   9.8
   ],
   "k95_ci95": [
-   0.63,
-   10.56
+   0.64,
+   12.75
   ],
-  "n_boot_identifiable": 257,
-  "n_boot": 300,
+  "n_boot_identifiable": 852,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 10,
    "0.002": 10,
@@ -1118,15 +1118,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   0.53,
-   9.25
+   0.5,
+   12.51
   ],
   "k95_ci95": [
-   0.68,
-   12.04
+   0.64,
+   16.28
   ],
-  "n_boot_identifiable": 139,
-  "n_boot": 300,
+  "n_boot_identifiable": 473,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 10,
    "0.002": 10,
@@ -1161,14 +1161,14 @@
   },
   "k90_ci95": [
    0.48,
-   4.91
+   4.26
   ],
   "k95_ci95": [
    0.62,
-   6.39
+   5.55
   ],
-  "n_boot_identifiable": 247,
-  "n_boot": 300,
+  "n_boot_identifiable": 850,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 10,
    "0.002": 10,
@@ -1203,14 +1203,14 @@
   },
   "k90_ci95": [
    0.51,
-   20.71
+   26.18
   ],
   "k95_ci95": [
-   0.67,
-   26.95
+   0.66,
+   34.07
   ],
-  "n_boot_identifiable": 284,
-  "n_boot": 300,
+  "n_boot_identifiable": 957,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 0,
@@ -1244,15 +1244,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   0.52,
-   10.6
+   0.51,
+   10.19
   ],
   "k95_ci95": [
    0.67,
-   13.79
+   13.25
   ],
-  "n_boot_identifiable": 264,
-  "n_boot": 300,
+  "n_boot_identifiable": 905,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 0,
@@ -1286,15 +1286,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   0.66,
-   128.55
+   0.73,
+   107.18
   ],
   "k95_ci95": [
-   0.86,
-   167.25
+   0.95,
+   139.44
   ],
-  "n_boot_identifiable": 254,
-  "n_boot": 300,
+  "n_boot_identifiable": 852,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -1328,15 +1328,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   0.52,
-   32.36
+   0.53,
+   48.04
   ],
   "k95_ci95": [
-   0.68,
-   42.11
+   0.69,
+   62.5
   ],
-  "n_boot_identifiable": 250,
-  "n_boot": 300,
+  "n_boot_identifiable": 836,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -1371,14 +1371,14 @@
   },
   "k90_ci95": [
    0.52,
-   18.62
+   17.57
   ],
   "k95_ci95": [
    0.67,
-   24.22
+   22.86
   ],
-  "n_boot_identifiable": 293,
-  "n_boot": 300,
+  "n_boot_identifiable": 984,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -1412,15 +1412,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   0.51,
-   6.35
+   0.5,
+   7.01
   ],
   "k95_ci95": [
-   0.67,
-   8.27
+   0.66,
+   9.13
   ],
-  "n_boot_identifiable": 271,
-  "n_boot": 300,
+  "n_boot_identifiable": 912,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -1454,15 +1454,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   2.45,
-   9.9
+   0.65,
+   9.94
   ],
   "k95_ci95": [
-   3.18,
-   12.88
+   0.85,
+   12.93
   ],
-  "n_boot_identifiable": 300,
-  "n_boot": 300,
+  "n_boot_identifiable": 999,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -1497,14 +1497,14 @@
   },
   "k90_ci95": [
    0.51,
-   7.95
+   8.43
   ],
   "k95_ci95": [
    0.66,
-   10.34
+   10.96
   ],
-  "n_boot_identifiable": 299,
-  "n_boot": 300,
+  "n_boot_identifiable": 995,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -1538,15 +1538,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   0.51,
-   16.57
+   0.5,
+   17.06
   ],
   "k95_ci95": [
-   0.66,
-   21.56
+   0.65,
+   22.2
   ],
-  "n_boot_identifiable": 295,
-  "n_boot": 300,
+  "n_boot_identifiable": 981,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -1580,15 +1580,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   0.51,
-   330.83
+   0.5,
+   257.86
   ],
   "k95_ci95": [
-   0.66,
-   430.42
+   0.65,
+   335.48
   ],
-  "n_boot_identifiable": 231,
-  "n_boot": 300,
+  "n_boot_identifiable": 758,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -1622,15 +1622,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   0.5,
-   145.66
+   0.51,
+   188.85
   ],
   "k95_ci95": [
    0.66,
-   189.5
+   245.7
   ],
-  "n_boot_identifiable": 214,
-  "n_boot": 300,
+  "n_boot_identifiable": 718,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 0,
@@ -1664,15 +1664,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   3.07,
-   18.31
+   2.95,
+   20.34
   ],
   "k95_ci95": [
-   4.0,
-   23.82
+   3.84,
+   26.46
   ],
-  "n_boot_identifiable": 299,
-  "n_boot": 300,
+  "n_boot_identifiable": 998,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -1707,14 +1707,14 @@
   },
   "k90_ci95": [
    0.51,
-   23.9
+   35.99
   ],
   "k95_ci95": [
    0.67,
-   31.1
+   46.82
   ],
-  "n_boot_identifiable": 190,
-  "n_boot": 300,
+  "n_boot_identifiable": 632,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 0,
@@ -1749,14 +1749,14 @@
   },
   "k90_ci95": [
    0.5,
-   2.93
+   3.03
   ],
   "k95_ci95": [
    0.65,
-   3.81
+   3.94
   ],
-  "n_boot_identifiable": 245,
-  "n_boot": 300,
+  "n_boot_identifiable": 802,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 5,
    "0.002": 5,
@@ -1790,15 +1790,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   0.58,
-   13.35
+   0.52,
+   18.64
   ],
   "k95_ci95": [
-   0.76,
-   17.37
+   0.67,
+   24.25
   ],
-  "n_boot_identifiable": 14,
-  "n_boot": 300,
+  "n_boot_identifiable": 59,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -1833,14 +1833,14 @@
   },
   "k90_ci95": [
    0.48,
-   26.67
+   27.02
   ],
   "k95_ci95": [
-   0.62,
-   34.7
+   0.63,
+   35.15
   ],
-  "n_boot_identifiable": 127,
-  "n_boot": 300,
+  "n_boot_identifiable": 428,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -1874,15 +1874,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   2.8,
-   144.11
+   0.58,
+   472.87
   ],
   "k95_ci95": [
-   3.65,
-   187.49
+   0.75,
+   615.22
   ],
-  "n_boot_identifiable": 3,
-  "n_boot": 300,
+  "n_boot_identifiable": 9,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -1916,15 +1916,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   0.72,
-   35.88
+   0.6,
+   78.23
   ],
   "k95_ci95": [
-   0.94,
-   46.68
+   0.78,
+   101.77
   ],
-  "n_boot_identifiable": 3,
-  "n_boot": 300,
+  "n_boot_identifiable": 10,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -1958,15 +1958,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   5.79,
-   43.95
+   4.96,
+   87.28
   ],
   "k95_ci95": [
-   7.54,
-   57.18
+   6.45,
+   113.55
   ],
-  "n_boot_identifiable": 14,
-  "n_boot": 300,
+  "n_boot_identifiable": 50,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -2000,15 +2000,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   1.62,
-   56.1
+   0.72,
+   54.69
   ],
   "k95_ci95": [
-   2.1,
-   72.99
+   0.93,
+   71.16
   ],
-  "n_boot_identifiable": 6,
-  "n_boot": 300,
+  "n_boot_identifiable": 26,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -2042,15 +2042,15 @@
    "identifiable": true
   },
   "k90_ci95": [
-   10.33,
-   183.76
+   8.85,
+   200.86
   ],
   "k95_ci95": [
-   13.45,
-   239.08
+   11.52,
+   261.32
   ],
-  "n_boot_identifiable": 130,
-  "n_boot": 300,
+  "n_boot_identifiable": 429,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -2084,15 +2084,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   0.75,
-   0.75
+   1.22,
+   38.68
   ],
   "k95_ci95": [
-   0.97,
-   0.97
+   1.59,
+   50.32
   ],
-  "n_boot_identifiable": 1,
-  "n_boot": 300,
+  "n_boot_identifiable": 3,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -2127,14 +2127,14 @@
   },
   "k90_ci95": [
    0.49,
-   63.07
+   77.94
   ],
   "k95_ci95": [
    0.64,
-   82.06
+   101.41
   ],
-  "n_boot_identifiable": 161,
-  "n_boot": 300,
+  "n_boot_identifiable": 558,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -2168,15 +2168,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   0.64,
-   423.36
+   0.59,
+   587.84
   ],
   "k95_ci95": [
-   0.84,
-   550.8
+   0.76,
+   764.8
   ],
-  "n_boot_identifiable": 78,
-  "n_boot": 300,
+  "n_boot_identifiable": 238,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -2210,15 +2210,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   0.82,
-   659.01
+   0.74,
+   664.9
   ],
   "k95_ci95": [
-   1.07,
-   857.4
+   0.96,
+   865.05
   ],
-  "n_boot_identifiable": 27,
-  "n_boot": 300,
+  "n_boot_identifiable": 131,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
@@ -2252,15 +2252,15 @@
    "identifiable": false
   },
   "k90_ci95": [
-   0.57,
-   302.39
+   0.5,
+   752.07
   ],
   "k95_ci95": [
-   0.75,
-   393.42
+   0.65,
+   978.46
   ],
-  "n_boot_identifiable": 31,
-  "n_boot": 300,
+  "n_boot_identifiable": 139,
+  "n_boot": 1000,
   "kstar_step": {
    "0.001": 0,
    "0.002": 0,
