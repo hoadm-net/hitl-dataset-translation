@@ -69,6 +69,10 @@ def _sources(ds: str, lang: str) -> dict[str, tuple]:
         for v in sfx:
             for sel in ["random42", "random123", "random456", "rbm25"]:
                 s[f"r5{v}_sel-{sel}"] = ("dir", base / f"gpt/dev/r5{v}_sel-{sel}", "question_tgt", None)
+    if ds == "spider":
+        vf = ML / lang / "valuefix"
+        for d in sorted(vf.iterdir()) if vf.exists() else []:
+            s[d.name] = ("dir", d, "question_tgt", None)      # C29 value-restored variants
     if ds == "bird":
         for k in range(1, 8):
             s[f"r{k}"] = ("file", ROOT / f"data/bird/gpt/dev_rounds/round_{k}/translations.json", "question_vi", "evidence_vi")
