@@ -70,8 +70,10 @@ step G6:bird_vi   python $EV --backend qwen --dataset bird   --lang vi --systems
 step G7:llama python $EV --backend qwen-other --model meta-llama/Llama-3.1-8B-Instruct --model-tag llama31_8b \
      --dataset spider --lang vi --systems en madlad r1 r2 r5 oss
 
-# ── G8: TAT-QA with Qwen2.5-Math-7B-Instruct ──────────────────────────────────
-step G8 python scripts/revision/gpu/tatqa_local.py --model Qwen/Qwen2.5-Math-7B-Instruct
+# ── G8: TAT-QA with Qwen2.5-7B-Instruct ───────────────────────────────────────
+# Qwen2.5-Math-7B-Instruct ignores the answer-only prompt (long CoT, truncated at 64 new
+# tokens), so the local backbone is the general instruct model with prompt/config unchanged.
+step G8:qwen25_7b python scripts/revision/gpu/tatqa_local.py --model Qwen/Qwen2.5-7B-Instruct
 
 # ── C19 / C20: back-translation similarity and COMET ─────────────────────────
 step C19 python scripts/revision/gpu/btsim.py --device cuda

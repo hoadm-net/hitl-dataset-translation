@@ -1,10 +1,10 @@
 """
-G8 — TAT-QA zero-shot QA with a local model (default Qwen/Qwen2.5-Math-7B-Instruct, 4-bit NF4),
+G8 — TAT-QA zero-shot QA with a local model (default Qwen/Qwen2.5-7B-Instruct, 4-bit NF4),
 using exactly the prompt, answer cleaning and official scoring of the GPT-backbone run
 (scripts/tat_qa/phase5_evaluate/02_qa_eval_gpt.py). Conditions: mt, zeroshot, gpt_r5, oss.
 Empty translations fall back to the English question (same as the GPT run).
 
-  python scripts/revision/gpu/tatqa_local.py --model Qwen/Qwen2.5-Math-7B-Instruct
+  python scripts/revision/gpu/tatqa_local.py --model Qwen/Qwen2.5-7B-Instruct
 Output: results/revision/G8/{model_tag}/{condition}.jsonl  {id, pred, raw, em, f1, numeric_em}
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ def _load_module(path: Path, name: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="Qwen/Qwen2.5-Math-7B-Instruct")
+    ap.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
     ap.add_argument("--conditions", nargs="+", default=["mt", "zeroshot", "gpt_r5", "oss"])
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--max-new-tokens", type=int, default=64)
