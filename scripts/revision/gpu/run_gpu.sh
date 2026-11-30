@@ -69,6 +69,11 @@ step G6:bird_vi   python $EV --backend qwen --dataset bird   --lang vi --systems
 # ── G7: open evaluator outside the Qwen family (Spider vi) ────────────────────
 step G7:llama python $EV --backend qwen-other --model meta-llama/Llama-3.1-8B-Instruct --model-tag llama31_8b \
      --dataset spider --lang vi --systems en madlad r1 r2 r5 oss
+# es/tr (exploratory, outside prereg-v1): same evaluator on the main systems of each language
+for L in es tr; do
+  step G7:llama_$L python $EV --backend qwen-other --model meta-llama/Llama-3.1-8B-Instruct --model-tag llama31_8b \
+       --dataset spider --lang $L --systems en madlad r1 r2 r5_A r5_B oss_qwen_A oss_qwen_B oss_llama_A oss_llama_B human_A human_B
+done
 
 # ── G8: TAT-QA with Qwen2.5-7B-Instruct ───────────────────────────────────────
 # Qwen2.5-Math-7B-Instruct ignores the answer-only prompt (long CoT, truncated at 64 new
