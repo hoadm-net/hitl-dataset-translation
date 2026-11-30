@@ -40,6 +40,13 @@ INVENTORIES = {
     "bird45": frozenset(SPIDER42 + ["school", "county", "district", "income", "rate"]),
 }
 
+# language-specific inventories derived from native translations (H5 automatic), if present
+for _lang in ("es", "tr"):
+    _p = ROOT / f"results/revision/H5/{_lang}_auto_inventory.json"
+    if _p.exists():
+        for _name, _terms in json.loads(_p.read_text())["inventories"].items():
+            INVENTORIES[_name] = frozenset(_terms)
+
 _WORD = re.compile(r"(?<![\w])([A-Za-z]+)(?![\w])")
 _QUOTED = re.compile(r"'[^']*'|\"[^\"]*\"|`[^`]*`")
 _SPLIT_ID = re.compile(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])|\d+")

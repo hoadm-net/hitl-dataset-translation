@@ -1,0 +1,475 @@
+{
+ "decisions": [
+  {
+   "term": "name",
+   "n": 1551,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "names",
+   "n": 1668,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "age",
+   "n": 179,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "gender",
+   "n": 49,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "sex",
+   "n": 29,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "salary",
+   "n": 94,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "weight",
+   "n": 35,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "height",
+   "n": 43,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "birth",
+   "n": 41,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "first",
+   "n": 512,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "last",
+   "n": 420,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "country",
+   "n": 168,
+   "kept_A": 0.006,
+   "kept_B": 0.006,
+   "kept_max": 0.006,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "countries",
+   "n": 156,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "city",
+   "n": 247,
+   "kept_A": 0.0,
+   "kept_B": 0.0081,
+   "kept_max": 0.0081,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "cities",
+   "n": 210,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "state",
+   "n": 292,
+   "kept_A": 0.0034,
+   "kept_B": 0.0274,
+   "kept_max": 0.0274,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "language",
+   "n": 37,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "languages",
+   "n": 31,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "year",
+   "n": 257,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "years",
+   "n": 79,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "date",
+   "n": 191,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "dates",
+   "n": 127,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "email",
+   "n": 52,
+   "kept_A": 0.0192,
+   "kept_B": 0.0192,
+   "kept_max": 0.0192,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "address",
+   "n": 79,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "phone",
+   "n": 98,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "department",
+   "n": 205,
+   "kept_A": 0.0,
+   "kept_B": 0.0146,
+   "kept_max": 0.0146,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "position",
+   "n": 51,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "title",
+   "n": 107,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "budget",
+   "n": 40,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "rank",
+   "n": 64,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "score",
+   "n": 61,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "scores",
+   "n": 24,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "singer",
+   "n": 13,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "singers",
+   "n": 42,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "student",
+   "n": 169,
+   "kept_A": 0.0,
+   "kept_B": 0.0178,
+   "kept_max": 0.0178,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "students",
+   "n": 516,
+   "kept_A": 0.0,
+   "kept_B": 0.0019,
+   "kept_max": 0.0019,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "teacher",
+   "n": 18,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "teachers",
+   "n": 52,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "price",
+   "n": 154,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "population",
+   "n": 170,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  },
+  {
+   "term": "area",
+   "n": 123,
+   "kept_A": 0.0,
+   "kept_B": 0.3089,
+   "kept_max": 0.3089,
+   "auto20": false,
+   "auto05": false
+  },
+  {
+   "term": "description",
+   "n": 128,
+   "kept_A": 0.0,
+   "kept_B": 0.0,
+   "kept_max": 0.0,
+   "auto20": true,
+   "auto05": true
+  }
+ ],
+ "inventories": {
+  "es_auto20": [
+   "address",
+   "age",
+   "birth",
+   "budget",
+   "cities",
+   "city",
+   "countries",
+   "country",
+   "date",
+   "dates",
+   "department",
+   "description",
+   "email",
+   "first",
+   "gender",
+   "height",
+   "language",
+   "languages",
+   "last",
+   "name",
+   "names",
+   "phone",
+   "population",
+   "position",
+   "price",
+   "rank",
+   "salary",
+   "score",
+   "scores",
+   "sex",
+   "singer",
+   "singers",
+   "state",
+   "student",
+   "students",
+   "teacher",
+   "teachers",
+   "title",
+   "weight",
+   "year",
+   "years"
+  ],
+  "es_auto05": [
+   "address",
+   "age",
+   "birth",
+   "budget",
+   "cities",
+   "city",
+   "countries",
+   "country",
+   "date",
+   "dates",
+   "department",
+   "description",
+   "email",
+   "first",
+   "gender",
+   "height",
+   "language",
+   "languages",
+   "last",
+   "name",
+   "names",
+   "phone",
+   "population",
+   "position",
+   "price",
+   "rank",
+   "salary",
+   "score",
+   "scores",
+   "sex",
+   "singer",
+   "singers",
+   "state",
+   "student",
+   "students",
+   "teacher",
+   "teachers",
+   "title",
+   "weight",
+   "year",
+   "years"
+  ]
+ },
+ "min_n": 10,
+ "thresholds": {
+  "auto20": 0.2,
+  "auto05": 0.05
+ }
+}

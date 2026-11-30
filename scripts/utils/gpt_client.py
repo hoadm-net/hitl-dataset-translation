@@ -135,11 +135,15 @@ def responses_completion(
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},
                 ],
-                extra_body={
-                    "reasoning": {"effort": "none"},
-                    "provider": {"order": ["openai"], "allow_fallbacks": False},
-                    "usage": {"include": True},
-                },
+                extra_body=(
+                    {"reasoning": {"effort": "none"},
+                     "provider": {"order": ["openai"], "allow_fallbacks": False},
+                     "usage": {"include": True}}
+                    if model.startswith("openai/") else
+                    # non-OpenAI models (e.g. LLM judges): provider default, no reasoning override
+                    {"usage": {"include": True}}
+                ),
+                temperature=None if model.startswith("openai/") else 0,
             )
             text = ""
             if getattr(resp, "choices", None):

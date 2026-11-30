@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "scripts/revision"))
 import systems as S  # noqa: E402
-from utils.llr import corpus_llr, item_llr, schema_tokens  # noqa: E402
+from utils.llr import INVENTORIES, corpus_llr, item_llr, schema_tokens  # noqa: E402
 
 OUT = ROOT / "results/revision/C5"
 
@@ -29,7 +29,8 @@ def main():
                 if name == "en":
                     continue
                 rows = S.load_system(ds, lang, name)
-                for inv in ["spider42", "bird45"]:
+                extra = [k for k in INVENTORIES if k.startswith(f"{lang}_auto")] if ds == "spider" else []
+                for inv in ["spider42", "bird45"] + extra:
                     for schema in "AB":
                         for field in (["q"] if ds == "spider" else ["q", "qe"]):
                             vals = []
