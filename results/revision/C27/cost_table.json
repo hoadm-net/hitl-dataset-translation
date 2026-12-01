@@ -100,7 +100,7 @@
     "hybrid": {
      "human_items": 1299,
      "gpt_calls": 2165,
-     "gpu_hours": 1.16,
+     "gpu_hours": 1.13,
      "human_hours": {
       "low_wph": 62.6,
       "mid_wph": 39.1,
@@ -112,12 +112,12 @@
       "high_wph": 42.0
      },
      "api_usd": 0.44,
-     "gpu_usd": 0.58
+     "gpu_usd": 0.56
     },
     "as_run": {
      "human_items": 2165,
      "gpt_calls": 9403,
-     "gpu_hours": 1.16,
+     "gpu_hours": 1.13,
      "human_hours": {
       "low_wph": 104.4,
       "mid_wph": 65.2,
@@ -129,7 +129,7 @@
       "high_wph": 70.0
      },
      "api_usd": 1.92,
-     "gpu_usd": 0.58
+     "gpu_usd": 0.56
     }
    }
   },
@@ -173,7 +173,7 @@
     "hybrid": {
      "human_items": 1415,
      "gpt_calls": 2357,
-     "gpu_hours": 2.12,
+     "gpu_hours": 2.26,
      "human_hours": {
       "low_wph": 162.0,
       "mid_wph": 101.3,
@@ -185,12 +185,12 @@
       "high_wph": 108.0
      },
      "api_usd": 0.9,
-     "gpu_usd": 1.06
+     "gpu_usd": 1.13
     },
     "as_run": {
      "human_items": 2357,
      "gpt_calls": 13095,
-     "gpu_hours": 2.12,
+     "gpu_hours": 2.26,
      "human_hours": {
       "low_wph": 269.9,
       "mid_wph": 168.7,
@@ -202,7 +202,7 @@
       "high_wph": 180.0
      },
      "api_usd": 5.03,
-     "gpu_usd": 1.06
+     "gpu_usd": 1.13
     }
    }
   }
