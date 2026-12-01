@@ -147,7 +147,7 @@ def main():
             r["human_hours"] = {lbl: round(v, 1) for lbl, v in hrs(r["human_items"]).items()}
             r["human_usd"] = {lbl: round(v * a.hourly_usd, 0) for lbl, v in r["human_hours"].items()}
             r["api_usd"] = round(r["gpt_calls"] * fs, 2)
-            r["gpu_usd"] = round(gh * a.gpu_usd_hour, 2) if (gh and a.gpu_usd_hour) else None
+            r["gpu_usd"] = round(r["gpu_hours"] * a.gpu_usd_hour, 2) if (r["gpu_hours"] and a.gpu_usd_hour) else 0.0
         scen[ds] = {"words_per_item": round(w, 1), "scenarios": rows}
 
     rep = {"api_units_logged": units, "tat_tokenizer": tat, "tokenizer_to_logged_ratio": round(ratio, 3),

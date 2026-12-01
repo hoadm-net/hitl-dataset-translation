@@ -54,10 +54,10 @@
    400,
    600
   ],
-  "hourly_usd": 10.0,
-  "gpu_usd_hour": 0.0,
+  "hourly_usd": 1.6,
+  "gpu_usd_hour": 0.5,
   "timing_study": false,
-  "gpu_runtime": false
+  "gpu_runtime": true
  },
  "scenarios": {
   "spider": {
@@ -73,12 +73,12 @@
       "high_wph": 173.9
      },
      "human_usd": {
-      "low_wph": 4174.0,
-      "mid_wph": 2609.0,
-      "high_wph": 1739.0
+      "low_wph": 668.0,
+      "mid_wph": 417.0,
+      "high_wph": 278.0
      },
      "api_usd": 0.0,
-     "gpu_usd": null
+     "gpu_usd": 0.0
     },
     "full_gpt_r5": {
      "human_items": 1299,
@@ -90,46 +90,46 @@
       "high_wph": 26.1
      },
      "human_usd": {
-      "low_wph": 626.0,
-      "mid_wph": 391.0,
-      "high_wph": 261.0
+      "low_wph": 100.0,
+      "mid_wph": 63.0,
+      "high_wph": 42.0
      },
      "api_usd": 1.5,
-     "gpu_usd": null
+     "gpu_usd": 0.0
     },
     "hybrid": {
      "human_items": 1299,
      "gpt_calls": 2165,
-     "gpu_hours": null,
+     "gpu_hours": 1.16,
      "human_hours": {
       "low_wph": 62.6,
       "mid_wph": 39.1,
       "high_wph": 26.1
      },
      "human_usd": {
-      "low_wph": 626.0,
-      "mid_wph": 391.0,
-      "high_wph": 261.0
+      "low_wph": 100.0,
+      "mid_wph": 63.0,
+      "high_wph": 42.0
      },
      "api_usd": 0.44,
-     "gpu_usd": null
+     "gpu_usd": 0.58
     },
     "as_run": {
      "human_items": 2165,
      "gpt_calls": 9403,
-     "gpu_hours": null,
+     "gpu_hours": 1.16,
      "human_hours": {
       "low_wph": 104.4,
       "mid_wph": 65.2,
       "high_wph": 43.5
      },
      "human_usd": {
-      "low_wph": 1044.0,
-      "mid_wph": 652.0,
-      "high_wph": 435.0
+      "low_wph": 167.0,
+      "mid_wph": 104.0,
+      "high_wph": 70.0
      },
      "api_usd": 1.92,
-     "gpu_usd": null
+     "gpu_usd": 0.58
     }
    }
   },
@@ -146,12 +146,12 @@
       "high_wph": 449.9
      },
      "human_usd": {
-      "low_wph": 10797.0,
-      "mid_wph": 6748.0,
-      "high_wph": 4499.0
+      "low_wph": 1728.0,
+      "mid_wph": 1080.0,
+      "high_wph": 720.0
      },
      "api_usd": 0.0,
-     "gpu_usd": null
+     "gpu_usd": 0.0
     },
     "full_gpt_r5": {
      "human_items": 1415,
@@ -163,46 +163,46 @@
       "high_wph": 67.5
      },
      "human_usd": {
-      "low_wph": 1620.0,
-      "mid_wph": 1013.0,
-      "high_wph": 675.0
+      "low_wph": 259.0,
+      "mid_wph": 162.0,
+      "high_wph": 108.0
      },
      "api_usd": 3.08,
-     "gpu_usd": null
+     "gpu_usd": 0.0
     },
     "hybrid": {
      "human_items": 1415,
      "gpt_calls": 2357,
-     "gpu_hours": null,
+     "gpu_hours": 2.12,
      "human_hours": {
       "low_wph": 162.0,
       "mid_wph": 101.3,
       "high_wph": 67.5
      },
      "human_usd": {
-      "low_wph": 1620.0,
-      "mid_wph": 1013.0,
-      "high_wph": 675.0
+      "low_wph": 259.0,
+      "mid_wph": 162.0,
+      "high_wph": 108.0
      },
      "api_usd": 0.9,
-     "gpu_usd": null
+     "gpu_usd": 1.06
     },
     "as_run": {
      "human_items": 2357,
      "gpt_calls": 13095,
-     "gpu_hours": null,
+     "gpu_hours": 2.12,
      "human_hours": {
       "low_wph": 269.9,
       "mid_wph": 168.7,
       "high_wph": 112.5
      },
      "human_usd": {
-      "low_wph": 2699.0,
-      "mid_wph": 1687.0,
-      "high_wph": 1125.0
+      "low_wph": 432.0,
+      "mid_wph": 270.0,
+      "high_wph": 180.0
      },
      "api_usd": 5.03,
-     "gpu_usd": null
+     "gpu_usd": 1.06
     }
    }
   }

@@ -1,0 +1,9 @@
+{
+ "method": "estimated from total_flos of the published vi students (HF trainer_state) at an effective 25-40 TFLOPS for QLoRA on RTX A6000 (mid 30), plus batched bf16 inference of dev + remaining train; GPU price 0.5 USD/h (Vast, A6000)",
+ "spider_train_hours": 0.96, "spider_train_hours_range": [0.72, 1.15],
+ "spider_inference_hours": 0.2,
+ "bird_train_hours": 1.82, "bird_train_hours_range": [1.36, 2.18],
+ "bird_inference_hours": 0.3,
+ "spider_student_hours": 1.16,
+ "bird_student_hours": 2.12
+}
