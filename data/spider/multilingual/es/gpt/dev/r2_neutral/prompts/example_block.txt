@@ -1,0 +1,4 @@
+Database: {database}
+English: {english_question}
+SQL: {sql_query}
+Spanish: {vietnamese_translation}

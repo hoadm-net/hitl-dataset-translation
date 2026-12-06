@@ -1,0 +1,462 @@
+{
+ "ok": true,
+ "n": 50,
+ "exact_match_rate": 0.06,
+ "mean_char_sim": 0.8045,
+ "llr_old_mean": 0.8081,
+ "llr_new_mean": 0.8101,
+ "n_llr_defined": 43,
+ "items": [
+  {
+   "id": "spider-dev-00012",
+   "exact": false,
+   "char_sim": 0.4507,
+   "llr_old": 1.0,
+   "llr_new": 0.5,
+   "old": "Có bao nhiêu ca sĩ đến từ mỗi quốc gia?",
+   "new": "Mỗi country có bao nhiêu singer?"
+  },
+  {
+   "id": "spider-dev-00001",
+   "exact": false,
+   "char_sim": 0.7419,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Chúng ta có bao nhiêu ca sĩ?",
+   "new": "Hiện chúng ta có bao nhiêu singer?"
+  },
+  {
+   "id": "spider-dev-00014",
+   "exact": false,
+   "char_sim": 0.7927,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Những tên tất cả các bài hát do các ca sĩ có độ tuổi lớn hơn mức trung bình là gì?",
+   "new": "Tất cả tên các bài hát do những ca sĩ có độ tuổi lớn hơn giá trị trung bình là gì?"
+  },
+  {
+   "id": "spider-dev-00015",
+   "exact": false,
+   "char_sim": 0.9271,
+   "llr_old": 0.0,
+   "llr_new": 0.0,
+   "old": "Hiển thị Location và name của tất cả các stadium có capacity nằm trong khoảng từ 5000 đến 10000.",
+   "new": "Hiển thị LOCATION và name của tất cả các stadium có capacity nằm trong khoảng từ 5000 đến 10000."
+  },
+  {
+   "id": "spider-dev-00011",
+   "exact": false,
+   "char_sim": 0.6879,
+   "llr_old": 0.33333333333333337,
+   "llr_new": 1.0,
+   "old": "Hiển thị tất cả các country và số lượng singers tương ứng trong mỗi country.",
+   "new": "Hãy hiển thị tất cả các quốc gia và số lượng ca sĩ tương ứng trong từng quốc gia."
+  },
+  {
+   "id": "spider-dev-00006",
+   "exact": false,
+   "char_sim": 0.8623,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Cho biết tuổi trung bình, nhỏ nhất và lớn nhất của tất cả các ca sĩ người Pháp?",
+   "new": "Hãy tìm tuổi trung bình, tuổi nhỏ nhất và tuổi lớn nhất của tất cả các ca sĩ người Pháp."
+  },
+  {
+   "id": "spider-dev-00016",
+   "exact": false,
+   "char_sim": 0.9802,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Hãy cho biết các địa điểm và tên của tất cả stadium có capacity nằm trong khoảng từ 5000 đến 10000.",
+   "new": "Hãy cho biết các địa điểm và tên của tất cả các stadium có capacity nằm trong khoảng từ 5000 đến 10000."
+  },
+  {
+   "id": "spider-dev-00003",
+   "exact": false,
+   "char_sim": 0.8485,
+   "llr_old": 0.0,
+   "llr_new": 0.25,
+   "old": "Hiển thị name, country và age cho tất cả các singers, được sắp xếp theo age từ lớn nhất đến nhỏ nhất.",
+   "new": "Hiển thị concert name, country và age cho tất cả các singer, được sắp xếp theo age từ người lớn tuổi nhất đến người trẻ tuổi nhất."
+  },
+  {
+   "id": "spider-dev-00013",
+   "exact": false,
+   "char_sim": 0.9625,
+   "llr_old": 0.6666666666666667,
+   "llr_new": 0.6666666666666667,
+   "old": "Hãy liệt kê tất cả song_name của các singer có age lớn hơn giá trị age trung bình.",
+   "new": "Liệt kê tất cả song_name của các singer có age lớn hơn giá trị age trung bình."
+  },
+  {
+   "id": "spider-dev-00002",
+   "exact": false,
+   "char_sim": 0.6452,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Tổng số lượng ca sĩ là bao nhiêu?",
+   "new": "Tổng cộng có bao nhiêu ca sĩ?"
+  },
+  {
+   "id": "spider-dev-00008",
+   "exact": true,
+   "char_sim": 1.0,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Tên và năm phát hành của tất cả các bài hát của ca sĩ trẻ tuổi nhất là gì?",
+   "new": "Tên và năm phát hành của tất cả các bài hát của ca sĩ trẻ tuổi nhất là gì?"
+  },
+  {
+   "id": "spider-dev-00004",
+   "exact": false,
+   "char_sim": 0.7296,
+   "llr_old": 0.5,
+   "llr_new": 0.5,
+   "old": "Cho biết tên, quốc gia và tuổi của mọi singer, sắp xếp theo thứ tự giảm dần của age.",
+   "new": "Hãy cho biết tên, country và age của mọi singer, sắp xếp theo age giảm dần."
+  },
+  {
+   "id": "spider-dev-00010",
+   "exact": false,
+   "char_sim": 0.8542,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Những quốc gia nào có ca sĩ trên 20 tuổi?",
+   "new": "Những quốc gia khác nhau nào có các ca sĩ trên 20 tuổi?"
+  },
+  {
+   "id": "spider-dev-00009",
+   "exact": false,
+   "char_sim": 0.7,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Các quốc gia khác nhau nào mà những ca sĩ có độ tuổi trên 20 đến từ?",
+   "new": "Những quốc gia riêng biệt nào mà các ca sĩ có độ tuổi lớn hơn 20 đến từ?"
+  },
+  {
+   "id": "spider-dev-00005",
+   "exact": false,
+   "char_sim": 0.308,
+   "llr_old": 0.5,
+   "llr_new": 1.0,
+   "old": "Dữ liệu: Bảng: stadium (Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average)  \nBảng: singer (Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male)  \nBảng: concert (concert_ID, concert_Name, Theme, Stadium_ID, Year)  \nBảng: singer_in_concert (concert_ID, Singer_ID)  \n\nCâu hỏi: Tuổi trung bình, nhỏ nhất và lớn nhất của tất cả các singer đến từ France là bao nhiêu?",
+   "new": "Hãy cho biết tuổi trung bình, tuổi nhỏ nhất và tuổi lớn nhất của tất cả các ca sĩ đến từ France?"
+  },
+  {
+   "id": "spider-dev-00007",
+   "exact": false,
+   "char_sim": 0.8875,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Hãy hiển thị tên bài hát và năm phát hành của bài hát do ca sĩ trẻ tuổi nhất thể hiện.",
+   "new": "Hãy hiển thị tên bài hát và năm phát hành bài hát của ca sĩ trẻ tuổi nhất."
+  },
+  {
+   "id": "spider-dev-00019",
+   "exact": false,
+   "char_sim": 0.732,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Tên và sức chứa của sân vận động có số lượt tham dự trung bình cao nhất là gì?",
+   "new": "Tên và sức chứa của sân vận động có điểm average attendance cao nhất là gì?"
+  },
+  {
+   "id": "spider-dev-00018",
+   "exact": false,
+   "char_sim": 0.519,
+   "llr_old": NaN,
+   "llr_new": NaN,
+   "old": "Các sân vận động (stadium) có dung lượng trung bình và lớn nhất là bao nhiêu?",
+   "new": "Hãy cho biết dung lượng trung bình và dung lượng lớn nhất của tất cả các stadium."
+  },
+  {
+   "id": "spider-dev-00017",
+   "exact": false,
+   "char_sim": 0.8272,
+   "llr_old": NaN,
+   "llr_new": NaN,
+   "old": "Sân vận động nào có sức chứa tối đa và giá trị trung bình của tất cả các sân vận động là bao nhiêu?",
+   "new": "Sân vận động có sức chứa lớn nhất và giá trị trung bình của tất cả các stadium là bao nhiêu?"
+  },
+  {
+   "id": "spider-dev-00020",
+   "exact": false,
+   "char_sim": 0.6225,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Cho biết tên và sức chứa của stadium có điểm attendance trung bình cao nhất?",
+   "new": "Tên và sức chứa của sân vận động có mức trung bình khán giả cao nhất là gì?"
+  },
+  {
+   "id": "spider-dev-00022",
+   "exact": false,
+   "char_sim": 0.9661,
+   "llr_old": NaN,
+   "llr_new": NaN,
+   "old": "Có bao nhiêu buổi concert diễn ra vào năm 2014 hoặc năm 2015?",
+   "new": "Có bao nhiêu buổi concert diễn ra vào năm 2014 hoặc 2015?"
+  },
+  {
+   "id": "spider-dev-00023",
+   "exact": false,
+   "char_sim": 0.9625,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Hãy hiển thị tên của từng stadium và số lượng concerts tương ứng trong mỗi stadium.",
+   "new": "Hãy hiển thị tên của stadium và số lượng concert tương ứng trong mỗi stadium."
+  },
+  {
+   "id": "spider-dev-00028",
+   "exact": true,
+   "char_sim": 1.0,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Năm nào có nhiều concert nhất?",
+   "new": "Năm nào có nhiều concert nhất?"
+  },
+  {
+   "id": "spider-dev-00029",
+   "exact": false,
+   "char_sim": 0.9333,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Hiển thị tên của các stadium mà không có bất kỳ concert nào.",
+   "new": "Hiển thị các tên của stadium mà không có bất kỳ concert nào."
+  },
+  {
+   "id": "spider-dev-00027",
+   "exact": true,
+   "char_sim": 1.0,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Năm nào có nhiều concert nhất?",
+   "new": "Năm nào có nhiều concert nhất?"
+  },
+  {
+   "id": "spider-dev-00021",
+   "exact": false,
+   "char_sim": 0.9167,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Có bao nhiêu buổi concert diễn ra vào năm 2014 hoặc 2015?",
+   "new": "Có bao nhiêu buổi concert diễn ra trong năm 2014 hoặc năm 2015?"
+  },
+  {
+   "id": "spider-dev-00030",
+   "exact": false,
+   "char_sim": 0.8527,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Những sân vận động nào có tên là gì mà không có bất kỳ buổi concert nào?",
+   "new": "Những sân vận động nào (tên) không có bất kỳ concert nào?"
+  },
+  {
+   "id": "spider-dev-00026",
+   "exact": false,
+   "char_sim": 0.8727,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Tên và sức chứa của sân vận động có nhiều buổi concert nhất sau năm 2013 là gì?",
+   "new": "Hãy cho biết tên và sức chứa của sân vận động có nhiều buổi concert nhất sau năm 2013?"
+  },
+  {
+   "id": "spider-dev-00024",
+   "exact": false,
+   "char_sim": 0.9915,
+   "llr_old": NaN,
+   "llr_new": NaN,
+   "old": "Với mỗi stadium, có bao nhiêu concert được tổ chức tại đó?",
+   "new": "Với mỗi stadium, có bao nhiêu concerts được tổ chức tại đó?"
+  },
+  {
+   "id": "spider-dev-00032",
+   "exact": false,
+   "char_sim": 0.8525,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Hiển thị tên của tất cả các stadium, ngoại trừ các stadium có tham gia một concert vào năm 2014.",
+   "new": "Hiển thị tên của tất cả các stadium, ngoại trừ những stadium có concert trong năm 2014."
+  },
+  {
+   "id": "spider-dev-00025",
+   "exact": false,
+   "char_sim": 0.8017,
+   "llr_old": 0.5,
+   "llr_new": 1.0,
+   "old": "Hiển thị Name và Capacity của sân vận động có số lượng concert nhiều nhất trong năm 2014 trở đi.",
+   "new": "Hiển thị tên sân vận động (stadium) và sức chứa (capacity) của sân vận động có số lượng concert nhiều nhất trong các năm từ 2014 trở đi."
+  },
+  {
+   "id": "spider-dev-00031",
+   "exact": false,
+   "char_sim": 0.6452,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Hiển thị các quốc gia mà các ca sĩ trên 40 tuổi và các ca sĩ dưới 30 tuổi đến từ.",
+   "new": "Hiển thị các quốc gia mà những ca sĩ có độ tuổi lớn hơn 40 và những ca sĩ có độ tuổi nhỏ hơn 30 thuộc về."
+  },
+  {
+   "id": "spider-dev-00033",
+   "exact": false,
+   "char_sim": 0.7867,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Những tên của tất cả các stadium không diễn ra concert nào vào năm 2014 là gì?",
+   "new": "Cho biết tên của tất cả các stadium không có concert nào trong năm 2014?"
+  },
+  {
+   "id": "spider-dev-00034",
+   "exact": false,
+   "char_sim": 0.899,
+   "llr_old": 0.5,
+   "llr_new": 0.5,
+   "old": "Hãy hiển thị tên và theme của tất cả các concert, cùng với số lượng singers trong từng concert.",
+   "new": "Hãy hiển thị concert_Name và theme của tất cả các concert, cùng với số lượng singers trong mỗi concert."
+  },
+  {
+   "id": "spider-dev-00035",
+   "exact": false,
+   "char_sim": 0.8088,
+   "llr_old": 0.5,
+   "llr_new": 0.5,
+   "old": "Với mỗi concert, các tên concert, theme và số lượng singers là gì?",
+   "new": "Với mỗi concert, hãy cho biết concert_name, theme và số lượng singers."
+  },
+  {
+   "id": "spider-dev-00037",
+   "exact": false,
+   "char_sim": 0.8189,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Danh sách tên các ca sĩ và số lượng concert của từng người là gì?",
+   "new": "Hãy cho biết tên các ca sĩ và số lượng concert của từng người."
+  },
+  {
+   "id": "spider-dev-00038",
+   "exact": false,
+   "char_sim": 0.7576,
+   "llr_old": 1.0,
+   "llr_new": 0.6666666666666667,
+   "old": "Liệt kê tất cả tên ca sĩ tham gia các concert trong năm 2014.",
+   "new": "Liệt kê tất cả tên ca sĩ xuất hiện trong các concert có `year` là 2014."
+  },
+  {
+   "id": "spider-dev-00040",
+   "exact": false,
+   "char_sim": 0.7,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Tên và quốc tịch của ca sĩ có một bài hát chứa 'Hey' trong tên bài hát là gì?",
+   "new": "Tên và quốc gia của ca sĩ nào có một bài hát có tên chứa 'Hey'?"
+  },
+  {
+   "id": "spider-dev-00039",
+   "exact": false,
+   "char_sim": 0.7333,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Các ca sĩ nào đã biểu diễn trong một concert vào năm 2014? Hãy liệt kê tên của họ.",
+   "new": "Tên của các ca sĩ đã biểu diễn trong một concert vào năm 2014 là gì?"
+  },
+  {
+   "id": "spider-dev-00041",
+   "exact": false,
+   "char_sim": 0.8265,
+   "llr_old": 0.75,
+   "llr_new": 0.75,
+   "old": "Hãy cho biết tên và quốc gia xuất xứ của mọi singer có một bài hát chứa từ “Hey” trong tiêu đề?",
+   "new": "Hãy cho biết tên và quốc gia xuất xứ của mọi singer có một bài hát mà trong tiêu đề có chứa từ 'Hey'."
+  },
+  {
+   "id": "spider-dev-00036",
+   "exact": false,
+   "char_sim": 0.9661,
+   "llr_old": 0.5,
+   "llr_new": 0.5,
+   "old": "Liệt kê tên các singer và số lượng concert của từng singer.",
+   "new": "Liệt kê tên của singer và số lượng concert của từng singer."
+  },
+  {
+   "id": "spider-dev-00045",
+   "exact": false,
+   "char_sim": 0.7619,
+   "llr_old": NaN,
+   "llr_new": NaN,
+   "old": "Có bao nhiêu buổi concert đã diễn ra tại sân vận động có dung lượng lớn nhất?",
+   "new": "Có bao nhiêu buổi concert đã diễn ra tại stadium có Capacity lớn nhất?"
+  },
+  {
+   "id": "spider-dev-00042",
+   "exact": false,
+   "char_sim": 0.8844,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Hãy tìm tên và địa điểm của các stadium nơi một số concert đã diễn ra trong cả các năm 2014 và 2015.",
+   "new": "Hãy tìm tên và location của các stadium mà một số concert đã diễn ra trong cả hai năm 2014 và 2015."
+  },
+  {
+   "id": "spider-dev-00046",
+   "exact": false,
+   "char_sim": 0.9412,
+   "llr_old": 0.0,
+   "llr_new": 0.0,
+   "old": "Hãy tìm số lượng pet có weight nặng hơn 10.",
+   "new": "Hãy tìm số lượng pet có weight lớn hơn 10."
+  },
+  {
+   "id": "spider-dev-00047",
+   "exact": false,
+   "char_sim": 0.9247,
+   "llr_old": 0.0,
+   "llr_new": 0.0,
+   "old": "Có bao nhiêu thú cưng (pets) có weight lớn hơn 10?",
+   "new": "Có bao nhiêu thú cưng có weight lớn hơn 10?"
+  },
+  {
+   "id": "spider-dev-00048",
+   "exact": false,
+   "char_sim": 0.878,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Hãy tìm cân nặng của con chó nhỏ tuổi nhất.",
+   "new": "Tìm cân nặng của con chó non tuổi nhất."
+  },
+  {
+   "id": "spider-dev-00044",
+   "exact": false,
+   "char_sim": 0.869,
+   "llr_old": NaN,
+   "llr_new": NaN,
+   "old": "Hãy tìm số lượng các buổi concert đã diễn ra tại stadium có capacity lớn nhất.",
+   "new": "Hãy tìm số lượng concert đã diễn ra ở stadium có capacity cao nhất."
+  },
+  {
+   "id": "spider-dev-00049",
+   "exact": false,
+   "char_sim": 0.8506,
+   "llr_old": NaN,
+   "llr_new": NaN,
+   "old": "Con chó nhỏ tuổi nhất nặng bao nhiêu?",
+   "new": "Con chó con nhỏ tuổi nhất nặng bao nhiêu (weight)?"
+  },
+  {
+   "id": "spider-dev-00050",
+   "exact": false,
+   "char_sim": 0.7912,
+   "llr_old": 1.0,
+   "llr_new": 1.0,
+   "old": "Tìm trọng lượng lớn nhất cho mỗi loại thú cưng. Hãy liệt kê trọng lượng lớn nhất và petType.",
+   "new": "Tìm giá trị cân nặng lớn nhất cho mỗi loại pet. Hãy liệt kê cân nặng lớn nhất và pet type."
+  },
+  {
+   "id": "spider-dev-00043",
+   "exact": false,
+   "char_sim": 0.1515,
+   "llr_old": 1.0,
+   "llr_new": 0.0,
+   "old": "Những sân vận động nào đã tổ chức các concert diễn ra trong cả năm 2014 và 2015? Hãy cho biết tên và địa điểm của các stadium đó.",
+   "new": "Cơ sở dữ liệu: Bảng: stadium (Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average)  \nBảng: singer (Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male)  \nBảng: concert (concert_ID, concert_Name, Theme, Stadium_ID, Year)  \nBảng: singer_in_concert (concert_ID, Singer_ID)  \n\nTiếng Anh: What are the names and locations of the stadiums that had concerts that occurred in both 2014 and 2015?  \n\nTiếng Việt: Tên và địa điểm của các stadium đã tổ chức concert xảy ra đồng thời trong cả năm 2014 và 2015 là gì?"
+  }
+ ],
+ "note": "teacher is sampled; descriptive check, not a gate (prereg-v2)"
+}

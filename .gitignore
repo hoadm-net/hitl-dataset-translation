@@ -64,3 +64,6 @@ data/spider/multilingual/**/*.jsonl
 data/bird/revision/**/*.jsonl
 models/revision/
 revision_gpu_outputs.tgz
+
+# external human translations (download_external.sh; third-party licences)
+data/external/
