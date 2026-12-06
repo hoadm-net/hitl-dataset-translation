@@ -1,0 +1,23 @@
+# prereg-v2 addendum (prereg/analysis_plan_v2.md). es/tr: seed variant A only.
+# reproduction check: R1 vi, original prompt, first 50 dev items
+--lang vi --split dev --round 1 --limit 50 --tag-suffix _repro50
+# A — neutral prompt (rule 2 removed): R1, R2 (own neutral GPT-control seed), R3, R5
+--lang vi --split dev --round 1 --prompt-variant neutral
+--lang vi --split dev --round 2 --prompt-variant neutral
+--lang vi --split dev --round 3 --prompt-variant neutral
+--lang vi --split dev --round 5 --prompt-variant neutral
+--lang es --variant A --split dev --round 1 --prompt-variant neutral
+--lang es --variant A --split dev --round 2 --prompt-variant neutral
+--lang es --variant A --split dev --round 3 --prompt-variant neutral
+--lang es --variant A --split dev --round 5 --prompt-variant neutral
+--lang tr --variant A --split dev --round 1 --prompt-variant neutral
+--lang tr --variant A --split dev --round 2 --prompt-variant neutral
+--lang tr --variant A --split dev --round 3 --prompt-variant neutral
+--lang tr --variant A --split dev --round 5 --prompt-variant neutral
+# B — 1% (87) and 2% (173) greedy-prefix seeds, original prompt
+--lang vi --split dev --round 3 --seed-n 87
+--lang vi --split dev --round 3 --seed-n 173
+--lang es --variant A --split dev --round 3 --seed-n 87
+--lang es --variant A --split dev --round 3 --seed-n 173
+--lang tr --variant A --split dev --round 3 --seed-n 87
+--lang tr --variant A --split dev --round 3 --seed-n 173

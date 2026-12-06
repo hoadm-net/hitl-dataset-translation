@@ -20,6 +20,16 @@ Splits (targets):
 Selectors: qfbkd (default), random (--sel-seed), rbm25 (BM25 top-100 + n-gram-coverage rerank,
 after Agrawal et al. 2023). Pool for random/rbm25 = the same seed level, no class restriction.
 
+Addendum (prereg-v2):
+  --prompt-variant neutral : rule 2 ("Keep ALL technical terms in English …") removed from both
+                             system prompts, later rules renumbered; everything else verbatim.
+                             R2 then uses its own GPT zero-shot L1 seed made with the same prompt.
+                             Tag suffix "_neutral".
+  --seed-n N               : with --round 3, the exemplar pool is the first N items of L1 in greedy
+                             selection order (a prefix of the greedy cover, so pools stay nested);
+                             es/tr then drop aligned=False rows as in prereg-v1. Tag "seed{N}".
+  --tag-suffix S           : appended to the output tag (e.g. a reproduction check).
+
 Robustness: per-item JSONL checkpoint (resume), transient LLM errors skipped and retried on the
 next run, fatal errors stop the run, --limit for pilots.
 
@@ -76,10 +86,24 @@ def ids_of(path) -> list[str]:
 
 # ── prompts ──────────────────────────────────────────────────────────────────
 
-def templates(lang: str, out_dir: Path) -> dict[str, str]:
+RULE2 = re.compile(r"^2\. Keep ALL technical terms in English \(table names, column names, database names\)\n",
+                   re.MULTILINE)
+
+
+def neutralise(system_prompt: str) -> str:
+    """Drop rule 2 and renumber the rules after it (3→2, 4→3)."""
+    out, n = RULE2.subn("", system_prompt)
+    if n != 1:
+        raise ValueError("rule 2 not found exactly once in the system prompt")
+    return re.sub(r"^([3-9])\. ", lambda m: f"{int(m.group(1)) - 1}. ", out, flags=re.MULTILINE)
+
+
+def templates(lang: str, out_dir: Path, prompt_variant: str = "orig") -> dict[str, str]:
     t = TD._load_templates()
     if lang != "vi":
         t = {k: v.replace("Vietnamese", LANG_NAME[lang]) for k, v in t.items()}
+    if prompt_variant == "neutral":
+        t = {k: (neutralise(v) if k in ("system_fs", "system_zs") else v) for k, v in t.items()}
     (out_dir / "prompts").mkdir(parents=True, exist_ok=True)
     for k, v in t.items():
         (out_dir / "prompts" / f"{k}.txt").write_text(v, encoding="utf-8")
@@ -88,10 +112,20 @@ def templates(lang: str, out_dir: Path) -> dict[str, str]:
 
 # ── seeds ────────────────────────────────────────────────────────────────────
 
-def human_seed(lang: str, variant: str, level: int) -> list[dict]:
+def human_seed(lang: str, variant: str, level: int, first_n: int = 0) -> list[dict]:
+    """Human exemplar pool of level L{level}; first_n > 0 keeps only the first first_n ids of
+    L{level} in greedy selection order (file order of L{level}_greedy.json)."""
+    order = ids_of(ROOT / f"data/spider/extracted/seeds/L{level}_greedy.json")
+    if first_n:
+        if first_n > len(order):
+            raise ValueError(f"--seed-n {first_n} exceeds L{level} size {len(order)}")
+        order = order[:first_n]
     if lang == "vi":
-        return J(ROOT / f"data/spider/manual/L{level}_greedy_vi.json")
-    ids = set(ids_of(ROOT / f"data/spider/extracted/seeds/L{level}_greedy.json"))
+        rows = J(ROOT / f"data/spider/manual/L{level}_greedy_vi.json")
+        if [r["id"] for r in rows[:len(order)]] != order:
+            raise ValueError(f"L{level}_greedy_vi.json is not in greedy order")
+        return rows[:len(order)]
+    ids = set(order)
     rows = J(ML / lang / "train.json")
     out = []
     for r in rows:
@@ -102,7 +136,7 @@ def human_seed(lang: str, variant: str, level: int) -> list[dict]:
 
 
 def quality_scores(lang: str, tag: str, seed: list[dict]) -> dict[str, float]:
-    if lang == "vi" and tag != "r2":
+    if lang == "vi" and not tag.startswith("r2"):  # vi human pool: phase-2 scores
         return TD._load_quality_scores()
     cache = ML / lang / f"seed_quality_{tag}.json"
     q = J(cache) if cache.exists() else {}
@@ -193,11 +227,15 @@ def embeddings(items: list[dict]) -> dict[str, np.ndarray]:
 
 # ── R2 control seed (GPT zero-shot L1 in target language) ────────────────────
 
-def r2_seed(lang: str, workers: int) -> list[dict]:
-    path = ML / lang / "gpt" / "r2_seed" / "translations.jsonl"
+def r2_seed(lang: str, workers: int, prompt_variant: str = "orig") -> list[dict]:
+    sfx = "" if prompt_variant == "orig" else f"_{prompt_variant}"
+    path = ML / lang / "gpt" / f"r2_seed{sfx}" / "translations.jsonl"
     l1 = J(ROOT / "data/spider/extracted/seeds/L1_greedy.json")
-    run_items(lang, l1, lambda it: [], path, workers, templates(lang, path.parent), "r2seed")
+    run_items(lang, l1, lambda it: [], path, workers, templates(lang, path.parent, prompt_variant), f"r2seed{sfx}")
     done = {json.loads(l)["id"]: json.loads(l) for l in open(path, encoding="utf-8")}
+    if prompt_variant != "orig" and len(done) < len(l1):  # addendum: never run R2 on a partial seed
+        print(f"[r2seed{sfx}] incomplete ({len(done)}/{len(l1)}) — re-run to fill skipped items", file=sys.stderr)
+        sys.exit(3)
     return [{**it, "question_vi": done[it["id"]]["question_tgt"]} for it in l1 if it["id"] in done]
 
 
@@ -281,9 +319,16 @@ def main():
     ap.add_argument("--quality-only", action="store_true", help="precompute QF-BKD quality cache for the L5 pool and exit")
     ap.add_argument("--selector", choices=["qfbkd", "random", "rbm25"], default="qfbkd")
     ap.add_argument("--sel-seed", type=int, default=42)
+    ap.add_argument("--prompt-variant", choices=["orig", "neutral"], default="orig",
+                    help="neutral = rule 2 (keep technical terms in English) removed (prereg-v2, exp. A)")
+    ap.add_argument("--seed-n", type=int, default=0,
+                    help="with --round 3: pool = first N L1 items in greedy order (prereg-v2, exp. B)")
+    ap.add_argument("--tag-suffix", default="", help="appended to the output tag")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=16)
     a = ap.parse_args()
+    if a.seed_n and a.round != 3:
+        ap.error("--seed-n needs --round 3 (the L1 pool)")
 
     if a.quality_only:
         seed = human_seed(a.lang, a.variant, 5)
@@ -298,11 +343,14 @@ def main():
     elif a.round == 2:
         tag = "r2"
     else:
-        tag = f"r{a.round}" + ("" if a.lang == "vi" else f"_{a.variant}")
+        tag = (f"seed{a.seed_n}" if a.seed_n else f"r{a.round}") + ("" if a.lang == "vi" else f"_{a.variant}")
     if a.selector != "qfbkd":
         tag += f"_sel-{a.selector}" + (str(a.sel_seed) if a.selector == "random" else "")
+    if a.prompt_variant != "orig":
+        tag += f"_{a.prompt_variant}"
+    tag += a.tag_suffix
     out_dir = ML / a.lang / "gpt" / a.split / tag
-    tmpl = templates(a.lang, out_dir)
+    tmpl = templates(a.lang, out_dir, a.prompt_variant)
 
     items = targets(a.split)
     if a.limit:
@@ -312,10 +360,12 @@ def main():
         pick = lambda it: []
     else:
         if a.round == 2:
-            seed = r2_seed(a.lang, a.workers)
-            qtag = "r2"
+            seed = r2_seed(a.lang, a.workers, a.prompt_variant)
+            qtag = "r2" if a.prompt_variant == "orig" else f"r2_{a.prompt_variant}"
         else:
-            seed = human_seed(a.lang, a.variant, ROUND_LEVEL[a.round])
+            seed = human_seed(a.lang, a.variant, ROUND_LEVEL[a.round], a.seed_n)
+            print(f"[seed] {a.lang}/{a.variant} L{ROUND_LEVEL[a.round]}"
+                  + (f" first {a.seed_n}" if a.seed_n else "") + f": {len(seed)} exemplars")
             qtag = a.variant if a.lang != "vi" else "vi"
         if a.selector == "qfbkd":
             qs = quality_scores(a.lang, qtag, seed)

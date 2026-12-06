@@ -1,0 +1,153 @@
+{
+ "ok": true,
+ "vi": {
+  "orig_identical_to": "scripts/spider/phase3_gpt/prompts",
+  "orig_identical": {
+   "system_fs": true,
+   "user_fs": true,
+   "example_block": true,
+   "system_zs": true,
+   "user_zs": true
+  },
+  "system_fs_neutral_diff": {
+   "removed": [
+    "2. Keep ALL technical terms in English (table names, column names, database names)",
+    "3. Use natural Vietnamese phrasing that sounds native",
+    "4. Follow the translation style shown in the examples below"
+   ],
+   "added": [
+    "2. Use natural Vietnamese phrasing that sounds native",
+    "3. Follow the translation style shown in the examples below"
+   ],
+   "ok": true
+  },
+  "system_zs_neutral_diff": {
+   "removed": [
+    "2. Keep ALL technical terms in English (table names, column names, database names)",
+    "3. Use natural Vietnamese phrasing that sounds native"
+   ],
+   "added": [
+    "2. Use natural Vietnamese phrasing that sounds native"
+   ],
+   "ok": true
+  },
+  "user_fs_unchanged_in_neutral": true,
+  "user_zs_unchanged_in_neutral": true,
+  "example_block_unchanged_in_neutral": true,
+  "pools": {
+   "seed87": {
+    "n_requested": 87,
+    "n_pool": 87,
+    "prefix_of_L1": true,
+    "n_sql_classes": 10
+   },
+   "seed173": {
+    "n_requested": 173,
+    "n_pool": 173,
+    "prefix_of_L1": true,
+    "n_sql_classes": 10
+   },
+   "nested_87_in_173": true
+  }
+ },
+ "es": {
+  "orig_identical_to": "data/spider/multilingual/es/gpt/dev/r1/prompts",
+  "orig_identical": {
+   "system_fs": true,
+   "user_fs": true,
+   "example_block": true,
+   "system_zs": true,
+   "user_zs": true
+  },
+  "system_fs_neutral_diff": {
+   "removed": [
+    "2. Keep ALL technical terms in English (table names, column names, database names)",
+    "3. Use natural Spanish phrasing that sounds native",
+    "4. Follow the translation style shown in the examples below"
+   ],
+   "added": [
+    "2. Use natural Spanish phrasing that sounds native",
+    "3. Follow the translation style shown in the examples below"
+   ],
+   "ok": true
+  },
+  "system_zs_neutral_diff": {
+   "removed": [
+    "2. Keep ALL technical terms in English (table names, column names, database names)",
+    "3. Use natural Spanish phrasing that sounds native"
+   ],
+   "added": [
+    "2. Use natural Spanish phrasing that sounds native"
+   ],
+   "ok": true
+  },
+  "user_fs_unchanged_in_neutral": true,
+  "user_zs_unchanged_in_neutral": true,
+  "example_block_unchanged_in_neutral": true,
+  "pools": {
+   "seed87": {
+    "n_requested": 87,
+    "n_pool": 87,
+    "prefix_of_L1": true,
+    "n_sql_classes": 10
+   },
+   "seed173": {
+    "n_requested": 173,
+    "n_pool": 173,
+    "prefix_of_L1": true,
+    "n_sql_classes": 10
+   },
+   "nested_87_in_173": true
+  }
+ },
+ "tr": {
+  "orig_identical_to": "data/spider/multilingual/tr/gpt/dev/r1/prompts",
+  "orig_identical": {
+   "system_fs": true,
+   "user_fs": true,
+   "example_block": true,
+   "system_zs": true,
+   "user_zs": true
+  },
+  "system_fs_neutral_diff": {
+   "removed": [
+    "2. Keep ALL technical terms in English (table names, column names, database names)",
+    "3. Use natural Turkish phrasing that sounds native",
+    "4. Follow the translation style shown in the examples below"
+   ],
+   "added": [
+    "2. Use natural Turkish phrasing that sounds native",
+    "3. Follow the translation style shown in the examples below"
+   ],
+   "ok": true
+  },
+  "system_zs_neutral_diff": {
+   "removed": [
+    "2. Keep ALL technical terms in English (table names, column names, database names)",
+    "3. Use natural Turkish phrasing that sounds native"
+   ],
+   "added": [
+    "2. Use natural Turkish phrasing that sounds native"
+   ],
+   "ok": true
+  },
+  "user_fs_unchanged_in_neutral": true,
+  "user_zs_unchanged_in_neutral": true,
+  "example_block_unchanged_in_neutral": true,
+  "pools": {
+   "seed87": {
+    "n_requested": 87,
+    "n_pool": 85,
+    "prefix_of_L1": true,
+    "n_sql_classes": 10
+   },
+   "seed173": {
+    "n_requested": 173,
+    "n_pool": 170,
+    "prefix_of_L1": true,
+    "n_sql_classes": 10
+   },
+   "nested_87_in_173": true
+  }
+ }
+}

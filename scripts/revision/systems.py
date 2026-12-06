@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ML = ROOT / "data/spider/multilingual"
 MSV = ROOT / "data/external/multispider/dataset/multispider/with_english_value"
+ADDENDUM_SEED_N = (87, 173)  # 1% and 2% of Spider train (8,659), first items of L1 in greedy order
 
 
 def qkey(q: str, e: str = "") -> str:
@@ -69,6 +70,14 @@ def _sources(ds: str, lang: str) -> dict[str, tuple]:
         for v in sfx:
             for sel in ["random42", "random123", "random456", "rbm25"]:
                 s[f"r5{v}_sel-{sel}"] = ("dir", base / f"gpt/dev/r5{v}_sel-{sel}", "question_tgt", None)
+        # prereg-v2 addendum: A = neutral prompt (rule 2 removed), B = 1% / 2% greedy-prefix seeds
+        for r in ("r1", "r2"):
+            s[f"{r}_neutral"] = ("dir", base / f"gpt/dev/{r}_neutral", "question_tgt", None)
+        for v in sfx:
+            for k in (3, 5):
+                s[f"r{k}{v}_neutral"] = ("dir", base / f"gpt/dev/r{k}{v}_neutral", "question_tgt", None)
+            for n in ADDENDUM_SEED_N:
+                s[f"seed{n}{v}"] = ("dir", base / f"gpt/dev/seed{n}{v}", "question_tgt", None)
     if ds == "spider":
         vf = ML / lang / "valuefix"
         for d in sorted(vf.iterdir()) if vf.exists() else []:
