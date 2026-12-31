@@ -1,0 +1,15 @@
+{
+ "rule": "C25 value_lost proxy: a gold-SQL string literal that appears in the EN question is missing from the translation",
+ "vi_seed_L5": {
+  "n": 531,
+  "pct": 18.1
+ },
+ "vi_gpt_train_25pct": {
+  "n": 670,
+  "pct": 11.6
+ },
+ "vi_seed_L3": {
+  "n": 291,
+  "pct": 18.6
+ }
+}
