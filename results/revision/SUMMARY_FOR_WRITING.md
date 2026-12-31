@@ -1,9 +1,14 @@
 # Tóm tắt kết quả bản sửa NLP-2026-0216 — bàn giao viết bài
 
+**Cập nhật 31/12/2026:** bổ sung các thí nghiệm ngày 06/12 (prereg v2): thí nghiệm A (prompt bỏ quy tắc
+"giữ thuật ngữ kỹ thuật bằng tiếng Anh"), thí nghiệm B (seed 1% / 2%), C30, C32, C33, chấm lại theo quy tắc
+BIRD chính thức, và bảng phụ lục S1–S16. **Thí nghiệm A làm đổi cách diễn giải RQ1 — đọc §3.12 trước §3.1.**
+
 Mọi số liệu dưới đây lấy từ `results/revision/` (mục lục: `results/revision/README.md`). Quy ước:
 `diff` = hệ thứ nhất − hệ thứ hai; CI 95% Newcombe ghép cặp; McNemar cho EA. Kế hoạch phân tích
 cho es/tr được đóng băng trước khi chạy (`prereg/analysis_plan_v1.md`, tag `prereg-v1`, push 29/11/2026);
-phân tích ngoài kế hoạch được ghi là **exploratory**.
+kế hoạch cho thí nghiệm A và B đóng băng ở `prereg/analysis_plan_v2.md` (tag `prereg-v2`, 06/12/2026, trước khi
+sinh bản dịch mới); phân tích ngoài kế hoạch được ghi là **exploratory**.
 
 ---
 
@@ -42,7 +47,13 @@ phân tích ngoài kế hoạch được ghi là **exploratory**.
 
 ## 3. Kết quả chính
 
-### 3.1 RQ1 — Format effect vs quality effect (vững nhất, lặp lại ở mọi ngôn ngữ)
+### 3.1 RQ1 — Format effect vs quality effect (lặp lại ở mọi ngôn ngữ, nhưng **phụ thuộc prompt**: xem §3.12)
+
+> **Giới hạn quan trọng (thí nghiệm A, §3.12):** toàn bộ hiệu ứng trong mục này đo với prompt gốc, có quy tắc 2
+> *"Keep ALL technical terms in English (table names, column names, database names)"*. Khi bỏ quy tắc đó, R1 đã
+> đạt LLR 0.97–1.00, R2 không còn tụt, và R3 − R2 không còn ý nghĩa thống kê. Vì vậy phải viết: exemplar người
+> **lấn át chỉ dẫn "giữ tiếng Anh" trong prompt**, còn exemplar do GPT tự dịch khuếch đại chỉ dẫn đó — không viết
+> là exemplar người là điều kiện cần để GPT bản địa hoá.
 
 LLR (inventory spider42, biến thể A); H1 = R3 > R2 (Wilcoxon một phía), H1b = R2 so với R1:
 
@@ -166,6 +177,87 @@ EA (Qwen): EN 0.782; MultiSpider-vi 0.635; es human A/B 0.669 / 0.702; tr human 
 - **Nhiễm dữ liệu (C18):** không có dấu hiệu. GPT zero-shot không gần bản dịch công bố hơn so với hệ độc lập; tỉ lệ trùng khớp hoàn toàn 0.6–6.8%.
 - **Độ lặp lại của evaluator Qwen:** cùng giao thức, các round GPT khớp 99% giữa hai lần chạy.
 
+### 3.12 Thí nghiệm A (prereg v2) — prompt trung tính, bỏ quy tắc 2
+
+Chỉ xoá một dòng trong system prompt (quy tắc 2) và đánh số lại; exemplar, schema, SQL giữ nguyên. Spider dev,
+vi/es/tr (es/tr chỉ biến thể seed A), các round R1, R2 (seed GPT-control dịch lại bằng prompt trung tính), R3, R5.
+EA: Qwen, giao thức G6. Mọi hệ đủ n = 1,034.
+
+**Số liệu theo hệ (LLR spider42 A / EA):**
+
+| | R1 gốc | R1 trung tính | R2 gốc | R2 trung tính | R3 gốc | R3 trung tính | R5 gốc | R5 trung tính |
+|---|---|---|---|---|---|---|---|---|
+| vi LLR | 0.857 | 0.972 | 0.694 | 0.965 | 0.897 | 0.975 | 0.926 | 0.981 |
+| vi EA | 0.753 | 0.712 | 0.767 | 0.712 | 0.736 | 0.705 | 0.744 | 0.700 |
+| es LLR | 0.914 | 1.000 | 0.697 | 0.999 | 0.944 | 0.999 | 0.946 | 0.999 |
+| es EA | 0.751 | 0.722 | 0.773 | 0.735 | 0.752 | 0.722 | 0.747 | 0.722 |
+| tr LLR | 0.879 | 0.997 | 0.763 | 0.992 | 0.905 | 0.997 | 0.908 | 0.995 |
+| tr EA | 0.678 | 0.626 | 0.699 | 0.642 | 0.668 | 0.621 | 0.661 | 0.619 |
+
+- **HA1 (LLR trung tính − gốc):** dương và có ý nghĩa ở cả 4 round × 3 ngôn ngữ (Holm p ≤ 4e-8). R1: vi +0.115,
+  es +0.086, tr +0.118. R2: +0.270 / +0.301 / +0.229. Với biến thể B (loại từ trùng tên cột) hiệu ứng nhỏ hơn
+  (R1: +0.02 đến +0.05; R2: +0.03 đến +0.21), R3 và R5 chỉ còn có ý nghĩa ở es và ở R5 của tr.
+- **HA2 (EA trung tính − gốc):** âm và có ý nghĩa ở mọi round (Holm p ≤ 0.004): vi −3.1 đến −5.5pp; es −2.4 đến
+  −3.8pp; tr −4.2 đến −5.7pp.
+- **HA3 (H1/H1b dưới prompt trung tính):** R3 − R2 về LLR = +0.011 (vi, p = 0.067), 0.000 (es), +0.005 (tr,
+  p = 0.062) → **không có ý nghĩa**; R2 − R1 ≈ 0 ở cả ba. EA: R3 − R2 = −0.7pp (vi, n.s.), −1.3pp (es, p = 0.049),
+  −2.1pp (tr, p = 0.034).
+- **HA4 (student cũ so với R5 trung tính):** khoảng chênh EA gần như biến mất: vi Qwen **+1.7pp** [−0.3; +3.8],
+  Llama +1.5pp (n.s.); es Qwen −0.6pp, Llama +0.2pp (n.s.); tr Qwen −2.5pp [−4.9; −0.1] (p = 0.05), Llama −1.8pp
+  (n.s.). LLR: student Qwen ≈ R5 trung tính (n.s. ở cả ba); student Llama thấp hơn 0.9–3.0 điểm.
+- **Quy tắc quyết định (đặt trước):** đạt ở 3/3 ngôn ngữ → mô tả "schema leakage" của GPT phải viết lại là
+  **một phần do chỉ dẫn trong prompt gây ra**.
+- **Kiểm tra:** prompt gốc tái tạo từng byte; prompt trung tính chỉ khác đúng dòng bị xoá. Chạy lại R1 vi 50 câu:
+  trùng khớp hoàn toàn chỉ 6% (teacher không tất định), nhưng LLR 0.808 so với 0.810.
+- Nguồn: `A_prompt/analysis.json`, `addendum_checks/`.
+
+**Ý nghĩa:** chỉ dẫn trong prompt là một "núm vặn" khác trên cùng trục đánh đổi: bỏ quy tắc 2 tăng LLR 5–30 điểm
+và giảm EA 2.4–5.7pp. Khi GPT được đặt ở cùng mức bản địa hoá với student, student không còn kém GPT (trừ tiếng
+Thổ, sát ngưỡng) → khoảng chênh EA ở §3.4 chủ yếu là **vị trí trên trục**, không phải mất mát do chưng cất.
+
+### 3.13 Thí nghiệm B (prereg v2) — seed 1% và 2%
+
+Pool: 87 (1%) và 173 (2%) câu đầu của L1 theo thứ tự greedy (lồng nhau), prompt gốc.
+
+| LLR spider42 A | 0% (R1) | 1% | 2% | 5% (R3) | 1% − R1 (Holm p) | 2% − R1 (Holm p) | TOST với 5% (ε = 0.02) |
+|---|---|---|---|---|---|---|---|
+| vi | 0.857 | 0.903 | 0.895 | 0.897 | +0.047 (0.0007) | +0.038 (0.006) | 1%: p = 0.10; 2%: p = 0.056 → chưa tương đương |
+| es | 0.914 | 0.931 | 0.938 | 0.944 | +0.017 (0.079) | +0.023 (0.0497) | chưa tương đương |
+| tr | 0.879 | 0.904 | 0.898 | 0.905 | +0.026 (0.039) | +0.020 (0.062) | 1% tương đương (p = 0.046) |
+
+- Không có khác biệt có ý nghĩa giữa 1% / 2% và 5% ở bất kỳ ngôn ngữ nào (Wilcoxon hai phía, Holm p ≥ 0.58).
+- "N nhỏ nhất tương đương 5%" theo quy tắc đặt trước: **không có** cho vi và es; 87 cho tr. Vì vậy không được
+  viết "1% là đủ"; viết được: phần lớn mức tăng LLR đã xuất hiện ở 1–2%, nhưng chưa chứng minh tương đương 5%.
+- EA: không có khác biệt có ý nghĩa với R1 hay R3.
+- Nguồn: `B_lowseed/analysis.json`.
+
+### 3.14 Phân tích bổ sung trên dữ liệu sẵn có (06/12)
+
+- **C32 — BtSim cho es/tr (hoàn tất prereg v1), `C7/round_tests_btsim_ml.json`:** H1 (R3 > R2) có ý nghĩa với
+  opus-mt (es +0.003 / +0.004; tr +0.006) nhưng ≈ 0 với NLLB → cùng kết luận như vi: BtSim phụ thuộc mô hình
+  dịch ngược. TOST student vs R5 (ε = 0.01): tương đương ở vi và es; với student Qwen tiếng Thổ thì **không** tương đương ở 3/4 cấu hình
+  (−0.008 đến −0.010).
+- **C30 — phân rã khoảng chênh EA theo câu có literal trong câu hỏi (exploratory):** tỉ trọng của nhóm câu có
+  literal (30% số câu Spider) trong khoảng chênh: seed A 39–68% (es, tr), seed B 7–32%; vi Qwen 26%, vi Llama 90%;
+  BIRD 94% (96% số câu BIRD có literal). Với seed B, phần lớn khoảng chênh nằm ở câu **không** có literal → mất
+  giá trị DB không phải toàn bộ câu chuyện (khớp C29).
+- **C33 — hiệu ghép cặp trên điểm chấm (exploratory), `C33/ratings_paired.json`:** student − R5, trung bình
+  người chấm (vi) hoặc judge (es/tr):
+
+| | Đúng nghĩa | Tự nhiên | Giữ giá trị | Leakage |
+|---|---|---|---|---|
+| Spider vi | −0.02 (n.s.) | **+0.39** | −8 điểm (p = 0.002) | −36 điểm |
+| BIRD vi | −0.12 (p = 0.009) | **+0.33** | −2 điểm (n.s.) | −49 điểm |
+| Spider es | +0.16 (p = 0.0004) | **+0.54** | −3 điểm (p = 0.045) | −36 điểm |
+| Spider tr | −0.19 (p = 0.02) | **+0.30** | −9 điểm (p = 0.0008) | −36 điểm |
+
+- **Chấm lại theo quy tắc BIRD chính thức, `G6_official/`:** chạy lại mọi dự đoán của G6 trên DB gốc; tái tạo
+  đúng EA đã lưu (lệch 0 ở Spider, 0–3/1,534 ở BIRD). Quy tắc chính thức (`set(pred) == set(gold)`) cho EA thấp
+  hơn 0.5–2pp trên Spider và cao hơn 2.5–3pp trên BIRD; thứ tự các hệ không đổi.
+- **Bảng phụ lục S1–S16:** `supplement/tables.md` và `supplement/tables/*.tex`, sinh bởi
+  `scripts/revision/make_supplement.py` từ file kết quả. `supplement/check_report.md`: 1,352 ô đối chiếu với PDF
+  phụ lục, 0 sai lệch, 6 khác biệt do làm tròn.
+
 ---
 
 ## 4. Chi phí (C27; ước lượng có ghi rõ giả định)
@@ -187,21 +279,32 @@ EA (Qwen): EN 0.782; MultiSpider-vi 0.635; es human A/B 0.669 / 0.702; tr human 
 
 ---
 
-## 5. Hướng kể chuyện gợi ý
+## 5. Hướng kể chuyện gợi ý (đã cập nhật theo thí nghiệm A và B)
 
 **Bỏ:**
 - "hybrid statistically equivalent to full-GPT on EA";
 - "balance unreachable by MT or LLM";
 - "hybrid cheaper than full-GPT";
 - BtSim là thước đo chính;
-- QF-BKD là đóng góp phương pháp.
+- QF-BKD là đóng góp phương pháp;
+- "zero-shot LLM vốn giữ tiếng Anh" như một đặc tính của mô hình (thí nghiệm A: phần lớn do quy tắc 2 trong prompt);
+- "exemplar người là điều kiện cần để bản địa hoá" và "5% là mức seed tối thiểu".
 
 **Giữ / nêu mạnh:**
-1. Seed người quyết định hành vi bản địa hoá (format vs quality effect), lặp lại trên 3 ngôn ngữ và 2 benchmark, và **được giữ lại sau chưng cất** (E5).
-2. Có một **trục đánh đổi** bản địa hoá ↔ độ chính xác thực thi: LLR, COMET, độ tự nhiên do người và judge chấm cùng tương quan nghịch với EA. Cả MT lẫn **bản dịch người công bố sẵn** đều ở đầu "bản địa hoá" của trục.
-3. Định lượng cái giá: student hybrid mất 1–3pp EA (vi), 2–3pp (es), 4–7pp (tr) so với GPT R5, vẫn hơn MT 3–8pp; tự nhiên hơn GPT và ít leakage hơn, giữ nghĩa ngang GPT; trên TAT-QA không mất.
-4. Phần lớn lỗi thực thi của student đến từ làm hỏng giá trị DB; khôi phục giá trị chỉ gỡ được một phần.
-5. Seed ít là đủ: 5–15% theo LLR.
+1. Có một **trục đánh đổi** bản địa hoá ↔ độ chính xác thực thi. Bốn "núm vặn" độc lập cùng di chuyển hệ thống
+   dọc trục này: chỉ dẫn trong prompt (thí nghiệm A), nguồn exemplar (R2 so với R3), chưng cất sang student, và
+   MT / bản dịch người công bố sẵn. LLR, COMET, độ tự nhiên do người và judge chấm cùng tương quan nghịch với EA.
+2. Exemplar quyết định mô hình nghe theo cái gì khi prompt có chỉ dẫn "giữ tiếng Anh": exemplar người lấn át chỉ
+   dẫn (LLR tăng), exemplar do GPT tự dịch khuếch đại nó (LLR tụt dưới zero-shot). Lặp lại trên 3 ngôn ngữ và
+   2 benchmark; biến mất khi bỏ chỉ dẫn. Chỉ cần 1–2% seed là đã thấy hiệu ứng.
+3. Student giữ lại hành vi bản địa hoá của seed (E5). So với GPT ở **cùng mức bản địa hoá** (R5 trung tính),
+   student không kém về EA ở vi và es, kém nhẹ ở tr; so với GPT prompt gốc thì kém 1–7pp. Student hơn MT 3–8pp,
+   tự nhiên hơn GPT prompt gốc và giữ nghĩa ngang; trên TAT-QA không mất.
+4. Một phần lỗi thực thi của student đến từ làm hỏng giá trị DB (C25a, C29, C30); seed biến thể B giảm hẳn phần này.
+5. Bản dịch người công bố sẵn và MT cho EA thấp nhất — động cơ cho việc dịch có ý thức cấu trúc.
+
+**Cần quyết định khi viết:** chọn "GPT R5 prompt gốc" hay "R5 trung tính" làm mốc so sánh chính cho RQ3. Prereg v2
+quy định so sánh v1 (prompt gốc) **không bị thay thế**; HA4 là phân tích phụ. Nên báo cả hai cạnh nhau.
 
 ---
 
@@ -235,10 +338,16 @@ EA (Qwen): EN 0.782; MultiSpider-vi 0.635; es human A/B 0.669 / 0.702; tr human 
 - Kết quả vi (non-inferiority, C29, C25a) là hậu kiểm / exploratory; chỉ es/tr được đăng ký trước.
 - EA phụ thuộc evaluator (Qwen, GPT, Llama cho độ lớn khác nhau ở BIRD và vi).
 - MultiSpider/TURSpider dịch cả schema và giá trị → biến thể B là tái dựng tự động.
+- Thí nghiệm A và B chỉ có EA do Qwen chấm và LLR (không có evaluator GPT/Llama, BtSim, COMET, điểm người chấm); es/tr chỉ biến thể seed A.
+- Student không được train lại với dữ liệu từ prompt trung tính; HA4 so student cũ với R5 trung tính.
+- Teacher không tất định (chạy lại R1: 6% trùng khớp hoàn toàn), nên mỗi hệ là một lần lấy mẫu.
+- Điểm đánh giá người/judge chỉ có cho các hệ prompt gốc.
 
 ## 8. Tài nguyên
 
 - **Code:** `scripts/revision/`, `scripts/utils/{paired_stats,llr,gpt_client}.py`.
+- **Prereg:** `prereg/analysis_plan_v1.md` (tag `prereg-v1`), `prereg/analysis_plan_v2.md` (tag `prereg-v2`).
+- **Thí nghiệm bổ sung:** `A_prompt/`, `B_lowseed/`, `C30/`, `C33/`, `C7/round_tests_btsim_ml.json`, `G6_official/`, `supplement/`.
 - **Kết quả:** `results/revision/` (mục lục trong `README.md`).
 - **Model student (private):** HF `hoadm/nlp2026-0216-revision-students`.
 - **Log và output GPU (private):** HF `hoadm/nlp2026-0216-revision-gpu-outputs`.

@@ -47,3 +47,16 @@ Unit tests: `tests/test_paired_stats.py`.
 | C24 | `C24/saturation_ml.json` | saturation and k* for every language × seed variant |
 | C25a | `C25/auto_error.json` | exploratory DB-value-loss / schema-retention proxies vs EA |
 Note: original OSS/MADLAD EA (phase-5/baseline scripts) used a different evaluation protocol from the phase-3 rounds (BIRD order rule, evidence format); G6 re-scores all systems with one protocol.
+
+## Addendum (2026-12-06, prereg v2) and later
+| Item | File | Content |
+|---|---|---|
+| A | `A_prompt/analysis.json` | neutral prompt (rule 2 removed): LLR and EA vs original prompt per round, H1/H1b under the neutral prompt, students vs neutral R5, decision rule |
+| B | `B_lowseed/analysis.json` | 1% / 2% seeds: LLR vs R1 and vs 5%, TOST (ε = 0.02), EA, curves |
+| checks | `addendum_checks/` | prompt identity, seed pools, R1 reproduction, per-system completeness |
+| C30 | `C30/gap_decomposition.json` | student − R5 EA gap split by gold-SQL literals (exploratory) |
+| C32 | `C7/round_tests_btsim_ml.json` | BtSim round tests and student TOST for every language and back-translator |
+| C33 | `C33/ratings_paired.json` | paired differences with CIs on human / judge ratings (exploratory) |
+| G6 official | `G6_official/` | stored G6 predictions re-executed: G6 rule vs official BIRD set rule, per item |
+| supplement | `supplement/tables.md`, `supplement/tables/S*.tex`, `supplement/check_report.md` | tables S1–S16 generated from result files; cell-by-cell check against the supplement PDF |
+| summary | `SUMMARY_FOR_WRITING.md` | results summary for writing (updated 2026-12-31) |
