@@ -78,7 +78,9 @@ def main():
                     rho = spearmanr([sysmeans[s][a] for s in ss], [sysmeans[s][b] for s in ss]).correlation
                     sys_level[f"{a}~{b}"] = {"rho": round(float(rho), 4), "n_systems": len(ss)}
         rep[lang] = {"systems": sorted(systems), "item_level": item, "system_level": sys_level,
-                     "system_means": {s: {m: round(x, 4) for m, x in d.items()} for s, d in sysmeans.items()}}
+                     "system_means": {s: {m: round(x, 4) for m, x in d.items()} for s, d in sysmeans.items()},
+                     # unrounded, for tables that print fewer decimals (rounding a rounded mean can be off by one)
+                     "system_means_full": sysmeans}
     out = R / "C22/metric_agreement.json"
     out.write_text(json.dumps(rep, indent=1))
     for lang, r in rep.items():
